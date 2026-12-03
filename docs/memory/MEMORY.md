@@ -3,3 +3,7 @@
 - [Presenter design](presenter-design.md) — teal robe + mustard sash presenter, pose sets swapped stop-motion
 - [Mix all references](mix-all-references.md) — read DEVICE_CATALOG fully; use Ref 1/2/4/5 devices per chapter, not one template
 - [Editing style bible](editing-style-bible.md) — docs/EDITING_STYLE_BIBLE.md = mixed style of all refs; read before every plan
+- [Agent comparison test](agent-comparison-test.md) — rate other agent's package vs ours with export/RATING_RUBRIC.md
+- [Frame study new refs](frame-study-new-refs.md) — 8 refs every frame; use devices I1–I33 in plans; ⏳ = engine to-do
+- [Narrator voice David](narrator-voice-david.md) — ElevenLabs David at speed 0.92, picked over Liam; word budget ×165
+- [Layout safety](layout-safety.md) — out-of-frame/overlap/too-fast/blank checks; layout.py + render_qa.py before handing over a render
