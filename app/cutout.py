@@ -45,6 +45,10 @@ def chroma_key(rgb, key):
     if kind_of(key) == "flat":  # white/grey/other flat screens: use full colour distance incl. brightness
         d = np.linalg.norm(rgb.astype(np.float32) - key, axis=2) * 0.6
     bd = _border(d[..., None])[:, 0]
+    # subjects may touch the frame edge (figures cut at the bottom): judge the screen only by border pixels near the key
+    near = bd[bd < 45]
+    if len(near) > len(bd) * 0.3:
+        bd = near
     t1 = max(6.0, float(np.percentile(bd, 98)) * 1.3)
     t2 = t1 + max(18.0, t1 * 1.6)
     alpha = np.clip((d - t1) / (t2 - t1), 0, 1)

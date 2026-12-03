@@ -24,7 +24,7 @@ Ask exactly two things, then stop and wait:
 ## Step 1 — script (start right after the answer)
 Follow `references/script_rules.md` (the user's SCRIPT ARCHITECT ULTRA v3 prompt, adapted). Pick the format:
 **journey** ("the entire Bible from X's perspective", stops in Bible order) or **argument** (a hard question answered).
-Word budget = duration × **180** (the matched Liam voice speaks 180 wpm). Keep the inline cues (`[[SFX]]`,
+Word budget = duration × **165** (narrator David at speed 0.92 + pause tightening ≈ 160–165 wpm; competitor 153–180). Keep the inline cues (`[[SFX]]`,
 `[[MOOD]]`, `[[BADGE]]`, `[[PILL]]`, `[[QUOTE]]`, `[[PAUSE]]`, `[[VERIFY]]`). Every quoted verse is **WEB**, word for word.
 
 Make the project folder `projects/<short-slug>/` and save `script.md` (with cues and headings). Show the user only

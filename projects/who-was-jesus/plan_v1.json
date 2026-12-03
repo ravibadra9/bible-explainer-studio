@@ -1,0 +1,4297 @@
+{
+ "version": 1,
+ "meta": {
+  "title": "Who Was Jesus? Why He Died?",
+  "format": "argument",
+  "duration_target_min": 3,
+  "fps": 30,
+  "resolution": [
+   1920,
+   1080
+  ],
+  "language": "en",
+  "translation": "WEB"
+ },
+ "cast": {
+  "NARRATOR": {
+   "role": "narrator",
+   "asset": "ch-presenter-explain-01"
+  },
+  "VERSE": {
+   "role": "verse"
+  },
+  "RICHARD": {
+   "role": "character",
+   "asset": "ch-richard-pointing-01",
+   "trait": "sceptic, stocky, glasses"
+  }
+ },
+ "pronunciations": [
+  {
+   "from": "Yeshua",
+   "to": "yeh-SHOO-ah"
+  },
+  {
+   "from": "Tetelestai",
+   "to": "teh-teh-LESS-tie"
+  },
+  {
+   "from": "Pontius Pilate",
+   "to": "PON-chus PIE-lut"
+  }
+ ],
+ "chapters": [
+  {
+   "id": "c00",
+   "title": "The Question",
+   "first_scene": "s001",
+   "icon": "pr-roman-cross-01"
+  },
+  {
+   "id": "c01",
+   "title": "The Man",
+   "number": 1,
+   "first_scene": "s008",
+   "icon": "ch-jesus-teaching-01"
+  },
+  {
+   "id": "c02",
+   "title": "The Cross",
+   "number": 2,
+   "first_scene": "s024",
+   "icon": "pr-roman-cross-01"
+  },
+  {
+   "id": "c03",
+   "title": "The Empty Tomb",
+   "number": 3,
+   "first_scene": "s041",
+   "icon": "pr-tomb-stone-01"
+  }
+ ],
+ "music_segments": [
+  {
+   "id": "m01",
+   "first_scene": "s001",
+   "last_scene": "s007",
+   "mood": "mystery",
+   "gain_db": -21
+  },
+  {
+   "id": "m02",
+   "first_scene": "s008",
+   "last_scene": "s023",
+   "mood": "warm",
+   "gain_db": -21
+  },
+  {
+   "id": "m03",
+   "first_scene": "s024",
+   "last_scene": "s040",
+   "mood": "somber",
+   "gain_db": -21
+  },
+  {
+   "id": "m04",
+   "first_scene": "s041",
+   "last_scene": "s053",
+   "mood": "hopeful",
+   "gain_db": -21
+  }
+ ],
+ "assets": [
+  {
+   "id": "ch-presenter-explain-01",
+   "kind": "ch",
+   "cutout": true,
+   "facing": "right",
+   "real_height": 1.0,
+   "prompt": "Full-body 2D cartoon character: a friendly storyteller character, simple rounded body, oval head with two small dot eyes and short eyebrows, no mouth, warm light skin, short dark hair, wearing a plain deep teal robe with a mustard-yellow sash and a small brown satchel, standing and explaining with one hand open towards the viewer, body turned three-quarters, facing right. Flat 2D cartoon cut-out illustration, clean thick black outlines, flat colours with soft cel shading, warm muted storybook palette, simple shapes, same style as a children's Bible explainer animation. Isolated single subject, centred, full body visible with a small margin, on a perfectly flat solid pure green background (#00FF00, chroma-key green screen), no shadow on the background, no ground, no floor, no gradient, no other objects, even lighting. No text.",
+   "reused": true
+  },
+  {
+   "id": "ch-presenter-point-01",
+   "kind": "ch",
+   "cutout": true,
+   "facing": "right",
+   "real_height": 1.0,
+   "prompt": "Full-body 2D cartoon character: a friendly storyteller character, simple rounded body, oval head with two small dot eyes and short eyebrows, no mouth, warm light skin, short dark hair, wearing a plain deep teal robe with a mustard-yellow sash and a small brown satchel, pointing to the side with one arm stretched out, body turned three-quarters, facing right. Flat 2D cartoon cut-out illustration, clean thick black outlines, flat colours with soft cel shading, warm muted storybook palette, simple shapes, same style as a children's Bible explainer animation. Isolated single subject, centred, full body visible with a small margin, on a perfectly flat solid pure green background (#00FF00, chroma-key green screen), no shadow on the background, no ground, no floor, no gradient, no other objects, even lighting. No text.",
+   "reused": true
+  },
+  {
+   "id": "ch-presenter-think-01",
+   "kind": "ch",
+   "cutout": true,
+   "facing": "right",
+   "real_height": 1.0,
+   "prompt": "Full-body 2D cartoon character: a friendly storyteller character, simple rounded body, oval head with two small dot eyes and short eyebrows, no mouth, warm light skin, short dark hair, wearing a plain deep teal robe with a mustard-yellow sash and a small brown satchel, thinking with one hand on the chin, head slightly tilted, body turned three-quarters, facing right. Flat 2D cartoon cut-out illustration, clean thick black outlines, flat colours with soft cel shading, warm muted storybook palette, simple shapes, same style as a children's Bible explainer animation. Isolated single subject, centred, full body visible with a small margin, on a perfectly flat solid pure green background (#00FF00, chroma-key green screen), no shadow on the background, no ground, no floor, no gradient, no other objects, even lighting. No text.",
+   "reused": true
+  },
+  {
+   "id": "ch-presenter-shrug-01",
+   "kind": "ch",
+   "cutout": true,
+   "facing": "right",
+   "real_height": 1.0,
+   "prompt": "Full-body 2D cartoon character: a friendly storyteller character, simple rounded body, oval head with two small dot eyes and short eyebrows, no mouth, warm light skin, short dark hair, wearing a plain deep teal robe with a mustard-yellow sash and a small brown satchel, shrugging with both palms up, body turned three-quarters, facing right. Flat 2D cartoon cut-out illustration, clean thick black outlines, flat colours with soft cel shading, warm muted storybook palette, simple shapes, same style as a children's Bible explainer animation. Isolated single subject, centred, full body visible with a small margin, on a perfectly flat solid pure green background (#00FF00, chroma-key green screen), no shadow on the background, no ground, no floor, no gradient, no other objects, even lighting. No text.",
+   "reused": true
+  },
+  {
+   "id": "ch-presenter-wow-01",
+   "kind": "ch",
+   "cutout": true,
+   "facing": "right",
+   "real_height": 1.0,
+   "prompt": "Full-body 2D cartoon character: a friendly storyteller character, simple rounded body, oval head with two small dot eyes and short eyebrows, no mouth, warm light skin, short dark hair, wearing a plain deep teal robe with a mustard-yellow sash and a small brown satchel, surprised with both hands raised, body turned three-quarters, facing right. Flat 2D cartoon cut-out illustration, clean thick black outlines, flat colours with soft cel shading, warm muted storybook palette, simple shapes, same style as a children's Bible explainer animation. Isolated single subject, centred, full body visible with a small margin, on a perfectly flat solid pure green background (#00FF00, chroma-key green screen), no shadow on the background, no ground, no floor, no gradient, no other objects, even lighting. No text.",
+   "reused": true
+  },
+  {
+   "id": "ch-presenter-book-01",
+   "kind": "ch",
+   "cutout": true,
+   "facing": "right",
+   "real_height": 1.0,
+   "prompt": "Full-body 2D cartoon character: a friendly storyteller character, simple rounded body, oval head with two small dot eyes and short eyebrows, no mouth, warm light skin, short dark hair, wearing a plain deep teal robe with a mustard-yellow sash and a small brown satchel, holding an open brown Bible in both hands and reading it, body turned three-quarters, facing right. Flat 2D cartoon cut-out illustration, clean thick black outlines, flat colours with soft cel shading, warm muted storybook palette, simple shapes, same style as a children's Bible explainer animation. Isolated single subject, centred, full body visible with a small margin, on a perfectly flat solid pure green background (#00FF00, chroma-key green screen), no shadow on the background, no ground, no floor, no gradient, no other objects, even lighting. No text.",
+   "reused": true
+  },
+  {
+   "id": "ch-richard-arms-crossed-01",
+   "kind": "ch",
+   "cutout": true,
+   "facing": "right",
+   "real_height": 1.0,
+   "prompt": "Full-body 2D cartoon character: Richard, a middle-aged man, stocky build, short grey hair, round glasses, simple oval head with two small dot eyes and frowning eyebrows, no mouth, warm light skin, wearing a brown jacket over a white shirt and dark trousers, standing with arms crossed, unconvinced, body turned three-quarters, facing right. Flat 2D cartoon cut-out illustration, clean thick black outlines, flat colours with soft cel shading, warm muted storybook palette, simple shapes, same style as a children's Bible explainer animation. Isolated single subject, centred, full body visible with a small margin, on a perfectly flat solid pure green background (#00FF00, chroma-key green screen), no shadow on the background, no ground, no floor, no gradient, no other objects, even lighting. No text.",
+   "reused": true
+  },
+  {
+   "id": "ch-richard-pointing-01",
+   "kind": "ch",
+   "cutout": true,
+   "facing": "right",
+   "real_height": 1.0,
+   "prompt": "Full-body 2D cartoon character: Richard, a middle-aged man, stocky build, short grey hair, round glasses, simple oval head with two small dot eyes and frowning eyebrows, no mouth, warm light skin, wearing a brown jacket over a white shirt and dark trousers, pointing forward angrily at something, body turned three-quarters, facing right. Flat 2D cartoon cut-out illustration, clean thick black outlines, flat colours with soft cel shading, warm muted storybook palette, simple shapes, same style as a children's Bible explainer animation. Isolated single subject, centred, full body visible with a small margin, on a perfectly flat solid pure green background (#00FF00, chroma-key green screen), no shadow on the background, no ground, no floor, no gradient, no other objects, even lighting. No text.",
+   "reused": true
+  },
+  {
+   "id": "bg-modern-office-01",
+   "kind": "bg",
+   "floor_y": 0.86,
+   "prompt": "Wide painted 2D storybook background of a modern quiet office with large windows showing a city in soft evening light, a plain desk with a laptop, a plant, warm wooden floor. Simple flat painted 2D storybook background, soft details, gentle painterly texture, warm muted palette, slightly soft depth, eye-level camera, empty open ground in the lower third where characters can stand. No people, no animals, no text, no letters, no watermark. 16:9 wide.",
+   "reused": true
+  },
+  {
+   "id": "pr-god-crown-symbol-01",
+   "kind": "pr",
+   "cutout": true,
+   "facing": "front",
+   "real_height": 1.2,
+   "prompt": "A large simple white crown-shaped symbol representing God, smooth rounded points, soft warm glow around it, no face. Flat 2D cartoon cut-out illustration, clean thick black outlines, flat colours with soft cel shading, warm muted storybook palette, simple shapes, same style as a children's Bible explainer animation. Isolated single subject, centred, whole object visible with a small margin, on a perfectly flat solid pure green background (#00FF00, chroma-key green screen), no shadow on the background, no ground, no floor, no gradient, no other objects, even lighting. No text.",
+   "reused": true
+  },
+  {
+   "id": "bg-golgotha-dusk-01",
+   "kind": "bg",
+   "floor_y": 0.86,
+   "prompt": "Wide painted 2D storybook background of a bare rocky hill outside an ancient walled city at dusk, a dark orange and purple sky with heavy low clouds, the city walls of ancient Jerusalem small in the distance, dry grass and stones, a calm empty hilltop in the middle where a cross will stand, sombre mood. Simple flat painted 2D storybook background, soft details, gentle painterly texture, warm muted palette, slightly soft depth, eye-level camera, empty open ground in the lower third where characters can stand. No people, no animals unless asked, no text, no letters, no watermark. 16:9 wide.",
+   "batch": 1
+  },
+  {
+   "id": "bg-bethlehem-night-01",
+   "kind": "bg",
+   "floor_y": 0.86,
+   "prompt": "Wide painted 2D storybook background of a small ancient Judean town of flat-roofed stone houses on a hill at night, a deep blue starry sky with one bright star above, warm lamp light in a few windows, a dirt path in the foreground, quiet and peaceful mood. Simple flat painted 2D storybook background, soft details, gentle painterly texture, warm muted palette, slightly soft depth, eye-level camera, empty open ground in the lower third where characters can stand. No people, no animals unless asked, no text, no letters, no watermark. 16:9 wide.",
+   "batch": 1
+  },
+  {
+   "id": "bg-nazareth-workshop-01",
+   "kind": "bg",
+   "floor_y": 0.88,
+   "prompt": "Wide painted 2D storybook background of the inside of a simple ancient carpenter's workshop in Nazareth, stone walls, a wooden workbench with planks and wood shavings, a few old hand tools hanging on the wall, warm sunlight through an open doorway, clean floor in front, cosy warm mood. Simple flat painted 2D storybook background, soft details, gentle painterly texture, warm muted palette, slightly soft depth, eye-level camera, empty open ground in the lower third where characters can stand. No people, no animals unless asked, no text, no letters, no watermark. 16:9 wide.",
+   "batch": 1
+  },
+  {
+   "id": "bg-galilee-hill-01",
+   "kind": "bg",
+   "floor_y": 0.86,
+   "prompt": "Wide painted 2D storybook background of a gentle grassy hillside above the Sea of Galilee on a bright day, blue lake water and soft hills behind, a few olive trees, wildflowers, open soft blue sky with a few clouds, wide open grass in front, hopeful peaceful mood. Simple flat painted 2D storybook background, soft details, gentle painterly texture, warm muted palette, slightly soft depth, eye-level camera, empty open ground in the lower third where characters can stand. No people, no animals unless asked, no text, no letters, no watermark. 16:9 wide.",
+   "batch": 1
+  },
+  {
+   "id": "bg-jerusalem-street-01",
+   "kind": "bg",
+   "floor_y": 0.88,
+   "prompt": "Wide painted 2D storybook background of a narrow street in ancient Jerusalem in daylight, sand-coloured stone houses with flat roofs and small wooden doors, one house in the middle with an opening in its flat roof, clay pots and a cloth awning, stone-paved ground in front, busy warm mood. Simple flat painted 2D storybook background, soft details, gentle painterly texture, warm muted palette, slightly soft depth, eye-level camera, empty open ground in the lower third where characters can stand. No people, no animals unless asked, no text, no letters, no watermark. 16:9 wide.",
+   "batch": 1
+  },
+  {
+   "id": "bg-gethsemane-night-01",
+   "kind": "bg",
+   "floor_y": 0.86,
+   "prompt": "Wide painted 2D storybook background of an olive garden at night called Gethsemane, twisted old olive trees, a large flat rock in the middle, deep blue moonlit shadows, the faint lights of the city far behind, lonely quiet sorrowful mood. Simple flat painted 2D storybook background, soft details, gentle painterly texture, warm muted palette, slightly soft depth, eye-level camera, empty open ground in the lower third where characters can stand. No people, no animals unless asked, no text, no letters, no watermark. 16:9 wide.",
+   "batch": 1
+  },
+  {
+   "id": "bg-pilate-court-01",
+   "kind": "bg",
+   "floor_y": 0.88,
+   "prompt": "Wide painted 2D storybook background of the stone courtyard of a Roman governor's palace in ancient Jerusalem, tall pale columns, a raised stone platform with steps and a simple seat, red Roman banners without any letters or symbols, early morning light, open paved floor in front, tense mood. Simple flat painted 2D storybook background, soft details, gentle painterly texture, warm muted palette, slightly soft depth, eye-level camera, empty open ground in the lower third where characters can stand. No people, no animals unless asked, no text, no letters, no watermark. 16:9 wide.",
+   "batch": 1
+  },
+  {
+   "id": "bg-tomb-garden-01",
+   "kind": "bg",
+   "floor_y": 0.86,
+   "prompt": "Wide painted 2D storybook background of a quiet garden with a tomb cut into a rock hillside, a round dark doorway in the rock, a groove in the ground in front of the door, palm and olive trees, flowers, soft early sunrise sky, open path in front, calm hopeful mood. Simple flat painted 2D storybook background, soft details, gentle painterly texture, warm muted palette, slightly soft depth, eye-level camera, empty open ground in the lower third where characters can stand. No people, no animals unless asked, no text, no letters, no watermark. 16:9 wide.",
+   "batch": 1
+  },
+  {
+   "id": "ch-jesus-carving-01",
+   "kind": "ch",
+   "cutout": true,
+   "facing": "right",
+   "real_height": 1.0,
+   "prompt": "Full-body 2D cartoon character: Jesus, a man of about thirty, slim build, shoulder-length wavy dark brown hair, short neat dark brown beard, simple oval head with two small dot eyes and kind gentle eyebrows, no mouth, warm olive-light skin, wearing a long cream-white tunic with a soft brick-red cloak over one shoulder, a brown rope belt and simple brown sandals, working at carpentry, holding a wooden plank and a small hand tool, sleeves rolled up, calm and focused, body turned three-quarters, facing right. Flat 2D cartoon cut-out illustration, clean thick black outlines, flat colours with soft cel shading, warm muted storybook palette, simple shapes, same style as a children's Bible explainer animation. Isolated single subject, centred, full body visible with a small margin, on a perfectly flat solid pure green background (#00FF00, chroma-key green screen), no shadow on the background, no ground, no floor, no gradient, no other objects, even lighting. No text.",
+   "batch": 1
+  },
+  {
+   "id": "ch-jesus-teaching-01",
+   "kind": "ch",
+   "cutout": true,
+   "facing": "right",
+   "real_height": 1.0,
+   "prompt": "Full-body 2D cartoon character: Jesus, a man of about thirty, slim build, shoulder-length wavy dark brown hair, short neat dark brown beard, simple oval head with two small dot eyes and kind gentle eyebrows, no mouth, warm olive-light skin, wearing a long cream-white tunic with a soft brick-red cloak over one shoulder, a brown rope belt and simple brown sandals, standing and teaching, one hand raised and open as he speaks, kind and calm, body turned three-quarters, facing right. Flat 2D cartoon cut-out illustration, clean thick black outlines, flat colours with soft cel shading, warm muted storybook palette, simple shapes, same style as a children's Bible explainer animation. Isolated single subject, centred, full body visible with a small margin, on a perfectly flat solid pure green background (#00FF00, chroma-key green screen), no shadow on the background, no ground, no floor, no gradient, no other objects, even lighting. No text.",
+   "batch": 1
+  },
+  {
+   "id": "ch-jesus-healing-01",
+   "kind": "ch",
+   "cutout": true,
+   "facing": "right",
+   "real_height": 1.0,
+   "prompt": "Full-body 2D cartoon character: Jesus, a man of about thirty, slim build, shoulder-length wavy dark brown hair, short neat dark brown beard, simple oval head with two small dot eyes and kind gentle eyebrows, no mouth, warm olive-light skin, wearing a long cream-white tunic with a soft brick-red cloak over one shoulder, a brown rope belt and simple brown sandals, reaching one hand gently forward to touch and heal someone, leaning slightly forward, compassionate, body turned three-quarters, facing right. Flat 2D cartoon cut-out illustration, clean thick black outlines, flat colours with soft cel shading, warm muted storybook palette, simple shapes, same style as a children's Bible explainer animation. Isolated single subject, centred, full body visible with a small margin, on a perfectly flat solid pure green background (#00FF00, chroma-key green screen), no shadow on the background, no ground, no floor, no gradient, no other objects, even lighting. No text.",
+   "batch": 1
+  },
+  {
+   "id": "ch-jesus-praying-01",
+   "kind": "ch",
+   "cutout": true,
+   "facing": "left",
+   "real_height": 1.0,
+   "prompt": "Full-body 2D cartoon character: Jesus, a man of about thirty, slim build, shoulder-length wavy dark brown hair, short neat dark brown beard, simple oval head with two small dot eyes and kind gentle eyebrows, no mouth, warm olive-light skin, wearing a long cream-white tunic with a soft brick-red cloak over one shoulder, a brown rope belt and simple brown sandals, kneeling in prayer with both hands clasped and resting on a rock, head bowed, sorrowful and troubled, body turned three-quarters, facing left. Flat 2D cartoon cut-out illustration, clean thick black outlines, flat colours with soft cel shading, warm muted storybook palette, simple shapes, same style as a children's Bible explainer animation. Isolated single subject, centred, full body visible with a small margin, on a perfectly flat solid pure green background (#00FF00, chroma-key green screen), no shadow on the background, no ground, no floor, no gradient, no other objects, even lighting. No text.",
+   "batch": 1
+  },
+  {
+   "id": "ch-jesus-cross-01",
+   "kind": "ch",
+   "cutout": true,
+   "facing": "front",
+   "real_height": 1.7,
+   "prompt": "Full-body 2D cartoon character: Jesus, a man of about thirty, slim build, shoulder-length wavy dark brown hair, short neat dark brown beard, simple oval head with two small dot eyes and kind gentle eyebrows, no mouth, warm olive-light skin, wearing only a cream-white cloth wrapped around the waist, on a simple tall wooden Roman cross, arms stretched out along the beam, head bowed peacefully, the whole cross visible from top to bottom, respectful and gentle, no blood, no wounds, body turned three-quarters, facing front. Flat 2D cartoon cut-out illustration, clean thick black outlines, flat colours with soft cel shading, warm muted storybook palette, simple shapes, same style as a children's Bible explainer animation. Isolated single subject, centred, full body visible with a small margin, on a perfectly flat solid pure green background (#00FF00, chroma-key green screen), no shadow on the background, no ground, no floor, no gradient, no other objects, even lighting. No text.",
+   "batch": 1
+  },
+  {
+   "id": "ch-jesus-risen-01",
+   "kind": "ch",
+   "cutout": true,
+   "facing": "front",
+   "real_height": 1.0,
+   "prompt": "Full-body 2D cartoon character: Jesus, a man of about thirty, slim build, shoulder-length wavy dark brown hair, short neat dark brown beard, simple oval head with two small dot eyes and kind gentle eyebrows, no mouth, warm olive-light skin, wearing a long shining bright white tunic with a soft brick-red cloak over one shoulder, a brown rope belt and simple brown sandals, standing risen and alive with both arms open in welcome, a soft golden glow around him, joyful and peaceful, body turned three-quarters, facing front. Flat 2D cartoon cut-out illustration, clean thick black outlines, flat colours with soft cel shading, warm muted storybook palette, simple shapes, same style as a children's Bible explainer animation. Isolated single subject, centred, full body visible with a small margin, on a perfectly flat solid pure green background (#00FF00, chroma-key green screen), no shadow on the background, no ground, no floor, no gradient, no other objects, even lighting. No text.",
+   "batch": 1
+  },
+  {
+   "id": "ch-pilate-01",
+   "kind": "ch",
+   "cutout": true,
+   "facing": "left",
+   "real_height": 1.0,
+   "prompt": "Full-body 2D cartoon character: Pontius Pilate, a Roman governor, middle-aged man, short grey hair, clean-shaven, simple oval head with two small dot eyes and short eyebrows, no mouth, warm light skin, wearing a white Roman toga with a dark red stripe and a red cape, a gold ring, standing upright with one hand raised, unsure and uneasy, body turned three-quarters, facing left. Flat 2D cartoon cut-out illustration, clean thick black outlines, flat colours with soft cel shading, warm muted storybook palette, simple shapes, same style as a children's Bible explainer animation. Isolated single subject, centred, full body visible with a small margin, on a perfectly flat solid pure green background (#00FF00, chroma-key green screen), no shadow on the background, no ground, no floor, no gradient, no other objects, even lighting. No text.",
+   "batch": 1
+  },
+  {
+   "id": "ch-leper-01",
+   "kind": "ch",
+   "cutout": true,
+   "facing": "left",
+   "real_height": 1.0,
+   "prompt": "Full-body 2D cartoon character: a sick poor man with leprosy, thin, messy hair, simple oval head with two small dot eyes and sad eyebrows, no mouth, warm light skin with a few pale patches, wearing torn grey-brown rags and a cloth over his head, kneeling and reaching out hopefully with both hands, body turned three-quarters, facing left. Flat 2D cartoon cut-out illustration, clean thick black outlines, flat colours with soft cel shading, warm muted storybook palette, simple shapes, same style as a children's Bible explainer animation. Isolated single subject, centred, full body visible with a small margin, on a perfectly flat solid pure green background (#00FF00, chroma-key green screen), no shadow on the background, no ground, no floor, no gradient, no other objects, even lighting. No text.",
+   "batch": 1
+  },
+  {
+   "id": "ch-mary-01",
+   "kind": "ch",
+   "cutout": true,
+   "facing": "right",
+   "real_height": 1.0,
+   "prompt": "Full-body 2D cartoon character: Mary Magdalene, a young woman, slim, long dark hair under a soft blue head scarf, simple oval head with two small dot eyes and short eyebrows, no mouth, warm light skin, wearing a long plain blue-grey dress, carrying a small clay jar of spices, walking forward slowly at dawn, body turned three-quarters, facing right. Flat 2D cartoon cut-out illustration, clean thick black outlines, flat colours with soft cel shading, warm muted storybook palette, simple shapes, same style as a children's Bible explainer animation. Isolated single subject, centred, full body visible with a small margin, on a perfectly flat solid pure green background (#00FF00, chroma-key green screen), no shadow on the background, no ground, no floor, no gradient, no other objects, even lighting. No text.",
+   "batch": 1
+  },
+  {
+   "id": "ch-crowd-angry-01",
+   "kind": "ch",
+   "cutout": true,
+   "facing": "front",
+   "real_height": 1.0,
+   "prompt": "Full-body 2D cartoon group: an angry crowd of about eight ancient Jerusalem men and women in a tight group, simple oval heads with two small dot eyes and short eyebrows, no mouths, warm light skin, angry slanted eyebrows, wearing brown, beige and dull red robes and head cloths, shaking fists in the air and shouting, body turned three-quarters, facing front. Flat 2D cartoon cut-out illustration, clean thick black outlines, flat colours with soft cel shading, warm muted storybook palette, simple shapes, same style as a children's Bible explainer animation. Isolated single subject, centred, the whole group visible with a small margin, on a perfectly flat solid pure green background (#00FF00, chroma-key green screen), no shadow on the background, no ground, no floor, no gradient, no other objects, even lighting. No text.",
+   "batch": 1
+  },
+  {
+   "id": "ch-crowd-followers-01",
+   "kind": "ch",
+   "cutout": true,
+   "facing": "left",
+   "real_height": 1.0,
+   "prompt": "Full-body 2D cartoon group: a crowd of about eight ancient Galilean villagers, men, women and children in a loose group, simple oval heads with two small dot eyes and short eyebrows, no mouths, warm light skin, happy eyebrows, wearing simple beige, brown, blue and orange robes and head cloths, walking eagerly and looking ahead with interest, body turned three-quarters, facing left. Flat 2D cartoon cut-out illustration, clean thick black outlines, flat colours with soft cel shading, warm muted storybook palette, simple shapes, same style as a children's Bible explainer animation. Isolated single subject, centred, the whole group visible with a small margin, on a perfectly flat solid pure green background (#00FF00, chroma-key green screen), no shadow on the background, no ground, no floor, no gradient, no other objects, even lighting. No text.",
+   "batch": 1
+  },
+  {
+   "id": "ch-religious-leaders-01",
+   "kind": "ch",
+   "cutout": true,
+   "facing": "left",
+   "real_height": 1.0,
+   "prompt": "Full-body 2D cartoon group: three ancient Jewish religious leaders standing together, older men with long grey beards, simple oval heads with two small dot eyes and short eyebrows, no mouths, warm light skin, frowning eyebrows, wearing long dark blue and purple robes with tall head coverings and fringed shawls, arms crossed and pointing, angry and offended, body turned three-quarters, facing left. Flat 2D cartoon cut-out illustration, clean thick black outlines, flat colours with soft cel shading, warm muted storybook palette, simple shapes, same style as a children's Bible explainer animation. Isolated single subject, centred, the whole group visible with a small margin, on a perfectly flat solid pure green background (#00FF00, chroma-key green screen), no shadow on the background, no ground, no floor, no gradient, no other objects, even lighting. No text.",
+   "batch": 1
+  },
+  {
+   "id": "ch-disciples-01",
+   "kind": "ch",
+   "cutout": true,
+   "facing": "left",
+   "real_height": 1.0,
+   "prompt": "Full-body 2D cartoon group: a group of five ancient Galilean fishermen disciples, young and middle-aged men with short beards, simple oval heads with two small dot eyes and short eyebrows, no mouths, warm light skin, wearing simple brown, beige and blue work robes, standing together amazed and joyful, some with hands raised, body turned three-quarters, facing left. Flat 2D cartoon cut-out illustration, clean thick black outlines, flat colours with soft cel shading, warm muted storybook palette, simple shapes, same style as a children's Bible explainer animation. Isolated single subject, centred, the whole group visible with a small margin, on a perfectly flat solid pure green background (#00FF00, chroma-key green screen), no shadow on the background, no ground, no floor, no gradient, no other objects, even lighting. No text.",
+   "batch": 1
+  },
+  {
+   "id": "ch-paralysed-man-01",
+   "kind": "ch",
+   "cutout": true,
+   "facing": "front",
+   "real_height": 0.5,
+   "prompt": "Full-body 2D cartoon character: a paralysed man lying on a simple straw mat, simple oval head with two small dot eyes and short eyebrows, no mouth, warm light skin, short brown beard, wearing a plain beige robe, the mat hanging from four ropes at its corners, seen from the side, lying still and looking up hopefully, body turned three-quarters, facing front. Flat 2D cartoon cut-out illustration, clean thick black outlines, flat colours with soft cel shading, warm muted storybook palette, simple shapes, same style as a children's Bible explainer animation. Isolated single subject, centred, full body visible with a small margin, on a perfectly flat solid pure green background (#00FF00, chroma-key green screen), no shadow on the background, no ground, no floor, no gradient, no other objects, even lighting. No text.",
+   "batch": 1
+  },
+  {
+   "id": "pr-roman-cross-01",
+   "kind": "pr",
+   "cutout": true,
+   "facing": "front",
+   "real_height": 1.8,
+   "prompt": "A single 2D cartoon prop: a tall simple empty wooden Roman cross, rough brown wooden beams, plain and respectful, standing upright, whole cross from top to bottom. Flat 2D cartoon cut-out illustration, clean thick black outlines, flat colours with soft cel shading, warm muted storybook palette, simple shapes, same style as a children's Bible explainer animation. Isolated single subject, centred, whole object visible with a small margin, on a perfectly flat solid pure green background (#00FF00, chroma-key green screen), no shadow on the background, no ground, no floor, no gradient, no other objects, even lighting. No text.",
+   "batch": 1
+  },
+  {
+   "id": "pr-crown-of-thorns-01",
+   "kind": "pr",
+   "cutout": true,
+   "facing": "front",
+   "real_height": 0.12,
+   "prompt": "A single 2D cartoon prop: a crown of thorns, a ring of twisted dry brown thorny branches, no blood. Flat 2D cartoon cut-out illustration, clean thick black outlines, flat colours with soft cel shading, warm muted storybook palette, simple shapes, same style as a children's Bible explainer animation. Isolated single subject, centred, whole object visible with a small margin, on a perfectly flat solid pure green background (#00FF00, chroma-key green screen), no shadow on the background, no ground, no floor, no gradient, no other objects, even lighting. No text.",
+   "batch": 1
+  },
+  {
+   "id": "pr-hammer-nails-01",
+   "kind": "pr",
+   "cutout": true,
+   "facing": "front",
+   "real_height": 0.2,
+   "prompt": "A single 2D cartoon prop: an old iron hammer with a wooden handle lying next to three large old iron nails. Flat 2D cartoon cut-out illustration, clean thick black outlines, flat colours with soft cel shading, warm muted storybook palette, simple shapes, same style as a children's Bible explainer animation. Isolated single subject, centred, whole object visible with a small margin, on a perfectly flat solid pure green background (#00FF00, chroma-key green screen), no shadow on the background, no ground, no floor, no gradient, no other objects, even lighting. No text.",
+   "batch": 1
+  },
+  {
+   "id": "pr-tomb-stone-01",
+   "kind": "pr",
+   "cutout": true,
+   "facing": "front",
+   "real_height": 0.9,
+   "prompt": "A single 2D cartoon prop: a large heavy round flat stone disc used to close an ancient tomb, grey rough stone, standing upright on its edge. Flat 2D cartoon cut-out illustration, clean thick black outlines, flat colours with soft cel shading, warm muted storybook palette, simple shapes, same style as a children's Bible explainer animation. Isolated single subject, centred, whole object visible with a small margin, on a perfectly flat solid pure green background (#00FF00, chroma-key green screen), no shadow on the background, no ground, no floor, no gradient, no other objects, even lighting. No text.",
+   "batch": 1
+  },
+  {
+   "id": "pr-carpenter-tools-01",
+   "kind": "pr",
+   "cutout": true,
+   "facing": "front",
+   "real_height": 0.25,
+   "prompt": "A single 2D cartoon prop: a small set of ancient carpenter's hand tools lying together: a wooden mallet, an iron chisel and a small hand saw with a wooden handle. Flat 2D cartoon cut-out illustration, clean thick black outlines, flat colours with soft cel shading, warm muted storybook palette, simple shapes, same style as a children's Bible explainer animation. Isolated single subject, centred, whole object visible with a small margin, on a perfectly flat solid pure green background (#00FF00, chroma-key green screen), no shadow on the background, no ground, no floor, no gradient, no other objects, even lighting. No text.",
+   "batch": 1
+  },
+  {
+   "id": "pr-stone-blocks-01",
+   "kind": "pr",
+   "cutout": true,
+   "facing": "front",
+   "real_height": 0.3,
+   "prompt": "A single 2D cartoon prop: a small pile of three rough cut sand-coloured building stone blocks. Flat 2D cartoon cut-out illustration, clean thick black outlines, flat colours with soft cel shading, warm muted storybook palette, simple shapes, same style as a children's Bible explainer animation. Isolated single subject, centred, whole object visible with a small margin, on a perfectly flat solid pure green background (#00FF00, chroma-key green screen), no shadow on the background, no ground, no floor, no gradient, no other objects, even lighting. No text.",
+   "batch": 1
+  },
+  {
+   "id": "pr-star-bethlehem-01",
+   "kind": "pr",
+   "cutout": true,
+   "facing": "front",
+   "real_height": 0.3,
+   "prompt": "A single 2D cartoon prop: one bright glowing eight-pointed star, warm white and pale gold light with soft rays around it. Flat 2D cartoon cut-out illustration, clean thick black outlines, flat colours with soft cel shading, warm muted storybook palette, simple shapes, same style as a children's Bible explainer animation. Isolated single subject, centred, whole object visible with a small margin, on a perfectly flat solid pure green background (#00FF00, chroma-key green screen), no shadow on the background, no ground, no floor, no gradient, no other objects, even lighting. No text.",
+   "batch": 1
+  },
+  {
+   "id": "pr-manger-01",
+   "kind": "pr",
+   "cutout": true,
+   "facing": "front",
+   "real_height": 0.35,
+   "prompt": "A single 2D cartoon prop: an old wooden feeding trough manger filled with golden straw. Flat 2D cartoon cut-out illustration, clean thick black outlines, flat colours with soft cel shading, warm muted storybook palette, simple shapes, same style as a children's Bible explainer animation. Isolated single subject, centred, whole object visible with a small margin, on a perfectly flat solid pure green background (#00FF00, chroma-key green screen), no shadow on the background, no ground, no floor, no gradient, no other objects, even lighting. No text.",
+   "batch": 1
+  },
+  {
+   "id": "pr-old-scroll-01",
+   "kind": "pr",
+   "cutout": true,
+   "facing": "front",
+   "real_height": 0.3,
+   "prompt": "A single 2D cartoon prop: an ancient parchment scroll half unrolled between two wooden rods, cream paper with only faint blank lines, no letters, no writing. Flat 2D cartoon cut-out illustration, clean thick black outlines, flat colours with soft cel shading, warm muted storybook palette, simple shapes, same style as a children's Bible explainer animation. Isolated single subject, centred, whole object visible with a small margin, on a perfectly flat solid pure green background (#00FF00, chroma-key green screen), no shadow on the background, no ground, no floor, no gradient, no other objects, even lighting. No text.",
+   "batch": 1
+  },
+  {
+   "id": "pr-fishing-boat-01",
+   "kind": "pr",
+   "cutout": true,
+   "facing": "front",
+   "real_height": 1.8,
+   "prompt": "A single 2D cartoon prop: a small ancient wooden fishing boat with one mast and a furled beige sail, seen from the side. Flat 2D cartoon cut-out illustration, clean thick black outlines, flat colours with soft cel shading, warm muted storybook palette, simple shapes, same style as a children's Bible explainer animation. Isolated single subject, centred, whole object visible with a small margin, on a perfectly flat solid pure green background (#00FF00, chroma-key green screen), no shadow on the background, no ground, no floor, no gradient, no other objects, even lighting. No text.",
+   "batch": 1
+  },
+  {
+   "id": "pr-coin-pouch-01",
+   "kind": "pr",
+   "cutout": true,
+   "facing": "front",
+   "real_height": 0.1,
+   "prompt": "A single 2D cartoon prop: a small brown leather money pouch tied with string, a few old silver and bronze coins spilling out. Flat 2D cartoon cut-out illustration, clean thick black outlines, flat colours with soft cel shading, warm muted storybook palette, simple shapes, same style as a children's Bible explainer animation. Isolated single subject, centred, whole object visible with a small margin, on a perfectly flat solid pure green background (#00FF00, chroma-key green screen), no shadow on the background, no ground, no floor, no gradient, no other objects, even lighting. No text.",
+   "batch": 1
+  },
+  {
+   "id": "pr-bread-basket-01",
+   "kind": "pr",
+   "cutout": true,
+   "facing": "front",
+   "real_height": 0.15,
+   "prompt": "A single 2D cartoon prop: a woven straw basket with round flat loaves of bread and a small clay cup. Flat 2D cartoon cut-out illustration, clean thick black outlines, flat colours with soft cel shading, warm muted storybook palette, simple shapes, same style as a children's Bible explainer animation. Isolated single subject, centred, whole object visible with a small margin, on a perfectly flat solid pure green background (#00FF00, chroma-key green screen), no shadow on the background, no ground, no floor, no gradient, no other objects, even lighting. No text.",
+   "batch": 1
+  },
+  {
+   "id": "pr-torch-01",
+   "kind": "pr",
+   "cutout": true,
+   "facing": "front",
+   "real_height": 0.35,
+   "prompt": "A single 2D cartoon prop: an ancient wooden hand torch with a bright orange flame at the top. Flat 2D cartoon cut-out illustration, clean thick black outlines, flat colours with soft cel shading, warm muted storybook palette, simple shapes, same style as a children's Bible explainer animation. Isolated single subject, centred, whole object visible with a small margin, on a perfectly flat solid pure green background (#00FF00, chroma-key green screen), no shadow on the background, no ground, no floor, no gradient, no other objects, even lighting. No text.",
+   "batch": 1
+  },
+  {
+   "id": "pr-water-bowl-01",
+   "kind": "pr",
+   "cutout": true,
+   "facing": "front",
+   "real_height": 0.15,
+   "prompt": "A single 2D cartoon prop: a shallow round bronze bowl full of clear water on a small stand, a white towel hanging over its edge. Flat 2D cartoon cut-out illustration, clean thick black outlines, flat colours with soft cel shading, warm muted storybook palette, simple shapes, same style as a children's Bible explainer animation. Isolated single subject, centred, whole object visible with a small margin, on a perfectly flat solid pure green background (#00FF00, chroma-key green screen), no shadow on the background, no ground, no floor, no gradient, no other objects, even lighting. No text.",
+   "batch": 1
+  },
+  {
+   "id": "pr-purple-robe-01",
+   "kind": "pr",
+   "cutout": true,
+   "facing": "front",
+   "real_height": 0.5,
+   "prompt": "A single 2D cartoon prop: a folded royal purple robe with a thin reed stick lying across it. Flat 2D cartoon cut-out illustration, clean thick black outlines, flat colours with soft cel shading, warm muted storybook palette, simple shapes, same style as a children's Bible explainer animation. Isolated single subject, centred, whole object visible with a small margin, on a perfectly flat solid pure green background (#00FF00, chroma-key green screen), no shadow on the background, no ground, no floor, no gradient, no other objects, even lighting. No text.",
+   "batch": 1
+  },
+  {
+   "id": "pr-dark-sun-01",
+   "kind": "pr",
+   "cutout": true,
+   "facing": "front",
+   "real_height": 0.5,
+   "prompt": "A single 2D cartoon prop: a round sun half hidden behind thick dark grey clouds, dim pale light, gloomy. Flat 2D cartoon cut-out illustration, clean thick black outlines, flat colours with soft cel shading, warm muted storybook palette, simple shapes, same style as a children's Bible explainer animation. Isolated single subject, centred, whole object visible with a small margin, on a perfectly flat solid pure green background (#00FF00, chroma-key green screen), no shadow on the background, no ground, no floor, no gradient, no other objects, even lighting. No text.",
+   "batch": 1
+  },
+  {
+   "id": "pr-gift-box-01",
+   "kind": "pr",
+   "cutout": true,
+   "facing": "front",
+   "real_height": 0.2,
+   "prompt": "A single 2D cartoon prop: a simple gift box wrapped in cream paper with a mustard-yellow ribbon and bow, soft warm glow. Flat 2D cartoon cut-out illustration, clean thick black outlines, flat colours with soft cel shading, warm muted storybook palette, simple shapes, same style as a children's Bible explainer animation. Isolated single subject, centred, whole object visible with a small margin, on a perfectly flat solid pure green background (#00FF00, chroma-key green screen), no shadow on the background, no ground, no floor, no gradient, no other objects, even lighting. No text.",
+   "batch": 1
+  },
+  {
+   "id": "pr-scales-01",
+   "kind": "pr",
+   "cutout": true,
+   "facing": "front",
+   "real_height": 0.45,
+   "prompt": "A single 2D cartoon prop: an old bronze balance scale with two hanging pans, one pan tipped low and heavy. Flat 2D cartoon cut-out illustration, clean thick black outlines, flat colours with soft cel shading, warm muted storybook palette, simple shapes, same style as a children's Bible explainer animation. Isolated single subject, centred, whole object visible with a small margin, on a perfectly flat solid pure green background (#00FF00, chroma-key green screen), no shadow on the background, no ground, no floor, no gradient, no other objects, even lighting. No text.",
+   "batch": 1
+  },
+  {
+   "id": "pr-debt-paper-01",
+   "kind": "pr",
+   "cutout": true,
+   "facing": "front",
+   "real_height": 0.25,
+   "prompt": "A single 2D cartoon prop: an old torn parchment sheet like a certificate of debt, a wax seal on it, only faint blank lines, no letters, no writing. Flat 2D cartoon cut-out illustration, clean thick black outlines, flat colours with soft cel shading, warm muted storybook palette, simple shapes, same style as a children's Bible explainer animation. Isolated single subject, centred, whole object visible with a small margin, on a perfectly flat solid pure green background (#00FF00, chroma-key green screen), no shadow on the background, no ground, no floor, no gradient, no other objects, even lighting. No text.",
+   "batch": 1
+  },
+  {
+   "id": "pr-linen-cloths-01",
+   "kind": "pr",
+   "cutout": true,
+   "facing": "front",
+   "real_height": 0.12,
+   "prompt": "A single 2D cartoon prop: neatly folded white linen burial cloths lying on a flat stone. Flat 2D cartoon cut-out illustration, clean thick black outlines, flat colours with soft cel shading, warm muted storybook palette, simple shapes, same style as a children's Bible explainer animation. Isolated single subject, centred, whole object visible with a small margin, on a perfectly flat solid pure green background (#00FF00, chroma-key green screen), no shadow on the background, no ground, no floor, no gradient, no other objects, even lighting. No text.",
+   "batch": 1
+  },
+  {
+   "id": "pr-fishing-net-01",
+   "kind": "pr",
+   "cutout": true,
+   "facing": "front",
+   "real_height": 0.3,
+   "prompt": "A single 2D cartoon prop: a bundled brown rope fishing net with small cork floats. Flat 2D cartoon cut-out illustration, clean thick black outlines, flat colours with soft cel shading, warm muted storybook palette, simple shapes, same style as a children's Bible explainer animation. Isolated single subject, centred, whole object visible with a small margin, on a perfectly flat solid pure green background (#00FF00, chroma-key green screen), no shadow on the background, no ground, no floor, no gradient, no other objects, even lighting. No text.",
+   "batch": 1
+  },
+  {
+   "id": "pr-heart-01",
+   "kind": "pr",
+   "cutout": true,
+   "facing": "front",
+   "real_height": 0.3,
+   "prompt": "A single 2D cartoon prop: a simple big rounded warm red heart shape with a soft golden glow. Flat 2D cartoon cut-out illustration, clean thick black outlines, flat colours with soft cel shading, warm muted storybook palette, simple shapes, same style as a children's Bible explainer animation. Isolated single subject, centred, whole object visible with a small margin, on a perfectly flat solid pure green background (#00FF00, chroma-key green screen), no shadow on the background, no ground, no floor, no gradient, no other objects, even lighting. No text.",
+   "batch": 1
+  },
+  {
+   "id": "pr-roman-sword-01",
+   "kind": "pr",
+   "cutout": true,
+   "facing": "front",
+   "real_height": 0.5,
+   "prompt": "A single 2D cartoon prop: an ancient Roman short sword with a bronze handle, standing upright point down. Flat 2D cartoon cut-out illustration, clean thick black outlines, flat colours with soft cel shading, warm muted storybook palette, simple shapes, same style as a children's Bible explainer animation. Isolated single subject, centred, whole object visible with a small margin, on a perfectly flat solid pure green background (#00FF00, chroma-key green screen), no shadow on the background, no ground, no floor, no gradient, no other objects, even lighting. No text.",
+   "batch": 1
+  },
+  {
+   "id": "pr-gold-crown-01",
+   "kind": "pr",
+   "cutout": true,
+   "facing": "front",
+   "real_height": 0.15,
+   "prompt": "A single 2D cartoon prop: a shiny golden royal king's crown with red jewels. Flat 2D cartoon cut-out illustration, clean thick black outlines, flat colours with soft cel shading, warm muted storybook palette, simple shapes, same style as a children's Bible explainer animation. Isolated single subject, centred, whole object visible with a small margin, on a perfectly flat solid pure green background (#00FF00, chroma-key green screen), no shadow on the background, no ground, no floor, no gradient, no other objects, even lighting. No text.",
+   "batch": 1
+  }
+ ],
+ "motifs": [
+  {
+   "id": "MOT-CROSS",
+   "asset": "pr-roman-cross-01",
+   "scenes": [
+    "s001",
+    "s002",
+    "s024",
+    "s052"
+   ]
+  },
+  {
+   "id": "MOT-CROWN",
+   "asset": "pr-god-crown-symbol-01",
+   "scenes": [
+    "s011",
+    "s020",
+    "s023"
+   ]
+  },
+  {
+   "id": "MOT-STONE",
+   "asset": "pr-tomb-stone-01",
+   "scenes": [
+    "s041",
+    "s042",
+    "s043",
+    "s044"
+   ]
+  }
+ ],
+ "scenes": [
+  {
+   "id": "s001",
+   "speaker": "NARRATOR",
+   "text": "Two thousand years ago, a carpenter from a tiny village was nailed to a Roman cross.",
+   "chapter": "c00",
+   "intent": "hook",
+   "arousal": 8,
+   "world": "DESERT",
+   "visual_type": "VT-01",
+   "shot": "wide",
+   "camera": {
+    "move": "push_in",
+    "amount": 1.06,
+    "frame": {
+     "x": 0.5,
+     "y": 0.5,
+     "zoom": 1.0
+    }
+   },
+   "layers": [
+    {
+     "asset": "bg-golgotha-dusk-01",
+     "role": "bg"
+    },
+    {
+     "asset": "pr-carpenter-tools-01",
+     "role": "support",
+     "x": 0.2,
+     "feet_y": 0.86,
+     "height": 0.16,
+     "enter": {
+      "type": "pop",
+      "at_word": "carpenter"
+     },
+     "motion": "none"
+    },
+    {
+     "asset": "pr-hammer-nails-01",
+     "role": "support",
+     "x": 0.78,
+     "feet_y": 0.86,
+     "height": 0.14,
+     "enter": {
+      "type": "drop",
+      "at_word": "nailed"
+     },
+     "motion": "none"
+    },
+    {
+     "asset": "pr-roman-cross-01",
+     "role": "hero",
+     "x": 0.5,
+     "feet_y": 0.84,
+     "height": 0.62,
+     "enter": {
+      "type": "rise",
+      "at_word": "cross"
+     },
+     "motion": "none"
+    }
+   ],
+   "text_blocks": [
+    {
+     "style": "keyword",
+     "text": "2,000 [YEARS AGO]",
+     "at_word": "thousand",
+     "anim": "fade_settle",
+     "x": 0.5,
+     "y": 0.2
+    },
+    {
+     "style": "stack",
+     "text": "a carpenter from a tiny village",
+     "at_word": "carpenter",
+     "x": 0.5,
+     "y": 0.34
+    }
+   ],
+   "sfx": [
+    {
+     "id": "thud",
+     "at_word": "nailed"
+    },
+    {
+     "id": "wind_gust",
+     "at_word": "years"
+    },
+    {
+     "id": "hammer_clang",
+     "at_word": "nailed"
+    }
+   ],
+   "transition_in": "iris",
+   "grade": "dark",
+   "mask": "circle",
+   "hud": false,
+   "focus": {
+    "at_word": "cross",
+    "bg_blur": 5,
+    "bg_grey": 0.5
+   },
+   "cues": [
+    "[[MOOD: nocturnal]]",
+    "[[SFX: impact]]"
+   ],
+   "notes": "Keyhole iris open on the empty cross at dusk; the cross is the curiosity object."
+  },
+  {
+   "id": "s002",
+   "speaker": "NARRATOR",
+   "text": "He had no army. No money. No palace.",
+   "chapter": "c00",
+   "intent": "contrast",
+   "arousal": 6,
+   "world": "DESERT",
+   "visual_type": "VT-05",
+   "shot": "medium",
+   "camera": {
+    "move": "drift",
+    "amount": 1.04,
+    "frame": {
+     "x": 0.5,
+     "y": 0.45,
+     "zoom": 1.6
+    }
+   },
+   "layers": [
+    {
+     "asset": "bg-golgotha-dusk-01",
+     "role": "bg"
+    },
+    {
+     "asset": "pr-roman-sword-01",
+     "role": "support",
+     "x": 0.25,
+     "feet_y": 0.8,
+     "height": 0.26,
+     "enter": {
+      "type": "pop",
+      "at_word": "army"
+     },
+     "motion": "none",
+     "cross": {
+      "at_word": "money"
+     }
+    },
+    {
+     "asset": "pr-coin-pouch-01",
+     "role": "support",
+     "x": 0.5,
+     "feet_y": 0.8,
+     "height": 0.18,
+     "enter": {
+      "type": "pop",
+      "at_word": "money"
+     },
+     "motion": "none",
+     "cross": {
+      "at_word": "palace"
+     }
+    },
+    {
+     "asset": "pr-gold-crown-01",
+     "role": "support",
+     "x": 0.75,
+     "feet_y": 0.8,
+     "height": 0.16,
+     "enter": {
+      "type": "pop",
+      "at_word": "palace"
+     },
+     "motion": "none",
+     "cross": {
+      "at_word": 7
+     }
+    },
+    {
+     "asset": "pr-roman-cross-01",
+     "role": "support",
+     "x": 0.5,
+     "feet_y": 0.84,
+     "height": 0.62
+    }
+   ],
+   "text_blocks": [
+    {
+     "style": "keyword",
+     "text": "NO [ARMY]",
+     "at_word": "army",
+     "anim": "fade_settle",
+     "x": 0.5,
+     "y": 0.24
+    },
+    {
+     "style": "keyword",
+     "text": "NO [MONEY]",
+     "at_word": "money",
+     "anim": "fade_settle",
+     "x": 0.5,
+     "y": 0.24
+    },
+    {
+     "style": "keyword",
+     "text": "NO [PALACE]",
+     "at_word": "palace",
+     "anim": "fade_settle",
+     "x": 0.5,
+     "y": 0.24
+    }
+   ],
+   "sfx": [
+    {
+     "id": "sword_ring",
+     "at_word": "army"
+    },
+    {
+     "id": "coin",
+     "at_word": "money"
+    }
+   ],
+   "transition_in": "cut",
+   "grade": "dark",
+   "notes": "Fragment list as a same-spot word swap (one scene instead of three tiny ones)."
+  },
+  {
+   "id": "s003",
+   "speaker": "NARRATOR",
+   "text": "And yet today, more than two billion people follow him.",
+   "chapter": "c00",
+   "intent": "reveal",
+   "arousal": 7,
+   "world": "GLORY",
+   "visual_type": "VT-10",
+   "shot": "medium",
+   "camera": {
+    "move": "push_in",
+    "amount": 1.05
+   },
+   "layers": [
+    {
+     "asset": "bg-builtin-grid",
+     "role": "bg"
+    },
+    {
+     "asset": "ch-crowd-followers-01",
+     "role": "fg",
+     "x": 0.5,
+     "feet_y": 1.12,
+     "height": 0.6,
+     "enter": {
+      "type": "rise",
+      "at_word": "people"
+     },
+     "motion": "idle_bob",
+     "blur": 3
+    }
+   ],
+   "text_blocks": [
+    {
+     "style": "counter",
+     "to": 2000000000,
+     "text": "PEOPLE",
+     "at_word": "two",
+     "x": 0.5,
+     "y": 0.3
+    },
+    {
+     "style": "stack",
+     "text": "follow him today",
+     "at_word": "follow",
+     "x": 0.5,
+     "y": 0.46
+    }
+   ],
+   "sfx": [
+    {
+     "id": "riser",
+     "at_word": "billion",
+     "pre_roll": true
+    }
+   ],
+   "transition_in": "cut",
+   "cues": [
+    "[[BADGE: TWO BILLION]]"
+   ],
+   "notes": "Counter climbs to two billion; crowd rises from behind for depth."
+  },
+  {
+   "id": "s004",
+   "speaker": "NARRATOR",
+   "text": "So who was Jesus? And why did he have to die?",
+   "chapter": "c00",
+   "intent": "question",
+   "arousal": 7,
+   "world": "PAPER",
+   "visual_type": "VT-06",
+   "shot": "medium",
+   "camera": {
+    "move": "hold"
+   },
+   "layers": [
+    {
+     "asset": "bg-builtin-grid",
+     "role": "bg"
+    },
+    {
+     "asset": "ch-presenter-think-01",
+     "role": "hero",
+     "x": 0.24,
+     "feet_y": 0.98,
+     "height": 0.72,
+     "enter": {
+      "type": "slide_l",
+      "at_word": 0
+     },
+     "poses": [
+      {
+       "asset": "ch-presenter-shrug-01",
+       "at_word": "why"
+      }
+     ]
+    }
+   ],
+   "text_blocks": [
+    {
+     "style": "keyword",
+     "text": "WHO WAS [JESUS]?",
+     "at_word": "who",
+     "anim": "fade_settle",
+     "x": 0.64,
+     "y": 0.3
+    },
+    {
+     "style": "keyword",
+     "text": "WHY DID HE [DIE]?",
+     "at_word": "why",
+     "anim": "fade_settle",
+     "x": 0.64,
+     "y": 0.3,
+     "tone": "red"
+    }
+   ],
+   "sfx": [],
+   "transition_in": "cut",
+   "pause_after": 0.8,
+   "cues": [
+    "[[PAUSE]]"
+   ],
+   "notes": "The two title questions as a word swap; presenter think → shrug."
+  },
+  {
+   "id": "s005",
+   "speaker": "RICHARD",
+   "text": "Why would anyone die for people he never even met?",
+   "chapter": "c00",
+   "intent": "question",
+   "arousal": 6,
+   "world": "PAPER",
+   "visual_type": "VT-03",
+   "shot": "medium",
+   "camera": {
+    "move": "drift",
+    "amount": 1.05
+   },
+   "layers": [
+    {
+     "asset": "bg-modern-office-01",
+     "role": "bg",
+     "blur": 3
+    },
+    {
+     "asset": "ch-richard-pointing-01",
+     "role": "hero",
+     "x": 0.34,
+     "feet_y": 1.0,
+     "height": 0.85,
+     "enter": {
+      "type": "slide_r",
+      "at_word": 0
+     },
+     "talking": true
+    }
+   ],
+   "text_blocks": [
+    {
+     "style": "label",
+     "text": "RICHARD",
+     "at_word": 0,
+     "x": 0.34,
+     "y": 0.1,
+     "size": "big",
+     "trait": "the sceptic"
+    },
+    {
+     "style": "bubble",
+     "text": "Die for strangers?",
+     "at_word": "die",
+     "x": 0.68,
+     "y": 0.26
+    },
+    {
+     "style": "emote",
+     "text": "?",
+     "at_word": "met",
+     "x": 0.34,
+     "y": 0.08
+    }
+   ],
+   "sfx": [],
+   "transition_in": "cut",
+   "notes": "Richard's first appearance: big label + trait, bubble, ? emote."
+  },
+  {
+   "id": "s006",
+   "speaker": "NARRATOR",
+   "text": "Fair question, Richard.",
+   "chapter": "c00",
+   "intent": "explain",
+   "arousal": 5,
+   "world": "PAPER",
+   "visual_type": "VT-04",
+   "shot": "medium",
+   "camera": {
+    "move": "hold"
+   },
+   "layers": [
+    {
+     "asset": "ch-presenter-explain-01",
+     "role": "hero",
+     "x": 0.5,
+     "feet_y": 1.02,
+     "height": 0.85,
+     "enter": {
+      "type": "slide_up",
+      "at_word": 0
+     },
+     "poses": [
+      {
+       "asset": "ch-presenter-point-01",
+       "at_word": "Richard"
+      }
+     ]
+    }
+   ],
+   "text_blocks": [
+    {
+     "style": "keyword",
+     "text": "FAIR [QUESTION]",
+     "at_word": "question",
+     "anim": "fade_settle",
+     "x": 0.5,
+     "y": 0.14,
+     "size": "small"
+    }
+   ],
+   "sfx": [
+    {
+     "id": "whoosh_soft",
+     "at_word": 0
+    }
+   ],
+   "transition_in": "cut",
+   "freeze_prev": true,
+   "cues": [
+    "[[SFX: whoosh]]"
+   ],
+   "notes": "Presenter interrupt #1 over the frozen Richard shot."
+  },
+  {
+   "id": "s007",
+   "speaker": "NARRATOR",
+   "text": "Let's find out who he really was, and why that cross matters more than anything.",
+   "chapter": "c00",
+   "intent": "list",
+   "arousal": 6,
+   "world": "PAPER",
+   "visual_type": "VT-10",
+   "shot": "medium",
+   "camera": {
+    "move": "pull_out",
+    "amount": 1.05
+   },
+   "layers": [
+    {
+     "asset": "bg-builtin-grid",
+     "role": "bg"
+    },
+    {
+     "asset": "ch-presenter-point-01",
+     "role": "hero",
+     "x": 0.2,
+     "feet_y": 0.98,
+     "height": 0.72,
+     "poses": [
+      {
+       "asset": "ch-presenter-explain-01",
+       "at_word": "cross"
+      }
+     ]
+    }
+   ],
+   "text_blocks": [
+    {
+     "style": "numbered",
+     "items": [
+      "Who was he?",
+      "Why the cross?"
+     ],
+     "item_words": [
+      "who",
+      "cross"
+     ],
+     "at_word": "find",
+     "x": 0.62,
+     "y": 0.42
+    },
+    {
+     "style": "stack",
+     "text": "matters more than anything",
+     "at_word": "matters",
+     "x": 0.62,
+     "y": 0.72
+    }
+   ],
+   "sfx": [],
+   "transition_in": "cut",
+   "notes": "Promise: two numbered questions."
+  },
+  {
+   "id": "s008",
+   "speaker": "NARRATOR",
+   "text": "He was born in Bethlehem, a small town in Judea,",
+   "chapter": "c01",
+   "intent": "explain",
+   "arousal": 4,
+   "world": "EXILE",
+   "visual_type": "VT-02",
+   "shot": "wide",
+   "camera": {
+    "move": "pan_lr",
+    "amount": 1.05,
+    "frame": {
+     "x": 0.5,
+     "y": 0.5,
+     "zoom": 1.0
+    }
+   },
+   "layers": [
+    {
+     "asset": "bg-bethlehem-night-01",
+     "role": "bg"
+    },
+    {
+     "asset": "pr-star-bethlehem-01",
+     "role": "support",
+     "x": 0.72,
+     "feet_y": 0.26,
+     "height": 0.14,
+     "enter": {
+      "type": "pop",
+      "at_word": "born"
+     },
+     "motion": "pulse"
+    },
+    {
+     "asset": "pr-manger-01",
+     "role": "support",
+     "x": 0.34,
+     "feet_y": 0.88,
+     "height": 0.16,
+     "enter": {
+      "type": "rise",
+      "at_word": "small"
+     },
+     "motion": "none"
+    },
+    {
+     "asset": "fx-builtin-rays",
+     "role": "ambient",
+     "x": 0.7,
+     "feet_y": 0.2,
+     "height": 0.5,
+     "enter": {
+      "type": "fade",
+      "at_word": "born"
+     }
+    }
+   ],
+   "text_blocks": [
+    {
+     "style": "chapter_title",
+     "text": "THE MAN",
+     "number": 1,
+     "at_word": 0,
+     "x": 0.5,
+     "y": 0.4
+    },
+    {
+     "style": "keyword",
+     "text": "BETHLEHEM",
+     "at_word": "Bethlehem",
+     "anim": "fade_settle",
+     "x": 0.5,
+     "y": 0.2,
+     "size": "small",
+     "sub": "a small town in Judea"
+    }
+   ],
+   "sfx": [
+    {
+     "id": "crickets_night",
+     "at_word": "born"
+    }
+   ],
+   "transition_in": "dissolve",
+   "grade": "night",
+   "hud": true,
+   "cues": [
+    "[[MOOD: warm]]"
+   ],
+   "notes": "Chapter 1 opens on the night town; star light rays."
+  },
+  {
+   "id": "s009",
+   "speaker": "NARRATOR",
+   "text": "and grew up in Nazareth, working with wood and stone.",
+   "chapter": "c01",
+   "intent": "explain",
+   "arousal": 4,
+   "world": "EXILE",
+   "visual_type": "VT-05",
+   "shot": "medium",
+   "camera": {
+    "move": "hold",
+    "frame": {
+     "x": 0.45,
+     "y": 0.55,
+     "zoom": 1.3
+    }
+   },
+   "layers": [
+    {
+     "asset": "bg-nazareth-workshop-01",
+     "role": "bg"
+    },
+    {
+     "asset": "pr-carpenter-tools-01",
+     "role": "support",
+     "x": 0.7,
+     "feet_y": 0.82,
+     "height": 0.16,
+     "enter": {
+      "type": "pop",
+      "at_word": "wood"
+     },
+     "motion": "none"
+    },
+    {
+     "asset": "pr-stone-blocks-01",
+     "role": "support",
+     "x": 0.84,
+     "feet_y": 0.88,
+     "height": 0.16,
+     "enter": {
+      "type": "pop",
+      "at_word": "stone"
+     },
+     "motion": "none"
+    },
+    {
+     "asset": "ch-jesus-carving-01",
+     "role": "hero",
+     "x": 0.42,
+     "feet_y": 0.9,
+     "height": 0.55,
+     "enter": {
+      "type": "slide_r",
+      "at_word": "grew"
+     },
+     "motion": "idle_bob"
+    }
+   ],
+   "text_blocks": [
+    {
+     "style": "keyword",
+     "text": "NAZARETH",
+     "at_word": "Nazareth",
+     "anim": "fade_settle",
+     "x": 0.5,
+     "y": 0.16,
+     "size": "small"
+    },
+    {
+     "style": "stack",
+     "text": "wood and stone",
+     "at_word": "wood",
+     "x": 0.72,
+     "y": 0.3
+    }
+   ],
+   "sfx": [
+    {
+     "id": "hit",
+     "at_word": "stone"
+    }
+   ],
+   "transition_in": "cut",
+   "notes": "Workshop; Jesus carving. First Jesus appearance, no label yet (label on the name)."
+  },
+  {
+   "id": "s010",
+   "speaker": "NARRATOR",
+   "text": "His name in Hebrew was Yeshua.",
+   "chapter": "c01",
+   "intent": "definition",
+   "arousal": 5,
+   "world": "PAPER",
+   "visual_type": "VT-11",
+   "shot": "medium",
+   "camera": {
+    "move": "drift",
+    "amount": 1.05
+   },
+   "layers": [
+    {
+     "asset": "bg-builtin-library",
+     "role": "bg"
+    },
+    {
+     "asset": "pr-old-scroll-01",
+     "role": "support",
+     "x": 0.5,
+     "feet_y": 0.92,
+     "height": 0.3,
+     "enter": {
+      "type": "rise",
+      "at_word": "Hebrew"
+     },
+     "motion": "none"
+    }
+   ],
+   "text_blocks": [
+    {
+     "style": "keyword",
+     "text": "Yeshua",
+     "at_word": "Yeshua",
+     "anim": "fade_settle",
+     "x": 0.5,
+     "y": 0.36,
+     "case": "mixed",
+     "sub": "his Hebrew name",
+     "sub_tone": "orange",
+     "above": "JESUS ="
+    }
+   ],
+   "sfx": [
+    {
+     "id": "page_turn",
+     "at_word": "Hebrew"
+    }
+   ],
+   "transition_in": "cut",
+   "cues": [
+    "[[BADGE: YESHUA]]"
+   ],
+   "notes": "Library word study."
+  },
+  {
+   "id": "s011",
+   "speaker": "NARRATOR",
+   "text": "It means \"the Lord saves.\"",
+   "chapter": "c01",
+   "intent": "definition",
+   "arousal": 6,
+   "world": "PAPER",
+   "visual_type": "VT-12",
+   "shot": "medium",
+   "camera": {
+    "move": "hold"
+   },
+   "layers": [
+    {
+     "asset": "bg-builtin-library",
+     "role": "bg"
+    },
+    {
+     "asset": "pr-god-crown-symbol-01",
+     "role": "support",
+     "x": 0.5,
+     "feet_y": 0.42,
+     "height": 0.22,
+     "enter": {
+      "type": "peek",
+      "at_word": "Lord"
+     },
+     "motion": "float"
+    }
+   ],
+   "text_blocks": [
+    {
+     "style": "keyword",
+     "text": "The Lord [Saves]",
+     "at_word": "Lord",
+     "anim": "fade_settle",
+     "x": 0.5,
+     "y": 0.62,
+     "case": "mixed",
+     "tone": "gold"
+    }
+   ],
+   "sfx": [
+    {
+     "id": "sparkle",
+     "at_word": "saves"
+    }
+   ],
+   "transition_in": "cut",
+   "pause_after": 0.3,
+   "notes": "Crown symbol peeks in above the meaning."
+  },
+  {
+   "id": "s012",
+   "speaker": "NARRATOR",
+   "text": "Around the age of thirty, he began to teach.",
+   "chapter": "c01",
+   "intent": "explain",
+   "arousal": 5,
+   "world": "EDEN",
+   "visual_type": "VT-02",
+   "shot": "wide",
+   "camera": {
+    "move": "drift",
+    "amount": 1.04,
+    "frame": {
+     "x": 0.5,
+     "y": 0.5,
+     "zoom": 1.0
+    }
+   },
+   "layers": [
+    {
+     "asset": "bg-galilee-hill-01",
+     "role": "bg"
+    },
+    {
+     "asset": "pr-fishing-boat-01",
+     "role": "ambient",
+     "x": 0.8,
+     "feet_y": 0.62,
+     "height": 0.12,
+     "motion": "boat"
+    },
+    {
+     "asset": "fx-builtin-clouds",
+     "role": "ambient",
+     "x": 0.5,
+     "feet_y": 0.1
+    },
+    {
+     "asset": "ch-jesus-teaching-01",
+     "role": "hero",
+     "x": 0.36,
+     "feet_y": 0.86,
+     "height": 0.42,
+     "enter": {
+      "type": "slide_r",
+      "at_word": "he"
+     },
+     "motion": "idle_bob"
+    }
+   ],
+   "text_blocks": [
+    {
+     "style": "keyword",
+     "text": "30 [YEARS OLD]",
+     "at_word": "thirty",
+     "anim": "fade_settle",
+     "x": 0.5,
+     "y": 0.2
+    },
+    {
+     "style": "label",
+     "text": "JESUS",
+     "at_word": "teach",
+     "x": 0.36,
+     "y": 0.36
+    }
+   ],
+   "sfx": [],
+   "transition_in": "cut",
+   "notes": "Galilee hill painting #1 of 4 crops."
+  },
+  {
+   "id": "s013",
+   "speaker": "NARRATOR",
+   "text": "Crowds followed him everywhere.",
+   "chapter": "c01",
+   "intent": "explain",
+   "arousal": 5,
+   "world": "EDEN",
+   "visual_type": "VT-08",
+   "shot": "medium",
+   "camera": {
+    "move": "pan_rl",
+    "amount": 1.05,
+    "frame": {
+     "x": 0.55,
+     "y": 0.6,
+     "zoom": 1.5
+    }
+   },
+   "layers": [
+    {
+     "asset": "bg-galilee-hill-01",
+     "role": "bg"
+    },
+    {
+     "asset": "ch-jesus-teaching-01",
+     "role": "support",
+     "x": 0.36,
+     "feet_y": 0.86,
+     "height": 0.42,
+     "motion": "idle_bob"
+    },
+    {
+     "asset": "ch-crowd-followers-01",
+     "role": "hero",
+     "x": 0.7,
+     "feet_y": 0.9,
+     "height": 0.4,
+     "enter": {
+      "type": "slide_r",
+      "at_word": "Crowds"
+     },
+     "motion": "idle_bob"
+    },
+    {
+     "asset": "ch-crowd-followers-01",
+     "role": "fg",
+     "x": 0.85,
+     "feet_y": 1.15,
+     "height": 0.75,
+     "blur": 6
+    }
+   ],
+   "text_blocks": [
+    {
+     "style": "keyword",
+     "text": "CROWDS",
+     "at_word": "Crowds",
+     "anim": "fade_settle",
+     "x": 0.5,
+     "y": 0.2
+    },
+    {
+     "style": "stack",
+     "text": "everywhere",
+     "at_word": "everywhere",
+     "x": 0.5,
+     "y": 0.32
+    }
+   ],
+   "sfx": [],
+   "transition_in": "cut",
+   "notes": "Crop 2; blurred crowd in front for depth."
+  },
+  {
+   "id": "s014",
+   "speaker": "NARRATOR",
+   "text": "He healed the sick and gave sight to the blind.",
+   "chapter": "c01",
+   "intent": "explain",
+   "arousal": 6,
+   "world": "EDEN",
+   "visual_type": "VT-05",
+   "shot": "medium",
+   "camera": {
+    "move": "drift",
+    "amount": 1.05,
+    "frame": {
+     "x": 0.42,
+     "y": 0.55,
+     "zoom": 2.0
+    }
+   },
+   "layers": [
+    {
+     "asset": "bg-galilee-hill-01",
+     "role": "bg"
+    },
+    {
+     "asset": "ch-jesus-teaching-01",
+     "role": "hero",
+     "x": 0.42,
+     "feet_y": 0.92,
+     "height": 0.6,
+     "aura": true,
+     "poses": [
+      {
+       "asset": "ch-jesus-healing-01",
+       "at_word": "healed"
+      }
+     ]
+    },
+    {
+     "asset": "fx-builtin-halo",
+     "role": "ambient",
+     "x": 0.42,
+     "feet_y": 0.45,
+     "height": 0.4,
+     "enter": {
+      "type": "fade",
+      "at_word": "sight"
+     }
+    }
+   ],
+   "text_blocks": [
+    {
+     "style": "keyword",
+     "text": "HEALED",
+     "at_word": "healed",
+     "anim": "fade_settle",
+     "x": 0.7,
+     "y": 0.22
+    },
+    {
+     "style": "keyword",
+     "text": "SIGHT",
+     "at_word": "sight",
+     "anim": "fade_settle",
+     "x": 0.7,
+     "y": 0.22,
+     "sub": "to the blind"
+    }
+   ],
+   "sfx": [
+    {
+     "id": "magic",
+     "at_word": "healed"
+    }
+   ],
+   "transition_in": "cut",
+   "notes": "Close crop; pose swap teaching → healing."
+  },
+  {
+   "id": "s015",
+   "speaker": "NARRATOR",
+   "text": "He even touched a man covered in leprosy, a man no one else would come near.",
+   "chapter": "c01",
+   "intent": "emotion_peak",
+   "arousal": 7,
+   "world": "EDEN",
+   "visual_type": "VT-09",
+   "shot": "medium",
+   "camera": {
+    "move": "push_in",
+    "amount": 1.05,
+    "frame": {
+     "x": 0.5,
+     "y": 0.6,
+     "zoom": 1.4
+    }
+   },
+   "layers": [
+    {
+     "asset": "bg-galilee-hill-01",
+     "role": "bg",
+     "blur": 2
+    },
+    {
+     "asset": "ch-jesus-healing-01",
+     "role": "hero",
+     "x": 0.34,
+     "feet_y": 0.95,
+     "height": 0.7,
+     "aura": true
+    },
+    {
+     "asset": "ch-leper-01",
+     "role": "hero",
+     "x": 0.68,
+     "feet_y": 0.95,
+     "height": 0.62,
+     "enter": {
+      "type": "slide_r",
+      "at_word": "man"
+     },
+     "motion": "idle_bob"
+    }
+   ],
+   "text_blocks": [
+    {
+     "style": "keyword",
+     "text": "LEPROSY",
+     "at_word": "leprosy",
+     "anim": "fade_settle",
+     "x": 0.5,
+     "y": 0.18,
+     "tone": "red",
+     "sub": "no one came near"
+    },
+    {
+     "style": "emote",
+     "text": "!",
+     "at_word": "touched",
+     "x": 0.68,
+     "y": 0.2
+    }
+   ],
+   "sfx": [],
+   "transition_in": "cut",
+   "notes": "Leper slides in on 'man'; ! on 'touched'."
+  },
+  {
+   "id": "s016",
+   "speaker": "NARRATOR",
+   "text": "He ate with tax collectors and outcasts, and the religious leaders were furious.",
+   "chapter": "c01",
+   "intent": "contrast",
+   "arousal": 7,
+   "world": "CURSE",
+   "visual_type": "VT-03",
+   "shot": "medium",
+   "camera": {
+    "move": "pan_lr",
+    "amount": 1.05,
+    "frame": {
+     "x": 0.5,
+     "y": 0.5,
+     "zoom": 1.0
+    }
+   },
+   "layers": [
+    {
+     "asset": "bg-jerusalem-street-01",
+     "role": "bg"
+    },
+    {
+     "asset": "pr-bread-basket-01",
+     "role": "support",
+     "x": 0.4,
+     "feet_y": 0.88,
+     "height": 0.12,
+     "enter": {
+      "type": "pop",
+      "at_word": "ate"
+     },
+     "motion": "none"
+    },
+    {
+     "asset": "pr-coin-pouch-01",
+     "role": "support",
+     "x": 0.48,
+     "feet_y": 0.86,
+     "height": 0.08,
+     "enter": {
+      "type": "pop",
+      "at_word": "tax"
+     },
+     "motion": "none"
+    },
+    {
+     "asset": "ch-jesus-teaching-01",
+     "role": "hero",
+     "x": 0.28,
+     "feet_y": 0.9,
+     "height": 0.5
+    },
+    {
+     "asset": "ch-religious-leaders-01",
+     "role": "hero",
+     "x": 0.72,
+     "feet_y": 0.9,
+     "height": 0.52,
+     "enter": {
+      "type": "slide_r",
+      "at_word": "leaders"
+     },
+     "motion": "shake"
+    }
+   ],
+   "text_blocks": [
+    {
+     "style": "stack",
+     "text": "tax collectors & outcasts",
+     "at_word": "tax",
+     "x": 0.3,
+     "y": 0.2
+    },
+    {
+     "style": "keyword",
+     "text": "FURIOUS",
+     "at_word": "furious",
+     "anim": "fade_settle",
+     "x": 0.7,
+     "y": 0.2,
+     "tone": "red"
+    },
+    {
+     "style": "emote",
+     "text": "!",
+     "at_word": "furious",
+     "x": 0.72,
+     "y": 0.34
+    }
+   ],
+   "sfx": [],
+   "transition_in": "cut",
+   "grade": "fire",
+   "notes": "Street painting; leaders shake with anger; fire grade."
+  },
+  {
+   "id": "s017",
+   "speaker": "NARRATOR",
+   "text": "Then one day, a paralysed man was lowered through a roof to reach him.",
+   "chapter": "c01",
+   "intent": "explain",
+   "arousal": 6,
+   "world": "EXILE",
+   "visual_type": "VT-05",
+   "shot": "medium",
+   "camera": {
+    "move": "tilt_up",
+    "amount": 1.05,
+    "frame": {
+     "x": 0.55,
+     "y": 0.4,
+     "zoom": 1.5
+    }
+   },
+   "layers": [
+    {
+     "asset": "bg-jerusalem-street-01",
+     "role": "bg"
+    },
+    {
+     "asset": "ch-jesus-teaching-01",
+     "role": "support",
+     "x": 0.3,
+     "feet_y": 0.9,
+     "height": 0.5
+    },
+    {
+     "asset": "ch-paralysed-man-01",
+     "role": "hero",
+     "x": 0.62,
+     "feet_y": 0.62,
+     "height": 0.34,
+     "enter": {
+      "type": "drop",
+      "at_word": "lowered"
+     },
+     "motion": "sway"
+    }
+   ],
+   "text_blocks": [
+    {
+     "style": "keyword",
+     "text": "THROUGH [THE ROOF]",
+     "at_word": "roof",
+     "anim": "fade_settle",
+     "x": 0.6,
+     "y": 0.16
+    }
+   ],
+   "sfx": [
+    {
+     "id": "swoosh_up",
+     "at_word": "lowered"
+    }
+   ],
+   "transition_in": "cut",
+   "notes": "Man on a mat drops in on ropes."
+  },
+  {
+   "id": "s018",
+   "speaker": "NARRATOR",
+   "text": "And Jesus said something no ordinary teacher would ever say.",
+   "chapter": "c01",
+   "intent": "question",
+   "arousal": 7,
+   "world": "EXILE",
+   "visual_type": "VT-04",
+   "shot": "close",
+   "camera": {
+    "move": "pull_out",
+    "amount": 1.05
+   },
+   "layers": [
+    {
+     "asset": "bg-jerusalem-street-01",
+     "role": "bg",
+     "blur": 4
+    },
+    {
+     "asset": "ch-jesus-teaching-01",
+     "role": "hero",
+     "x": 0.4,
+     "feet_y": 1.02,
+     "height": 0.95,
+     "motion": "idle_bob"
+    }
+   ],
+   "text_blocks": [
+    {
+     "style": "keyword",
+     "text": "NO ORDINARY [TEACHER]",
+     "at_word": "ordinary",
+     "anim": "fade_settle",
+     "x": 0.68,
+     "y": 0.22
+    },
+    {
+     "style": "emote",
+     "text": "!",
+     "at_word": "say",
+     "x": 0.4,
+     "y": 0.08
+    }
+   ],
+   "sfx": [
+    {
+     "id": "riser",
+     "at_word": "say",
+     "pre_roll": true
+    }
+   ],
+   "transition_in": "cut",
+   "notes": "Close on Jesus, riser into the line."
+  },
+  {
+   "id": "s019",
+   "speaker": "NARRATOR",
+   "text": "Your sins are forgiven.",
+   "chapter": "c01",
+   "intent": "reveal",
+   "arousal": 8,
+   "world": "GLORY",
+   "visual_type": "VT-13",
+   "shot": "close",
+   "camera": {
+    "move": "hold"
+   },
+   "layers": [
+    {
+     "asset": "bg-jerusalem-street-01",
+     "role": "bg",
+     "blur": 6
+    },
+    {
+     "asset": "ch-jesus-teaching-01",
+     "role": "hero",
+     "x": 0.4,
+     "feet_y": 1.02,
+     "height": 0.95,
+     "aura": true
+    },
+    {
+     "asset": "fx-builtin-rays",
+     "role": "ambient",
+     "x": 0.4,
+     "feet_y": 0.3,
+     "height": 0.8,
+     "enter": {
+      "type": "fade",
+      "at_word": "forgiven"
+     }
+    }
+   ],
+   "text_blocks": [
+    {
+     "style": "bubble",
+     "text": "Your sins are forgiven.",
+     "at_word": 0,
+     "x": 0.7,
+     "y": 0.24
+    }
+   ],
+   "sfx": [
+    {
+     "id": "choir_swell",
+     "at_word": "forgiven"
+    }
+   ],
+   "transition_in": "cut",
+   "grade": "glow",
+   "focus": {
+    "at_word": "forgiven",
+    "bg_blur": 6,
+    "bg_grey": 0.5
+   },
+   "notes": "Saying of Jesus as a bubble; light rays on 'forgiven'."
+  },
+  {
+   "id": "s020",
+   "speaker": "NARRATOR",
+   "text": "And only God can forgive sins.",
+   "chapter": "c01",
+   "intent": "reveal",
+   "arousal": 8,
+   "world": "GLORY",
+   "visual_type": "VT-12",
+   "shot": "medium",
+   "camera": {
+    "move": "push_in",
+    "amount": 1.05
+   },
+   "layers": [
+    {
+     "asset": "bg-builtin-glory",
+     "role": "bg"
+    },
+    {
+     "asset": "pr-god-crown-symbol-01",
+     "role": "hero",
+     "x": 0.5,
+     "feet_y": 0.55,
+     "height": 0.34,
+     "enter": {
+      "type": "rise",
+      "at_word": "God"
+     },
+     "motion": "float"
+    }
+   ],
+   "text_blocks": [
+    {
+     "style": "keyword",
+     "text": "ONLY [GOD]",
+     "at_word": "God",
+     "anim": "fade_settle",
+     "x": 0.5,
+     "y": 0.72,
+     "tone": "gold"
+    }
+   ],
+   "sfx": [
+    {
+     "id": "boom_low",
+     "at_word": "God"
+    }
+   ],
+   "transition_in": "cut",
+   "pause_after": 0.8,
+   "cues": [
+    "[[PAUSE]]"
+   ],
+   "notes": "Crown symbol rises; God never a face."
+  },
+  {
+   "id": "s021",
+   "speaker": "VERSE",
+   "text": "The Word became flesh, and lived among us.",
+   "chapter": "c01",
+   "intent": "scripture",
+   "arousal": 6,
+   "world": "PAPER",
+   "visual_type": "VT-07",
+   "shot": "card",
+   "camera": {
+    "move": "hold"
+   },
+   "layers": [
+    {
+     "asset": "bg-builtin-bible_page",
+     "role": "bg"
+    }
+   ],
+   "text_blocks": [
+    {
+     "style": "verse_card",
+     "plain": true,
+     "ref": "John 1:14",
+     "text": "The Word became flesh, and lived among us.",
+     "highlight": [
+      "became flesh"
+     ],
+     "at_word": 0,
+     "anim": "type_on"
+    }
+   ],
+   "sfx": [
+    {
+     "id": "boom_low",
+     "at_word": "flesh"
+    }
+   ],
+   "transition_in": "cut",
+   "cues": [
+    "[[QUOTE: John 1:14]]",
+    "[[SFX: boom]]"
+   ],
+   "notes": "WEB John 1:14a, word for word."
+  },
+  {
+   "id": "s022",
+   "speaker": "NARRATOR",
+   "text": "So the Bible's answer is clear.",
+   "chapter": "c01",
+   "intent": "explain",
+   "arousal": 5,
+   "world": "PAPER",
+   "visual_type": "VT-06",
+   "shot": "medium",
+   "camera": {
+    "move": "hold"
+   },
+   "layers": [
+    {
+     "asset": "bg-builtin-grid",
+     "role": "bg"
+    },
+    {
+     "asset": "ch-presenter-book-01",
+     "role": "hero",
+     "x": 0.26,
+     "feet_y": 0.98,
+     "height": 0.72,
+     "enter": {
+      "type": "slide_l",
+      "at_word": 0
+     }
+    }
+   ],
+   "text_blocks": [
+    {
+     "style": "keyword",
+     "text": "CLEAR [ANSWER]",
+     "at_word": "clear",
+     "anim": "fade_settle",
+     "x": 0.64,
+     "y": 0.3
+    }
+   ],
+   "sfx": [],
+   "transition_in": "cut",
+   "notes": "Presenter with the Bible."
+  },
+  {
+   "id": "s023",
+   "speaker": "NARRATOR",
+   "text": "Jesus was not just a good man. He was God, come close.",
+   "chapter": "c01",
+   "intent": "reveal",
+   "arousal": 8,
+   "world": "GLORY",
+   "visual_type": "VT-14",
+   "shot": "medium",
+   "camera": {
+    "move": "push_in",
+    "amount": 1.06
+   },
+   "layers": [
+    {
+     "asset": "bg-builtin-glory",
+     "role": "bg"
+    },
+    {
+     "asset": "ch-jesus-teaching-01",
+     "role": "hero",
+     "x": 0.3,
+     "feet_y": 0.95,
+     "height": 0.7,
+     "enter": {
+      "type": "slide_r",
+      "at_word": 0
+     },
+     "aura": true
+    },
+    {
+     "asset": "pr-god-crown-symbol-01",
+     "role": "support",
+     "x": 0.3,
+     "feet_y": 0.22,
+     "height": 0.14,
+     "enter": {
+      "type": "peek",
+      "at_word": "God"
+     },
+     "motion": "float"
+    }
+   ],
+   "text_blocks": [
+    {
+     "style": "keyword",
+     "text": "Good Man",
+     "at_word": "good",
+     "anim": "fade_settle",
+     "x": 0.66,
+     "y": 0.3,
+     "case": "mixed",
+     "exit": {
+      "type": "strike",
+      "at_word": "God"
+     },
+     "strike_to": "God, Come Close"
+    }
+   ],
+   "sfx": [],
+   "transition_in": "cut",
+   "notes": "Strike correction: Good Man → God, Come Close."
+  },
+  {
+   "id": "s024",
+   "speaker": "NARRATOR",
+   "text": "But that claim got him killed.",
+   "chapter": "c02",
+   "intent": "consequence",
+   "arousal": 8,
+   "world": "CURSE",
+   "visual_type": "VT-15",
+   "shot": "wide",
+   "camera": {
+    "move": "push_in",
+    "amount": 1.05,
+    "frame": {
+     "x": 0.5,
+     "y": 0.5,
+     "zoom": 1.0
+    }
+   },
+   "layers": [
+    {
+     "asset": "bg-golgotha-dusk-01",
+     "role": "bg"
+    },
+    {
+     "asset": "pr-roman-cross-01",
+     "role": "hero",
+     "x": 0.5,
+     "feet_y": 0.84,
+     "height": 0.62,
+     "enter": {
+      "type": "rise",
+      "at_word": "claim"
+     }
+    }
+   ],
+   "text_blocks": [
+    {
+     "style": "chapter_title",
+     "text": "THE CROSS",
+     "number": 2,
+     "at_word": 0,
+     "x": 0.5,
+     "y": 0.4
+    },
+    {
+     "style": "big_word",
+     "text": "KILLED",
+     "at_word": "killed",
+     "x": 0.5,
+     "y": 0.42,
+     "behind": true,
+     "tone": "red"
+    }
+   ],
+   "sfx": [
+    {
+     "id": "thud",
+     "at_word": "killed"
+    },
+    {
+     "id": "wind_gust",
+     "at_word": "claim"
+    }
+   ],
+   "transition_in": "dissolve",
+   "grade": "dark",
+   "cues": [
+    "[[MOOD: judgment]]"
+   ],
+   "notes": "Chapter 2; callback to the opening cross; KILLED behind the cross."
+  },
+  {
+   "id": "s025",
+   "speaker": "NARRATOR",
+   "text": "On his last night, he prayed alone in a garden called Gethsemane, so troubled that his sweat fell like drops of blood.",
+   "chapter": "c02",
+   "intent": "emotion_peak",
+   "arousal": 7,
+   "world": "EXILE",
+   "visual_type": "VT-05",
+   "shot": "medium",
+   "camera": {
+    "move": "push_in",
+    "amount": 1.06,
+    "frame": {
+     "x": 0.46,
+     "y": 0.6,
+     "zoom": 1.3
+    }
+   },
+   "layers": [
+    {
+     "asset": "bg-gethsemane-night-01",
+     "role": "bg"
+    },
+    {
+     "asset": "ch-jesus-praying-01",
+     "role": "hero",
+     "x": 0.46,
+     "feet_y": 0.86,
+     "height": 0.42,
+     "enter": {
+      "type": "fade",
+      "at_word": "prayed"
+     },
+     "motion": "none"
+    }
+   ],
+   "text_blocks": [
+    {
+     "style": "keyword",
+     "text": "GETHSEMANE",
+     "at_word": "Gethsemane",
+     "anim": "fade_settle",
+     "x": 0.5,
+     "y": 0.18,
+     "size": "small",
+     "above": "his last night"
+    },
+    {
+     "style": "keyword",
+     "text": "TROUBLED",
+     "at_word": "troubled",
+     "anim": "fade_settle",
+     "x": 0.5,
+     "y": 0.18,
+     "tone": "red",
+     "sub": "sweat like drops of blood"
+    }
+   ],
+   "sfx": [
+    {
+     "id": "heartbeat",
+     "at_word": "troubled"
+    },
+    {
+     "id": "crickets_night",
+     "at_word": "prayed"
+    }
+   ],
+   "transition_in": "cut",
+   "grade": "night",
+   "notes": "Night garden, slow; no blood drawn."
+  },
+  {
+   "id": "s026",
+   "speaker": "NARRATOR",
+   "text": "The leaders arrested him at night and handed him to the Roman governor, Pontius Pilate.",
+   "chapter": "c02",
+   "intent": "explain",
+   "arousal": 6,
+   "world": "CURSE",
+   "visual_type": "VT-03",
+   "shot": "wide",
+   "camera": {
+    "move": "pan_lr",
+    "amount": 1.05,
+    "frame": {
+     "x": 0.5,
+     "y": 0.5,
+     "zoom": 1.0
+    }
+   },
+   "layers": [
+    {
+     "asset": "bg-pilate-court-01",
+     "role": "bg"
+    },
+    {
+     "asset": "pr-torch-01",
+     "role": "support",
+     "x": 0.34,
+     "feet_y": 0.6,
+     "height": 0.2,
+     "enter": {
+      "type": "pop",
+      "at_word": "night"
+     },
+     "motion": "sway"
+    },
+    {
+     "asset": "ch-religious-leaders-01",
+     "role": "hero",
+     "x": 0.26,
+     "feet_y": 0.9,
+     "height": 0.5,
+     "enter": {
+      "type": "slide_l",
+      "at_word": "leaders"
+     },
+     "flip": true
+    },
+    {
+     "asset": "ch-pilate-01",
+     "role": "hero",
+     "x": 0.72,
+     "feet_y": 0.9,
+     "height": 0.54,
+     "enter": {
+      "type": "slide_r",
+      "at_word": "Pilate"
+     },
+     "motion": "idle_bob"
+    }
+   ],
+   "text_blocks": [
+    {
+     "style": "stack",
+     "text": "arrested at night",
+     "at_word": "arrested",
+     "x": 0.3,
+     "y": 0.18
+    },
+    {
+     "style": "label",
+     "text": "PONTIUS PILATE",
+     "at_word": "Pilate",
+     "x": 0.72,
+     "y": 0.22,
+     "size": "big",
+     "trait": "Roman governor"
+    }
+   ],
+   "sfx": [
+    {
+     "id": "flame_whoosh",
+     "at_word": "night"
+    }
+   ],
+   "transition_in": "cut",
+   "cues": [
+    "[[BADGE: PILATE]]"
+   ],
+   "notes": "Pilate's first appearance: big label + trait."
+  },
+  {
+   "id": "s027",
+   "speaker": "NARRATOR",
+   "text": "Pilate found no crime in him.",
+   "chapter": "c02",
+   "intent": "explain",
+   "arousal": 5,
+   "world": "PAPER",
+   "visual_type": "VT-04",
+   "shot": "medium",
+   "camera": {
+    "move": "drift",
+    "amount": 1.05,
+    "frame": {
+     "x": 0.65,
+     "y": 0.5,
+     "zoom": 1.6
+    }
+   },
+   "layers": [
+    {
+     "asset": "bg-pilate-court-01",
+     "role": "bg"
+    },
+    {
+     "asset": "pr-water-bowl-01",
+     "role": "support",
+     "x": 0.4,
+     "feet_y": 0.9,
+     "height": 0.12,
+     "enter": {
+      "type": "rise",
+      "at_word": "crime"
+     },
+     "motion": "none"
+    },
+    {
+     "asset": "ch-pilate-01",
+     "role": "hero",
+     "x": 0.62,
+     "feet_y": 0.95,
+     "height": 0.72,
+     "poses": []
+    }
+   ],
+   "text_blocks": [
+    {
+     "style": "keyword",
+     "text": "NO CRIME",
+     "at_word": "crime",
+     "anim": "fade_settle",
+     "x": 0.34,
+     "y": 0.24,
+     "tone": "white"
+    },
+    {
+     "style": "emote",
+     "text": "…",
+     "at_word": "him",
+     "x": 0.62,
+     "y": 0.1
+    }
+   ],
+   "sfx": [],
+   "transition_in": "cut",
+   "notes": "Medium crop of the court on Pilate."
+  },
+  {
+   "id": "s028",
+   "speaker": "NARRATOR",
+   "text": "But the crowd shouted, \"Crucify him!\"",
+   "chapter": "c02",
+   "intent": "emotion_peak",
+   "arousal": 9,
+   "world": "CURSE",
+   "visual_type": "VT-08",
+   "shot": "medium",
+   "camera": {
+    "move": "push_in",
+    "amount": 1.07,
+    "frame": {
+     "x": 0.5,
+     "y": 0.6,
+     "zoom": 1.2
+    }
+   },
+   "layers": [
+    {
+     "asset": "bg-pilate-court-01",
+     "role": "bg"
+    },
+    {
+     "asset": "ch-crowd-angry-01",
+     "role": "hero",
+     "x": 0.5,
+     "feet_y": 1.0,
+     "height": 0.62,
+     "enter": {
+      "type": "rise",
+      "at_word": "crowd"
+     },
+     "motion": "shake"
+    }
+   ],
+   "text_blocks": [
+    {
+     "style": "bubble",
+     "text": "Crucify him!",
+     "at_word": "Crucify",
+     "x": 0.24,
+     "y": 0.22,
+     "size": "small"
+    },
+    {
+     "style": "bubble",
+     "text": "Crucify him!",
+     "at_word": "him",
+     "x": 0.52,
+     "y": 0.14,
+     "size": "small"
+    },
+    {
+     "style": "bubble",
+     "text": "Crucify!",
+     "at_word": "him",
+     "x": 0.78,
+     "y": 0.26,
+     "size": "small"
+    }
+   ],
+   "sfx": [
+    {
+     "id": "hit",
+     "at_word": "Crucify"
+    },
+    {
+     "id": "crowd_shout",
+     "at_word": "crowd"
+    }
+   ],
+   "transition_in": "cut",
+   "grade": "fire",
+   "cues": [
+    "[[SFX: impact]]"
+   ],
+   "notes": "Crowd chant: small bubbles."
+  },
+  {
+   "id": "s029",
+   "speaker": "NARRATOR",
+   "text": "So he was beaten, mocked with a crown of thorns, and nailed to a cross outside Jerusalem.",
+   "chapter": "c02",
+   "intent": "consequence",
+   "arousal": 9,
+   "world": "CURSE",
+   "visual_type": "VT-05",
+   "shot": "medium",
+   "camera": {
+    "move": "hold"
+   },
+   "layers": [
+    {
+     "asset": "bg-golgotha-dusk-01",
+     "role": "bg",
+     "blur": 3
+    },
+    {
+     "asset": "pr-purple-robe-01",
+     "role": "support",
+     "x": 0.5,
+     "feet_y": 0.86,
+     "height": 0.3,
+     "enter": {
+      "type": "pop",
+      "at_word": "mocked"
+     },
+     "motion": "none"
+    },
+    {
+     "asset": "pr-crown-of-thorns-01",
+     "role": "hero",
+     "x": 0.32,
+     "feet_y": 0.62,
+     "height": 0.22,
+     "enter": {
+      "type": "pop",
+      "at_word": "thorns"
+     },
+     "motion": "none"
+    },
+    {
+     "asset": "pr-hammer-nails-01",
+     "role": "hero",
+     "x": 0.7,
+     "feet_y": 0.66,
+     "height": 0.26,
+     "enter": {
+      "type": "drop",
+      "at_word": "nailed"
+     },
+     "motion": "none"
+    }
+   ],
+   "text_blocks": [
+    {
+     "style": "keyword",
+     "text": "BEATEN",
+     "at_word": "beaten",
+     "anim": "fade_settle",
+     "x": 0.5,
+     "y": 0.2,
+     "tone": "red"
+    },
+    {
+     "style": "keyword",
+     "text": "MOCKED",
+     "at_word": "mocked",
+     "anim": "fade_settle",
+     "x": 0.5,
+     "y": 0.2,
+     "tone": "red"
+    },
+    {
+     "style": "keyword",
+     "text": "NAILED",
+     "at_word": "nailed",
+     "anim": "fade_settle",
+     "x": 0.5,
+     "y": 0.2,
+     "tone": "red",
+     "sub": "outside Jerusalem"
+    }
+   ],
+   "sfx": [
+    {
+     "id": "hit",
+     "at_word": "nailed"
+    },
+    {
+     "id": "hammer_clang",
+     "at_word": "nailed"
+    }
+   ],
+   "transition_in": "cut",
+   "grade": "dark",
+   "notes": "Red word swaps + objects only (no wounds shown)."
+  },
+  {
+   "id": "s030",
+   "speaker": "NARRATOR",
+   "text": "At noon, darkness covered the whole land for three hours.",
+   "chapter": "c02",
+   "intent": "emotion_peak",
+   "arousal": 9,
+   "world": "CURSE",
+   "visual_type": "VT-02",
+   "shot": "wide",
+   "camera": {
+    "move": "push_in",
+    "amount": 1.04,
+    "frame": {
+     "x": 0.5,
+     "y": 0.5,
+     "zoom": 1.0
+    }
+   },
+   "layers": [
+    {
+     "asset": "bg-golgotha-dusk-01",
+     "role": "bg"
+    },
+    {
+     "asset": "pr-dark-sun-01",
+     "role": "ambient",
+     "x": 0.82,
+     "feet_y": 0.3,
+     "height": 0.2,
+     "enter": {
+      "type": "fade",
+      "at_word": "darkness"
+     },
+     "motion": "none"
+    },
+    {
+     "asset": "ch-jesus-cross-01",
+     "role": "hero",
+     "x": 0.5,
+     "feet_y": 0.86,
+     "height": 0.62,
+     "enter": {
+      "type": "fade",
+      "at_word": "noon"
+     },
+     "motion": "none"
+    }
+   ],
+   "text_blocks": [
+    {
+     "style": "counter",
+     "to": 3,
+     "text": "HOURS",
+     "at_word": "three",
+     "x": 0.5,
+     "y": 0.2,
+     "tone": "white"
+    },
+    {
+     "style": "stack",
+     "text": "darkness over the land",
+     "at_word": "darkness",
+     "x": 0.5,
+     "y": 0.34
+    }
+   ],
+   "sfx": [
+    {
+     "id": "heartbeat",
+     "at_word": "darkness"
+    },
+    {
+     "id": "boom_low",
+     "at_word": "hours"
+    },
+    {
+     "id": "thunder",
+     "at_word": "darkness"
+    }
+   ],
+   "transition_in": "cut",
+   "grade": "spot",
+   "pause_after": 0.8,
+   "notes": "Darkest moment, slowest pace; spot grade; respectful distance."
+  },
+  {
+   "id": "s031",
+   "speaker": "NARRATOR",
+   "text": "That's the human reason he died.",
+   "chapter": "c02",
+   "intent": "explain",
+   "arousal": 5,
+   "world": "PAPER",
+   "visual_type": "VT-04",
+   "shot": "medium",
+   "camera": {
+    "move": "hold"
+   },
+   "layers": [
+    {
+     "asset": "ch-presenter-think-01",
+     "role": "hero",
+     "x": 0.5,
+     "feet_y": 1.02,
+     "height": 0.85,
+     "enter": {
+      "type": "slide_up",
+      "at_word": 0
+     }
+    }
+   ],
+   "text_blocks": [
+    {
+     "style": "keyword",
+     "text": "HUMAN [REASON]",
+     "at_word": "human",
+     "anim": "fade_settle",
+     "x": 0.5,
+     "y": 0.14,
+     "size": "small"
+    }
+   ],
+   "sfx": [
+    {
+     "id": "whoosh_soft",
+     "at_word": 0
+    }
+   ],
+   "transition_in": "cut",
+   "freeze_prev": true,
+   "notes": "Presenter interrupt #2 over the frozen cross."
+  },
+  {
+   "id": "s032",
+   "speaker": "NARRATOR",
+   "text": "But the Bible gives a deeper reason.",
+   "chapter": "c02",
+   "intent": "reveal",
+   "arousal": 6,
+   "world": "PAPER",
+   "visual_type": "VT-06",
+   "shot": "medium",
+   "camera": {
+    "move": "push_in",
+    "amount": 1.05
+   },
+   "layers": [
+    {
+     "asset": "bg-builtin-grid",
+     "role": "bg"
+    },
+    {
+     "asset": "ch-presenter-book-01",
+     "role": "hero",
+     "x": 0.26,
+     "feet_y": 0.98,
+     "height": 0.72,
+     "poses": [
+      {
+       "asset": "ch-presenter-point-01",
+       "at_word": "deeper"
+      }
+     ]
+    }
+   ],
+   "text_blocks": [
+    {
+     "style": "keyword",
+     "text": "DEEPER [REASON]",
+     "at_word": "deeper",
+     "anim": "fade_settle",
+     "x": 0.64,
+     "y": 0.3,
+     "tone": "gold"
+    }
+   ],
+   "sfx": [
+    {
+     "id": "riser",
+     "at_word": "reason",
+     "pre_roll": true
+    }
+   ],
+   "transition_in": "cut",
+   "cues": [
+    "[[SFX: riser]]"
+   ]
+  },
+  {
+   "id": "s033",
+   "speaker": "VERSE",
+   "text": "For the wages of sin is death, but the free gift of God is eternal life in Christ Jesus our Lord.",
+   "chapter": "c02",
+   "intent": "scripture",
+   "arousal": 6,
+   "world": "PAPER",
+   "visual_type": "VT-07",
+   "shot": "card",
+   "camera": {
+    "move": "hold"
+   },
+   "layers": [
+    {
+     "asset": "bg-builtin-bible_page",
+     "role": "bg"
+    },
+    {
+     "asset": "pr-gift-box-01",
+     "role": "support",
+     "x": 0.5,
+     "feet_y": 0.92,
+     "height": 0.18,
+     "enter": {
+      "type": "pop",
+      "at_word": "gift"
+     },
+     "motion": "pulse"
+    },
+    {
+     "asset": "fx-builtin-rays",
+     "role": "ambient",
+     "x": 0.5,
+     "feet_y": 0.75,
+     "height": 0.5,
+     "enter": {
+      "type": "fade",
+      "at_word": "gift"
+     }
+    }
+   ],
+   "text_blocks": [
+    {
+     "style": "verse_card",
+     "plain": true,
+     "ref": "Romans 6:23",
+     "text": "For the wages of sin is death, but the free gift of God is eternal life in Christ Jesus our Lord.",
+     "highlight": [
+      "wages of sin is death",
+      "free gift of God"
+     ],
+     "at_word": 0,
+     "anim": "type_on"
+    }
+   ],
+   "sfx": [],
+   "transition_in": "cut",
+   "cues": [
+    "[[QUOTE: Romans 6:23]]"
+   ],
+   "notes": "WEB Romans 6:23, word for word."
+  },
+  {
+   "id": "s034",
+   "speaker": "NARRATOR",
+   "text": "Every wrong we do has a cost. And the cost is death.",
+   "chapter": "c02",
+   "intent": "consequence",
+   "arousal": 7,
+   "world": "CURSE",
+   "visual_type": "VT-10",
+   "shot": "medium",
+   "camera": {
+    "move": "push_in",
+    "amount": 1.05
+   },
+   "layers": [
+    {
+     "asset": "bg-builtin-desk",
+     "role": "bg"
+    },
+    {
+     "asset": "pr-scales-01",
+     "role": "support",
+     "x": 0.5,
+     "feet_y": 0.92,
+     "height": 0.36,
+     "enter": {
+      "type": "drop",
+      "at_word": "wrong"
+     },
+     "motion": "sway"
+    },
+    {
+     "asset": "pr-coin-pouch-01",
+     "role": "support",
+     "x": 0.72,
+     "feet_y": 0.9,
+     "height": 0.12,
+     "enter": {
+      "type": "pop",
+      "at_word": "cost"
+     },
+     "motion": "none"
+    }
+   ],
+   "text_blocks": [
+    {
+     "style": "keyword",
+     "text": "EVERY [WRONG]",
+     "at_word": "wrong",
+     "anim": "fade_settle",
+     "x": 0.5,
+     "y": 0.26
+    },
+    {
+     "style": "keyword",
+     "text": "HAS A [COST]",
+     "at_word": "cost",
+     "anim": "fade_settle",
+     "x": 0.5,
+     "y": 0.26
+    },
+    {
+     "style": "big_word",
+     "text": "DEATH",
+     "at_word": "death",
+     "x": 0.5,
+     "y": 0.5,
+     "tone": "red"
+    }
+   ],
+   "sfx": [
+    {
+     "id": "coin",
+     "at_word": "cost"
+    },
+    {
+     "id": "thud",
+     "at_word": "death"
+    }
+   ],
+   "transition_in": "cut",
+   "grade": "dark",
+   "pause_after": 0.5,
+   "notes": "Cost → DEATH big word."
+  },
+  {
+   "id": "s035",
+   "speaker": "NARRATOR",
+   "text": "About seven hundred years earlier, the prophet Isaiah wrote this.",
+   "chapter": "c02",
+   "intent": "explain",
+   "arousal": 5,
+   "world": "PAPER",
+   "visual_type": "VT-11",
+   "shot": "medium",
+   "camera": {
+    "move": "hold"
+   },
+   "layers": [
+    {
+     "asset": "bg-builtin-library",
+     "role": "bg"
+    },
+    {
+     "asset": "pr-old-scroll-01",
+     "role": "support",
+     "x": 0.5,
+     "feet_y": 0.95,
+     "height": 0.28,
+     "enter": {
+      "type": "rise",
+      "at_word": "wrote"
+     },
+     "motion": "none"
+    }
+   ],
+   "text_blocks": [
+    {
+     "style": "counter",
+     "to": 700,
+     "text": "YEARS EARLIER",
+     "at_word": "seven",
+     "x": 0.5,
+     "y": 0.3
+    },
+    {
+     "style": "keyword",
+     "text": "ISAIAH",
+     "at_word": "Isaiah",
+     "anim": "fade_settle",
+     "x": 0.5,
+     "y": 0.56,
+     "size": "small",
+     "above": "the prophet"
+    }
+   ],
+   "sfx": [
+    {
+     "id": "page_turn",
+     "at_word": "wrote"
+    }
+   ],
+   "transition_in": "cut",
+   "notes": "700-year counter, then Isaiah."
+  },
+  {
+   "id": "s036",
+   "speaker": "VERSE",
+   "text": "He was pierced for our transgressions. He was crushed for our iniquities.",
+   "chapter": "c02",
+   "intent": "scripture",
+   "arousal": 7,
+   "world": "CURSE",
+   "visual_type": "VT-07",
+   "shot": "card",
+   "camera": {
+    "move": "hold"
+   },
+   "layers": [
+    {
+     "asset": "bg-golgotha-dusk-01",
+     "role": "bg",
+     "blur": 4
+    },
+    {
+     "asset": "ch-jesus-cross-01",
+     "role": "hero",
+     "x": 0.28,
+     "feet_y": 0.92,
+     "height": 0.72,
+     "enter": {
+      "type": "fade",
+      "at_word": "pierced"
+     },
+     "motion": "none"
+    }
+   ],
+   "text_blocks": [
+    {
+     "style": "verse_card",
+     "ref": "Isaiah 53:5",
+     "text": "He was pierced for our transgressions. He was crushed for our iniquities.",
+     "highlight": [
+      "for our transgressions",
+      "for our iniquities"
+     ],
+     "at_word": 0,
+     "x": 0.7,
+     "y": 0.42,
+     "anim": "pop"
+    }
+   ],
+   "sfx": [],
+   "transition_in": "cut",
+   "grade": "dark",
+   "cues": [
+    "[[QUOTE: Isaiah 53:5]]"
+   ],
+   "notes": "Verse card beside the cross (x 0.7). WEB Isaiah 53:5a ('But' dropped as in the script)."
+  },
+  {
+   "id": "s037",
+   "speaker": "NARRATOR",
+   "text": "Jesus didn't die for his own sins. He had none. He died for ours.",
+   "chapter": "c02",
+   "intent": "reveal",
+   "arousal": 8,
+   "world": "CURSE",
+   "visual_type": "VT-14",
+   "shot": "medium",
+   "camera": {
+    "move": "push_in",
+    "amount": 1.05,
+    "frame": {
+     "x": 0.4,
+     "y": 0.5,
+     "zoom": 1.4
+    }
+   },
+   "layers": [
+    {
+     "asset": "bg-golgotha-dusk-01",
+     "role": "bg"
+    },
+    {
+     "asset": "ch-jesus-cross-01",
+     "role": "hero",
+     "x": 0.32,
+     "feet_y": 0.95,
+     "height": 0.8,
+     "motion": "none"
+    }
+   ],
+   "text_blocks": [
+    {
+     "style": "keyword",
+     "text": "His Sins",
+     "at_word": "sins",
+     "anim": "fade_settle",
+     "x": 0.68,
+     "y": 0.28,
+     "case": "mixed",
+     "exit": {
+      "type": "strike",
+      "at_word": "ours"
+     },
+     "strike_to": "Ours"
+    },
+    {
+     "style": "stack",
+     "text": "He had none",
+     "at_word": "none",
+     "x": 0.68,
+     "y": 0.6
+    }
+   ],
+   "sfx": [],
+   "transition_in": "cut",
+   "grade": "dark",
+   "pause_after": 0.8,
+   "cues": [
+    "[[PAUSE]]"
+   ],
+   "notes": "Strike: His Sins → Ours."
+  },
+  {
+   "id": "s038",
+   "speaker": "NARRATOR",
+   "text": "John's Gospel records his last cry as one Greek word.",
+   "chapter": "c02",
+   "intent": "explain",
+   "arousal": 7,
+   "world": "CURSE",
+   "visual_type": "VT-13",
+   "shot": "close",
+   "camera": {
+    "move": "drift",
+    "amount": 1.05,
+    "frame": {
+     "x": 0.5,
+     "y": 0.35,
+     "zoom": 2.2
+    }
+   },
+   "layers": [
+    {
+     "asset": "bg-golgotha-dusk-01",
+     "role": "bg"
+    },
+    {
+     "asset": "ch-jesus-cross-01",
+     "role": "hero",
+     "x": 0.5,
+     "feet_y": 0.95,
+     "height": 0.85,
+     "motion": "none"
+    }
+   ],
+   "text_blocks": [
+    {
+     "style": "keyword",
+     "text": "HIS LAST [CRY]",
+     "at_word": "cry",
+     "anim": "fade_settle",
+     "x": 0.5,
+     "y": 0.18,
+     "size": "small"
+    },
+    {
+     "style": "stack",
+     "text": "one Greek word",
+     "at_word": "Greek",
+     "x": 0.5,
+     "y": 0.3
+    }
+   ],
+   "sfx": [],
+   "transition_in": "cut",
+   "grade": "spot",
+   "notes": "Close crop on the cross before the word study."
+  },
+  {
+   "id": "s039",
+   "speaker": "NARRATOR",
+   "text": "Tetelestai. \"It is finished.\"",
+   "chapter": "c02",
+   "intent": "definition",
+   "arousal": 8,
+   "world": "PAPER",
+   "visual_type": "VT-11",
+   "shot": "medium",
+   "camera": {
+    "move": "pull_out",
+    "amount": 1.05
+   },
+   "layers": [
+    {
+     "asset": "bg-builtin-library",
+     "role": "bg"
+    }
+   ],
+   "text_blocks": [
+    {
+     "style": "keyword",
+     "text": "Tetelestai",
+     "at_word": "Tetelestai",
+     "anim": "fade_settle",
+     "x": 0.5,
+     "y": 0.36,
+     "case": "mixed",
+     "sub": "\"It is finished.\"",
+     "sub_tone": "orange"
+    }
+   ],
+   "sfx": [
+    {
+     "id": "page_turn",
+     "at_word": "finished"
+    }
+   ],
+   "transition_in": "cut",
+   "cues": [
+    "[[BADGE: TETELESTAI]]"
+   ],
+   "notes": "Greek word study."
+  },
+  {
+   "id": "s040",
+   "speaker": "NARRATOR",
+   "text": "The debt was paid.",
+   "chapter": "c02",
+   "intent": "reveal",
+   "arousal": 8,
+   "world": "GLORY",
+   "visual_type": "VT-12",
+   "shot": "medium",
+   "camera": {
+    "move": "push_in",
+    "amount": 1.05
+   },
+   "layers": [
+    {
+     "asset": "bg-builtin-grid",
+     "role": "bg"
+    },
+    {
+     "asset": "pr-debt-paper-01",
+     "role": "support",
+     "x": 0.5,
+     "feet_y": 0.88,
+     "height": 0.3,
+     "enter": {
+      "type": "pop",
+      "at_word": "debt"
+     },
+     "motion": "none",
+     "cross": {
+      "at_word": "paid"
+     }
+    }
+   ],
+   "text_blocks": [
+    {
+     "style": "keyword",
+     "text": "DEBT",
+     "at_word": "debt",
+     "anim": "fade_settle",
+     "x": 0.5,
+     "y": 0.36,
+     "tone": "red"
+    },
+    {
+     "style": "keyword",
+     "text": "PAID",
+     "at_word": "paid",
+     "anim": "fade_settle",
+     "x": 0.5,
+     "y": 0.36,
+     "tone": "gold"
+    }
+   ],
+   "sfx": [
+    {
+     "id": "stamp",
+     "at_word": "paid"
+    }
+   ],
+   "transition_in": "cut",
+   "grade": "glow",
+   "pause_after": 0.8,
+   "notes": "DEBT → PAID swap with a stamp."
+  },
+  {
+   "id": "s041",
+   "speaker": "NARRATOR",
+   "text": "And that wasn't the end of the story.",
+   "chapter": "c03",
+   "intent": "hook",
+   "arousal": 6,
+   "world": "EXILE",
+   "visual_type": "VT-02",
+   "shot": "wide",
+   "camera": {
+    "move": "drift",
+    "amount": 1.04,
+    "frame": {
+     "x": 0.5,
+     "y": 0.5,
+     "zoom": 1.0
+    }
+   },
+   "layers": [
+    {
+     "asset": "bg-tomb-garden-01",
+     "role": "bg"
+    },
+    {
+     "asset": "pr-tomb-stone-01",
+     "role": "support",
+     "x": 0.6,
+     "feet_y": 0.88,
+     "height": 0.4
+    }
+   ],
+   "text_blocks": [
+    {
+     "style": "chapter_title",
+     "text": "THE EMPTY TOMB",
+     "number": 3,
+     "at_word": 0,
+     "x": 0.5,
+     "y": 0.4
+    },
+    {
+     "style": "keyword",
+     "text": "NOT [THE END]",
+     "at_word": "end",
+     "anim": "fade_settle",
+     "x": 0.5,
+     "y": 0.2
+    }
+   ],
+   "sfx": [],
+   "transition_in": "flash",
+   "grade": "night",
+   "cues": [
+    "[[MOOD: divine]]"
+   ],
+   "notes": "Flash into chapter 3."
+  },
+  {
+   "id": "s042",
+   "speaker": "NARRATOR",
+   "text": "His body was laid in a stone tomb, and a heavy stone was rolled across the door.",
+   "chapter": "c03",
+   "intent": "explain",
+   "arousal": 6,
+   "world": "EXILE",
+   "visual_type": "VT-05",
+   "shot": "medium",
+   "camera": {
+    "move": "hold",
+    "frame": {
+     "x": 0.6,
+     "y": 0.6,
+     "zoom": 1.5
+    }
+   },
+   "layers": [
+    {
+     "asset": "bg-tomb-garden-01",
+     "role": "bg"
+    },
+    {
+     "asset": "pr-tomb-stone-01",
+     "role": "hero",
+     "x": 0.6,
+     "feet_y": 0.88,
+     "height": 0.4,
+     "enter": {
+      "type": "slide_l",
+      "at_word": "rolled"
+     },
+     "motion": "none"
+    }
+   ],
+   "text_blocks": [
+    {
+     "style": "keyword",
+     "text": "STONE [TOMB]",
+     "at_word": "tomb",
+     "anim": "fade_settle",
+     "x": 0.5,
+     "y": 0.18,
+     "size": "small"
+    },
+    {
+     "style": "stack",
+     "text": "a heavy stone",
+     "at_word": "heavy",
+     "x": 0.5,
+     "y": 0.3
+    }
+   ],
+   "sfx": [
+    {
+     "id": "thud",
+     "at_word": "door"
+    },
+    {
+     "id": "stone_roll",
+     "at_word": "rolled"
+    }
+   ],
+   "transition_in": "cut",
+   "grade": "night",
+   "notes": "Stone rolls in and seals the door."
+  },
+  {
+   "id": "s043",
+   "speaker": "NARRATOR",
+   "text": "Three days later, a woman named Mary came to the tomb at sunrise.",
+   "chapter": "c03",
+   "intent": "explain",
+   "arousal": 6,
+   "world": "EDEN",
+   "visual_type": "VT-02",
+   "shot": "wide",
+   "camera": {
+    "move": "pan_lr",
+    "amount": 1.04,
+    "frame": {
+     "x": 0.5,
+     "y": 0.5,
+     "zoom": 1.0
+    }
+   },
+   "layers": [
+    {
+     "asset": "bg-tomb-garden-01",
+     "role": "bg"
+    },
+    {
+     "asset": "fx-builtin-clouds",
+     "role": "ambient",
+     "x": 0.5,
+     "feet_y": 0.1
+    },
+    {
+     "asset": "pr-tomb-stone-01",
+     "role": "support",
+     "x": 0.6,
+     "feet_y": 0.88,
+     "height": 0.32
+    },
+    {
+     "asset": "ch-mary-01",
+     "role": "hero",
+     "x": 0.26,
+     "feet_y": 0.88,
+     "height": 0.36,
+     "enter": {
+      "type": "slide_l",
+      "at_word": "Mary"
+     },
+     "motion": "walk_r"
+    }
+   ],
+   "text_blocks": [
+    {
+     "style": "keyword",
+     "text": "3 [DAYS LATER]",
+     "at_word": "Three",
+     "anim": "fade_settle",
+     "x": 0.5,
+     "y": 0.18
+    },
+    {
+     "style": "label",
+     "text": "MARY",
+     "at_word": "Mary",
+     "x": 0.26,
+     "y": 0.44
+    }
+   ],
+   "sfx": [],
+   "transition_in": "cut",
+   "grade": "glow",
+   "notes": "Same tomb painting at sunrise (glow grade)."
+  },
+  {
+   "id": "s044",
+   "speaker": "NARRATOR",
+   "text": "The stone was rolled away. The tomb was empty.",
+   "chapter": "c03",
+   "intent": "reveal",
+   "arousal": 9,
+   "world": "GLORY",
+   "visual_type": "VT-09",
+   "shot": "medium",
+   "camera": {
+    "move": "push_in",
+    "amount": 1.06,
+    "frame": {
+     "x": 0.55,
+     "y": 0.6,
+     "zoom": 1.4
+    }
+   },
+   "layers": [
+    {
+     "asset": "bg-tomb-garden-01",
+     "role": "bg"
+    },
+    {
+     "asset": "pr-linen-cloths-01",
+     "role": "support",
+     "x": 0.6,
+     "feet_y": 0.86,
+     "height": 0.08,
+     "enter": {
+      "type": "pop",
+      "at_word": "empty"
+     },
+     "motion": "none"
+    },
+    {
+     "asset": "pr-tomb-stone-01",
+     "role": "support",
+     "x": 0.86,
+     "feet_y": 0.9,
+     "height": 0.32,
+     "enter": {
+      "type": "slide_r",
+      "at_word": "rolled"
+     }
+    },
+    {
+     "asset": "ch-mary-01",
+     "role": "hero",
+     "x": 0.3,
+     "feet_y": 0.92,
+     "height": 0.5
+    },
+    {
+     "asset": "fx-builtin-rays",
+     "role": "ambient",
+     "x": 0.6,
+     "feet_y": 0.5,
+     "height": 0.7,
+     "enter": {
+      "type": "fade",
+      "at_word": "empty"
+     }
+    }
+   ],
+   "text_blocks": [
+    {
+     "style": "keyword",
+     "text": "ROLLED AWAY",
+     "at_word": "away",
+     "anim": "fade_settle",
+     "x": 0.6,
+     "y": 0.2
+    },
+    {
+     "style": "keyword",
+     "text": "EMPTY",
+     "at_word": "empty",
+     "anim": "fade_settle",
+     "x": 0.6,
+     "y": 0.2,
+     "tone": "gold"
+    },
+    {
+     "style": "emote",
+     "text": "!",
+     "at_word": "empty",
+     "x": 0.3,
+     "y": 0.3
+    }
+   ],
+   "sfx": [
+    {
+     "id": "boom_low",
+     "at_word": "empty"
+    },
+    {
+     "id": "stone_roll",
+     "at_word": "rolled"
+    }
+   ],
+   "transition_in": "cut",
+   "grade": "glow",
+   "focus": {
+    "at_word": "empty",
+    "bg_blur": 5,
+    "bg_grey": 0.4
+   },
+   "pause_after": 0.5,
+   "cues": [
+    "[[SFX: boom]]"
+   ],
+   "notes": "Stone gone, rays out of the tomb, EMPTY in gold."
+  },
+  {
+   "id": "s045",
+   "speaker": "NARRATOR",
+   "text": "His followers saw him alive.",
+   "chapter": "c03",
+   "intent": "reveal",
+   "arousal": 9,
+   "world": "GLORY",
+   "visual_type": "VT-13",
+   "shot": "wide",
+   "camera": {
+    "move": "push_in",
+    "amount": 1.05,
+    "frame": {
+     "x": 0.5,
+     "y": 0.55,
+     "zoom": 1.1
+    }
+   },
+   "layers": [
+    {
+     "asset": "bg-galilee-hill-01",
+     "role": "bg"
+    },
+    {
+     "asset": "ch-jesus-risen-01",
+     "role": "hero",
+     "x": 0.36,
+     "feet_y": 0.88,
+     "height": 0.5,
+     "enter": {
+      "type": "fade",
+      "at_word": "saw"
+     },
+     "motion": "float",
+     "aura": true
+    },
+    {
+     "asset": "ch-disciples-01",
+     "role": "hero",
+     "x": 0.72,
+     "feet_y": 0.9,
+     "height": 0.44,
+     "enter": {
+      "type": "slide_r",
+      "at_word": "followers"
+     },
+     "motion": "idle_bob"
+    }
+   ],
+   "text_blocks": [
+    {
+     "style": "keyword",
+     "text": "ALIVE",
+     "at_word": "alive",
+     "anim": "fade_settle",
+     "x": 0.5,
+     "y": 0.18,
+     "tone": "gold"
+    }
+   ],
+   "sfx": [
+    {
+     "id": "sparkle",
+     "at_word": "alive"
+    },
+    {
+     "id": "choir_swell",
+     "at_word": "saw"
+    }
+   ],
+   "transition_in": "cut",
+   "grade": "glow",
+   "notes": "Galilee painting returns, now bright."
+  },
+  {
+   "id": "s046",
+   "speaker": "NARRATOR",
+   "text": "Frightened fishermen became fearless, and the message spread across the world.",
+   "chapter": "c03",
+   "intent": "contrast",
+   "arousal": 7,
+   "world": "GLORY",
+   "visual_type": "VT-05",
+   "shot": "medium",
+   "camera": {
+    "move": "pan_rl",
+    "amount": 1.05,
+    "frame": {
+     "x": 0.6,
+     "y": 0.6,
+     "zoom": 1.6
+    }
+   },
+   "layers": [
+    {
+     "asset": "bg-galilee-hill-01",
+     "role": "bg"
+    },
+    {
+     "asset": "pr-fishing-net-01",
+     "role": "support",
+     "x": 0.86,
+     "feet_y": 0.94,
+     "height": 0.18,
+     "enter": {
+      "type": "pop",
+      "at_word": "fishermen"
+     },
+     "motion": "none"
+    },
+    {
+     "asset": "ch-disciples-01",
+     "role": "hero",
+     "x": 0.6,
+     "feet_y": 0.95,
+     "height": 0.62,
+     "motion": "idle_bob"
+    }
+   ],
+   "text_blocks": [
+    {
+     "style": "keyword",
+     "text": "FRIGHTENED",
+     "at_word": "Frightened",
+     "anim": "fade_settle",
+     "x": 0.34,
+     "y": 0.22,
+     "tone": "white"
+    },
+    {
+     "style": "keyword",
+     "text": "FEARLESS",
+     "at_word": "fearless",
+     "anim": "fade_settle",
+     "x": 0.34,
+     "y": 0.22
+    },
+    {
+     "style": "stack",
+     "text": "spread across the world",
+     "at_word": "spread",
+     "x": 0.34,
+     "y": 0.36
+    }
+   ],
+   "sfx": [],
+   "transition_in": "cut",
+   "notes": "Word swap frightened → fearless."
+  },
+  {
+   "id": "s047",
+   "speaker": "NARRATOR",
+   "text": "So, Richard, why would anyone die for people he never met?",
+   "chapter": "c03",
+   "intent": "callback",
+   "arousal": 6,
+   "world": "PAPER",
+   "visual_type": "VT-03",
+   "shot": "medium",
+   "camera": {
+    "move": "drift",
+    "amount": 1.05
+   },
+   "layers": [
+    {
+     "asset": "bg-modern-office-01",
+     "role": "bg",
+     "blur": 3
+    },
+    {
+     "asset": "ch-presenter-point-01",
+     "role": "hero",
+     "x": 0.24,
+     "feet_y": 0.98,
+     "height": 0.76,
+     "enter": {
+      "type": "slide_l",
+      "at_word": 0
+     }
+    },
+    {
+     "asset": "ch-richard-arms-crossed-01",
+     "role": "hero",
+     "x": 0.72,
+     "feet_y": 0.98,
+     "height": 0.8,
+     "enter": {
+      "type": "slide_r",
+      "at_word": "Richard"
+     },
+     "flip": true
+    }
+   ],
+   "text_blocks": [
+    {
+     "style": "emote",
+     "text": "?",
+     "at_word": "why",
+     "x": 0.72,
+     "y": 0.1
+    },
+    {
+     "style": "keyword",
+     "text": "WHY?",
+     "at_word": "why",
+     "anim": "fade_settle",
+     "x": 0.48,
+     "y": 0.2,
+     "size": "small"
+    }
+   ],
+   "sfx": [],
+   "transition_in": "cut",
+   "notes": "Callback to Richard's question."
+  },
+  {
+   "id": "s048",
+   "speaker": "NARRATOR",
+   "text": "Because he loved them.",
+   "chapter": "c03",
+   "intent": "emotion_peak",
+   "arousal": 9,
+   "world": "GLORY",
+   "visual_type": "VT-12",
+   "shot": "medium",
+   "camera": {
+    "move": "push_in",
+    "amount": 1.05
+   },
+   "layers": [
+    {
+     "asset": "bg-builtin-glory",
+     "role": "bg"
+    },
+    {
+     "asset": "pr-heart-01",
+     "role": "support",
+     "x": 0.76,
+     "feet_y": 0.42,
+     "height": 0.16,
+     "enter": {
+      "type": "pop",
+      "at_word": "loved"
+     },
+     "motion": "pulse"
+    },
+    {
+     "asset": "ch-jesus-risen-01",
+     "role": "hero",
+     "x": 0.5,
+     "feet_y": 0.95,
+     "height": 0.7,
+     "enter": {
+      "type": "rise",
+      "at_word": "loved"
+     },
+     "motion": "float",
+     "aura": true
+    }
+   ],
+   "text_blocks": [
+    {
+     "style": "keyword",
+     "text": "HE LOVED [THEM]",
+     "at_word": "loved",
+     "anim": "fade_settle",
+     "x": 0.5,
+     "y": 0.16,
+     "tone": "gold"
+    }
+   ],
+   "sfx": [
+    {
+     "id": "sparkle",
+     "at_word": "loved"
+    }
+   ],
+   "transition_in": "cut",
+   "pause_after": 0.8,
+   "cues": [
+    "[[PAUSE]]"
+   ],
+   "notes": "LOVE answer."
+  },
+  {
+   "id": "s049",
+   "speaker": "VERSE",
+   "text": "He came to give his life as a ransom for many.",
+   "chapter": "c03",
+   "intent": "scripture",
+   "arousal": 7,
+   "world": "GLORY",
+   "visual_type": "VT-07",
+   "shot": "card",
+   "camera": {
+    "move": "hold"
+   },
+   "layers": [
+    {
+     "asset": "bg-builtin-glory",
+     "role": "bg"
+    },
+    {
+     "asset": "ch-jesus-risen-01",
+     "role": "hero",
+     "x": 0.28,
+     "feet_y": 0.95,
+     "height": 0.7,
+     "enter": {
+      "type": "fade",
+      "at_word": "life"
+     },
+     "motion": "float",
+     "aura": true
+    }
+   ],
+   "text_blocks": [
+    {
+     "style": "verse_card",
+     "ref": "Mark 10:45",
+     "text": "…to give his life as a ransom for many.",
+     "highlight": [
+      "ransom for many"
+     ],
+     "at_word": 0,
+     "x": 0.7,
+     "y": 0.42,
+     "anim": "pop"
+    }
+   ],
+   "sfx": [],
+   "transition_in": "cut",
+   "cues": [
+    "[[QUOTE: Mark 10:45]]"
+   ],
+   "notes": "WEB Mark 10:45 end, word for word; 'He came' is the narrator's lead-in."
+  },
+  {
+   "id": "s050",
+   "speaker": "NARRATOR",
+   "text": "That includes you.",
+   "chapter": "c03",
+   "intent": "callback",
+   "arousal": 8,
+   "world": "PAPER",
+   "visual_type": "VT-04",
+   "shot": "medium",
+   "camera": {
+    "move": "hold"
+   },
+   "layers": [
+    {
+     "asset": "ch-presenter-point-01",
+     "role": "hero",
+     "x": 0.5,
+     "feet_y": 1.02,
+     "height": 0.85,
+     "enter": {
+      "type": "slide_up",
+      "at_word": 0
+     }
+    }
+   ],
+   "text_blocks": [
+    {
+     "style": "big_word",
+     "text": "YOU",
+     "at_word": "you",
+     "x": 0.5,
+     "y": 0.3,
+     "tone": "orange"
+    }
+   ],
+   "sfx": [
+    {
+     "id": "whoosh_soft",
+     "at_word": 0
+    }
+   ],
+   "transition_in": "cut",
+   "freeze_prev": true,
+   "notes": "Presenter interrupt #3 points at the viewer."
+  },
+  {
+   "id": "s051",
+   "speaker": "NARRATOR",
+   "text": "Who was Jesus? The Son of God who took your place.",
+   "chapter": "c03",
+   "intent": "list",
+   "arousal": 8,
+   "world": "GLORY",
+   "visual_type": "VT-16",
+   "shot": "medium",
+   "camera": {
+    "move": "hold"
+   },
+   "layers": [
+    {
+     "asset": "bg-builtin-grid",
+     "role": "bg"
+    }
+   ],
+   "text_blocks": [
+    {
+     "style": "tiles",
+     "items": [
+      {
+       "asset": "ch-jesus-teaching-01",
+       "label": "THE MAN",
+       "at_word": "Who"
+      },
+      {
+       "asset": "ch-jesus-cross-01",
+       "label": "THE CROSS",
+       "at_word": "took"
+      },
+      {
+       "asset": "ch-jesus-risen-01",
+       "label": "ALIVE",
+       "at_word": "place"
+      }
+     ],
+     "at_word": "Who",
+     "x": 0.5,
+     "y": 0.62
+    },
+    {
+     "style": "keyword",
+     "text": "SON OF [GOD]",
+     "at_word": "Son",
+     "anim": "fade_settle",
+     "x": 0.5,
+     "y": 0.18,
+     "tone": "gold"
+    }
+   ],
+   "sfx": [],
+   "transition_in": "cut",
+   "notes": "Recap tiles of the 3 chapters."
+  },
+  {
+   "id": "s052",
+   "speaker": "NARRATOR",
+   "text": "Why did he die? So you could live.",
+   "chapter": "c03",
+   "intent": "reveal",
+   "arousal": 9,
+   "world": "GLORY",
+   "visual_type": "VT-14",
+   "shot": "medium",
+   "camera": {
+    "move": "pull_out",
+    "amount": 1.05
+   },
+   "layers": [
+    {
+     "asset": "bg-golgotha-dusk-01",
+     "role": "bg"
+    },
+    {
+     "asset": "pr-roman-cross-01",
+     "role": "hero",
+     "x": 0.5,
+     "feet_y": 0.84,
+     "height": 0.62,
+     "motion": "none"
+    },
+    {
+     "asset": "fx-builtin-rays",
+     "role": "ambient",
+     "x": 0.5,
+     "feet_y": 0.4,
+     "height": 0.8,
+     "enter": {
+      "type": "fade",
+      "at_word": "live"
+     }
+    }
+   ],
+   "text_blocks": [
+    {
+     "style": "keyword",
+     "text": "Die",
+     "at_word": "die",
+     "anim": "fade_settle",
+     "x": 0.5,
+     "y": 0.24,
+     "case": "mixed",
+     "tone": "red",
+     "exit": {
+      "type": "strike",
+      "at_word": "live"
+     },
+     "strike_to": "So You Could Live"
+    }
+   ],
+   "sfx": [
+    {
+     "id": "choir_swell",
+     "at_word": "live"
+    }
+   ],
+   "transition_in": "cut",
+   "grade": "glow",
+   "notes": "Last and strongest cross motif: empty cross in light; strike Die → So You Could Live."
+  },
+  {
+   "id": "s053",
+   "speaker": "NARRATOR",
+   "text": "The only question left is what you'll do with him.",
+   "chapter": "c03",
+   "intent": "callback",
+   "arousal": 6,
+   "world": "GLORY",
+   "visual_type": "VT-15",
+   "shot": "medium",
+   "camera": {
+    "move": "hold"
+   },
+   "layers": [
+    {
+     "asset": "bg-builtin-glory",
+     "role": "bg"
+    },
+    {
+     "asset": "ch-presenter-explain-01",
+     "role": "hero",
+     "x": 0.3,
+     "feet_y": 0.98,
+     "height": 0.72,
+     "enter": {
+      "type": "slide_l",
+      "at_word": 0
+     },
+     "poses": [
+      {
+       "asset": "ch-presenter-shrug-01",
+       "at_word": "do"
+      }
+     ]
+    },
+    {
+     "asset": "fx-builtin-endscreen",
+     "role": "ambient",
+     "x": 0.5,
+     "feet_y": 0.5,
+     "height": 1.0,
+     "enter": {
+      "type": "fade",
+      "at_word": "him"
+     }
+    }
+   ],
+   "text_blocks": [
+    {
+     "style": "keyword",
+     "text": "YOUR [CHOICE]",
+     "at_word": "question",
+     "anim": "fade_settle",
+     "x": 0.66,
+     "y": 0.3
+    }
+   ],
+   "sfx": [],
+   "transition_in": "cut",
+   "pause_after": 3.0,
+   "exit_transition": "iris_out",
+   "hud": false,
+   "notes": "End: your choice + end screen held 3 s, iris out."
+  }
+ ],
+ "qc": {
+  "warnings": [
+   "s002 and s036 join short fragments into one scene with same-spot word swaps (one scene per sentence bent).",
+   "Music moods warm, somber, hopeful are not made yet (3,600 credits each) — ask the user first.",
+   "Jesus' quoted words in s020 are read by the narrator voice (no separate Jesus voice)."
+  ],
+  "doubt_scenes": [
+   "s017",
+   "s029"
+  ],
+  "cue_coverage": {
+   "script": {
+    "MOOD": 4,
+    "SFX": 5,
+    "BADGE": 4,
+    "QUOTE": 4,
+    "PAUSE": 5
+   },
+   "planned": {}
+  }
+ }
+}

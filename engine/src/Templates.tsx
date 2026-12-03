@@ -1,0 +1,384 @@
+/** Batch 2 templates from the frame-by-frame study (reference/NEW_REFS_FRAME_STUDY.md §5).
+ *  Every template is in frame fractions; items appear on their spoken words (itemFrames) or with a steady stagger. */
+import React from "react";
+import { interpolate, spring } from "remotion";
+import type { TextBlock } from "./types";
+import { BODY_FONT, TITLE_FONT } from "./fonts";
+import { Title } from "./Text";
+
+const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
+const INK = "#141414";
+const ease3 = (x: number) => 1 - Math.pow(1 - x, 3);
+type P = { t: TextBlock; f: number; fps: number; W: number; H: number };
+const itemAt = (t: TextBlock, i: number, step = 14) => t.itemFrames?.[i] ?? t.frame + 6 + i * step;
+const kIn = (f: number, at: number, len = 7) => interpolate(f - at, [0, len], [0, 1], { ...clamp, easing: ease3 });
+const Tag: React.FC<{ text: string; u: number; size?: number; bg?: string; color?: string; style?: React.CSSProperties }> =
+  ({ text, u, size = 40, bg = "#101010", color = "white", style }) => (
+    <span style={{ display: "inline-block", background: bg, color, fontFamily: TITLE_FONT, fontWeight: 900, fontSize: size * u,
+      padding: `${4 * u}px ${16 * u}px ${6 * u}px`, borderRadius: 6 * u, whiteSpace: "nowrap", boxShadow: `0 ${4 * u}px 0 rgba(0,0,0,0.3)`, ...style }}>{text}</span>
+  );
+const Abs: React.FC<{ W: number; H: number; children: React.ReactNode }> = ({ W, H, children }) => (
+  <div style={{ position: "absolute", left: 0, top: 0, width: W, height: H, pointerEvents: "none" }}>{children}</div>
+);
+
+/** T27 acronym (S-A-F-E): `letters`, `items` = the word for each letter. `focus` = n → one giant tile + its word
+ *  (the reference shows each letter full screen first), otherwise the row, each word appearing under its letter. */
+export const Acronym: React.FC<P> = ({ t, f, fps, W, H }) => {
+  const u = H / 1080, L = (t.letters || t.text || "").split(""), its = t.items || [];
+  if (t.focus != null) {
+    const i = t.focus, s = spring({ frame: f - t.frame, fps, config: { damping: 12, stiffness: 150 } });
+    return (
+      <div style={{ position: "absolute", left: t.x * W, top: t.y * H, transform: `translate(-50%, -50%) scale(${s})`, textAlign: "center" }}>
+        <div style={{ width: 300 * u, height: 300 * u, background: "#161616", borderRadius: 34 * u, display: "flex", alignItems: "center",
+          justifyContent: "center", boxShadow: `0 ${12 * u}px 0 rgba(0,0,0,0.25)`, margin: "0 auto" }}>
+          <span style={{ fontFamily: TITLE_FONT, fontWeight: 900, fontSize: 230 * u, color: "white", lineHeight: 1 }}>{L[i]}</span></div>
+        {its[i] ? <div style={{ marginTop: 20 * u, opacity: kIn(f, itemAt(t, 0, 8)) }}><Tag text={its[i].toUpperCase()} u={u} size={44} /></div> : null}
+      </div>
+    );
+  }
+  const tw = Math.min(230 * u, (W * 0.8) / Math.max(1, L.length) - 24 * u);
+  return (
+    <div style={{ position: "absolute", left: t.x * W, top: t.y * H, transform: "translate(-50%, -50%)", display: "flex", gap: 24 * u }}>
+      {L.map((ch, i) => {
+        const s = spring({ frame: f - t.frame - i * 4, fps, config: { damping: 13, stiffness: 140 } });
+        const wk = its[i] ? kIn(f, itemAt(t, i)) : 0;
+        return (
+          <div key={i} style={{ width: tw, textAlign: "center", transform: `translateY(${(1 - s) * 200 * u}px)`, opacity: f - t.frame - i * 4 < 0 ? 0 : 1 }}>
+            <div style={{ width: tw, height: tw, background: "#161616", borderRadius: tw * 0.12, display: "flex", alignItems: "center", justifyContent: "center",
+              boxShadow: `0 ${8 * u}px 0 rgba(0,0,0,0.25)` }}>
+              <span style={{ fontFamily: TITLE_FONT, fontWeight: 900, fontSize: tw * 0.72, color: "white", lineHeight: 1 }}>{ch}</span></div>
+            <div style={{ marginTop: 14 * u, opacity: wk, transform: `translateY(${(1 - wk) * 14 * u}px)`, fontFamily: TITLE_FONT, fontWeight: 800,
+              fontSize: 30 * u, color: INK }}>{its[i] || ""}</div>
+          </div>
+        );
+      })}
+    </div>
+  );
+};
+
+/** T33 evidence slide: header bar (`ref`), big number (`number`), black title bar (`text`), explanation (`sub`),
+ *  orange scripture reference (`trait`). One template reused for every point (reference V9). */
+export const Evidence: React.FC<P> = ({ t, f, fps, W, H }) => {
+  const u = H / 1080, g = f - t.frame;
+  const a = (d: number) => kIn(f, t.frame + d, 8);
+  return (
+    <div style={{ position: "absolute", left: t.x * W, top: t.y * H, transform: "translate(-50%, -50%)", textAlign: "center", width: W * 0.62 }}>
+      {t.ref ? <div style={{ opacity: a(0) }}><Tag text={t.ref.toUpperCase()} u={u} size={34} bg="#fff" color={INK} style={{ border: `${3 * u}px solid ${INK}` }} /></div> : null}
+      {t.number != null ? <div style={{ fontFamily: TITLE_FONT, fontWeight: 300, fontSize: 210 * u, color: INK, lineHeight: 1.05,
+        transform: `scale(${interpolate(g, [2, 7, 10], [0.5, 1.08, 1], clamp)})`, opacity: a(2) }}>{t.number}</div> : null}
+      <div style={{ opacity: a(6), transform: `translateY(${(1 - a(6)) * 20 * u}px)` }}><Tag text={t.text.toUpperCase()} u={u} size={46} /></div>
+      {t.sub ? <div style={{ marginTop: 18 * u, fontFamily: BODY_FONT, fontWeight: 600, fontSize: 38 * u, color: "#2A2522", lineHeight: 1.4,
+        opacity: a(12) }}>{t.sub}</div> : null}
+      {t.trait ? <div style={{ marginTop: 10 * u, fontFamily: TITLE_FONT, fontWeight: 900, fontSize: 38 * u, color: "#E8920F", opacity: a(16) }}>{t.trait.toUpperCase()}</div> : null}
+    </div>
+  );
+};
+
+/** T52 sticky-note framework: coloured notes on a vertical ladder, "Phase n" beside each; `number` = the current phase
+ *  (lit, the others faded). Returns every chapter as the video's spine (reference V1 POWER 1 / MONEY 2 / LOVE 3). */
+export const Sticky: React.FC<P> = ({ t, f, fps, W, H }) => {
+  const u = H / 1080, its = t.items || [], cols = ["#FFE46B", "#9BE38B", "#9DB7FF", "#FFA9C8", "#FFC27A"];
+  const lh = H * 0.62, x = t.x * W, y = t.y * H;
+  return (
+    <Abs W={W} H={H}>
+      <div style={{ position: "absolute", left: x - 40 * u, top: y - lh / 2, width: 80 * u, height: lh, background: "#F3EBDD",
+        border: `${4 * u}px solid ${INK}`, borderRadius: 8 * u, backgroundImage: `repeating-linear-gradient(0deg, transparent 0 ${38 * u}px, ${INK} ${38 * u}px ${41 * u}px)` }} />
+      {its.map((it, i) => {
+        const at = itemAt(t, i, 10), s = spring({ frame: f - at, fps, config: { damping: 12, stiffness: 160 } });
+        const py = y + lh / 2 - (i + 0.5) * (lh / its.length), left = i % 2 === 0;
+        const lit = t.number == null || t.number === i + 1;
+        return (
+          <React.Fragment key={i}>
+            <div style={{ position: "absolute", left: x + (left ? -330 : 70) * u, top: py - 55 * u, width: 260 * u, height: 110 * u, background: cols[i % cols.length],
+              transform: `scale(${s}) rotate(${(left ? -4 : 3) + (1 - s) * 20}deg)`, opacity: (f < at ? 0 : 1) * (lit ? 1 : 0.35),
+              boxShadow: `0 ${8 * u}px ${12 * u}px rgba(0,0,0,0.3)`, display: "flex", alignItems: "center", justifyContent: "center",
+              fontFamily: TITLE_FONT, fontWeight: 900, fontSize: 44 * u, color: INK }}>{it.toUpperCase()} {i + 1}</div>
+            <div style={{ position: "absolute", left: x + (left ? 70 : -250) * u, top: py - 26 * u, fontFamily: TITLE_FONT, fontWeight: 800,
+              fontSize: 40 * u, color: "white", textShadow: `0 ${3 * u}px 0 ${INK}`, opacity: kIn(f, at + 4) * (lit ? 1 : 0.35) }}>Phase {i + 1}</div>
+          </React.Fragment>
+        );
+      })}
+    </Abs>
+  );
+};
+
+/** T53 wooden ruler timeline: ticks slide by while a year counter runs `from` → `to` (`text` = unit, e.g. "YEARS"). */
+export const Ruler: React.FC<P> = ({ t, f, fps, W, H }) => {
+  const u = H / 1080, g = f - t.frame, from = t.fromN ?? 0, to = t.to ?? 0;
+  const k = interpolate(g, [6, 6 + Math.max(20, Math.abs(to - from) * 3)], [0, 1], { ...clamp, easing: (x) => x * x * (3 - 2 * x) });
+  const n = Math.round(from + (to - from) * k), rh = 110 * u, y = t.y * H;
+  const shift = (k * 18 * 60 * u) % (60 * u);
+  return (
+    <Abs W={W} H={H}>
+      <div style={{ position: "absolute", left: -20, top: y - rh / 2, width: W + 40, height: rh, opacity: kIn(f, t.frame, 6),
+        background: "linear-gradient(180deg, #C8955A, #9E6B36)", borderTop: `${4 * u}px solid #5A3A18`, borderBottom: `${4 * u}px solid #5A3A18`, overflow: "hidden" }}>
+        {Array.from({ length: Math.ceil(W / (60 * u)) + 3 }, (_, i) => (
+          <div key={i} style={{ position: "absolute", left: i * 60 * u - shift, top: 0, width: 3 * u, height: i % 5 === 0 ? rh * 0.45 : rh * 0.25, background: "#4A2E10" }} />
+        ))}
+      </div>
+      <div style={{ position: "absolute", left: t.x * W, top: y, transform: "translate(-50%, -30%)", opacity: kIn(f, t.frame + 3, 6) }}>
+        <Title text={`${n} [${t.text || "YEARS"}]`} size={86} u={u} tone="gold" />
+      </div>
+    </Abs>
+  );
+};
+
+/** T14 word orbit: words on a dashed circle around a point (radius `r` = fraction of height), slowly turning. */
+export const Orbit: React.FC<P> = ({ t, f, fps, W, H }) => {
+  const u = H / 1080, its = t.items || [], R = (t.r ?? 0.28) * H, cx = t.x * W, cy = t.y * H;
+  const dk = kIn(f, t.frame, 16), turn = (f - t.frame) * 0.15;
+  return (
+    <Abs W={W} H={H}>
+      <svg width={W} height={H} style={{ position: "absolute" }}>
+        <g style={{ opacity: dk }} transform={`rotate(${turn} ${cx} ${cy})`}>
+          <circle cx={cx} cy={cy} r={R} fill="none" stroke={INK} strokeWidth={9 * u} strokeDasharray={`${22 * u} ${16 * u}`} />
+          <circle cx={cx} cy={cy} r={R} fill="none" stroke="white" strokeWidth={4.5 * u} strokeDasharray={`${22 * u} ${16 * u}`} />
+        </g>
+      </svg>
+      {its.map((it, i) => {
+        const a = ((i / its.length) * 360 - 90 + turn) * (Math.PI / 180), k = kIn(f, itemAt(t, i, 10));
+        return <div key={i} style={{ position: "absolute", left: cx + Math.cos(a) * R, top: cy + Math.sin(a) * R, opacity: k,
+          transform: `translate(-50%, -50%) scale(${0.6 + 0.4 * k})`, fontFamily: TITLE_FONT, fontWeight: 900, fontSize: 46 * u, color: "white",
+          textShadow: `0 0 ${6 * u}px ${INK}, 0 ${3 * u}px 0 ${INK}` }}>{it}</div>;
+      })}
+    </Abs>
+  );
+};
+
+/** T25 branch diagram: root word with dashed curves drawing down to two (or more) outcomes. */
+export const Branch: React.FC<P> = ({ t, f, fps, W, H }) => {
+  const u = H / 1080, its = t.items || [], n = Math.max(1, its.length), cx = t.x * W, cy = t.y * H;
+  const span = W * 0.34, low = H * 0.22;
+  return (
+    <Abs W={W} H={H}>
+      <div style={{ position: "absolute", left: cx, top: cy - 40 * u, transform: "translate(-50%, -50%)", opacity: kIn(f, t.frame) }}>
+        <Title text={t.text} size={70} u={u} tone="white" mixed={t.case === "mixed"} /></div>
+      <svg width={W} height={H} style={{ position: "absolute" }}>
+        {its.map((_, i) => {
+          const ex = cx + (n === 1 ? 0 : -span / 2 + (span * i) / (n - 1)), ey = cy + low, k = kIn(f, itemAt(t, i, 10) - 8, 12);
+          return <path key={i} d={`M ${cx} ${cy + 10 * u} C ${cx} ${cy + low * 0.6}, ${ex} ${cy + low * 0.3}, ${ex} ${ey - 30 * u}`} fill="none"
+            stroke={INK} strokeWidth={4 * u} strokeDasharray={`${12 * u} ${10 * u}`} pathLength={1} style={{ opacity: k }} />;
+        })}
+      </svg>
+      {its.map((it, i) => {
+        const ex = cx + (n === 1 ? 0 : -span / 2 + (span * i) / (n - 1)), k = kIn(f, itemAt(t, i, 10));
+        return <div key={i} style={{ position: "absolute", left: ex, top: cy + low, transform: `translate(-50%, -50%) scale(${0.7 + 0.3 * k})`, opacity: k }}>
+          <Tag text={it.toUpperCase()} u={u} size={34} /></div>;
+      })}
+    </Abs>
+  );
+};
+
+/** T24 word equation: left side (original word, black tag) · operator (`shape`: "=" or "≠") · right side (`items[0]`). */
+export const Equation: React.FC<P> = ({ t, f, fps, W, H }) => {
+  const u = H / 1080, op = t.shape || "=", k1 = kIn(f, t.frame), k2 = kIn(f, t.frame + 6), k3 = kIn(f, itemAt(t, 0, 12));
+  return (
+    <div style={{ position: "absolute", left: t.x * W, top: t.y * H, transform: "translate(-50%, -50%)", display: "flex", alignItems: "center", gap: 26 * u }}>
+      <span style={{ opacity: k1, transform: `scale(${0.7 + 0.3 * k1})` }}><Tag text={t.text} u={u} size={50} /></span>
+      <span style={{ opacity: k2, fontFamily: TITLE_FONT, fontWeight: 900, fontSize: 80 * u, color: op === "≠" ? "#D9261C" : INK }}>{op}</span>
+      <span style={{ opacity: k3, transform: `translateX(${(1 - k3) * 30 * u}px)` }}><Tag text={`"${(t.items || [""])[0]}"`} u={u} size={50} bg="#fff" color={INK}
+        style={{ border: `${4 * u}px solid ${INK}` }} /></span>
+    </div>
+  );
+};
+
+/** T19 quote badge: a spoken line in big white quotes on a black badge, slightly tilted, popping in. */
+export const QuoteBadge: React.FC<P> = ({ t, f, fps, W, H }) => {
+  const u = H / 1080, s = spring({ frame: f - t.frame, fps, config: { damping: 11, stiffness: 170 } });
+  return (
+    <div style={{ position: "absolute", left: t.x * W, top: t.y * H, transform: `translate(-50%, -50%) scale(${s}) rotate(${t.rot ?? -3}deg)`,
+      background: "#0E0E0E", borderRadius: 26 * u, padding: `${22 * u}px ${44 * u}px`, maxWidth: W * 0.5, boxShadow: `0 ${10 * u}px 0 rgba(0,0,0,0.3)` }}>
+      <span style={{ fontFamily: TITLE_FONT, fontWeight: 900, fontSize: 64 * u, color: "white", lineHeight: 1.1, whiteSpace: "normal", display: "block", textAlign: "center" }}>
+        “{t.text}”</span>
+    </div>
+  );
+};
+
+/** E23 bar gauges: vertical glass bars filling like liquid to `values` (0–1), label tag on top of each. */
+export const Bars: React.FC<P> = ({ t, f, fps, W, H }) => {
+  const u = H / 1080, its = t.items || [], vals = t.values || [], n = Math.max(1, its.length);
+  const bw = 150 * u, bh = H * 0.5, gap = 120 * u, total = n * bw + (n - 1) * gap;
+  return (
+    <div style={{ position: "absolute", left: t.x * W - total / 2, top: t.y * H - bh / 2, width: total, height: bh, display: "flex", gap }}>
+      {its.map((it, i) => {
+        const at = itemAt(t, i, 18), k = interpolate(f - at, [0, 30], [0, 1], { ...clamp, easing: ease3 });
+        const lvl = Math.max(0, Math.min(1, vals[i] ?? 0.5)) * k, wob = Math.sin((f - at) / 4) * 4 * u * (1 - k);
+        return (
+          <div key={i} style={{ position: "relative", width: bw, height: bh, opacity: kIn(f, t.frame + i * 3) }}>
+            <div style={{ position: "absolute", top: -58 * u, left: "50%", transform: "translateX(-50%)" }}><Tag text={it.toUpperCase()} u={u} size={28} /></div>
+            <div style={{ position: "absolute", inset: 0, border: `${5 * u}px solid ${INK}`, borderTop: "none", borderRadius: `0 0 ${14 * u}px ${14 * u}px`,
+              background: "rgba(255,255,255,0.55)", overflow: "hidden" }}>
+              <div style={{ position: "absolute", left: -10, right: -10, bottom: 0, height: `${lvl * 100}%`,
+                background: "linear-gradient(180deg, #FFC23E, #EE8A0C)", borderTop: `${wob + 6 * u}px solid #FFD873` }} />
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  );
+};
+
+/** E22 pause: the frame darkens and a big pause sign stamps in ("wait…" beat). */
+export const PauseSign: React.FC<P> = ({ t, f, fps, W, H }) => {
+  const u = H / 1080, g = f - t.frame, s = interpolate(g, [0, 3, 6], [1.6, 0.95, 1], clamp);
+  return (
+    <Abs W={W} H={H}>
+      <div style={{ position: "absolute", inset: 0, background: "rgba(0,0,0,0.35)", opacity: kIn(f, t.frame, 4) }} />
+      <div style={{ position: "absolute", left: t.x * W, top: t.y * H, transform: `translate(-50%, -50%) scale(${s})`, display: "flex", gap: 40 * u,
+        opacity: interpolate(g, [0, 2], [0, 1], clamp) }}>
+        {[0, 1].map((i) => <div key={i} style={{ width: 70 * u, height: 240 * u, background: "white", borderRadius: 12 * u, border: `${6 * u}px solid ${INK}`,
+          boxShadow: `0 ${8 * u}px 0 rgba(0,0,0,0.35)` }} />)}
+      </div>
+    </Abs>
+  );
+};
+
+/** T42 measurement callout: a vertical measure line from y to `y2` at x, end ticks, label (`text`) beside it. */
+export const Measure: React.FC<P> = ({ t, f, fps, W, H }) => {
+  const u = H / 1080, x = t.x * W, y1 = t.y * H, y2 = (t.y2 ?? t.y + 0.3) * H, k = kIn(f, t.frame, 14), ym = y1 + (y2 - y1) * k;
+  return (
+    <Abs W={W} H={H}>
+      <svg width={W} height={H} style={{ position: "absolute" }}>
+        <line x1={x} y1={y1} x2={x} y2={ym} stroke="white" strokeWidth={5 * u} />
+        <line x1={x - 18 * u} y1={y1} x2={x + 18 * u} y2={y1} stroke="white" strokeWidth={5 * u} />
+        {k > 0.95 ? <line x1={x - 18 * u} y1={y2} x2={x + 18 * u} y2={y2} stroke="white" strokeWidth={5 * u} /> : null}
+      </svg>
+      <div style={{ position: "absolute", left: x + 30 * u, top: (y1 + y2) / 2, transform: "translateY(-50%)", opacity: kIn(f, t.frame + 10) }}>
+        <Tag text={t.text.toUpperCase()} u={u} size={34} />
+        {t.sub ? <div style={{ marginTop: 8 * u }}><Tag text={t.sub} u={u} size={30} bg="#fff" color={INK} /></div> : null}
+      </div>
+    </Abs>
+  );
+};
+
+/** T49 section tracker: a bar of blocks along the bottom, the current one (`number`) lit, its label above. */
+export const Progress: React.FC<P> = ({ t, f, fps, W, H }) => {
+  const u = H / 1080, its = t.items || [], n = Math.max(1, its.length), cur = (t.number ?? 1) - 1;
+  const bw = Math.min(260 * u, (W * 0.8) / n - 14 * u), k = kIn(f, t.frame, 8);
+  return (
+    <div style={{ position: "absolute", left: t.x * W, top: t.y * H, transform: `translate(-50%, -50%) translateY(${(1 - k) * 60 * u}px)`, opacity: k,
+      display: "flex", gap: 14 * u }}>
+      {its.map((it, i) => (
+        <div key={i} style={{ width: bw, height: 54 * u, borderRadius: 10 * u, background: i === cur ? "#2E2A6E" : "rgba(40,40,60,0.55)",
+          border: `${3 * u}px solid ${i === cur ? "#FFB52E" : "rgba(255,255,255,0.4)"}`, display: "flex", alignItems: "center", justifyContent: "center",
+          transform: `scale(${i === cur ? 1.08 : 1})`, fontFamily: TITLE_FONT, fontWeight: 800, fontSize: 24 * u, color: i === cur ? "white" : "rgba(255,255,255,0.6)" }}>
+          {it}</div>
+      ))}
+    </div>
+  );
+};
+
+/** T50 Bible map: rainbow section bars of the whole Bible; `number` = the lit section; `text` = caption (e.g. "31,102 VERSES"). */
+const SECTIONS: [string, string, number][] = [["LAW", "#E8453C", 5], ["HISTORY", "#F08A24", 12], ["POETRY", "#F2C230", 5], ["PROPHETS", "#4CB848", 17],
+  ["GOSPELS", "#2FB5C8", 4], ["ACTS", "#3E6FD8", 1], ["LETTERS", "#8A4FD0", 22]];
+export const BibleMap: React.FC<P> = ({ t, f, fps, W, H }) => {
+  const u = H / 1080, secs = t.items?.length ? SECTIONS.filter((s) => t.items!.includes(s[0])) : SECTIONS;
+  const width = W * 0.86, cur = t.number;
+  return (
+    <div style={{ position: "absolute", left: t.x * W - width / 2, top: t.y * H, width }}>
+      <div style={{ display: "flex", gap: 8 * u, alignItems: "flex-end", height: 120 * u }}>
+        {secs.map((s, i) => {
+          const sp = spring({ frame: f - t.frame - i * 3, fps, config: { damping: 13, stiffness: 150 } });
+          const lit = cur == null || cur === i + 1;
+          return <div key={i} style={{ flex: s[2] + 2, height: 90 * u, background: s[1], borderRadius: 10 * u, transform: `scaleY(${sp}) translateY(${lit && cur != null ? -14 * u : 0}px)`,
+            transformOrigin: "50% 100%", opacity: lit ? 1 : 0.35, border: `${4 * u}px solid ${INK}`, display: "flex", alignItems: "center", justifyContent: "center",
+            fontFamily: TITLE_FONT, fontWeight: 900, fontSize: 22 * u, color: "white", textShadow: `0 ${2 * u}px 0 ${INK}` }}>{s[0]}</div>;
+        })}
+      </div>
+      {t.text ? <div style={{ textAlign: "center", marginTop: 30 * u, opacity: kIn(f, t.frame + 20) }}><Title text={t.text} size={80} u={u} /></div> : null}
+    </div>
+  );
+};
+
+/** Distance line (T54): West → East red line with end labels (`items`) and the distance (`text`) in the middle. */
+export const Distance: React.FC<P> = ({ t, f, fps, W, H }) => {
+  const u = H / 1080, its = t.items || ["WEST", "EAST"], x0 = 0.1 * W, x1 = 0.9 * W, y = t.y * H, k = kIn(f, t.frame + 6, 24);
+  return (
+    <Abs W={W} H={H}>
+      <div style={{ position: "absolute", left: x0, top: y - 4 * u, width: (x1 - x0) * k, height: 8 * u, background: "#D9261C", borderRadius: 4 * u }} />
+      {[x0, x1].map((x, i) => <div key={i} style={{ position: "absolute", left: x, top: y - 70 * u, transform: "translateX(-50%)", opacity: kIn(f, t.frame + i * 20) }}>
+        <Tag text={its[i]} u={u} size={30} bg="#fff" color={INK} style={{ border: `${3 * u}px solid ${INK}` }} /></div>)}
+      <div style={{ position: "absolute", left: (x0 + x1) / 2, top: y + 24 * u, transform: "translateX(-50%)", opacity: kIn(f, t.frame + 26) }}>
+        <Tag text={t.text} u={u} size={32} /></div>
+    </Abs>
+  );
+};
+
+/** T59 pyramid: a triangle split into levels, labels (`items`, top → bottom) appearing on their words. */
+export const Pyramid: React.FC<P> = ({ t, f, fps, W, H }) => {
+  const u = H / 1080, its = t.items || [], n = Math.max(1, its.length), ph = H * 0.6, pw = ph * 1.15, cx = t.x * W, top = t.y * H - ph / 2;
+  return (
+    <Abs W={W} H={H}>
+      <svg width={W} height={H} style={{ position: "absolute" }}>
+        {its.map((_, i) => {
+          const y0 = top + (ph * i) / n, y1 = top + (ph * (i + 1)) / n, w0 = (pw * i) / n / 2, w1 = (pw * (i + 1)) / n / 2, k = kIn(f, itemAt(t, i, 12));
+          return <polygon key={i} points={`${cx - w0},${y0} ${cx + w0},${y0} ${cx + w1},${y1} ${cx - w1},${y1}`} fill={i % 2 ? "#F3EBDD" : "#FFFFFF"}
+            stroke={INK} strokeWidth={5 * u} style={{ opacity: k }} />;
+        })}
+      </svg>
+      {its.map((it, i) => <div key={i} style={{ position: "absolute", left: cx, top: top + (ph * (i + 0.62)) / n, transform: "translate(-50%, -50%)",
+        opacity: kIn(f, itemAt(t, i, 12) + 3), fontFamily: TITLE_FONT, fontWeight: 900, fontSize: Math.min(40, 18 + i * 8) * u, color: INK }}>{it.toUpperCase()}</div>)}
+    </Abs>
+  );
+};
+
+/** T40 full-screen chapter card on a soft gradient: thin big word + number ("POWER 1"). */
+export const ChapterCard: React.FC<P> = ({ t, f, fps, W, H }) => {
+  const u = H / 1080, k = kIn(f, t.frame, 10);
+  const bg = { yellow: ["#FFF6CF", "#E9C96A"], green: ["#EAF8C8", "#A9D46A"], blue: ["#DCE7FF", "#7F9BE0"], pink: ["#FFE2EC", "#E594B4"] }[t.tone || "yellow"] || ["#FFF6CF", "#E9C96A"];
+  return (
+    <Abs W={W} H={H}>
+      <div style={{ position: "absolute", inset: 0, background: `radial-gradient(circle at 50% 50%, ${bg[0]} 0%, ${bg[1]} 100%)`, opacity: kIn(f, t.frame, 4) }} />
+      <div style={{ position: "absolute", left: W / 2, top: H / 2, transform: `translate(-50%, -50%) scale(${1.08 - 0.08 * k})`, opacity: k, letterSpacing: 6 * u,
+        fontFamily: TITLE_FONT, fontWeight: 400, fontSize: 130 * u, color: t.tone === "green" ? "#2F8F2F" : "#D98A10", whiteSpace: "nowrap" }}>
+        {t.text.toUpperCase()}{t.number != null ? <span style={{ marginLeft: 50 * u }}>{t.number}</span> : null}</div>
+    </Abs>
+  );
+};
+
+/** T22 word study: the original word in quotes on an orange tag, a note card with the definition (`sub`), the English
+ *  meaning (`trait`) as a black tag under it (reference V9 "chamas" → VIOLENCE). */
+export const WordStudy: React.FC<P> = ({ t, f, fps, W, H }) => {
+  const u = H / 1080, s = spring({ frame: f - t.frame, fps, config: { damping: 14, stiffness: 150 } });
+  return (
+    <div style={{ position: "absolute", left: t.x * W, top: t.y * H, transform: `translate(-50%, -50%) scale(${0.5 + 0.5 * s})`, opacity: Math.min(1, s * 1.4), textAlign: "center" }}>
+      <Tag text={`"${t.text}"`} u={u} size={46} bg="#EE8A0C" color="#1A1A1A" />
+      {t.sub ? <div style={{ marginTop: 14 * u, width: W * 0.36, background: "#F6F3EC", border: `${4 * u}px solid ${INK}`, borderRadius: 10 * u,
+        padding: `${20 * u}px ${26 * u}px`, fontFamily: BODY_FONT, fontWeight: 600, fontSize: 30 * u, color: "#2A2522", lineHeight: 1.4, whiteSpace: "normal",
+        opacity: kIn(f, t.frame + 8) }}>{t.sub}</div> : null}
+      {t.trait ? <div style={{ marginTop: 12 * u, opacity: kIn(f, itemAt(t, 0, 18)) }}><Tag text={t.trait.toUpperCase()} u={u} size={34} /></div> : null}
+    </div>
+  );
+};
+
+/** T28 count tiles: black numbered tiles filling a grid one by one under a small header (`text`), up to `to`. */
+export const CountTiles: React.FC<P> = ({ t, f, fps, W, H }) => {
+  const u = H / 1080, N = t.to ?? 5, per = N > 5 ? Math.ceil(N / 2) : N, ts = 96 * u;
+  return (
+    <div style={{ position: "absolute", left: t.x * W, top: t.y * H, transform: "translate(-50%, -50%)", textAlign: "center" }}>
+      {t.text ? <div style={{ marginBottom: 16 * u, opacity: kIn(f, t.frame) }}><Tag text={t.text} u={u} size={28} /></div> : null}
+      <div style={{ display: "grid", gridTemplateColumns: `repeat(${per}, ${ts}px)`, gap: 18 * u, justifyContent: "center" }}>
+        {Array.from({ length: N }, (_, i) => {
+          const at = itemAt(t, i, 5), s = spring({ frame: f - at, fps, config: { damping: 11, stiffness: 180 } });
+          return <div key={i} style={{ width: ts, height: ts, background: "#161616", borderRadius: 14 * u, transform: `scale(${s}) rotate(${(1 - s) * 18}deg)`,
+            opacity: f < at ? 0 : 1, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: TITLE_FONT, fontWeight: 900, fontSize: 56 * u,
+            color: "white", boxShadow: `0 ${6 * u}px 0 rgba(0,0,0,0.3)` }}>{i + 1}</div>;
+        })}
+      </div>
+    </div>
+  );
+};
+
+/** T11 pointer line from a label to a point (used by `label` when `point` is set). */
+export const Pointer: React.FC<{ from: [number, number]; to: [number, number]; k: number; W: number; H: number }> = ({ from, to, k, W, H }) => {
+  const u = H / 1080, [x0, y0] = [from[0] * W, from[1] * H], [x1, y1] = [to[0] * W, to[1] * H];
+  const mx = (x0 + x1) / 2 + (y1 - y0) * 0.25, my = (y0 + y1) / 2 - Math.abs(x1 - x0) * 0.15;
+  return (
+    <svg width={W} height={H} style={{ position: "absolute", left: 0, top: 0, pointerEvents: "none" }}>
+      {[["#141414", 10], ["white", 5]].map(([c, w], i) => (
+        <path key={i} d={`M ${x0} ${y0} Q ${mx} ${my} ${x1} ${y1}`} fill="none" stroke={c as string} strokeWidth={(w as number) * u} strokeLinecap="round"
+          pathLength={100} strokeDasharray="100 100" strokeDashoffset={100 * (1 - k)} />))}
+      {k > 0.95 ? <circle cx={x1} cy={y1} r={10 * u} fill="white" stroke="#141414" strokeWidth={4 * u} /> : null}
+    </svg>
+  );
+};

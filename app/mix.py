@@ -15,7 +15,9 @@ SR = vt.SR
 # how loud each sound sits against the voice's speech level (0 = as loud as the voice)
 SFX_LEVEL = {"pop": -3, "thud": 0, "boom_low": 0, "whoosh_soft": -4, "swoosh_up": -4, "riser": -6,
              "paper_snap": -3, "typing": -8, "page_turn": -5, "sparkle": -6, "heartbeat": -3,
-             "ding": -4, "boing": -5, "whip": -4, "click": -5, "glass": -5, "coin": -5, "stamp": -1, "magic": -5, "tick": -7, "hit": 0}
+             "ding": -4, "boing": -5, "whip": -4, "click": -5, "glass": -5, "coin": -5, "stamp": -1, "magic": -5, "tick": -7, "hit": 0,
+             "hammer_clang": 0, "crowd_shout": -3, "stone_roll": -2, "thunder": -2, "choir_swell": -5,
+             "wind_gust": -8, "crickets_night": -10, "flame_whoosh": -5, "sword_ring": -4}
 
 
 def db(x):

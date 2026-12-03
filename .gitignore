@@ -20,3 +20,11 @@ __pycache__/
 # the user's generated images and the Suno music stay on this PC (not pushed)
 projects/*/assets/
 library/music/
+# reference study data: competitor videos, audio, frames, transcripts and frame sheets stay on this PC (findings .md are pushed)
+reference/**/*.mp4
+reference/**/*.wav
+reference/**/*.npz
+reference/study_*/
+reference/analysis*/
+reference/New folder/
+export/muse_bundle*

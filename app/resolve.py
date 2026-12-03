@@ -8,6 +8,10 @@ import json, re, shutil, sys
 from pathlib import Path
 from PIL import Image
 
+# default heights of the batch-2 templates (frame study 2026-12-04)
+NEW_Y = {"acronym": 0.45, "evidence": 0.5, "sticky": 0.5, "ruler": 0.76, "orbit": 0.5, "branch": 0.36, "equation": 0.5,
+         "quote_badge": 0.4, "bars": 0.56, "pause": 0.5, "measure": 0.3, "progress": 0.9, "bible_map": 0.4, "distance": 0.6,
+         "pyramid": 0.5, "chapter_card": 0.5, "word_study": 0.45, "count_tiles": 0.5}
 SHOT_ADULT = {"wide": 0.25, "medium": 0.68, "close": 1.2, "card": 0.68}
 WPM = 176
 
@@ -52,7 +56,7 @@ def image_info(project, aid):
     return None, None
 
 
-def resolve(project: Path, settings: dict | None = None):
+def resolve(project: Path, settings: dict | None = None, fix: bool = True):
     plan = json.loads((project / "plan.json").read_text(encoding="utf-8"))
     meta = plan.get("meta", {})
     fps = int(meta.get("fps", 30))
@@ -114,7 +118,7 @@ def resolve(project: Path, settings: dict | None = None):
             facing, want = a.get("facing"), L.get("face")
             flip = bool(L.get("flip")) or (want in ("left", "right") and facing in ("left", "right") and want != facing)
             layers.append({
-                "src": info["src"] if info else None, "aspect": info["aspect"] if info else 1.0,
+                "src": info["src"] if info else None, "aspect": info["aspect"] if info else (a.get("aspect") or {"ch": 0.5, "pr": 1.0}.get(a.get("kind"), 1.0)),
                 "label": L["asset"], "role": role, "x": L.get("x", 0.5), "feetY": L.get("feet_y", 0.95),
                 "h": h, "flip": flip, "enter": e.get("type", "cut"),
                 "enterFrame": 0 if e.get("type", "cut") == "cut" else max(int(0.25 * fps), fr(e.get("at_word", 0))),
@@ -128,7 +132,13 @@ def resolve(project: Path, settings: dict | None = None):
                 "aura": bool(L.get("aura")), "color": L.get("color"),
                 "cross": fr(L["cross"]["at_word"]) if isinstance(L.get("cross"), dict) else None,
                 "poses": [dict(src=pi["src"], aspect=pi["aspect"], frame=fr(p.get("at_word", 0)))
-                          for p in L.get("poses", []) for pi in [img(p["asset"])] if pi] or None, "silhouette": bool(L.get("silhouette")), "clip": L.get("clip")})
+                          for p in L.get("poses", []) for pi in [img(p["asset"])] if pi] or None, "silhouette": bool(L.get("silhouette")), "clip": L.get("clip"),
+                # colour state change at a word: {"color": "#D9261C", "at_word": "anger"}
+                "tintColor": L["tint"].get("color", "#D9261C") if isinstance(L.get("tint"), dict) else None,
+                "tintFrame": fr(L["tint"].get("at_word", 0)) if isinstance(L.get("tint"), dict) else None,
+                # silhouette fills in with the real drawing at a word (flash -> silhouette -> colour)
+                "fillFrame": fr(L["fill_at"]) if L.get("fill_at") is not None else None,
+                "pixelate": L.get("pixelate"), "skew": L.get("skew")})
         texts, stack_i = [], 0
         for tb in s.get("text_blocks", []):
             st = tb.get("style", "keyword")
@@ -144,6 +154,11 @@ def resolve(project: Path, settings: dict | None = None):
                     y = 0.56
                 elif st == "big_word":
                     y = 0.42
+                elif st in NEW_Y:
+                    y = NEW_Y[st]
+                elif st == "caption_bar":  # inside the cinematic bars when the video is letterboxed
+                    lb = bool(meta.get("letterbox"))
+                    y = (0.165 if lb else 0.035) if tb.get("edge") == "top" else (0.80 if lb else 0.9)
                 else:
                     y = 0.30
             x = tb.get("x")
@@ -162,6 +177,8 @@ def resolve(project: Path, settings: dict | None = None):
                         if y < 0.08:  # no room above: move the title beside the hero instead
                             y = 0.30 + (0.085 * stack_i if st == "stack" else 0)
                             x = 0.24 if hero["x"] >= 0.5 else 0.76
+            if meta.get("letterbox") and st != "caption_bar":
+                y = min(max(y, 0.19), 0.81)  # nothing under the black bars
             t0 = fr(tb.get("at_word", 0))
             bld = None
             if tb.get("build"):  # each title word appears when it is spoken (falls back to a steady stagger)
@@ -190,6 +207,8 @@ def resolve(project: Path, settings: dict | None = None):
                           "plain": bool(tb.get("plain")), "shape": tb.get("shape"), "strikeTo": tb.get("strike_to"),
                           "number": tb.get("number"), "items": tb.get("items"), "traits": tb.get("traits"), "to": tb.get("to"),
                           "itemFrames": [fr(w) for w in tb.get("item_words", [])] or None,
+                          "letters": tb.get("letters"), "focus": tb.get("focus"), "values": tb.get("values"), "y2": tb.get("y2"),
+                          "fromN": tb.get("from"), "r": tb.get("r"), "point": tb.get("point"),
                           "exit": ex.get("type", "cut") if isinstance(ex, dict) else None,
                           "exitFrame": fr(ex["at_word"]) if isinstance(ex, dict) and "at_word" in ex else None})
         # word swaps (B3/B5/B13/B21): a new title/label in the same spot replaces the old one; a verse card replaces titles
@@ -238,7 +257,11 @@ def resolve(project: Path, settings: dict | None = None):
         for t in texts:
             snd = {"keyword": kw_cycle[len(sfx) % 4], "number": "coin", "counter": "tick", "verse_card": "page_turn",
                    "big_word": "hit", "chapter_title": "page_turn", "dict": "page_turn", "stops": "click", "roadmap": "click",
-                   "checklist": "stamp", "numbered": "ding"}.get(t["style"])
+                   "checklist": "stamp", "numbered": "ding", "acronym": "stamp", "evidence": "ding", "sticky": "paper_snap",
+                   "ruler": "tick", "orbit": "whoosh_soft", "branch": "whoosh_soft", "equation": "click", "quote_badge": "pop",
+                   "bars": "riser", "pause": "stamp", "measure": "swoosh_up", "progress": "click", "bible_map": "page_turn",
+                   "distance": "whip", "pyramid": "stamp", "chapter_card": "page_turn", "word_study": "page_turn",
+                   "count_tiles": "click", "caption_bar": "whoosh_soft"}.get(t["style"])
             if t["style"] == "keyword" and t.get("tone") == "red":
                 snd = "hit"
             if not snd and lvl != "less":
@@ -280,11 +303,18 @@ def resolve(project: Path, settings: dict | None = None):
             if fo and fr(fo.get("at_word", 0)) > 0:
                 add("riser", fr(fo.get("at_word", 0)), pre=True, gain=-6)
         prev = out_scenes[-1] if out_scenes else None
+        if s.get("transition_in") in ("defocus", "slide_down"):
+            add("whoosh_soft", 0, pre=True)
         if s.get("transition_in") in ("iris", "flash"):
             add("whoosh_soft" if s["transition_in"] == "iris" else "boom_low", 0, pre=s["transition_in"] == "iris")
         if prev and (s.get("transition_in") == "dissolve" or any(c.get("first_scene") == s["id"] for c in plan.get("chapters", []))
                      or (lvl != "less" and prev["world"] != s.get("world"))):
             add("whoosh_soft", 0, pre=True)
+        ln = s.get("lens")  # E15 magnifier: {at_word, dur_s, from: [x,y], to: [x,y], r, zoom}
+        lens = {"frame": fr(ln.get("at_word", 0)), "dur": round(float(ln.get("dur_s", 2.5)) * fps), "from": ln.get("from", [0.3, 0.5]),
+                "to": ln.get("to", [0.7, 0.5]), "r": ln.get("r", 0.17), "zoom": ln.get("zoom", 1.8)} if isinstance(ln, dict) else None
+        if lens:
+            add("whoosh_soft", lens["frame"], gain=-4)
         cam = s.get("camera") or {"move": "hold"}
         out_scenes.append({
             "id": s["id"], "from": frame, "dur": dur, "world": s.get("world", "PAPER"), "grade": s.get("grade"),
@@ -293,10 +323,17 @@ def resolve(project: Path, settings: dict | None = None):
             "mask": s.get("mask"), "freezePrev": bool(s.get("freeze_prev")), "hud": s.get("hud", True),
             "layers": layers, "texts": texts, "connectors": conns,
             "focus": {"frame": fr(fo.get("at_word", 0)), "blur": fo.get("bg_blur", 5), "grey": fo.get("bg_grey", 0.5)} if fo else None,
-            "words": [[w, round(a * fps), round(b * fps)] for w, a, b in ws], "speaker": s.get("speaker"),
+            "words": [[w, round(a * fps), round(b * fps)] for w, a, b in ws], "speaker": s.get("speaker"), "lens": lens,
             "sfx": sorted(sfx, key=lambda y: y["frame"])})
         frame += dur
 
+    # the scene before a defocus / dip-to-black scene blurs out / fades to black at its end
+    for a_, b_ in zip(out_scenes, out_scenes[1:]):
+        if not a_.get("exitTransition"):
+            if b_["transitionIn"] == "defocus":
+                a_["exitTransition"] = "defocus_out"
+            elif b_["transitionIn"] == "dip_black":
+                a_["exitTransition"] = "dip_out"
     logo = None
     if settings and settings.get("logo_file") and (project.parent.parent / settings["logo_file"]).exists():
         shutil.copy(project.parent.parent / settings["logo_file"], build / "logo.png")
@@ -311,7 +348,13 @@ def resolve(project: Path, settings: dict | None = None):
                          "to": sid_from[chs[i_ + 1]["first_scene"]] if i_ + 1 < len(chs) else frame, "icon": ic["src"] if ic else None})
     tl = {"fps": fps, "width": W, "height": H, "durationInFrames": frame, "title": meta.get("title", ""), "chapters": chapters,
           "scenes": out_scenes, "logo": logo, "audio": "voice/mix.wav" if (build / "voice" / "mix.wav").exists() else None,
-          "estimatedTiming": real is None}
+          "estimatedTiming": real is None, "letterbox": bool(meta.get("letterbox"))}
+    # layout safety net (app/layout.py): nothing outside the frame, no overlaps, nothing on faces, props stay ≥0.8 s,
+    # no empty boards. What could not be fixed stays in "layout_issues" for the app / the checker to show.
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import layout
+    tl["layout_fixes"] = layout.fix(tl) if fix else []
+    tl["layout_issues"] = layout.check(tl)
     (build / "timeline.json").write_text(json.dumps(tl, indent=1), encoding="utf-8")
     return tl, sorted(set(missing))
 
@@ -321,5 +364,8 @@ if __name__ == "__main__":
     st = None
     if "--settings" in sys.argv:
         st = json.loads(Path(sys.argv[sys.argv.index("--settings") + 1]).read_text(encoding="utf-8"))
-    tl, miss = resolve(proj, st)
+    tl, miss = resolve(proj, st, fix="--no-fix" not in sys.argv)
     print(f"{len(tl['scenes'])} scenes, {tl['durationInFrames'] / tl['fps']:.1f} s, missing images: {miss or 'none'}")
+    errs = [i for i in tl["layout_issues"] if i["level"] == "error"]
+    print(f"layout: {len(tl['layout_fixes'])} fixed automatically, {len(errs)} errors and "
+          f"{len(tl['layout_issues']) - len(errs)} warnings left (python app/layout.py {proj} for the list)")

@@ -31,6 +31,16 @@ SFX = {
     "magic": ("short magical shimmer whoosh with chimes, appearing, no music", 1.2, -16, False),
     "tick": ("clock ticking fast, four ticks, crisp, no music", 1.0, -16, False),
     "hit": ("punchy cinematic hit with a short bass tail, trailer style, no music", 1.0, -10, False),
+    # story sounds added for "Who Was Jesus" (2026-12-03)
+    "hammer_clang": ("single heavy iron hammer strike driving a nail into wood, sharp metallic clang, no music", 0.8, -10, False),
+    "crowd_shout": ("angry ancient crowd shouting and jeering together, short burst, no music", 2.0, -12, False),
+    "stone_roll": ("heavy round stone rolling and grinding across rock, deep rumble, no music", 2.0, -10, False),
+    "thunder": ("distant low rolling thunder rumble, dark and heavy, no music", 2.5, -10, False),
+    "choir_swell": ("short heavenly choir aah swell with soft bright shimmer, uplifting, no drums", 2.0, -14, False),
+    "wind_gust": ("lonely dry wind gust over a bare hill, soft, no music", 2.0, -16, False),
+    "crickets_night": ("quiet night ambience with soft crickets, calm, no music", 2.0, -18, False),
+    "flame_whoosh": ("torch flame igniting with a short fiery whoosh, no music", 0.8, -14, False),
+    "sword_ring": ("metal sword drawn from a sheath with a bright ring, short, no music", 0.8, -12, False),
 }
 SFX_CREDITS_PER_S = 60
 

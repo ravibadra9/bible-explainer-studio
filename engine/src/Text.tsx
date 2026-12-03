@@ -2,6 +2,7 @@ import React from "react";
 import { Img, interpolate, random, spring, staticFile } from "remotion";
 import type { SceneT, TextBlock } from "./types";
 import { BODY_FONT, HAND_FONT, TITLE_FONT } from "./fonts";
+import * as Tp from "./Templates";
 
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 export const ORANGE = "#EF9D17";
@@ -14,13 +15,24 @@ const TONES: Record<string, { grad: [string, string]; depth: string }> = {
 };
 
 /** Entrance timing measured on the reference: ~0.25 s, starting a bit larger, faint and soft, then a slow drift up. */
-function entrance(anim: string, g: number, fps: number) {
+function entrance(anim: string, g: number, fps: number): { o: number; s: number; clip: number; dy: number; blur: number; dx?: number; rot?: number; chars?: number } {
   const q = Math.round(0.25 * fps);
   switch (anim) {
     case "cut": return { o: 1, s: 1, clip: 100, dy: 0, blur: 0 };
     case "pop": return { o: interpolate(g, [0, 3], [0, 1], clamp), s: interpolate(g, [0, 4, 8], [0.6, 1.1, 1.0], clamp), clip: 100, dy: 0, blur: 0 };
     case "slam": return { o: interpolate(g, [0, 2], [0, 1], clamp), s: interpolate(g, [0, 3, 6], [1.6, 0.95, 1.0], clamp), clip: 100, dy: 0,
       blur: interpolate(g, [0, 4], [10, 0], clamp) };
+    case "slam_big": // giant title falls from oversize in ~3 frames (reference V1 "SOLOMON")
+      return { o: interpolate(g, [0, 1], [0, 1], clamp), s: interpolate(g, [0, 3, 6, 9], [3.2, 0.94, 1.02, 1.0], clamp), clip: 100, dy: 0,
+        blur: interpolate(g, [0, 4], [18, 0], clamp) };
+    case "type": // typewriter: one more letter every 2 frames (reference V7 "POLITICS")
+      return { o: 1, s: 1, clip: 100, dy: 0, blur: 0, chars: Math.floor(g / 2) + 1 };
+    case "fly_l": case "fly_r": { // tag flies in from off-screen, tilted, blurred, settles (reference V1 "Judah", 7 f)
+      const sp = spring({ frame: g, fps, config: { damping: 16, stiffness: 170 } });
+      const d = anim === "fly_l" ? -1 : 1;
+      return { o: 1, s: 1, clip: 100, dy: 0, dx: d * (1 - sp) * 1100, rot: d * (1 - sp) * 14,
+        blur: Math.min(16, Math.abs(spring({ frame: g + 1, fps, config: { damping: 16, stiffness: 170 } }) - sp) * 200) };
+    }
     case "wipe": return { o: 1, s: 1, clip: interpolate(g, [0, 10], [0, 100], { ...clamp, easing: (x) => 1 - Math.pow(1 - x, 2) }), dy: 0, blur: 0 };
     case "slide_up": return { o: interpolate(g, [0, 8], [0, 1], clamp), s: 1, clip: 100, dy: interpolate(g, [0, 10], [40, 0], { ...clamp, easing: (x) => 1 - Math.pow(1 - x, 3) }), blur: 0 };
     default: { // fade_settle
@@ -40,7 +52,7 @@ const extrude = (steps: number, step: number, color: string) =>
 
 /** Big title text in two layers: back = outline + 3D depth, front = gradient fill. "[words]" are white.
  *  `reveal[i]` (0..1) per word lets a title build word by word with the voice. */
-const Title: React.FC<{ text: string; size: number; u: number; tone?: string; reveal?: number[]; mixed?: boolean }> = ({ text, size, u, tone, reveal, mixed }) => {
+export const Title: React.FC<{ text: string; size: number; u: number; tone?: string; reveal?: number[]; mixed?: boolean }> = ({ text, size, u, tone, reveal, mixed }) => {
   const up = (x: string) => (mixed ? x : x.toUpperCase());
   const T = TONES[tone || "orange"] || TONES.orange;
   const words: { t: string; w: boolean }[] = [];
@@ -127,9 +139,18 @@ export const TextLayer: React.FC<{ t: TextBlock; f: number; fps: number; W: numb
       if (fadeOut <= 0) return null;
     }
     const e = entrance(t.anim, g, fps);
+    if (e.chars != null) { // typewriter: cut the text to the letters typed so far
+      const full = t.text;
+      if (e.chars < full.replace(/[[\]]/g, "").length) {
+        let n = 0, out = "";
+        for (const ch of full) { if (ch === "[" || ch === "]") { out += ch; continue; } if (n >= e.chars) break; out += ch; n++; }
+        if ((out.match(/\[/g) || []).length > (out.match(/\]/g) || []).length) out += "]";
+        t = { ...t, text: out };
+      }
+    }
     const pos: React.CSSProperties = {
-      position: "absolute", left: t.x * W, top: t.y * H + e.dy * u,
-      transform: `translate(-50%, -50%) scale(${e.s}) rotate(${t.rot || 0}deg)`, opacity: e.o * fadeOut,
+      position: "absolute", left: t.x * W + (e.dx || 0) * u, top: t.y * H + e.dy * u,
+      transform: `translate(-50%, -50%) scale(${e.s}) rotate(${(t.rot || 0) + (e.rot || 0)}deg)`, opacity: e.o * fadeOut,
       filter: e.blur > 0.2 ? `blur(${e.blur * u}px)` : undefined,
       clipPath: e.clip < 100 ? `inset(-20% ${100 - e.clip}% -20% -5%)` : undefined, whiteSpace: "nowrap",
     };
@@ -165,7 +186,9 @@ export const TextLayer: React.FC<{ t: TextBlock; f: number; fps: number; W: numb
       }
       case "label": {
         const big = t.size === "big";
+        const ptr = t.point ? <Tp.Pointer from={[t.x, t.y + 0.03]} to={t.point} k={interpolate(g, [4, 14], [0, 1], clamp)} W={W} H={H} /> : null;
         return (
+          <>{ptr}
           <div style={{ ...pos, textAlign: "center" }}>
             <div style={{ display: "inline-block", background: "#101010", padding: `${5 * u}px ${18 * u}px ${7 * u}px`, borderRadius: 6 * u,
               border: `${3 * u}px solid rgba(255,255,255,0.9)`, boxShadow: `0 ${5 * u}px 0 rgba(0,0,0,0.35)` }}>
@@ -184,11 +207,29 @@ export const TextLayer: React.FC<{ t: TextBlock; f: number; fps: number; W: numb
                   padding: `${4 * u}px ${14 * u}px`, borderRadius: 6 * u }}>{t.trait}</span>
               </div>
             ) : null}
-          </div>
+          </div></>
         );
       }
       case "big_word":
         return <div style={{ ...pos }}><Title text={t.text} size={230} u={u} tone={t.tone || "red"} reveal={reveal} /></div>;
+      case "caption_bar": {
+        // full-width black bar (reference V8/V1): bottom lower-third, or `edge: "top"` = the running question pinned on top
+        const top = t.edge === "top";
+        const k = interpolate(g, [0, 7], [0, 1], { ...clamp, easing: (x) => 1 - Math.pow(1 - x, 3) });
+        const bh = (t.size === "small" ? 58 : 78) * u;
+        const ty = (top ? -1 : 1) * (1 - k) * bh * 1.4;
+        return (
+          <div style={{ position: "absolute", left: 0, width: W, height: bh, top: (t.y ?? (top ? 0.035 : 0.9)) * H - (top ? 0 : bh / 2),
+            transform: `translateY(${ty}px)`, opacity: fadeOut, display: "flex", alignItems: "center", justifyContent: "center" }}>
+            <div style={{ background: "rgba(12,12,12,0.92)", height: "100%", padding: `0 ${48 * u}px`, display: "flex", alignItems: "center",
+              borderRadius: top ? 8 * u : 0, width: top ? undefined : "100%", justifyContent: "center", boxShadow: `0 ${4 * u}px 0 rgba(0,0,0,0.3)` }}>
+              <span style={{ fontFamily: TITLE_FONT, fontWeight: 800, fontSize: (t.size === "small" ? 30 : 40) * u,
+                color: t.tone === "white" ? "#FFFFFF" : "#FFB52E", letterSpacing: 0.5 * u, whiteSpace: "nowrap" }}>
+                {t.case === "mixed" ? t.text : t.text.toUpperCase()}</span>
+            </div>
+          </div>
+        );
+      }
       case "emote": {
         const s = interpolate(g, [0, 4, 8], [0, 1.3, 1], clamp);
         const shake = g < 14 ? Math.sin(g * 2.2) * 4 : 0;
@@ -252,6 +293,9 @@ export const TextLayer: React.FC<{ t: TextBlock; f: number; fps: number; W: numb
                   {t.style === "checklist" ? (
                     <div style={{ width: 54 * u, height: 54 * u, border: `${5 * u}px solid #1A1A1A`, background: "white", borderRadius: 6 * u, display: "flex", alignItems: "center", justifyContent: "center" }}>
                       <span style={{ fontFamily: TITLE_FONT, fontWeight: 900, fontSize: 48 * u, color: "#1E9E3A", transform: `scale(${interpolate(f - (t.itemFrames?.[i] ?? 0), [2, 6, 9], [0, 1.3, 1], clamp)})` }}>✓</span></div>
+                  ) : t.shape === "tag" ? (
+                    <div style={{ background: "#EE8A0C", padding: `${4 * u}px ${14 * u}px`, borderRadius: 6 * u, fontFamily: TITLE_FONT, fontWeight: 900,
+                      fontSize: 36 * u, color: "#1A1A1A", whiteSpace: "nowrap" }}>{(t.ref || "DAY").toUpperCase()} {i + 1}</div>
                   ) : (
                     <div style={{ width: 70 * u, height: 70 * u, borderRadius: "50%", border: `${5 * u}px solid #1A1A1A`, background: "white", display: "flex", alignItems: "center", justifyContent: "center",
                       fontFamily: TITLE_FONT, fontWeight: 900, fontSize: 40 * u, color: "#1A1A1A" }}>{i + 1}</div>
@@ -279,6 +323,24 @@ export const TextLayer: React.FC<{ t: TextBlock; f: number; fps: number; W: numb
             <div style={{ marginTop: 10 * u }}><Title text={`[${t.text}]`} size={76} u={u} tone="white" /></div>
           </div>
         );
+      case "acronym": return <Tp.Acronym t={t} f={f} fps={fps} W={W} H={H} />;
+      case "evidence": return <Tp.Evidence t={t} f={f} fps={fps} W={W} H={H} />;
+      case "sticky": return <Tp.Sticky t={t} f={f} fps={fps} W={W} H={H} />;
+      case "ruler": return <Tp.Ruler t={t} f={f} fps={fps} W={W} H={H} />;
+      case "orbit": return <Tp.Orbit t={t} f={f} fps={fps} W={W} H={H} />;
+      case "branch": return <Tp.Branch t={t} f={f} fps={fps} W={W} H={H} />;
+      case "equation": return <Tp.Equation t={t} f={f} fps={fps} W={W} H={H} />;
+      case "quote_badge": return <Tp.QuoteBadge t={t} f={f} fps={fps} W={W} H={H} />;
+      case "bars": return <Tp.Bars t={t} f={f} fps={fps} W={W} H={H} />;
+      case "pause": return <Tp.PauseSign t={t} f={f} fps={fps} W={W} H={H} />;
+      case "measure": return <Tp.Measure t={t} f={f} fps={fps} W={W} H={H} />;
+      case "progress": return <Tp.Progress t={t} f={f} fps={fps} W={W} H={H} />;
+      case "bible_map": return <Tp.BibleMap t={t} f={f} fps={fps} W={W} H={H} />;
+      case "distance": return <Tp.Distance t={t} f={f} fps={fps} W={W} H={H} />;
+      case "pyramid": return <Tp.Pyramid t={t} f={f} fps={fps} W={W} H={H} />;
+      case "chapter_card": return <Tp.ChapterCard t={t} f={f} fps={fps} W={W} H={H} />;
+      case "word_study": return <Tp.WordStudy t={t} f={f} fps={fps} W={W} H={H} />;
+      case "count_tiles": return <Tp.CountTiles t={t} f={f} fps={fps} W={W} H={H} />;
       case "verse_card":
         return <VerseCard t={t} g={g} fps={fps} W={W} H={H} scene={scene} />;
       default:

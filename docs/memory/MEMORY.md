@@ -1,3 +1,5 @@
 - [Style base locked](style-base-locked.md) — reference style lives in skill rules + catalog; plans must follow it
 - [Sound preferences](user-sound-preferences.md) — max varied audible SFX, hard ducking, loud voice (−16 LUFS)
 - [Presenter design](presenter-design.md) — teal robe + mustard sash presenter, pose sets swapped stop-motion
+- [Mix all references](mix-all-references.md) — read DEVICE_CATALOG fully; use Ref 1/2/4/5 devices per chapter, not one template
+- [Editing style bible](editing-style-bible.md) — docs/EDITING_STYLE_BIBLE.md = mixed style of all refs; read before every plan

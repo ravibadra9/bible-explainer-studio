@@ -6,7 +6,7 @@ self-review — with these changes for this studio:
 
 | Master prompt says | Here |
 |---|---|
-| 150 wpm, words = duration × 150 | **180 wpm**, words = duration × 180 (±5 %). Measured: matched Liam 180 wpm; references 176–194 |
+| 150 wpm, words = duration × 150 | **165 wpm**, words = duration × 165 (±5 %). Narrator David (2026-12-04) 153 wpm raw at 0.92 → ~165 after pause tightening; competitor 153–180 |
 | Input TOPIC + DURATION | Title or title + brief, and duration |
 | Preset STORY-DEBATE / LECTURE | Use **journey** or **argument** (below); both keep the named cast |
 | Output 4 parts in chat | Save the full script to `projects/<slug>/script.md`; show only settings + chapter list + counts |

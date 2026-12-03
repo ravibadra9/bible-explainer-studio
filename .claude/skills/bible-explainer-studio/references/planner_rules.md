@@ -96,3 +96,24 @@ per second, boats bob and rock, walkers travel ~3.4 % of the width per second wi
 ~70–90 props. Reuse before making a new one; same character = same description (see image rules).
 Code-drawn, no image needed: `bg-builtin-grid | bible_page | library | desk | night | glory | speedlines`,
 `fx-builtin-spotlight | rays | halo | portal | endscreen`.
+
+
+## Frame-study rules (8 new references, every frame, 2026-12-03) — read `docs/EDITING_STYLE_BIBLE.md` §6
+- Keyword text `at_word` = the keyword itself. SFX on the cut. Cut mid-sentence at keywords.
+- First 20 s: ≥4 different devices; text by 0.5 s; new element every 0.2–2 s.
+- Full inventory = `reference/NEW_REFS_FRAME_STUDY.md` §5 (E1–E25, T1–T59, C1–C38, S1–S14). Per chapter use ≥2 E, ≥4 T,
+  ≥3 C and ≥1 S device that is ✅ or 🎨; write them in the chapter's `qc.warnings` mix line.
+- Entrances: mostly `rise`; tags tilted; pose swaps `ghost`. Split-screen holds ≤15 s with `focus` + label build.
+
+## Layout safety rules (2026-12-04, from the user's review of the pilot: text/props out of frame, props switching too fast, overlaps)
+Checked by `app/layout.py` (runs inside `app/resolve.py`; `python app/layout.py <project>` lists issues) and, after the
+render, `scripts/render_qa.py <video>` (blank / black screens). Plans must already respect these, the fixer is a safety net:
+1. **Nothing outside the frame**: every text box and prop fully inside a 2.5 % / 3.5 % margin AFTER the camera crop
+   (`camera.frame.zoom` magnifies everything inside the painting). Only a character's bottom edge may be cut.
+2. **No overlaps**: two texts on screen at the same time never share space; give each its own zone (top title zone
+   y 0.12–0.22, side zones x 0.2 / 0.8, bottom zone y 0.78–0.88). A new text in the same zone replaces the old one.
+3. **Nothing on faces**: no text, bubble, checklist or prop over a character's face (top 28 % of the figure). Put the
+   title above the head or on the other side; bubbles beside the head with the tail pointing at the mouth.
+4. **Readable speed**: a prop/character stays ≥ 0.8 s; never 3 things entering within 0.5 s (stagger ≥ 0.27 s);
+   no pose swaps < 0.5 s apart; a whole shot ≥ 0.7 s.
+5. **No empty boards**: on grid / page / glow / desk backgrounds the main element is visible within 0.27 s.

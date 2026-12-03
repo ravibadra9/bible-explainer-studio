@@ -15,7 +15,8 @@ ORDER = {"ch": 0, "pr": 1, "bg": 2, "fx": 3, "card": 4}
 def run(project: Path, batches: int | None = None):
     plan_p = project / "plan.json"
     plan = json.loads(plan_p.read_text(encoding="utf-8"))
-    assets = [a for a in plan.get("assets", []) if not a["id"].startswith(("bg-builtin-", "fx-builtin-"))]
+    # built-ins are drawn in code; "reused" assets already have images (copied from another project)
+    assets = [a for a in plan.get("assets", []) if not a["id"].startswith(("bg-builtin-", "fx-builtin-")) and not a.get("reused")]
     used = {}
     for s in plan.get("scenes", []):
         for L in s.get("layers", []):

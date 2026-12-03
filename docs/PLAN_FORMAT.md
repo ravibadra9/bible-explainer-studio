@@ -98,3 +98,44 @@ After the voice is made, the app aligns every word and turns anchors into exact 
 - `verse_card` at `x` < 0.4 or > 0.6 sits beside the subject; `highlight` words get a yellow sweep as they are reached.
 
 **Connector**: `type: route` with `icon` (asset id) travelling along it over `travel_s` seconds; `label` on arrows.
+
+
+## New devices (frame study 2026-12-04, engine batch 1)
+- Scene `transition_in`: `defocus` (scene before blurs out ~12 f, this one blurs in ~10 f), `dip_black` (fade through
+  black), `slide_down` (new scene slides over the old from the top in 7 f, blurred) — plus `cut | dissolve | flash | iris`.
+- Layer `tint: {color, at_word}` — the drawing turns that colour at the word (white → red anger/sin, E17).
+- Layer `silhouette: true, fill_at: <word>` — black silhouette that fills in with the drawing at the word (after `flash`, E6).
+- Text `anim`: `slam_big` (giant title falls from 3× size in 3 f, T6), `type` (typewriter, 1 letter / 2 f, T4),
+  `fly_l` / `fly_r` (tag flies in tilted and blurred, settles at its `rot`, use `rot: -5`, E11) — plus the old ones.
+- Text style `caption_bar` (T16/T17): full-width black bar, orange text (`tone: "white"` for white); `edge: "top"` = the
+  running question pinned at the top; `size: "small"`; `case: "mixed"` keeps lower case.
+- `meta.letterbox: true` — cinematic bars (E21); texts are kept inside them automatically.
+- Motion blur is now automatic and stronger on rise / slide / pop entrances (E1).
+
+
+## Batch 2 templates (frame study 2026-12-04) — text_blocks styles; items appear on `item_words` (else a stagger)
+| style | fields | what it is |
+|---|---|---|
+| `acronym` | `letters`, `items` (word per letter), `item_words`; `focus: n` = one giant letter tile + its word | S-A-F-E framework (T27) |
+| `evidence` | `ref` (header), `number`, `text` (title bar), `sub` (explanation), `trait` (scripture ref) | numbered evidence slide (T33) |
+| `sticky` | `items` (POWER, MONEY…), `number` = current phase (others faded) | sticky notes on a ladder, "Phase n" (T52) |
+| `ruler` | `from`, `to`, `text` (unit) | wooden ruler timeline with a year counter (T53) |
+| `orbit` | `items`, `x`, `y`, `r` (radius, fraction of height) | words on a dashed circle around a figure (T14) |
+| `branch` | `text` (root), `items` (outcomes) | one word → dashed branches (T25) |
+| `equation` | `text` (left), `shape` (`=` or `≠`), `items[0]` (right) | word equation (T24) |
+| `quote_badge` | `text`, `rot` (default −3) | spoken line in big quotes on a black badge (T19) |
+| `bars` | `items`, `values` (0–1) | glass bars filling like liquid (E23) |
+| `pause` | — | darken + big pause sign ("wait…") (E22) |
+| `measure` | `text`, `sub`, `x`, `y`, `y2` | measuring line with end ticks + label (T42) |
+| `progress` | `items`, `number` = current | section tracker blocks at the bottom (T49) |
+| `bible_map` | `number` = lit section (1 Law … 7 Letters), `items` = subset, `text` = caption | rainbow Bible sections (T50) |
+| `distance` | `items` [west, east], `text` (distance) | red distance line with end labels (T54) |
+| `pyramid` | `items` (top → bottom) | hierarchy triangle (T59) |
+| `chapter_card` | `text`, `number`, `tone` (yellow/green/blue/pink) | full-screen chapter card "POWER 1" (T40) |
+| `word_study` | `text` (original word), `sub` (definition), `trait` (English meaning, on `item_words[0]`) | "chamas" → VIOLENCE (T22) |
+| `count_tiles` | `text` (header), `to` (how many) | numbered black tiles filling a grid (T28) |
+- `label` + `point: [x, y]` — a curved pointer line from the tag to that spot (T11).
+- `numbered` + `shape: "tag"`, `ref: "DAY"` — orange "DAY n" tags (T32).
+- Layer `pixelate: 18` (block size px) — mosaic censor (E19). Layer `clip: [x0, x1]` + `skew: 0.05` — slanted panels with white
+  dividers (C6).
+- Scene `lens: {at_word, dur_s, from: [x,y], to: [x,y], r, zoom}` — magnifier travelling over the scene (E15).

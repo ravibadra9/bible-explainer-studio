@@ -38,13 +38,20 @@ export const Explainer: React.FC<{ timeline: Timeline | null }> = ({ timeline })
   return (
     <AbsoluteFill style={{ background: "#000" }}>
       {timeline.scenes.map((s, i) => {
-        const pre = s.transitionIn === "dissolve" && s.from > 0 ? DISSOLVE : 0;
+        const pre = s.from <= 0 ? 0 : s.transitionIn === "dissolve" ? DISSOLVE : s.transitionIn === "slide_down" ? 7 : 0;
         return (
           <Sequence key={s.id} from={s.from - pre} durationInFrames={s.dur + pre} name={s.id}>
             <Scene scene={s} prev={i > 0 ? timeline.scenes[i - 1] : null} W={W} H={H} fps={timeline.fps} pre={pre} />
           </Sequence>
         );
       })}
+      {timeline.letterbox ? (
+        // cinematic bars (reference V6), 2.39:1 inside 16:9
+        <>
+          <div style={{ position: "absolute", left: 0, top: 0, width: W, height: H * 0.128, background: "#000" }} />
+          <div style={{ position: "absolute", left: 0, bottom: 0, width: W, height: H * 0.128, background: "#000" }} />
+        </>
+      ) : null}
       <ChapterHud tl={timeline} W={W} H={H} />
       {logo ? (
         <Img

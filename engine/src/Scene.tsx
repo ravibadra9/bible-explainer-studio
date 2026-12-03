@@ -38,7 +38,8 @@ function entrance(L: Layer, f: number, fps: number, W: number, H: number): { tf:
   if (g < 0) return null;
   const cfg = { damping: 13, stiffness: 110, mass: 0.9 };
   const sp = spring({ frame: g, fps, config: cfg });
-  const mb = Math.min(10, Math.abs(spring({ frame: g + 1, fps, config: cfg }) - sp) * 90);
+  // motion blur on fast moves (reference: every fast entrance is blurred for 2–4 frames, then sharp)
+  const mb = Math.min(18, Math.abs(spring({ frame: g + 1, fps, config: cfg }) - sp) * 160);
   switch (L.enter) {
     case "rise": return { tf: `translateY(${(1 - sp) * H * 0.75}px) rotate(${(1 - sp) * -5}deg)`, op: 1, blur: mb };
     case "drop": {
@@ -52,7 +53,7 @@ function entrance(L: Layer, f: number, fps: number, W: number, H: number): { tf:
     case "peek": return { tf: `translateY(${(1 - sp) * H * 0.35}px)`, op: 1, blur: 0 };
     case "pop": {
       const s = interpolate(g, [0, 5, 9, 13], [0.4, 1.12, 0.97, 1.0], clamp);
-      return { tf: `scale(${s}) rotate(${interpolate(g, [0, 9], [-8, 0], clamp)}deg)`, op: interpolate(g, [0, 3], [0, 1], clamp), blur: 0 };
+      return { tf: `scale(${s}) rotate(${interpolate(g, [0, 9], [-8, 0], clamp)}deg)`, op: interpolate(g, [0, 3], [0, 1], clamp), blur: interpolate(g, [0, 4], [9, 0], clamp) };
     }
     case "fade": return { tf: "", op: interpolate(g, [0, 10], [0, 1], clamp), blur: interpolate(g, [0, 10], [6, 0], clamp) };
     case "ghost": return { tf: `translateY(${(1 - interpolate(g, [0, 24], [0, 1], clamp)) * 4}%)`, op: interpolate(g, [0, 24], [0, 1], clamp), blur: interpolate(g, [0, 24], [12, 0], clamp) };
@@ -118,20 +119,34 @@ const LayerView: React.FC<{ L: Layer; f: number; fps: number; W: number; H: numb
     const blurPx = (L.blur + (fo ? fo.blur * soft * focusAmt : 0) + en.blur) * (W / 1920);
     const grey = fo ? fo.grey * soft * focusAmt : 0;
     let filter = `blur(${blurPx}px) grayscale(${grey}) brightness(${1 - grey * 0.18})`;
-    if (L.silhouette) filter += " brightness(0) opacity(0.85)";
+    // silhouette; with fillFrame the black/white shape fills in with the real drawing (flash → silhouette → colour)
+    const fillK = L.fillFrame != null ? interpolate(f - L.fillFrame, [0, 10], [0, 1], clamp) : 0;
+    if (L.silhouette && fillK < 1) filter += ` brightness(${fillK}) opacity(${0.85 + 0.15 * fillK})`;
     if (L.ghost) filter += " sepia(1) hue-rotate(140deg) saturate(2.5) brightness(1.15)";
     const cam = camera(scene.camera.move, scene.camera.amount, f, scene.dur, DEPTH[L.role] ?? 1);
-    const clip = L.clip ? `inset(0 ${(1 - L.clip[1]) * 100}% 0 ${L.clip[0] * 100}%)` : undefined;
+    // clip = [x0, x1] panel; with skew (fraction of width) the panel edges slant like the reference's 3-strip triptych (C6)
+    const sk = L.skew || 0;
+    const ex = (x: number, d: number) => (x <= 0.001 ? -0.1 : x >= 0.999 ? 1.1 : x + d) * 100; // frame edges stay straight and full
+    const clip = L.clip ? (sk ? `polygon(${ex(L.clip[0], sk)}% 0, ${ex(L.clip[1], sk)}% 0, ${ex(L.clip[1], -sk)}% 100%, ${ex(L.clip[0], -sk)}% 100%)`
+      : `inset(0 ${(1 - L.clip[1]) * 100}% 0 ${L.clip[0] * 100}%)`) : undefined;
+    if (L.pixelate) filter += ` url(#px${Math.round(L.pixelate)})`;
     if (L.role === "fx" && L.builtin) {
       return <AbsoluteFill style={{ opacity: op, clipPath: clip }}><FxLayer kind={L.builtin} f={f} W={W} H={H} x={L.x} y={L.feetY} h={L.h} color={L.color} /></AbsoluteFill>;
     }
     if (isBg) {
       return (
+        <>
         <AbsoluteFill style={{ transform: cam, filter, clipPath: clip, opacity: op }}>
           {L.builtin ? <Builtin kind={L.builtin} f={f} W={W} H={H} /> :
             L.src ? <Img src={staticFile(L.src)} style={{ width: "104%", height: "104%", marginLeft: "-2%", marginTop: "-2%", objectFit: "cover" }} />
               : <Missing label={L.label} />}
         </AbsoluteFill>
+        {L.clip && sk ? ( // white divider lines along the slanted edges
+          <svg width={W} height={H} style={{ position: "absolute", left: 0, top: 0, opacity: op }}>
+            {[L.clip[0], L.clip[1]].filter((x) => x > 0.001 && x < 0.999).map((x, i) => (
+              <line key={i} x1={(x + sk) * W} y1={0} x2={(x - sk) * W} y2={H} stroke="white" strokeWidth={10 * (W / 1920)} />))}
+          </svg>) : null}
+        </>
       );
     }
     // stop-motion poses: the same character swaps to another drawing on its cue words (with a tiny hop)
@@ -163,6 +178,14 @@ const LayerView: React.FC<{ L: Layer; f: number; fps: number; W: number; H: numb
                     clipPath: "polygon(1% 3%, 12% 0%, 30% 2%, 52% 0%, 70% 3%, 88% 0%, 99% 2%, 100% 30%, 98% 55%, 100% 80%, 99% 98%, 80% 100%, 60% 97%, 40% 100%, 20% 98%, 2% 100%, 0% 75%, 2% 50%, 0% 25%)" }
                 : photo ? { background: "white", padding: h * 0.04, boxSizing: "border-box", boxShadow: `0 ${h * 0.03}px ${h * 0.05}px rgba(0,0,0,0.45)` }
                 : { filter: aura }) }} /> : <Missing label={L.label} />}
+            {src && L.tintColor && L.tintFrame != null && f >= L.tintFrame ? (
+              // colour state change at a word (white figure turns red/orange): colour masked by the drawing itself
+              <div style={{ position: "absolute", inset: 0, background: L.tintColor, mixBlendMode: "multiply",
+                opacity: interpolate(f - L.tintFrame, [0, 8], [0, 0.9], clamp),
+                WebkitMaskImage: `url(${staticFile(src)})`, maskImage: `url(${staticFile(src)})`,
+                WebkitMaskSize: "contain", maskSize: "contain", WebkitMaskRepeat: "no-repeat", maskRepeat: "no-repeat",
+                WebkitMaskPosition: "center", maskPosition: "center" }} />
+            ) : null}
           </div>
         </div>
       </AbsoluteFill>
@@ -256,8 +279,20 @@ export const Scene: React.FC<{ scene: SceneT; prev?: SceneT | null; W: number; H
       mask = iris(Math.min(k, scene.mask === "circle" ? 42 : 75));
     }
     const flash = scene.transitionIn === "flash" ? interpolate(f, [0, 10], [1, 0], clamp) : 0;
+    // defocus (reference: blur out ~12 f → cut → blur in ~10 f) and dip to black, in and out
+    const ti = scene.transitionIn, te = scene.exitTransition;
+    let defocus = ti === "defocus" ? interpolate(f, [0, 10], [22, 0], { ...clamp, easing: Easing.out(Easing.quad) }) : 0;
+    if (te === "defocus_out") defocus = Math.max(defocus, interpolate(f, [scene.dur - 12, scene.dur], [0, 22], { ...clamp, easing: Easing.in(Easing.quad) }));
+    let black = ti === "dip_black" ? interpolate(f, [0, 9], [1, 0], clamp) : 0;
+    if (te === "dip_out") black = Math.max(black, interpolate(f, [scene.dur - 9, scene.dur], [0, 1], clamp));
+    // slide down: the new scene slides over the old one from the top in `pre` frames, blurred while it moves
+    const slide = ti === "slide_down" && pre > 0;
+    const sk = slide ? interpolate(raw, [0, pre], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) }) : 1;
+    const outer: React.CSSProperties = slide
+      ? { transform: `translateY(${(sk - 1) * 100}%)`, filter: sk < 1 ? `blur(${(1 - sk) * 14 * (W / 1920)}px)` : undefined, background: "#000" }
+      : { opacity: fadeIn, background: "#000", filter: defocus > 0.2 ? `blur(${defocus * (W / 1920)}px)` : undefined };
     return (
-      <AbsoluteFill style={{ opacity: fadeIn, background: "#000" }}>
+      <AbsoluteFill style={outer}>
         {scene.freezePrev && prev ? (
           // presenter interrupt: the last shot freezes, blurs and greys; this scene's layers play in front of it
           <AbsoluteFill style={{ filter: `blur(${8 * (W / 1920)}px) grayscale(0.85) brightness(0.62)` }}>
@@ -271,7 +306,49 @@ export const Scene: React.FC<{ scene: SceneT; prev?: SceneT | null; W: number; H
         </AbsoluteFill>
         {scene.mask === "circle" ? <AbsoluteFill style={{ boxShadow: `inset 0 0 0 ${W}px rgba(0,0,0,0)` }} /> : null}
         {flash > 0 ? <AbsoluteFill style={{ background: "white", opacity: flash }} /> : null}
+        {black > 0 ? <AbsoluteFill style={{ background: "black", opacity: black }} /> : null}
+        {scene.lens && f >= scene.lens.frame && f < scene.lens.frame + scene.lens.dur ? <Lens scene={scene} f={f} W={W} H={H} fps={fps} /> : null}
+        {scene.layers.some((l) => l.pixelate) ? <PxDefs sizes={scene.layers.filter((l) => l.pixelate).map((l) => Math.round(l.pixelate!))} W={W} /> : null}
         <FilmLook f={raw} W={W} H={H} strong={scene.world === "PAPER" || ["dark", "bw", "sepia", "spot"].includes(scene.grade || "")} />
       </AbsoluteFill>
     );
   };
+
+/** E15 magnifier: a round lens travels from `from` to `to`, showing the same scene zoomed inside, with a ring and handle. */
+const Lens: React.FC<{ scene: SceneT; f: number; W: number; H: number; fps: number }> = ({ scene, f, W, H, fps }) => {
+  const L = scene.lens!, k = interpolate(f - L.frame, [0, L.dur], [0, 1], { ...clamp, easing: Easing.inOut(Easing.sin) });
+  const x = (L.from[0] + (L.to[0] - L.from[0]) * k) * W, y = (L.from[1] + (L.to[1] - L.from[1]) * k) * H, r = L.r * H;
+  const pop = interpolate(f - L.frame, [0, 8], [0, 1], { ...clamp, easing: Easing.out(Easing.back(1.6)) });
+  const rr = r * pop, u = H / 1080;
+  return (
+    <AbsoluteFill style={{ pointerEvents: "none" }}>
+      <AbsoluteFill style={{ clipPath: `circle(${rr}px at ${x}px ${y}px)` }}>
+        <AbsoluteFill style={{ transform: `scale(${L.zoom})`, transformOrigin: `${x}px ${y}px` }}>
+          <SceneBody scene={scene} f={f} W={W} H={H} fps={fps} withText={false} />
+        </AbsoluteFill>
+      </AbsoluteFill>
+      <div style={{ position: "absolute", left: x - rr, top: y - rr, width: rr * 2, height: rr * 2, borderRadius: "50%",
+        border: `${14 * u}px solid #1A1A1A`, boxSizing: "border-box", boxShadow: `inset 0 0 ${30 * u}px rgba(255,255,255,0.35), 0 ${10 * u}px ${20 * u}px rgba(0,0,0,0.4)` }} />
+      <div style={{ position: "absolute", left: x + rr * 0.68, top: y + rr * 0.68, width: 26 * u * pop, height: r * 0.9 * pop, background: "#1A1A1A",
+        borderRadius: 13 * u, transform: "rotate(-45deg)", transformOrigin: "50% 0" }} />
+    </AbsoluteFill>
+  );
+};
+
+/** E19 pixelate (censor / mosaic): SVG filter, block size in px at 1920 wide. */
+const PxDefs: React.FC<{ sizes: number[]; W: number }> = ({ sizes, W }) => (
+  <svg width={0} height={0} style={{ position: "absolute" }}>
+    {Array.from(new Set(sizes)).map((n) => {
+      const b = Math.max(2, Math.round(n * (W / 1920)));
+      return (
+        <filter key={n} id={`px${n}`} x="0" y="0" width="100%" height="100%">
+          <feFlood x={b / 2} y={b / 2} height="1" width="1" />
+          <feComposite width={b} height={b} />
+          <feTile result="a" />
+          <feComposite in="SourceGraphic" in2="a" operator="in" />
+          <feMorphology operator="dilate" radius={b / 2} />
+        </filter>
+      );
+    })}
+  </svg>
+);

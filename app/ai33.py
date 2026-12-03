@@ -76,7 +76,13 @@ class Ai33:
     def wait(self, task_id, poll=4, max_wait=900, on_progress=None):
         t0 = time.time()
         while time.time() - t0 < max_wait:
-            s = self.task(task_id)
+            try:
+                s = self.task(task_id)
+            except Ai33Error as e:  # "server_busy" / 5xx while polling: the task is still running, just ask again later
+                if "503" in str(e) or "502" in str(e) or "busy" in str(e).lower():
+                    time.sleep(poll * 2)
+                    continue
+                raise
             st = s.get("status")
             if on_progress:
                 on_progress(st, s.get("progress"))

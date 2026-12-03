@@ -129,3 +129,48 @@ with vertical bob; sky clouds ~12 px/s sideways (~1 % width/s); walker +44 px/s 
 | H4 | Rain, lightning | 🆕 `fx-builtin-rain`, `fx-builtin-lightning` |
 | H5 | Ripple rings on water | 🆕 `fx-builtin-ripples` |
 | H6 | Walking across with step bounce | 🆕 motion `walk_r` / `walk_l` |
+
+
+# New refs V1–V9 — true frame-by-frame study (8 videos, ~1 M frames, 2026-12-03)
+Full study, numbers and opening recipes: `reference/NEW_REFS_FRAME_STUDY.md`. Planner: use every ✅ device; ⏳ = engine to-do.
+Status: ✅ engine has it (plan field) · ⏳ to build in the engine.
+
+| # | Device (frame-exact) | Seen | Plan field / status |
+|---|---|---|---|
+| I1 | **Motion blur on every fast move** — entrances, whips, slams are blurred for 2–4 frames, then sharp | all | ⏳ engine: blur along motion when speed > ~2 % frame/frame |
+| I2 | **Defocus transition**: whole shot blurs out over ~12–15 f → hard cut → new shot blurs in over ~10 f | V8 (many), V1, V7 | ⏳ `transition_in: defocus` |
+| I3 | **Rack focus inside a shot**: blurred labels/background sharpen (or blur) while the camera drifts — keeps a long hold alive | V8 split-screen 20 s, V1, V7 | ✅ `focus {bg_blur, bg_grey}` (blur→sharp direction ⏳) |
+| I4 | **Slide-down push transition**: new scene slides over the old one in ~6 f with blur | V8 0:04 | ⏳ `transition_in: slide_down` (layer slides ✅) |
+| I5 | **Whip zoom into a card/object used as a cut** (~6 f, blur) and whip zoom-out | V8, V5 whale | ✅ `whip` (blur ⏳) |
+| I6 | **Big word slam**: huge orange text with radial zoom blur in 2 f, background darkens + blurs behind | V8 "AT THE SAME TIME" | ✅ `big_word` + `focus` (zoom blur ⏳) |
+| I7 | **Giant title scale-down from oversize** in 2 f, small word above ("KING / SOLOMON") | V1 0:00.2 | ✅ `chapter_title` (oversize start ⏳) |
+| I8 | **Title behind the character** (depth layering: text sits behind the figure) | V7 "JACOB" | ⏳ `text.layer: behind` |
+| I9 | **Word-by-word tagline** ("MOST SUCCESSFUL TO EVER LIVE", "CHANGE HUMANITY FOREVER") and **typewriter letters** ("POLITICS") | V1, V9, V7 | ⏳ `text.reveal: word / letter` |
+| I10 | **Count-up digits** 6 → 60 → 600 + small subline "YEAR OLD MAN" | V9 0:01 | ✅ `counter` |
+| I11 | **Two-line lower title**: big orange line + small white subline ("BECOME ATHEISTS / Turning away from God!") | V8 0:07 | ✅ `stack` |
+| I12 | **Black caption bar** at the bottom with orange text | V8 | ⏳ text style `caption_bar` |
+| I13 | **Tilted black tag** flies in from off-screen, ~5° tilt, blur, 7 f ease-out | V1 "Judah" | ✅ `label` (tilt ⏳) |
+| I14 | **Word cloud of tags** around a character (FALSELY TRIED, BEATEN, MOCKED…), one per spoken word | V8 13:24 | ✅ several `label` on word cues |
+| I15 | **List build**: icon + black label pairs pop ~2 s apart (MORE WEALTH / WIVES / POWER) | V1 0:05 | ✅ `checklist` / props + label |
+| I16 | **#1–#4 black tiles** pop 0.2 s apart from the edges | V8 0:04 | ✅ `tiles` / `numbered` |
+| I17 | **Rise from the bottom with blur, 4–5 f** — the main entrance for presenter, picture cards, crosses, props | all | ✅ `enter: rise` (blur ⏳) |
+| I18 | **Pose change = 4 f ghost dissolve** (both poses visible for a moment) | V8, V5 | ✅ pose swap with `enter: ghost`/`fade` |
+| I19 | **Presenter peeks in** from the top / side edge, giant head | V8 0:12 | ✅ `enter: peek` |
+| I20 | **Speech bubble fades in** next to a figure | V8, V6 | ✅ `bubble` |
+| I21 | **Curved arrow draws itself** from one figure to another (David → Solomon) + small name label | V1 0:14 | ✅ `arrow` + `draw` |
+| I22 | **Black name tag on the chest** of each character (SAUL, SAMUEL) | V6 | ✅ `label` |
+| I23 | **Split-screen comparison** (Moral Evil / Natural Evil; Pagan fear / Holy fear) held 15–20 s with rack focus and drift | V8, V5 | ✅ `clip` split + `focus` |
+| I24 | **Slanted panels**: 3 diagonal strips with circled 1 2 3; START / END panels wipe sideways | V9 0:14 | ⏳ `clip` slanted (`clip_skew`) |
+| I25 | **Graph-paper board** with framed picture cards and verse cards (PROVERBS 9:10) | V5, V7 | ✅ `bg-builtin-grid` + `card` + `verse_card` |
+| I26 | **Roadmap of arcs** (yellow cards, map pins, blue connectors), camera travels along it | V7 0:00 | ✅ `roadmap` |
+| I27 | **Frame-in-frame**: crowd from behind watching a framed picture, ray-burst background, title above | V7 0:09 | ✅ fg layer + `bg-builtin-speedlines` (+ frame card) |
+| I28 | **White flash 3–8 f → white silhouette → colour/line fills in** ("power reveal") | V7 1:29, 23:20 | ✅ `flash` + `silhouette` (fill-in ⏳) |
+| I29 | **Dip to black** at chapter ends / mood drops | V5, V7 | ⏳ `transition_in: dip_black` |
+| I30 | **Blurred foreground layer** (palm leaves, crowd heads) drifting faster than the scene (parallax) | V5, V7 | ✅ fg layer |
+| I31 | **Cinematic letterbox + slow cold open** (15 s candle + floating light dots, then dissolve) for serious story videos | V6 | ⏳ `meta.letterbox` (use rarely; user wants the fast opening) |
+| I32 | **Big orange chapter number** in a corner | V5 | ✅ chapter HUD |
+| I33 | **Background slowly darkens** under a title / question ("Why does GOD ALLOW suffering?" two-tone) | V8 | ✅ `focus.bg_grey` |
+
+
+# New refs — FULL inventory (~170 devices, every shot, 2026-12-04)
+See `reference/NEW_REFS_FRAME_STUDY.md` §5: E1–E25 motion/transitions, T1–T59 text/graphics, C1–C38 composition, S1–S14 structure. Planner: per chapter use ≥2 E, ≥4 T, ≥3 C and ≥1 S device; ⏳ = engine to-do.
