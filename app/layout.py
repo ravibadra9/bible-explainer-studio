@@ -112,7 +112,7 @@ def text_box(t):
         return (0.0, y0, 1.0, y0 + bh / H)
     elif st == "progress":
         n = max(1, len(t.get("items") or []))
-        w, h = n * min(260, (W * 0.8) / n - 14) + (n - 1) * 14, 70
+        w, h = n * min(380, (W * 0.84) / n - 16) + (n - 1) * 16, 90
     elif st in ("acronym", "evidence", "equation", "quote_badge", "word_study", "count_tiles", "branch"):
         w, h = {"acronym": (0.8 * W, 330), "evidence": (0.62 * W, 520), "equation": (0.55 * W, 110), "quote_badge": (0.5 * W, 160),
                 "word_study": (0.38 * W, 330), "count_tiles": (0.55 * W, 300), "branch": (0.45 * W, 0.34 * H)}[st]

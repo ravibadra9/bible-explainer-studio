@@ -265,7 +265,7 @@ S([bg("bg-temple-court-01"), L("ch-religious-leaders-01", x=0.32, fy=0.98, h=0.6
   notes="S9 callback montage 1/3 (earlier paintings).")
 S([bg("bg-pilate-court-01"), L("ch-pilate-01", x=0.64, fy=0.98, h=0.66, enter="cut")],
   [T("keyword", "FOR [POLITICS]", "politics", y=0.14, x=0.32)], [("sword_ring", "politics")], cam("push_in", 1.2, 0.6, 0.55), "DESERT", "VT-05", "medium", "callback", 7)
-S([bg("bg-builtin-glory"), L("pr-heart-01", "hero", x=0.5, fy=0.62, h=0.3, enter="pop", at="love", motion="pulse"),
+S([bg("bg-builtin-glory"), L("pr-heart-01", "hero", x=0.5, fy=0.62, h=0.3, enter="pop", at=0, motion="pulse"),
    L("pr-god-crown-symbol-01", "support", x=0.5, fy=0.3, h=0.18, enter="fade", at="God", motion="pulse")],
   [T("keyword", "FOR [LOVE]", "love", y=0.82, anim="slam")], [("choir_swell", "love")], cam("push_in", 1.0), "GLORY", "VT-12", "card", "emotion_peak", 10)
 S([bg("bg-builtin-bible_page"), L("pr-heart-01", "support", x=0.88, fy=0.9, h=0.14, enter="pop", at="loved", motion="pulse")],

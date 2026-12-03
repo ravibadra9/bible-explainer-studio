@@ -89,12 +89,13 @@ export const Sticky: React.FC<P> = ({ t, f, fps, W, H }) => {
         const lit = t.number == null || t.number === i + 1;
         return (
           <React.Fragment key={i}>
-            <div style={{ position: "absolute", left: x + (left ? -330 : 70) * u, top: py - 55 * u, width: 260 * u, height: 110 * u, background: cols[i % cols.length],
-              transform: `scale(${s}) rotate(${(left ? -4 : 3) + (1 - s) * 20}deg)`, opacity: (f < at ? 0 : 1) * (lit ? 1 : 0.35),
-              boxShadow: `0 ${8 * u}px ${12 * u}px rgba(0,0,0,0.3)`, display: "flex", alignItems: "center", justifyContent: "center",
-              fontFamily: TITLE_FONT, fontWeight: 900, fontSize: 44 * u, color: INK }}>{it.toUpperCase()} {i + 1}</div>
-            <div style={{ position: "absolute", left: x + (left ? 70 : -250) * u, top: py - 26 * u, fontFamily: TITLE_FONT, fontWeight: 800,
-              fontSize: 40 * u, color: "white", textShadow: `0 ${3 * u}px 0 ${INK}`, opacity: kIn(f, at + 4) * (lit ? 1 : 0.35) }}>Phase {i + 1}</div>
+            <div style={{ position: "absolute", [left ? "right" : "left"]: left ? W - x + 70 * u : x + 70 * u, top: py - 55 * u, minWidth: 250 * u, height: 110 * u,
+              padding: `0 ${26 * u}px`, boxSizing: "border-box", background: cols[i % cols.length], whiteSpace: "nowrap",
+              transform: `scale(${s}) rotate(${(left ? -4 : 3) + (1 - s) * 20}deg)`, opacity: (f < at ? 0 : 1) * (lit ? 1 : 0.4),
+              boxShadow: `0 ${8 * u}px ${12 * u}px rgba(0,0,0,0.3)`, display: "flex", alignItems: "center", justifyContent: "center", gap: 14 * u,
+              fontFamily: TITLE_FONT, fontWeight: 900, fontSize: 46 * u, color: INK }}>
+              <span style={{ background: INK, color: "white", borderRadius: "50%", width: 50 * u, height: 50 * u, display: "inline-flex", alignItems: "center",
+                justifyContent: "center", fontSize: 30 * u }}>{i + 1}</span>{it.toUpperCase()}</div>
           </React.Fragment>
         );
       })}
@@ -105,7 +106,7 @@ export const Sticky: React.FC<P> = ({ t, f, fps, W, H }) => {
 /** T53 wooden ruler timeline: ticks slide by while a year counter runs `from` → `to` (`text` = unit, e.g. "YEARS"). */
 export const Ruler: React.FC<P> = ({ t, f, fps, W, H }) => {
   const u = H / 1080, g = f - t.frame, from = t.fromN ?? 0, to = t.to ?? 0;
-  const k = interpolate(g, [6, 6 + Math.max(20, Math.abs(to - from) * 3)], [0, 1], { ...clamp, easing: (x) => x * x * (3 - 2 * x) });
+  const k = interpolate(g, [6, 6 + Math.min(45, Math.max(20, Math.abs(to - from) * 3))], [0, 1], { ...clamp, easing: (x) => x * x * (3 - 2 * x) });
   const n = Math.round(from + (to - from) * k), rh = 110 * u, y = t.y * H;
   const shift = (k * 18 * 60 * u) % (60 * u);
   return (
@@ -254,14 +255,14 @@ export const Measure: React.FC<P> = ({ t, f, fps, W, H }) => {
 /** T49 section tracker: a bar of blocks along the bottom, the current one (`number`) lit, its label above. */
 export const Progress: React.FC<P> = ({ t, f, fps, W, H }) => {
   const u = H / 1080, its = t.items || [], n = Math.max(1, its.length), cur = (t.number ?? 1) - 1;
-  const bw = Math.min(260 * u, (W * 0.8) / n - 14 * u), k = kIn(f, t.frame, 8);
+  const bw = Math.min(380 * u, (W * 0.84) / n - 16 * u), k = kIn(f, t.frame, 8);
   return (
     <div style={{ position: "absolute", left: t.x * W, top: t.y * H, transform: `translate(-50%, -50%) translateY(${(1 - k) * 60 * u}px)`, opacity: k,
       display: "flex", gap: 14 * u }}>
       {its.map((it, i) => (
-        <div key={i} style={{ width: bw, height: 54 * u, borderRadius: 10 * u, background: i === cur ? "#2E2A6E" : "rgba(40,40,60,0.55)",
+        <div key={i} style={{ width: bw, height: 76 * u, borderRadius: 12 * u, background: i === cur ? "#2E2A6E" : "rgba(40,40,60,0.55)",
           border: `${3 * u}px solid ${i === cur ? "#FFB52E" : "rgba(255,255,255,0.4)"}`, display: "flex", alignItems: "center", justifyContent: "center",
-          transform: `scale(${i === cur ? 1.08 : 1})`, fontFamily: TITLE_FONT, fontWeight: 800, fontSize: 24 * u, color: i === cur ? "white" : "rgba(255,255,255,0.6)" }}>
+          transform: `scale(${i === cur ? 1.08 : 1})`, fontFamily: TITLE_FONT, fontWeight: 800, fontSize: 34 * u, color: i === cur ? "white" : "rgba(255,255,255,0.7)" }}>
           {it}</div>
       ))}
     </div>

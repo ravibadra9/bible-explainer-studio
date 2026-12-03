@@ -5030,7 +5030,7 @@
      "height": 0.3,
      "enter": {
       "type": "pop",
-      "at_word": "love"
+      "at_word": 0
      }
     },
     {
