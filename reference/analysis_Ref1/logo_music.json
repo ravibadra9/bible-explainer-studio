@@ -1,0 +1,72 @@
+{
+ "logo": {
+  "corner": "top_right",
+  "x_frac": [
+   0.849,
+   0.985
+  ],
+  "y_frac": [
+   0.015,
+   0.117
+  ],
+  "width_frac": 0.136,
+  "height_frac": 0.101,
+  "margin_right_frac": 0.015,
+  "margin_top_frac": 0.015,
+  "opacity_est": 0.18,
+  "opacity_p10_p90": [
+   0.13,
+   0.29
+  ],
+  "on_screen_pct": 94,
+  "first_seen_pct_of_video": 0
+ },
+ "music_soft_changes": {
+  "count": 13,
+  "per_10min": 4.0,
+  "times": [
+   "0:34",
+   "2:38",
+   "3:41",
+   "5:32",
+   "13:47",
+   "14:39",
+   "18:18",
+   "19:39",
+   "21:13",
+   "24:24",
+   "26:27",
+   "27:11",
+   "29:33"
+  ]
+ },
+ "music": {
+  "pauses_used": 451,
+  "change_points": 4,
+  "changes_per_10min": 1.2,
+  "segment_len_s": {
+   "median": 298.6,
+   "min": 34.3,
+   "max": 940.6
+  },
+  "pauses_with_no_music_pct": 0,
+  "changes": [
+   {
+    "t": "0:34",
+    "words": "on Mount Moriah, where Abraham's ram had its horns entangled, to the burning bush of Moses, the budding almonds of the staff of Aaron, the c"
+   },
+   {
+    "t": "5:32",
+    "words": "taker that has legitimately become one of the most helpful tools in my arsenal. I was actually using their products every day, like literall"
+   },
+   {
+    "t": "21:13",
+    "words": "mind. Olives aren't just used as little decorations on food. I can't stand eating olives, man. I'll be honest with you. But thankfully for o"
+   },
+   {
+    "t": "29:33",
+    "words": "but this time Jesus wanted to show him something else. By the tree of knowledge was a huge crowd enjoying its produce, eating and laughing a"
+   }
+  ]
+ }
+}

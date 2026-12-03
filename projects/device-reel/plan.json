@@ -1,0 +1,973 @@
+{
+ "version": 1,
+ "meta": {
+  "title": "Device reel",
+  "format": "journey",
+  "duration_target_min": 1,
+  "fps": 30,
+  "resolution": [
+   1920,
+   1080
+  ],
+  "language": "en",
+  "translation": "WEB"
+ },
+ "cast": {
+  "NARRATOR": {
+   "role": "narrator"
+  }
+ },
+ "pronunciations": [],
+ "chapters": [
+  {
+   "id": "c01",
+   "title": "Tree of Knowledge & Life",
+   "number": 1,
+   "first_scene": "s001",
+   "icon": "pr-tree-of-life-01"
+  },
+  {
+   "id": "c02",
+   "title": "The Almond Tree",
+   "number": 2,
+   "first_scene": "s005",
+   "icon": "pr-apple-01"
+  },
+  {
+   "id": "c03",
+   "title": "The Cross",
+   "number": 3,
+   "first_scene": "s009",
+   "icon": "pr-tree-of-life-01"
+  },
+  {
+   "id": "c04",
+   "title": "The Journey",
+   "number": 4,
+   "first_scene": "s014",
+   "icon": "pr-ship-01"
+  }
+ ],
+ "music_segments": [],
+ "assets": [
+  {
+   "id": "bg-elah-valley-01",
+   "kind": "bg",
+   "cutout": false,
+   "batch": 1
+  },
+  {
+   "id": "bg-room-01",
+   "kind": "bg",
+   "cutout": false,
+   "batch": 1
+  },
+  {
+   "id": "ch-david-standing-01",
+   "kind": "ch",
+   "cutout": true,
+   "batch": 1,
+   "facing": "right",
+   "real_height": 0.85
+  },
+  {
+   "id": "ch-goliath-standing-01",
+   "kind": "ch",
+   "cutout": true,
+   "batch": 1,
+   "facing": "left",
+   "real_height": 1.6
+  },
+  {
+   "id": "ch-presenter-01",
+   "kind": "ch",
+   "cutout": true,
+   "batch": 1,
+   "facing": "front",
+   "real_height": 1.0
+  },
+  {
+   "id": "ch-crowd-01",
+   "kind": "ch",
+   "cutout": true,
+   "batch": 1,
+   "facing": "right",
+   "real_height": 1.0
+  },
+  {
+   "id": "pr-tree-of-life-01",
+   "kind": "pr",
+   "cutout": true,
+   "batch": 1,
+   "real_height": 3.0
+  },
+  {
+   "id": "pr-apple-01",
+   "kind": "pr",
+   "cutout": true,
+   "batch": 1,
+   "real_height": 0.1
+  },
+  {
+   "id": "pr-ship-01",
+   "kind": "pr",
+   "cutout": true,
+   "batch": 1,
+   "real_height": 0.5
+  }
+ ],
+ "motifs": [],
+ "scenes": [
+  {
+   "id": "s001",
+   "speaker": "NARRATOR",
+   "text": "This is the entire Bible from a tree perspective.",
+   "chapter": "c01",
+   "intent": "explain",
+   "arousal": 6,
+   "world": "EDEN",
+   "visual_type": "VT-02",
+   "shot": "medium",
+   "camera": {
+    "move": "push_in",
+    "amount": 1.05
+   },
+   "layers": [
+    {
+     "asset": "bg-elah-valley-01",
+     "role": "bg"
+    },
+    {
+     "asset": "pr-tree-of-life-01",
+     "role": "hero",
+     "x": 0.5,
+     "feet_y": 0.88,
+     "height": 0.6,
+     "enter": {
+      "type": "rise",
+      "at_word": "Bible"
+     },
+     "motion": "sway"
+    }
+   ],
+   "text_blocks": [
+    {
+     "style": "keyword",
+     "text": "TREES",
+     "above": "the entire Bible",
+     "sub": "perspective",
+     "at_word": "tree"
+    }
+   ],
+   "sfx": [],
+   "transition_in": "iris",
+   "mask": "circle",
+   "hud": false
+  },
+  {
+   "id": "s002",
+   "speaker": "NARRATOR",
+   "text": "Every single tree tells the same story.",
+   "chapter": "c01",
+   "intent": "explain",
+   "arousal": 6,
+   "world": "EDEN",
+   "visual_type": "VT-03",
+   "shot": "medium",
+   "camera": {
+    "move": "push_in",
+    "amount": 1.04,
+    "frame": {
+     "x": 0.5,
+     "y": 0.45,
+     "zoom": 1.0
+    }
+   },
+   "layers": [
+    {
+     "asset": "bg-elah-valley-01",
+     "role": "bg"
+    },
+    {
+     "asset": "pr-tree-of-life-01",
+     "role": "hero",
+     "x": 0.5,
+     "feet_y": 0.88,
+     "height": 0.6
+    }
+   ],
+   "text_blocks": [
+    {
+     "style": "keyword",
+     "text": "EVERY SINGLE [TREE]",
+     "at_word": "Every",
+     "build": true
+    }
+   ],
+   "sfx": [],
+   "transition_in": "cut"
+  },
+  {
+   "id": "s003",
+   "speaker": "NARRATOR",
+   "text": "Look closer at the fruit hanging from its branch.",
+   "chapter": "c01",
+   "intent": "explain",
+   "arousal": 6,
+   "world": "EDEN",
+   "visual_type": "VT-04",
+   "shot": "medium",
+   "camera": {
+    "move": "push_in",
+    "amount": 1.05,
+    "frame": {
+     "x": 0.55,
+     "y": 0.45,
+     "zoom": 2.2
+    }
+   },
+   "layers": [
+    {
+     "asset": "bg-elah-valley-01",
+     "role": "bg"
+    },
+    {
+     "asset": "pr-tree-of-life-01",
+     "role": "hero",
+     "x": 0.5,
+     "feet_y": 0.88,
+     "height": 0.6
+    },
+    {
+     "asset": "pr-apple-01",
+     "role": "support",
+     "x": 0.55,
+     "feet_y": 0.48,
+     "height": 0.08,
+     "enter": {
+      "type": "pop",
+      "at_word": "fruit"
+     },
+     "motion": "float"
+    }
+   ],
+   "text_blocks": [
+    {
+     "style": "keyword",
+     "text": "ONE [FRUIT]",
+     "at_word": "fruit",
+     "x": 0.5,
+     "y": 0.2
+    }
+   ],
+   "sfx": [],
+   "transition_in": "cut"
+  },
+  {
+   "id": "s004",
+   "speaker": "NARRATOR",
+   "text": "It was warped. It was mangled. It was cursed.",
+   "chapter": "c01",
+   "intent": "explain",
+   "arousal": 6,
+   "world": "CURSE",
+   "visual_type": "VT-05",
+   "shot": "medium",
+   "camera": {
+    "move": "push_in",
+    "amount": 1.05
+   },
+   "layers": [
+    {
+     "asset": "bg-elah-valley-01",
+     "role": "bg"
+    },
+    {
+     "asset": "pr-tree-of-life-01",
+     "role": "hero",
+     "x": 0.5,
+     "feet_y": 0.88,
+     "height": 0.6
+    }
+   ],
+   "text_blocks": [
+    {
+     "style": "keyword",
+     "text": "WARPED",
+     "at_word": "warped",
+     "tone": "red"
+    },
+    {
+     "style": "keyword",
+     "text": "MANGLED",
+     "at_word": "mangled",
+     "tone": "red"
+    },
+    {
+     "style": "big_word",
+     "text": "CURSED",
+     "at_word": "cursed",
+     "exit": {
+      "type": "shatter",
+      "at_word": "cursed"
+     }
+    }
+   ],
+   "sfx": [],
+   "transition_in": "cut",
+   "grade": "fire"
+  },
+  {
+   "id": "s005",
+   "speaker": "NARRATOR",
+   "text": "Our friend Henry lives in New York and he is about to learn something.",
+   "chapter": "c02",
+   "intent": "explain",
+   "arousal": 6,
+   "world": "PAPER",
+   "visual_type": "VT-06",
+   "shot": "medium",
+   "camera": {
+    "move": "push_in",
+    "amount": 1.05
+   },
+   "layers": [
+    {
+     "asset": "bg-room-01",
+     "role": "bg"
+    },
+    {
+     "asset": "ch-presenter-01",
+     "role": "hero",
+     "x": 0.42,
+     "feet_y": 0.97,
+     "height": 0.78,
+     "enter": {
+      "type": "slide_l",
+      "at_word": 0
+     }
+    }
+   ],
+   "text_blocks": [
+    {
+     "style": "label",
+     "text": "Henry",
+     "size": "big",
+     "trait": "Lives in New York",
+     "at_word": "Henry",
+     "x": 0.68,
+     "y": 0.32
+    },
+    {
+     "style": "emote",
+     "text": "!",
+     "at_word": "learn",
+     "x": 0.42,
+     "y": 0.18
+    }
+   ],
+   "sfx": [],
+   "transition_in": "cut"
+  },
+  {
+   "id": "s006",
+   "speaker": "NARRATOR",
+   "text": "Wait, let me explain what is happening here.",
+   "chapter": "c02",
+   "intent": "explain",
+   "arousal": 6,
+   "world": "PAPER",
+   "visual_type": "VT-07",
+   "shot": "medium",
+   "camera": {
+    "move": "push_in",
+    "amount": 1.05
+   },
+   "layers": [
+    {
+     "asset": "ch-presenter-01",
+     "role": "hero",
+     "x": 0.5,
+     "feet_y": 1.02,
+     "height": 0.85,
+     "enter": {
+      "type": "slide_up",
+      "at_word": 0
+     }
+    }
+   ],
+   "text_blocks": [],
+   "sfx": [],
+   "transition_in": "cut",
+   "freeze_prev": true
+  },
+  {
+   "id": "s007",
+   "speaker": "NARRATOR",
+   "text": "The Hebrew word is shoqed, which means watcher.",
+   "chapter": "c02",
+   "intent": "explain",
+   "arousal": 6,
+   "world": "PAPER",
+   "visual_type": "VT-08",
+   "shot": "medium",
+   "camera": {
+    "move": "push_in",
+    "amount": 1.05
+   },
+   "layers": [
+    {
+     "asset": "bg-builtin-grid",
+     "role": "bg"
+    },
+    {
+     "asset": "ch-presenter-01",
+     "role": "hero",
+     "x": 0.22,
+     "feet_y": 0.95,
+     "height": 0.7
+    }
+   ],
+   "text_blocks": [
+    {
+     "style": "dict",
+     "text": "SHOQED",
+     "original": "שֹׁקֵד",
+     "translit": "sho-KED",
+     "defs": [
+      "to watch, to be awake",
+      "almond tree, the first to wake"
+     ],
+     "at_word": "shoqed",
+     "x": 0.64,
+     "y": 0.46
+    }
+   ],
+   "sfx": [],
+   "transition_in": "cut"
+  },
+  {
+   "id": "s008",
+   "speaker": "NARRATOR",
+   "text": "Hiding, shame and fear all came from that one tree.",
+   "chapter": "c02",
+   "intent": "explain",
+   "arousal": 6,
+   "world": "PAPER",
+   "visual_type": "VT-09",
+   "shot": "medium",
+   "camera": {
+    "move": "push_in",
+    "amount": 1.05
+   },
+   "layers": [
+    {
+     "asset": "bg-builtin-grid",
+     "role": "bg"
+    }
+   ],
+   "text_blocks": [
+    {
+     "style": "tiles",
+     "at_word": "Hiding",
+     "x": 0.5,
+     "y": 0.48,
+     "items": [
+      {
+       "asset": "bg-elah-valley-01",
+       "label": "Hiding",
+       "at_word": "Hiding"
+      },
+      {
+       "asset": "bg-room-01",
+       "label": "Shame",
+       "at_word": "shame"
+      },
+      {
+       "asset": "bg-elah-valley-01",
+       "label": "Fear",
+       "at_word": "fear"
+      }
+     ]
+    }
+   ],
+   "sfx": [],
+   "transition_in": "cut"
+  },
+  {
+   "id": "s009",
+   "speaker": "NARRATOR",
+   "text": "The crowd shouted again and again.",
+   "chapter": "c03",
+   "intent": "explain",
+   "arousal": 6,
+   "world": "DESERT",
+   "visual_type": "VT-01",
+   "shot": "medium",
+   "camera": {
+    "move": "push_in",
+    "amount": 1.05
+   },
+   "layers": [
+    {
+     "asset": "bg-elah-valley-01",
+     "role": "bg"
+    },
+    {
+     "asset": "ch-crowd-01",
+     "role": "fg",
+     "x": 0.5,
+     "feet_y": 1.25,
+     "height": 0.75,
+     "blur": 3
+    }
+   ],
+   "text_blocks": [
+    {
+     "style": "bubble",
+     "size": "small",
+     "text": "Crucify him!",
+     "at_word": "crowd",
+     "x": 0.25,
+     "y": 0.5
+    },
+    {
+     "style": "bubble",
+     "size": "small",
+     "text": "Crucify him!",
+     "at_word": "shouted",
+     "x": 0.62,
+     "y": 0.45
+    },
+    {
+     "style": "bubble",
+     "size": "small",
+     "text": "CRUCIFY!",
+     "at_word": "again",
+     "x": 0.8,
+     "y": 0.6
+    }
+   ],
+   "sfx": [],
+   "transition_in": "cut"
+  },
+  {
+   "id": "s010",
+   "speaker": "NARRATOR",
+   "text": "Then God answered with a voice from heaven.",
+   "chapter": "c03",
+   "intent": "explain",
+   "arousal": 6,
+   "world": "GLORY",
+   "visual_type": "VT-02",
+   "shot": "medium",
+   "camera": {
+    "move": "push_in",
+    "amount": 1.05
+   },
+   "layers": [
+    {
+     "asset": "bg-builtin-glory",
+     "role": "bg"
+    },
+    {
+     "asset": "fx-builtin-rays",
+     "role": "fx",
+     "x": 0.5
+    },
+    {
+     "asset": "ch-david-standing-01",
+     "role": "hero",
+     "x": 0.5,
+     "feet_y": 0.9,
+     "height": 0.55,
+     "aura": true,
+     "enter": {
+      "type": "fade",
+      "at_word": "God"
+     }
+    }
+   ],
+   "text_blocks": [
+    {
+     "style": "bubble",
+     "edge": "right",
+     "text": "\"You must not eat from the tree of the knowledge of good and evil.\"",
+     "at_word": "voice"
+    }
+   ],
+   "sfx": [],
+   "transition_in": "cut"
+  },
+  {
+   "id": "s011",
+   "speaker": "NARRATOR",
+   "text": "An angel appeared beside him, glowing in the dark.",
+   "chapter": "c03",
+   "intent": "explain",
+   "arousal": 6,
+   "world": "COSMOS",
+   "visual_type": "VT-03",
+   "shot": "medium",
+   "camera": {
+    "move": "push_in",
+    "amount": 1.05
+   },
+   "layers": [
+    {
+     "asset": "bg-builtin-night",
+     "role": "bg"
+    },
+    {
+     "asset": "fx-builtin-spotlight",
+     "role": "fx",
+     "x": 0.3,
+     "feet_y": 0.9,
+     "height": 0.9
+    },
+    {
+     "asset": "ch-david-standing-01",
+     "role": "hero",
+     "x": 0.3,
+     "feet_y": 0.92,
+     "height": 0.55
+    },
+    {
+     "asset": "ch-goliath-standing-01",
+     "role": "support",
+     "x": 0.7,
+     "feet_y": 0.95,
+     "height": 0.8,
+     "ghost": true,
+     "enter": {
+      "type": "ghost",
+      "at_word": "angel"
+     }
+    }
+   ],
+   "text_blocks": [
+    {
+     "style": "label",
+     "text": "Angel of the Lord",
+     "at_word": "glowing",
+     "x": 0.7,
+     "y": 0.12
+    }
+   ],
+   "sfx": [],
+   "transition_in": "cut"
+  },
+  {
+   "id": "s012",
+   "speaker": "NARRATOR",
+   "text": "Then a door of fire opened.",
+   "chapter": "c03",
+   "intent": "explain",
+   "arousal": 6,
+   "world": "CURSE",
+   "visual_type": "VT-04",
+   "shot": "medium",
+   "camera": {
+    "move": "push_in",
+    "amount": 1.05
+   },
+   "layers": [
+    {
+     "asset": "bg-elah-valley-01",
+     "role": "bg"
+    },
+    {
+     "asset": "fx-builtin-portal",
+     "role": "fx",
+     "x": 0.68,
+     "feet_y": 0.55,
+     "height": 0.6,
+     "enter": {
+      "type": "pop",
+      "at_word": "door"
+     }
+    },
+    {
+     "asset": "ch-david-standing-01",
+     "role": "hero",
+     "x": 0.3,
+     "feet_y": 0.92,
+     "height": 0.55
+    }
+   ],
+   "text_blocks": [
+    {
+     "style": "keyword",
+     "text": "[DOOR OF] FIRE",
+     "at_word": "fire",
+     "x": 0.3,
+     "y": 0.2,
+     "tone": "red"
+    }
+   ],
+   "sfx": [],
+   "transition_in": "cut",
+   "grade": "dark"
+  },
+  {
+   "id": "s013",
+   "speaker": "NARRATOR",
+   "text": "And Henry was pulled into the next story.",
+   "chapter": "c03",
+   "intent": "explain",
+   "arousal": 6,
+   "world": "PAPER",
+   "visual_type": "VT-05",
+   "shot": "medium",
+   "camera": {
+    "move": "push_in",
+    "amount": 1.05
+   },
+   "layers": [
+    {
+     "asset": "bg-builtin-speedlines",
+     "role": "bg"
+    },
+    {
+     "asset": "ch-presenter-01",
+     "role": "hero",
+     "x": 0.5,
+     "feet_y": 0.75,
+     "height": 0.5,
+     "motion": "spin_away"
+    }
+   ],
+   "text_blocks": [],
+   "sfx": [],
+   "transition_in": "cut",
+   "hud": false
+  },
+  {
+   "id": "s014",
+   "speaker": "NARRATOR",
+   "text": "His ship sailed from Egypt to the promised land.",
+   "chapter": "c04",
+   "intent": "explain",
+   "arousal": 6,
+   "world": "DESERT",
+   "visual_type": "VT-06",
+   "shot": "medium",
+   "camera": {
+    "move": "push_in",
+    "amount": 1.05
+   },
+   "layers": [
+    {
+     "asset": "bg-elah-valley-01",
+     "role": "bg"
+    }
+   ],
+   "text_blocks": [
+    {
+     "style": "keyword",
+     "text": "THE [JOURNEY]",
+     "at_word": "ship",
+     "size": "small",
+     "x": 0.5,
+     "y": 0.12
+    }
+   ],
+   "sfx": [],
+   "transition_in": "cut",
+   "connectors": [
+    {
+     "type": "route",
+     "from": [
+      0.15,
+      0.75
+     ],
+     "to": [
+      0.85,
+      0.55
+     ],
+     "at_word": "ship",
+     "icon": "pr-ship-01",
+     "travel_s": 2.2
+    }
+   ]
+  },
+  {
+   "id": "s015",
+   "speaker": "NARRATOR",
+   "text": "The town called Luz became Bethel, the house of God.",
+   "chapter": "c04",
+   "intent": "explain",
+   "arousal": 6,
+   "world": "DESERT",
+   "visual_type": "VT-07",
+   "shot": "medium",
+   "camera": {
+    "move": "push_in",
+    "amount": 1.05
+   },
+   "layers": [
+    {
+     "asset": "bg-elah-valley-01",
+     "role": "bg"
+    },
+    {
+     "asset": "ch-david-standing-01",
+     "role": "hero",
+     "x": 0.5,
+     "feet_y": 0.9,
+     "height": 0.45
+    }
+   ],
+   "text_blocks": [
+    {
+     "style": "label",
+     "text": "Luz",
+     "at_word": "Luz",
+     "x": 0.5,
+     "y": 0.3
+    },
+    {
+     "style": "label",
+     "text": "Bethel",
+     "at_word": "Bethel",
+     "x": 0.5,
+     "y": 0.3
+    },
+    {
+     "style": "keyword",
+     "text": "HOUSE OF [GOD]",
+     "at_word": "house",
+     "x": 0.5,
+     "y": 0.12,
+     "size": "small"
+    }
+   ],
+   "sfx": [],
+   "transition_in": "cut"
+  },
+  {
+   "id": "s016",
+   "speaker": "NARRATOR",
+   "text": "Before and after look completely different.",
+   "chapter": "c04",
+   "intent": "explain",
+   "arousal": 6,
+   "world": "DESERT",
+   "visual_type": "VT-08",
+   "shot": "medium",
+   "camera": {
+    "move": "push_in",
+    "amount": 1.05
+   },
+   "layers": [
+    {
+     "asset": "bg-builtin-night",
+     "role": "bg",
+     "clip": [
+      0,
+      0.5
+     ]
+    },
+    {
+     "asset": "bg-builtin-glory",
+     "role": "bg",
+     "clip": [
+      0.5,
+      1
+     ]
+    },
+    {
+     "asset": "pr-apple-01",
+     "role": "hero",
+     "x": 0.25,
+     "feet_y": 0.65,
+     "height": 0.25,
+     "enter": {
+      "type": "pop",
+      "at_word": "Before"
+     }
+    },
+    {
+     "asset": "pr-tree-of-life-01",
+     "role": "support",
+     "x": 0.75,
+     "feet_y": 0.85,
+     "height": 0.55,
+     "enter": {
+      "type": "grow",
+      "at_word": "after"
+     }
+    }
+   ],
+   "text_blocks": [
+    {
+     "style": "stack",
+     "text": "BEFORE",
+     "at_word": "Before",
+     "x": 0.25,
+     "y": 0.15
+    },
+    {
+     "style": "stack",
+     "text": "AFTER",
+     "at_word": "after",
+     "x": 0.75,
+     "y": 0.15
+    }
+   ],
+   "sfx": [],
+   "transition_in": "cut",
+   "connectors": [
+    {
+     "type": "arrow",
+     "from": [
+      0.35,
+      0.5
+     ],
+     "to": [
+      0.65,
+      0.5
+     ],
+     "at_word": "look"
+    }
+   ]
+  },
+  {
+   "id": "s017",
+   "speaker": "NARRATOR",
+   "text": "If you enjoyed this, continue the journey with the next video.",
+   "chapter": "c04",
+   "intent": "explain",
+   "arousal": 6,
+   "world": "GLORY",
+   "visual_type": "VT-09",
+   "shot": "medium",
+   "camera": {
+    "move": "push_in",
+    "amount": 1.05
+   },
+   "layers": [
+    {
+     "asset": "bg-elah-valley-01",
+     "role": "bg"
+    },
+    {
+     "asset": "fx-builtin-endscreen",
+     "role": "fx"
+    }
+   ],
+   "text_blocks": [],
+   "sfx": [],
+   "transition_in": "cut",
+   "hud": false,
+   "exit_transition": "iris_out"
+  }
+ ],
+ "qc": {
+  "warnings": [],
+  "doubt_scenes": [
+   "s006",
+   "s013"
+  ]
+ }
+}

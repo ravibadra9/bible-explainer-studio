@@ -1,0 +1,78 @@
+{
+ "logo": {
+  "corner": "top_left",
+  "x_frac": [
+   0.009,
+   0.226
+  ],
+  "y_frac": [
+   0.008,
+   0.182
+  ],
+  "width_frac": 0.217,
+  "height_frac": 0.174,
+  "margin_right_frac": 0.774,
+  "margin_top_frac": 0.008,
+  "opacity_est": -0.01,
+  "opacity_p10_p90": [
+   -0.02,
+   0.0
+  ],
+  "on_screen_pct": 12,
+  "first_seen_pct_of_video": 4
+ },
+ "music_soft_changes": {
+  "count": 15,
+  "per_10min": 5.2,
+  "times": [
+   "0:40",
+   "2:42",
+   "3:25",
+   "4:10",
+   "5:35",
+   "12:31",
+   "13:35",
+   "14:40",
+   "15:24",
+   "16:04",
+   "17:54",
+   "20:54",
+   "24:22",
+   "26:27",
+   "27:37"
+  ]
+ },
+ "music": {
+  "pauses_used": 543,
+  "change_points": 5,
+  "changes_per_10min": 1.7,
+  "segment_len_s": {
+   "median": 178.4,
+   "min": 42.8,
+   "max": 670.9
+  },
+  "pauses_with_no_music_pct": 0,
+  "changes": [
+   {
+    "t": "2:42",
+    "words": "place. Marcus, mate, you can sit this one out. Go relax. Have an apple or something. Before we go in, you need to learn one specific Hebrew "
+   },
+   {
+    "t": "3:25",
+    "words": "Our first story pictures Moses on the plains of Moab. He's an old man. Israel is spread out in front of him and the promised land is sitting"
+   },
+   {
+    "t": "12:31",
+    "words": "lips and a sword in their hands. When the Crusaders took Jerusalem in 1099, they slaughtered much of the city. Here's what surprised me thou"
+   },
+   {
+    "t": "14:40",
+    "words": "but it does mean Richard can't read these verses and simply walk away. He's standing on the very ground he's trying to tear up. This is Lisa"
+   },
+   {
+    "t": "17:54",
+    "words": "Joe. He's a young Christian guy with conservative views generally. He works out and he's studying to become a pastor someday. Joe's view is "
+   }
+  ]
+ }
+}

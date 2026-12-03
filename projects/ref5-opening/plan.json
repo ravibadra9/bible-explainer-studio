@@ -1,0 +1,1348 @@
+{
+ "version": 1,
+ "meta": {
+  "title": "Ref 5 opening replica - The Bible from the Ocean",
+  "format": "journey",
+  "duration_target_min": 1.5,
+  "fps": 30,
+  "resolution": [
+   1920,
+   1080
+  ],
+  "language": "en",
+  "translation": "WEB"
+ },
+ "cast": {
+  "NARRATOR": {
+   "role": "narrator",
+   "asset": "ch-presenter-explain-01"
+  }
+ },
+ "pronunciations": [],
+ "chapters": [
+  {
+   "id": "c00",
+   "title": "The Ocean",
+   "number": 0,
+   "first_scene": "s001"
+  }
+ ],
+ "music_segments": [
+  {
+   "id": "m01",
+   "first_scene": "s001",
+   "last_scene": "s010",
+   "mood": "mystery"
+  },
+  {
+   "id": "m02",
+   "first_scene": "s011",
+   "last_scene": "s019",
+   "mood": "mystery"
+  }
+ ],
+ "assets": [
+  {
+   "id": "bg-roadmap-land-01",
+   "kind": "bg",
+   "batch": 1,
+   "prompt": "Wide painted 2D storybook background of an aerial three-quarter view of a green fertile land with soft hills and grey mountains at the back, a long winding blue river snaking from the left edge to the right edge across the middle of the picture, small trees along the banks, bright midday light. Simple flat painted 2D storybook background, soft details, gentle painterly texture, warm muted palette, slightly soft depth, eye-level camera. No people, no animals, no text, no letters, no watermark. 16:9 wide."
+  },
+  {
+   "id": "bg-river-land-01",
+   "kind": "bg",
+   "batch": 1,
+   "prompt": "Wide painted 2D storybook background of a calm blue river flowing left to right across green grassy fields, a row of grey mountains and small round trees behind, bright blue sky, the river fills the lower third. Simple flat painted 2D storybook background, soft details, gentle painterly texture, warm muted palette, slightly soft depth, eye-level camera. No people, no animals, no text, no letters, no watermark. 16:9 wide."
+  },
+  {
+   "id": "bg-sky-sea-01",
+   "kind": "bg",
+   "batch": 1,
+   "prompt": "Wide painted 2D storybook background of an open sea seen from water level, a large pale glowing sun in a bright pale blue sky with soft clouds, the sea is calm and blue in the lower half. Simple flat painted 2D storybook background, soft details, gentle painterly texture, warm muted palette, slightly soft depth, eye-level camera. No people, no animals, no text, no letters, no watermark. 16:9 wide."
+  },
+  {
+   "id": "bg-parted-sea-01",
+   "kind": "bg",
+   "batch": 1,
+   "prompt": "Wide painted 2D storybook background of the Red Sea parted into two huge curling walls of teal water on the left and right, a dry sandy path running through the middle into the distance, dramatic light. Simple flat painted 2D storybook background, soft details, gentle painterly texture, warm muted palette, slightly soft depth, eye-level camera. No people, no animals, no text, no letters, no watermark. 16:9 wide."
+  },
+  {
+   "id": "bg-boat-deck-01",
+   "kind": "bg",
+   "batch": 1,
+   "prompt": "Wide painted 2D storybook background of the wooden deck of an ancient fishing boat with a mast on each side, a dark blue stormy sea and grey sky behind, viewed from the deck. Simple flat painted 2D storybook background, soft details, gentle painterly texture, warm muted palette, slightly soft depth, eye-level camera. No people, no animals, no text, no letters, no watermark. 16:9 wide."
+  },
+  {
+   "id": "bg-fountain-of-life-01",
+   "kind": "bg",
+   "batch": 1,
+   "prompt": "Wide painted 2D storybook background of a mysterious legendary fountain in a dark cave, a tiered pink coral-like fountain standing in a deep red sea, soft red glow, fantasy legend picture. Simple flat painted 2D storybook background, soft details, gentle painterly texture, warm muted palette, slightly soft depth, eye-level camera. No people, no animals, no text, no letters, no watermark. 16:9 wide."
+  },
+  {
+   "id": "bg-dark-sea-01",
+   "kind": "bg",
+   "batch": 1,
+   "prompt": "Wide painted 2D storybook background of a still dark sea at night under a black starry sky, almost no light, very dark blue and grey, calm low waves. Simple flat painted 2D storybook background, soft details, gentle painterly texture, warm muted palette, slightly soft depth, eye-level camera. No people, no animals, no text, no letters, no watermark. 16:9 wide."
+  },
+  {
+   "id": "ch-sam-rowing-01",
+   "kind": "ch",
+   "cutout": true,
+   "facing": "right",
+   "real_height": 0.7,
+   "batch": 1,
+   "prompt": "2D cartoon character: Sam, a tired young traveller in his twenties, slim, messy brown hair, short stubble, simple oval head with two small dot eyes and short eyebrows, no mouth, warm light skin, wearing a faded mustard-yellow shirt with rolled sleeves and brown trousers, sitting in a small white wooden rowboat and pulling two oars, side view, the whole boat visible, facing right. Flat 2D cartoon cut-out illustration, clean thick black outlines, flat colours with soft cel shading, warm muted storybook palette, simple shapes, same style as a children's Bible explainer animation. Isolated single subject, centred, full body visible with a small margin, on a perfectly flat solid pure green background (#00FF00, chroma-key green screen), no shadow on the background, no ground, no floor, no gradient, no other objects, even lighting. No text."
+  },
+  {
+   "id": "ch-sam-rowing-back-01",
+   "kind": "ch",
+   "cutout": true,
+   "facing": "front",
+   "real_height": 0.7,
+   "batch": 1,
+   "prompt": "2D cartoon character: Sam, a tired young traveller in his twenties, slim, messy brown hair, short stubble, simple oval head with two small dot eyes and short eyebrows, no mouth, warm light skin, wearing a faded mustard-yellow shirt with rolled sleeves and brown trousers, seen from behind sitting in a small white wooden rowboat with two oars out to the sides, rowing away from the viewer, the whole boat visible. Flat 2D cartoon cut-out illustration, clean thick black outlines, flat colours with soft cel shading, warm muted storybook palette, simple shapes, same style as a children's Bible explainer animation. Isolated single subject, centred, full body visible with a small margin, on a perfectly flat solid pure green background (#00FF00, chroma-key green screen), no shadow on the background, no ground, no floor, no gradient, no other objects, even lighting. No text."
+  },
+  {
+   "id": "ch-moses-staff-01",
+   "kind": "ch",
+   "cutout": true,
+   "facing": "front",
+   "real_height": 1.0,
+   "batch": 1,
+   "prompt": "2D cartoon character: Moses, an old man with a long white beard, brown and beige robes, holding a wooden staff high above his head with both arms, seen from behind and slightly to the side, simple oval head. Flat 2D cartoon cut-out illustration, clean thick black outlines, flat colours with soft cel shading, warm muted storybook palette, simple shapes, same style as a children's Bible explainer animation. Isolated single subject, centred, full body visible with a small margin, on a perfectly flat solid pure green background (#00FF00, chroma-key green screen), no shadow on the background, no ground, no floor, no gradient, no other objects, even lighting. No text."
+  },
+  {
+   "id": "ch-jesus-arms-open-01",
+   "kind": "ch",
+   "cutout": true,
+   "facing": "front",
+   "real_height": 1.0,
+   "batch": 1,
+   "prompt": "2D cartoon character: Jesus, a calm man with shoulder-length brown hair and a short beard, simple oval head with two small dot eyes and gentle eyebrows, no mouth, plain cream robe with a light blue sash, standing with both arms opened wide, facing the viewer. Flat 2D cartoon cut-out illustration, clean thick black outlines, flat colours with soft cel shading, warm muted storybook palette, simple shapes, same style as a children's Bible explainer animation. Isolated single subject, centred, full body visible with a small margin, on a perfectly flat solid pure green background (#00FF00, chroma-key green screen), no shadow on the background, no ground, no floor, no gradient, no other objects, even lighting. No text."
+  },
+  {
+   "id": "pr-spirit-dove-01",
+   "kind": "pr",
+   "cutout": true,
+   "real_height": 0.5,
+   "batch": 1,
+   "prompt": "A white dove with wide-open wings seen from the front, simple symbolic shape, soft white glow, representing the Holy Spirit. Flat 2D cartoon cut-out illustration, clean thick black outlines, flat colours with soft cel shading, warm muted storybook palette, simple shapes, same style as a children's Bible explainer animation. Isolated single subject, centred, whole object visible with a small margin, on a perfectly flat solid pure green background (#00FF00, chroma-key green screen), no shadow on the background, no ground, no floor, no gradient, no other objects, even lighting. No text."
+  },
+  {
+   "id": "pr-god-hands-01",
+   "kind": "pr",
+   "cutout": true,
+   "real_height": 1.4,
+   "batch": 1,
+   "prompt": "Two huge white cartoon hands with simple shapes reaching down from above, palms down, as if lifting water upward, representing the hands of God. Flat 2D cartoon cut-out illustration, clean thick black outlines, flat colours with soft cel shading, warm muted storybook palette, simple shapes, same style as a children's Bible explainer animation. Isolated single subject, centred, whole object visible with a small margin, on a perfectly flat solid pure green background (#00FF00, chroma-key green screen), no shadow on the background, no ground, no floor, no gradient, no other objects, even lighting. No text."
+  },
+  {
+   "id": "pr-water-drop-dark-01",
+   "kind": "pr",
+   "cutout": true,
+   "real_height": 0.3,
+   "batch": 1,
+   "prompt": "A single large dark blue-grey water drop with a soft highlight. Flat 2D cartoon cut-out illustration, clean thick black outlines, flat colours with soft cel shading, warm muted storybook palette, simple shapes, same style as a children's Bible explainer animation. Isolated single subject, centred, whole object visible with a small margin, on a perfectly flat solid pure green background (#00FF00, chroma-key green screen), no shadow on the background, no ground, no floor, no gradient, no other objects, even lighting. No text."
+  },
+  {
+   "id": "ch-presenter-explain-01",
+   "kind": "ch",
+   "cutout": true,
+   "facing": "right",
+   "real_height": 1.0,
+   "batch": 0,
+   "prompt": "(already made — reuse)"
+  },
+  {
+   "id": "ch-presenter-point-01",
+   "kind": "ch",
+   "cutout": true,
+   "facing": "right",
+   "real_height": 1.0,
+   "batch": 0,
+   "prompt": "(already made — reuse)"
+  },
+  {
+   "id": "ch-presenter-think-01",
+   "kind": "ch",
+   "cutout": true,
+   "facing": "right",
+   "real_height": 1.0,
+   "batch": 0,
+   "prompt": "(already made — reuse)"
+  },
+  {
+   "id": "ch-presenter-shrug-01",
+   "kind": "ch",
+   "cutout": true,
+   "facing": "right",
+   "real_height": 1.0,
+   "batch": 0,
+   "prompt": "(already made — reuse)"
+  },
+  {
+   "id": "ch-presenter-wow-01",
+   "kind": "ch",
+   "cutout": true,
+   "facing": "right",
+   "real_height": 1.0,
+   "batch": 0,
+   "prompt": "(already made — reuse)"
+  },
+  {
+   "id": "ch-presenter-book-01",
+   "kind": "ch",
+   "cutout": true,
+   "facing": "right",
+   "real_height": 1.0,
+   "batch": 0,
+   "prompt": "(already made — reuse)"
+  }
+ ],
+ "motifs": [
+  {
+   "id": "MOT-DOVE",
+   "asset": "pr-spirit-dove-01",
+   "scenes": [
+    "s003",
+    "s005",
+    "s016",
+    "s018"
+   ]
+  }
+ ],
+ "scenes": [
+  {
+   "id": "s001",
+   "speaker": "NARRATOR",
+   "text": "This is the whole Bible, told from the ocean's point of view.",
+   "chapter": "c00",
+   "intent": "hook",
+   "arousal": 6,
+   "world": "EDEN",
+   "visual_type": "VT-01",
+   "shot": "medium",
+   "camera": {
+    "move": "push_in",
+    "amount": 1.03
+   },
+   "layers": [
+    {
+     "asset": "bg-roadmap-land-01",
+     "role": "bg"
+    },
+    {
+     "asset": "fx-builtin-clouds",
+     "role": "fx",
+     "feet_y": 0.04
+    }
+   ],
+   "text_blocks": [
+    {
+     "style": "roadmap",
+     "at_word": 0,
+     "items": [
+      {
+       "asset": "bg-dark-sea-01"
+      },
+      {
+       "asset": "bg-sky-sea-01"
+      },
+      {
+       "asset": "bg-parted-sea-01"
+      },
+      {
+       "asset": "bg-river-land-01"
+      },
+      {
+       "asset": "bg-fountain-of-life-01"
+      },
+      {
+       "asset": "bg-boat-deck-01"
+      },
+      {
+       "asset": "bg-dark-sea-01"
+      },
+      {
+       "asset": "bg-sky-sea-01"
+      },
+      {
+       "asset": "bg-parted-sea-01"
+      },
+      {
+       "asset": "bg-river-land-01"
+      },
+      {
+       "asset": "bg-boat-deck-01"
+      },
+      {
+       "asset": "bg-fountain-of-life-01"
+      },
+      {
+       "asset": "bg-sky-sea-01"
+      }
+     ]
+    },
+    {
+     "style": "keyword",
+     "text": "ENTIRE BIBLE",
+     "sub": "From the Ocean's View",
+     "at_word": "whole",
+     "y": 0.13
+    }
+   ],
+   "sfx": [],
+   "transition_in": "cut",
+   "hud": false
+  },
+  {
+   "id": "s002",
+   "speaker": "NARRATOR",
+   "text": "It sounds crazy, I know. But stay with me, because this changes how you read every page.",
+   "chapter": "c00",
+   "intent": "explain",
+   "arousal": 6,
+   "world": "EDEN",
+   "visual_type": "VT-02",
+   "shot": "medium",
+   "camera": {
+    "move": "hold"
+   },
+   "layers": [
+    {
+     "asset": "bg-roadmap-land-01",
+     "role": "bg",
+     "blur": 3
+    },
+    {
+     "asset": "ch-presenter-shrug-01",
+     "role": "hero",
+     "x": 0.82,
+     "feet_y": 1.12,
+     "height": 0.9,
+     "enter": {
+      "type": "slide_up",
+      "at_word": 0
+     },
+     "poses": [
+      {
+       "asset": "ch-presenter-point-01",
+       "at_word": "stay"
+      }
+     ]
+    }
+   ],
+   "text_blocks": [
+    {
+     "style": "stack",
+     "text": "SOUNDS",
+     "at_word": "sounds",
+     "x": 0.24,
+     "y": 0.4
+    },
+    {
+     "style": "keyword",
+     "text": "CRAZY",
+     "at_word": "crazy",
+     "x": 0.24,
+     "y": 0.52
+    }
+   ],
+   "sfx": [],
+   "transition_in": "cut",
+   "hud": false
+  },
+  {
+   "id": "s003",
+   "speaker": "NARRATOR",
+   "text": "The story begins in darkness, with the Spirit of God hovering over the deep waters.",
+   "chapter": "c00",
+   "intent": "explain",
+   "arousal": 6,
+   "world": "COSMOS",
+   "visual_type": "VT-03",
+   "shot": "medium",
+   "camera": {
+    "move": "push_in",
+    "amount": 1.05
+   },
+   "layers": [
+    {
+     "asset": "bg-builtin-night",
+     "role": "bg"
+    },
+    {
+     "asset": "fx-builtin-waves_back",
+     "role": "fx",
+     "feet_y": 0.7,
+     "color": "storm"
+    },
+    {
+     "asset": "fx-builtin-burst",
+     "role": "fx",
+     "x": 0.5,
+     "feet_y": 0.38,
+     "height": 0.8
+    },
+    {
+     "asset": "pr-spirit-dove-01",
+     "role": "hero",
+     "x": 0.5,
+     "feet_y": 0.55,
+     "height": 0.32,
+     "enter": {
+      "type": "fade",
+      "at_word": "Spirit"
+     },
+     "motion": "float",
+     "aura": true
+    },
+    {
+     "asset": "fx-builtin-waves_front",
+     "role": "fx",
+     "feet_y": 0.7,
+     "color": "storm"
+    }
+   ],
+   "text_blocks": [],
+   "sfx": [],
+   "transition_in": "cut",
+   "hud": false
+  },
+  {
+   "id": "s004",
+   "speaker": "NARRATOR",
+   "text": "Then the waters are split in two. Half go up, half stay below, and a curtain forms between God and people.",
+   "chapter": "c00",
+   "intent": "explain",
+   "arousal": 6,
+   "world": "DESERT",
+   "visual_type": "VT-04",
+   "shot": "medium",
+   "camera": {
+    "move": "push_in",
+    "amount": 1.06
+   },
+   "layers": [
+    {
+     "asset": "bg-sky-sea-01",
+     "role": "bg"
+    },
+    {
+     "asset": "fx-builtin-clouds",
+     "role": "fx",
+     "feet_y": 0.06
+    },
+    {
+     "asset": "fx-builtin-waves_back",
+     "role": "fx",
+     "feet_y": 0.6
+    },
+    {
+     "asset": "pr-god-hands-01",
+     "role": "support",
+     "x": 0.42,
+     "feet_y": 0.45,
+     "height": 0.38,
+     "enter": {
+      "type": "peek",
+      "at_word": "split"
+     },
+     "motion": "float"
+    },
+    {
+     "asset": "ch-sam-rowing-01",
+     "role": "hero",
+     "x": 0.56,
+     "feet_y": 0.84,
+     "height": 0.32,
+     "motion": "boat"
+    },
+    {
+     "asset": "fx-builtin-waves_front",
+     "role": "fx",
+     "feet_y": 0.6
+    }
+   ],
+   "text_blocks": [
+    {
+     "style": "keyword",
+     "text": "Half Up",
+     "sub": "Half Below",
+     "case": "mixed",
+     "at_word": "Half",
+     "x": 0.78,
+     "y": 0.22
+    },
+    {
+     "style": "keyword",
+     "text": "CURTAIN",
+     "at_word": "curtain",
+     "x": 0.78,
+     "y": 0.22
+    }
+   ],
+   "sfx": [],
+   "transition_in": "cut",
+   "hud": false,
+   "pause_after": 0.6
+  },
+  {
+   "id": "s005",
+   "speaker": "NARRATOR",
+   "text": "That curtain gets torn again",
+   "chapter": "c00",
+   "intent": "callback",
+   "arousal": 6,
+   "world": "COSMOS",
+   "visual_type": "VT-03",
+   "shot": "medium",
+   "camera": {
+    "move": "push_in",
+    "amount": 1.05
+   },
+   "layers": [
+    {
+     "asset": "bg-builtin-night",
+     "role": "bg"
+    },
+    {
+     "asset": "fx-builtin-waves_back",
+     "role": "fx",
+     "feet_y": 0.7,
+     "color": "storm"
+    },
+    {
+     "asset": "fx-builtin-burst",
+     "role": "fx",
+     "x": 0.5,
+     "feet_y": 0.38,
+     "height": 0.8
+    },
+    {
+     "asset": "pr-spirit-dove-01",
+     "role": "hero",
+     "x": 0.5,
+     "feet_y": 0.55,
+     "height": 0.32,
+     "aura": true
+    },
+    {
+     "asset": "fx-builtin-waves_front",
+     "role": "fx",
+     "feet_y": 0.7,
+     "color": "storm"
+    }
+   ],
+   "text_blocks": [
+    {
+     "style": "keyword",
+     "text": "TORN",
+     "tone": "red",
+     "at_word": "torn",
+     "y": 0.15
+    }
+   ],
+   "sfx": [],
+   "transition_in": "cut",
+   "hud": false
+  },
+  {
+   "id": "s006",
+   "speaker": "NARRATOR",
+   "text": "and again",
+   "chapter": "c00",
+   "intent": "explain",
+   "arousal": 6,
+   "world": "DESERT",
+   "visual_type": "VT-06",
+   "shot": "medium",
+   "camera": {
+    "move": "push_in",
+    "amount": 1.08
+   },
+   "layers": [
+    {
+     "asset": "bg-parted-sea-01",
+     "role": "bg"
+    },
+    {
+     "asset": "ch-moses-staff-01",
+     "role": "hero",
+     "x": 0.42,
+     "feet_y": 1.08,
+     "height": 0.9
+    }
+   ],
+   "text_blocks": [],
+   "sfx": [],
+   "transition_in": "cut",
+   "hud": false
+  },
+  {
+   "id": "s007",
+   "speaker": "NARRATOR",
+   "text": "and again",
+   "chapter": "c00",
+   "intent": "explain",
+   "arousal": 6,
+   "world": "DESERT",
+   "visual_type": "VT-07",
+   "shot": "medium",
+   "camera": {
+    "move": "pull_out",
+    "amount": 1.1,
+    "frame": {
+     "x": 0.5,
+     "y": 0.6,
+     "zoom": 1.0
+    }
+   },
+   "layers": [
+    {
+     "asset": "bg-parted-sea-01",
+     "role": "bg"
+    }
+   ],
+   "text_blocks": [],
+   "sfx": [],
+   "transition_in": "cut",
+   "hud": false
+  },
+  {
+   "id": "s008",
+   "speaker": "NARRATOR",
+   "text": "all the way through the Bible.",
+   "chapter": "c00",
+   "intent": "explain",
+   "arousal": 6,
+   "world": "DESERT",
+   "visual_type": "VT-08",
+   "shot": "medium",
+   "camera": {
+    "move": "push_in",
+    "amount": 1.05
+   },
+   "layers": [
+    {
+     "asset": "bg-boat-deck-01",
+     "role": "bg"
+    },
+    {
+     "asset": "ch-jesus-arms-open-01",
+     "role": "hero",
+     "x": 0.5,
+     "feet_y": 1.02,
+     "height": 0.8,
+     "aura": true
+    }
+   ],
+   "text_blocks": [],
+   "sfx": [],
+   "transition_in": "cut",
+   "hud": false
+  },
+  {
+   "id": "s009",
+   "speaker": "NARRATOR",
+   "text": "And every scene you just saw is part of one connected story,",
+   "chapter": "c00",
+   "intent": "explain",
+   "arousal": 6,
+   "world": "EDEN",
+   "visual_type": "VT-09",
+   "shot": "medium",
+   "camera": {
+    "move": "push_in",
+    "amount": 1.05
+   },
+   "layers": [
+    {
+     "asset": "bg-river-land-01",
+     "role": "bg"
+    },
+    {
+     "asset": "ch-sam-rowing-01",
+     "role": "hero",
+     "x": 0.42,
+     "feet_y": 0.86,
+     "height": 0.26,
+     "motion": "boat"
+    },
+    {
+     "asset": "fx-builtin-ripples",
+     "role": "fx",
+     "x": 0.42,
+     "feet_y": 0.85
+    }
+   ],
+   "text_blocks": [
+    {
+     "style": "stops",
+     "at_word": 0,
+     "items": [
+      {
+       "asset": "bg-dark-sea-01"
+      },
+      {
+       "asset": "bg-sky-sea-01"
+      }
+     ]
+    }
+   ],
+   "sfx": [],
+   "transition_in": "cut",
+   "hud": false,
+   "connectors": [
+    {
+     "type": "arrow",
+     "from": [
+      0.22,
+      0.12
+     ],
+     "to": [
+      0.78,
+      0.12
+     ],
+     "at_word": "connected"
+    }
+   ]
+  },
+  {
+   "id": "s010",
+   "speaker": "NARRATOR",
+   "text": "One epic retelling of the whole Bible that most people have never even noticed before.",
+   "chapter": "c00",
+   "intent": "explain",
+   "arousal": 6,
+   "world": "EDEN",
+   "visual_type": "VT-01b",
+   "shot": "medium",
+   "camera": {
+    "move": "pull_out",
+    "amount": 1.06
+   },
+   "layers": [
+    {
+     "asset": "bg-roadmap-land-01",
+     "role": "bg"
+    },
+    {
+     "asset": "fx-builtin-clouds",
+     "role": "fx",
+     "feet_y": 0.04
+    }
+   ],
+   "text_blocks": [
+    {
+     "style": "roadmap",
+     "at_word": 0,
+     "items": [
+      {
+       "asset": "bg-dark-sea-01"
+      },
+      {
+       "asset": "bg-sky-sea-01"
+      },
+      {
+       "asset": "bg-parted-sea-01"
+      },
+      {
+       "asset": "bg-river-land-01"
+      },
+      {
+       "asset": "bg-fountain-of-life-01"
+      },
+      {
+       "asset": "bg-boat-deck-01"
+      },
+      {
+       "asset": "bg-dark-sea-01"
+      },
+      {
+       "asset": "bg-sky-sea-01"
+      },
+      {
+       "asset": "bg-parted-sea-01"
+      },
+      {
+       "asset": "bg-river-land-01"
+      },
+      {
+       "asset": "bg-boat-deck-01"
+      },
+      {
+       "asset": "bg-fountain-of-life-01"
+      },
+      {
+       "asset": "bg-sky-sea-01"
+      }
+     ]
+    },
+    {
+     "style": "keyword",
+     "text": "EPIC",
+     "sub": "Retelling",
+     "case": "mixed",
+     "at_word": "epic",
+     "y": 0.13
+    }
+   ],
+   "sfx": [],
+   "transition_in": "cut",
+   "hud": false
+  },
+  {
+   "id": "s011",
+   "speaker": "NARRATOR",
+   "text": "Meet Sam. He has been rowing his little boat for weeks, and he is dying of thirst.",
+   "chapter": "c00",
+   "intent": "explain",
+   "arousal": 6,
+   "world": "DESERT",
+   "visual_type": "VT-11",
+   "shot": "medium",
+   "camera": {
+    "move": "push_in",
+    "amount": 1.05
+   },
+   "layers": [
+    {
+     "asset": "bg-sky-sea-01",
+     "role": "bg"
+    },
+    {
+     "asset": "fx-builtin-waves_back",
+     "role": "fx",
+     "feet_y": 0.62
+    },
+    {
+     "asset": "ch-sam-rowing-01",
+     "role": "hero",
+     "x": 0.5,
+     "feet_y": 0.86,
+     "height": 0.36,
+     "motion": "boat"
+    },
+    {
+     "asset": "fx-builtin-waves_front",
+     "role": "fx",
+     "feet_y": 0.62
+    }
+   ],
+   "text_blocks": [
+    {
+     "style": "label",
+     "text": "Sam",
+     "at_word": "Sam",
+     "x": 0.5,
+     "y": 0.5
+    },
+    {
+     "style": "keyword",
+     "text": "He Has Been",
+     "sub": "Rowing\nFor Weeks",
+     "case": "mixed",
+     "at_word": "rowing",
+     "y": 0.16
+    },
+    {
+     "style": "keyword",
+     "text": "THIRSTY",
+     "tone": "red",
+     "at_word": "thirst",
+     "y": 0.16
+    }
+   ],
+   "sfx": [],
+   "transition_in": "cut",
+   "hud": false,
+   "pause_after": 0.6
+  },
+  {
+   "id": "s012",
+   "speaker": "NARRATOR",
+   "text": "But ordinary water won't do. He wants the water of life, the water that is said to make you live forever.",
+   "chapter": "c00",
+   "intent": "explain",
+   "arousal": 6,
+   "world": "CURSE",
+   "visual_type": "VT-12",
+   "shot": "medium",
+   "camera": {
+    "move": "push_in",
+    "amount": 1.08
+   },
+   "layers": [
+    {
+     "asset": "bg-builtin-desk",
+     "role": "bg"
+    },
+    {
+     "asset": "bg-fountain-of-life-01",
+     "role": "hero",
+     "style": "parchment",
+     "x": 0.5,
+     "feet_y": 0.9,
+     "height": 0.78,
+     "rot": -1,
+     "enter": {
+      "type": "drop",
+      "at_word": "ordinary"
+     }
+    }
+   ],
+   "text_blocks": [
+    {
+     "style": "keyword",
+     "text": "[The Water]",
+     "sub": "Of Life",
+     "sub_tone": "orange",
+     "case": "mixed",
+     "at_word": "water",
+     "y": 0.16
+    }
+   ],
+   "sfx": [],
+   "transition_in": "cut",
+   "hud": false,
+   "pause_after": 0.6
+  },
+  {
+   "id": "s013",
+   "speaker": "NARRATOR",
+   "text": "And his search begins in an unexpected place.",
+   "chapter": "c00",
+   "intent": "explain",
+   "arousal": 6,
+   "world": "EDEN",
+   "visual_type": "VT-13",
+   "shot": "medium",
+   "camera": {
+    "move": "push_in",
+    "amount": 1.05
+   },
+   "layers": [
+    {
+     "asset": "bg-river-land-01",
+     "role": "bg"
+    },
+    {
+     "asset": "ch-sam-rowing-01",
+     "role": "hero",
+     "x": 0.4,
+     "feet_y": 0.86,
+     "height": 0.26,
+     "motion": "boat"
+    },
+    {
+     "asset": "fx-builtin-ripples",
+     "role": "fx",
+     "x": 0.4,
+     "feet_y": 0.85
+    }
+   ],
+   "text_blocks": [
+    {
+     "style": "stops",
+     "number": 1,
+     "at_word": 0,
+     "items": [
+      {
+       "asset": "bg-river-land-01"
+      },
+      {
+       "asset": "bg-dark-sea-01"
+      }
+     ]
+    },
+    {
+     "style": "keyword",
+     "text": "Unexpected",
+     "sub": "Place",
+     "case": "mixed",
+     "at_word": "unexpected",
+     "y": 0.42
+    }
+   ],
+   "sfx": [],
+   "transition_in": "cut",
+   "hud": false
+  },
+  {
+   "id": "s014",
+   "speaker": "NARRATOR",
+   "text": "A dark and empty sea, with no shore in sight. He is completely alone.",
+   "chapter": "c00",
+   "intent": "explain",
+   "arousal": 6,
+   "world": "COSMOS",
+   "visual_type": "VT-14",
+   "shot": "medium",
+   "camera": {
+    "move": "push_in",
+    "amount": 1.05
+   },
+   "layers": [
+    {
+     "asset": "bg-dark-sea-01",
+     "role": "bg"
+    },
+    {
+     "asset": "fx-builtin-waves_back",
+     "role": "fx",
+     "feet_y": 0.64,
+     "color": "storm"
+    },
+    {
+     "asset": "ch-sam-rowing-01",
+     "role": "hero",
+     "x": 0.5,
+     "feet_y": 0.86,
+     "height": 0.34,
+     "motion": "boat"
+    },
+    {
+     "asset": "fx-builtin-waves_front",
+     "role": "fx",
+     "feet_y": 0.64,
+     "color": "storm"
+    }
+   ],
+   "text_blocks": [
+    {
+     "style": "keyword",
+     "text": "He Is Alone",
+     "case": "mixed",
+     "at_word": "alone",
+     "y": 0.2
+    }
+   ],
+   "sfx": [],
+   "transition_in": "cut",
+   "hud": false,
+   "grade": "bw"
+  },
+  {
+   "id": "s015",
+   "speaker": "NARRATOR",
+   "text": "Until he notices something hovering over the water. Still. Calm. In control.",
+   "chapter": "c00",
+   "intent": "explain",
+   "arousal": 6,
+   "world": "COSMOS",
+   "visual_type": "VT-15",
+   "shot": "medium",
+   "camera": {
+    "move": "push_in",
+    "amount": 1.07
+   },
+   "layers": [
+    {
+     "asset": "bg-dark-sea-01",
+     "role": "bg"
+    },
+    {
+     "asset": "pr-spirit-dove-01",
+     "role": "support",
+     "x": 0.5,
+     "feet_y": 0.42,
+     "height": 0.26,
+     "ghost": true,
+     "enter": {
+      "type": "ghost",
+      "at_word": "hovering"
+     },
+     "motion": "float"
+    },
+    {
+     "asset": "ch-sam-rowing-back-01",
+     "role": "hero",
+     "x": 0.5,
+     "feet_y": 1.02,
+     "height": 0.42,
+     "motion": "boat"
+    }
+   ],
+   "text_blocks": [
+    {
+     "style": "stack",
+     "text": "Still",
+     "at_word": "Still",
+     "x": 0.8,
+     "y": 0.3
+    },
+    {
+     "style": "stack",
+     "text": "Calm",
+     "at_word": "Calm",
+     "x": 0.8,
+     "y": 0.39
+    },
+    {
+     "style": "stack",
+     "text": "In Control",
+     "at_word": "control",
+     "x": 0.8,
+     "y": 0.48
+    }
+   ],
+   "sfx": [],
+   "transition_in": "cut",
+   "hud": false,
+   "grade": "bw",
+   "pause_after": 0.6
+  },
+  {
+   "id": "s016",
+   "speaker": "NARRATOR",
+   "text": "The Spirit of God.",
+   "chapter": "c00",
+   "intent": "explain",
+   "arousal": 6,
+   "world": "COSMOS",
+   "visual_type": "VT-05",
+   "shot": "medium",
+   "camera": {
+    "move": "hold"
+   },
+   "layers": [
+    {
+     "asset": "bg-builtin-night",
+     "role": "bg"
+    },
+    {
+     "asset": "fx-builtin-stars",
+     "role": "fx"
+    },
+    {
+     "asset": "pr-spirit-dove-01",
+     "role": "hero",
+     "x": 0.5,
+     "feet_y": 0.85,
+     "height": 0.42,
+     "enter": {
+      "type": "pop",
+      "at_word": "Spirit"
+     },
+     "aura": true,
+     "motion": "float"
+    }
+   ],
+   "text_blocks": [
+    {
+     "style": "keyword",
+     "text": "SPIRIT",
+     "at_word": "Spirit",
+     "y": 0.2
+    }
+   ],
+   "sfx": [],
+   "transition_in": "cut",
+   "hud": false
+  },
+  {
+   "id": "s017",
+   "speaker": "NARRATOR",
+   "text": "The water below is still dark and still deep, but now it is controlled.",
+   "chapter": "c00",
+   "intent": "explain",
+   "arousal": 6,
+   "world": "PAPER",
+   "visual_type": "VT-17",
+   "shot": "medium",
+   "camera": {
+    "move": "push_in",
+    "amount": 1.05
+   },
+   "layers": [
+    {
+     "asset": "bg-builtin-grid",
+     "role": "bg"
+    },
+    {
+     "asset": "ch-presenter-explain-01",
+     "role": "hero",
+     "x": 0.2,
+     "feet_y": 1.02,
+     "height": 0.8,
+     "enter": {
+      "type": "slide_l",
+      "at_word": 0
+     },
+     "poses": [
+      {
+       "asset": "ch-presenter-point-01",
+       "at_word": "controlled"
+      }
+     ]
+    },
+    {
+     "asset": "pr-water-drop-dark-01",
+     "role": "support",
+     "x": 0.68,
+     "feet_y": 0.78,
+     "height": 0.32,
+     "enter": {
+      "type": "pop",
+      "at_word": "water"
+     },
+     "motion": "float"
+    }
+   ],
+   "text_blocks": [
+    {
+     "style": "keyword",
+     "text": "DARK",
+     "at_word": "dark",
+     "x": 0.68,
+     "y": 0.16,
+     "size": "small"
+    },
+    {
+     "style": "stack",
+     "text": "Deep",
+     "at_word": "deep",
+     "x": 0.68,
+     "y": 0.25
+    },
+    {
+     "style": "stack",
+     "text": "Controlled",
+     "at_word": "controlled",
+     "x": 0.68,
+     "y": 0.33
+    }
+   ],
+   "sfx": [],
+   "transition_in": "cut",
+   "hud": false,
+   "pause_after": 0.6
+  },
+  {
+   "id": "s018",
+   "speaker": "NARRATOR",
+   "text": "Then a blinding light breaks out all around Sam,",
+   "chapter": "c00",
+   "intent": "explain",
+   "arousal": 6,
+   "world": "COSMOS",
+   "visual_type": "VT-18",
+   "shot": "medium",
+   "camera": {
+    "move": "push_in",
+    "amount": 1.08
+   },
+   "layers": [
+    {
+     "asset": "bg-dark-sea-01",
+     "role": "bg"
+    },
+    {
+     "asset": "fx-builtin-burst",
+     "role": "fx",
+     "x": 0.5,
+     "feet_y": 0.32,
+     "height": 1.0,
+     "enter": {
+      "type": "fade",
+      "at_word": "light"
+     }
+    },
+    {
+     "asset": "pr-spirit-dove-01",
+     "role": "support",
+     "x": 0.5,
+     "feet_y": 0.48,
+     "height": 0.3,
+     "aura": true
+    },
+    {
+     "asset": "ch-sam-rowing-back-01",
+     "role": "hero",
+     "x": 0.5,
+     "feet_y": 1.25,
+     "height": 0.7,
+     "motion": "boat"
+    }
+   ],
+   "text_blocks": [],
+   "sfx": [],
+   "transition_in": "cut",
+   "hud": false
+  },
+  {
+   "id": "s019",
+   "speaker": "NARRATOR",
+   "text": "and creation begins.",
+   "chapter": "c00",
+   "intent": "explain",
+   "arousal": 6,
+   "world": "GLORY",
+   "visual_type": "VT-19",
+   "shot": "medium",
+   "camera": {
+    "move": "pull_out",
+    "amount": 1.06
+   },
+   "layers": [
+    {
+     "asset": "bg-sky-sea-01",
+     "role": "bg"
+    },
+    {
+     "asset": "fx-builtin-clouds",
+     "role": "fx",
+     "feet_y": 0.05
+    },
+    {
+     "asset": "fx-builtin-waves_back",
+     "role": "fx",
+     "feet_y": 0.62
+    },
+    {
+     "asset": "pr-spirit-dove-01",
+     "role": "support",
+     "x": 0.5,
+     "feet_y": 0.4,
+     "height": 0.24,
+     "aura": true,
+     "motion": "float"
+    },
+    {
+     "asset": "ch-sam-rowing-back-01",
+     "role": "hero",
+     "x": 0.5,
+     "feet_y": 1.04,
+     "height": 0.5,
+     "motion": "boat"
+    },
+    {
+     "asset": "fx-builtin-waves_front",
+     "role": "fx",
+     "feet_y": 0.62
+    }
+   ],
+   "text_blocks": [
+    {
+     "style": "keyword",
+     "text": "CREATION",
+     "at_word": "creation",
+     "y": 0.16
+    }
+   ],
+   "sfx": [],
+   "transition_in": "flash",
+   "hud": false
+  }
+ ],
+ "qc": {
+  "warnings": [
+   "shot timings follow Ref 5 0:00–1:30; narration is our own"
+  ],
+  "doubt_scenes": [
+   "s004",
+   "s018"
+  ]
+ }
+}

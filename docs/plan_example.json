@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "meta": {"title": "Every Tree in the Bible (demo)", "format": "journey", "duration_target_min": 0.4, "fps": 30,
+           "resolution": [1920, 1080], "language": "en", "translation": "WEB"},
+  "cast": {
+    "NARRATOR": {"role": "narrator"},
+    "VERSE": {"role": "verse"},
+    "HENRY": {"role": "character", "asset": "ch-henry-standing-01", "trait": "modern guy, glasses, round silhouette"}
+  },
+  "pronunciations": [{"from": "Moriah", "to": "mo-RYE-uh"}],
+  "chapters": [{"id": "c01", "title": "The Two Trees", "number": 1, "first_scene": "s001"}],
+  "music_segments": [{"id": "m01", "first_scene": "s001", "last_scene": "s004", "mood": "mystery", "gain_db": -21}],
+  "assets": [
+    {"id": "bg-eden-garden-01", "kind": "bg", "prompt": "…", "floor_y": 0.86, "batch": 1},
+    {"id": "bg-grid-board-01", "kind": "bg", "prompt": "…", "batch": 1},
+    {"id": "pr-tree-of-life-01", "kind": "pr", "cutout": true, "facing": "front", "real_height": 3.0, "prompt": "…", "batch": 1},
+    {"id": "ch-henry-standing-01", "kind": "ch", "cutout": true, "facing": "right", "real_height": 1.0, "prompt": "…", "batch": 1},
+    {"id": "pr-apple-01", "kind": "pr", "cutout": true, "facing": "front", "real_height": 0.07, "prompt": "…", "batch": 1}
+  ],
+  "motifs": [{"id": "MOT-TREE", "asset": "pr-tree-of-life-01", "scenes": ["s001", "s004"]}],
+  "scenes": [
+    {"id": "s001", "speaker": "NARRATOR", "text": "This is the entire Bible from a tree's perspective.",
+     "chapter": "c01", "intent": "hook", "arousal": 7, "world": "EDEN", "visual_type": "VT-01", "shot": "wide",
+     "camera": {"move": "push_in", "amount": 1.06},
+     "layers": [
+       {"asset": "bg-eden-garden-01", "role": "bg"},
+       {"asset": "pr-tree-of-life-01", "role": "hero", "x": 0.5, "feet_y": 0.86, "height": 0.62, "enter": {"type": "rise", "at_word": "Bible"}, "motion": "sway"}
+     ],
+     "text_blocks": [{"style": "keyword", "text": "ENTIRE BIBLE", "at_word": "entire", "anim": "fade_settle"},
+                     {"style": "stack", "text": "from a tree's view", "at_word": "perspective", "anim": "fade_settle"}],
+     "focus": {"at_word": "Bible", "bg_blur": 5, "bg_grey": 0.4},
+     "sfx": [{"id": "whoosh_soft", "at_word": "Bible", "pre_roll": true}, {"id": "pop", "at_word": "entire"}],
+     "transition_in": "cut", "cues": ["[[MOOD: warm]]", "[[BADGE: ENTIRE BIBLE]]"], "notes": "Claim + one object."},
+    {"id": "s002", "speaker": "HENRY", "text": "A tree? Sounds strange, I know.",
+     "chapter": "c01", "intent": "question", "arousal": 5, "world": "EDEN", "visual_type": "VT-04", "shot": "medium",
+     "camera": {"move": "hold"},
+     "layers": [
+       {"asset": "bg-eden-garden-01", "role": "bg", "blur": 4},
+       {"asset": "ch-henry-standing-01", "role": "hero", "x": 0.32, "feet_y": 0.98, "enter": {"type": "slide_l", "at_word": 0}, "motion": "idle_bob"}
+     ],
+     "text_blocks": [{"style": "bubble", "text": "A tree?", "at_word": 0, "anim": "pop", "x": 0.55, "y": 0.3}],
+     "sfx": [{"id": "pop", "at_word": 0}], "transition_in": "cut", "cues": [], "notes": "Seeker voice, listener style."},
+    {"id": "s003", "speaker": "VERSE", "text": "Out of the ground the Lord God made every tree to grow that is pleasant to the sight.",
+     "chapter": "c01", "intent": "scripture", "arousal": 4, "world": "PAPER", "visual_type": "VT-07", "shot": "card",
+     "camera": {"move": "hold"},
+     "layers": [{"asset": "bg-grid-board-01", "role": "bg"}],
+     "text_blocks": [{"style": "verse_card", "ref": "Genesis 2:9", "text": "Out of the ground the LORD God made every tree to grow that is pleasant to the sight, and good for food…", "at_word": 0, "anim": "pop", "highlight": ["every tree"]}],
+     "sfx": [{"id": "paper_snap", "at_word": 0}], "transition_in": "cut", "cues": ["[[QUOTE: Genesis 2:9]]"], "notes": "WEB text."},
+    {"id": "s004", "speaker": "NARRATOR", "text": "And one small fruit changed everything.",
+     "chapter": "c01", "intent": "reveal", "arousal": 8, "world": "EDEN", "visual_type": "VT-05", "shot": "medium",
+     "camera": {"move": "push_in", "amount": 1.05},
+     "layers": [
+       {"asset": "bg-eden-garden-01", "role": "bg"},
+       {"asset": "pr-tree-of-life-01", "role": "support", "x": 0.72, "feet_y": 0.86, "height": 0.7},
+       {"asset": "pr-apple-01", "role": "hero", "x": 0.42, "feet_y": 0.62, "height": 0.22, "enter": {"type": "pop", "at_word": "fruit"}, "motion": "pulse"}
+     ],
+     "text_blocks": [{"style": "keyword", "text": "ONE FRUIT", "at_word": "fruit", "anim": "fade_settle"}],
+     "focus": {"at_word": "fruit", "bg_blur": 6, "bg_grey": 0.6},
+     "connectors": [{"type": "arrow", "from": 1, "to": 2, "at_word": "changed"}],
+     "sfx": [{"id": "thud", "at_word": "fruit"}], "grade": null, "pause_after": 0.8, "transition_in": "cut",
+     "cues": ["[[SFX: impact]]", "[[PAUSE]]"], "notes": "Fragment punch: hold, music dips."}
+  ],
+  "qc": {"warnings": [], "doubt_scenes": ["s002", "s004"], "cue_coverage": {"script": {}, "planned": {}}}
+}

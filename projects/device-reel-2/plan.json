@@ -1,0 +1,475 @@
+{
+ "version": 1,
+ "meta": {
+  "title": "Device reel 2",
+  "format": "journey",
+  "duration_target_min": 1,
+  "fps": 30,
+  "resolution": [
+   1920,
+   1080
+  ],
+  "language": "en",
+  "translation": "WEB"
+ },
+ "cast": {
+  "NARRATOR": {
+   "role": "narrator"
+  }
+ },
+ "pronunciations": [],
+ "chapters": [
+  {
+   "id": "c01",
+   "title": "The Ocean",
+   "number": 1,
+   "first_scene": "s001"
+  }
+ ],
+ "music_segments": [],
+ "assets": [
+  {
+   "id": "bg-elah-valley-01",
+   "kind": "bg",
+   "cutout": false,
+   "batch": 1
+  },
+  {
+   "id": "bg-room-01",
+   "kind": "bg",
+   "cutout": false,
+   "batch": 1
+  },
+  {
+   "id": "ch-david-standing-01",
+   "kind": "ch",
+   "cutout": true,
+   "batch": 1,
+   "facing": "right",
+   "real_height": 0.85
+  },
+  {
+   "id": "ch-goliath-standing-01",
+   "kind": "ch",
+   "cutout": true,
+   "batch": 1,
+   "facing": "left",
+   "real_height": 1.6
+  },
+  {
+   "id": "ch-presenter-01",
+   "kind": "ch",
+   "cutout": true,
+   "batch": 1,
+   "facing": "front",
+   "real_height": 1.0
+  },
+  {
+   "id": "ch-crowd-01",
+   "kind": "ch",
+   "cutout": true,
+   "batch": 1,
+   "facing": "right",
+   "real_height": 1.0
+  },
+  {
+   "id": "pr-tree-of-life-01",
+   "kind": "pr",
+   "cutout": true,
+   "batch": 1,
+   "real_height": 3.0
+  },
+  {
+   "id": "pr-apple-01",
+   "kind": "pr",
+   "cutout": true,
+   "batch": 1,
+   "real_height": 0.1
+  },
+  {
+   "id": "pr-ship-01",
+   "kind": "pr",
+   "cutout": true,
+   "batch": 1,
+   "real_height": 0.5
+  }
+ ],
+ "motifs": [],
+ "scenes": [
+  {
+   "id": "s001",
+   "speaker": "NARRATOR",
+   "text": "Stop number two is the river of Eden.",
+   "chapter": "c01",
+   "intent": "explain",
+   "arousal": 6,
+   "world": "EDEN",
+   "visual_type": "VT-01",
+   "shot": "medium",
+   "camera": {
+    "move": "push_in",
+    "amount": 1.04
+   },
+   "layers": [
+    {
+     "asset": "bg-elah-valley-01",
+     "role": "bg"
+    }
+   ],
+   "text_blocks": [
+    {
+     "style": "stops",
+     "number": 2,
+     "at_word": "Stop",
+     "items": [
+      {
+       "asset": "bg-room-01"
+      },
+      {
+       "asset": "bg-elah-valley-01"
+      }
+     ]
+    },
+    {
+     "style": "keyword",
+     "text": "Controlled",
+     "sub": "Rivers",
+     "case": "mixed",
+     "at_word": "river",
+     "x": 0.5,
+     "y": 0.45
+    }
+   ],
+   "sfx": [],
+   "transition_in": "cut"
+  },
+  {
+   "id": "s002",
+   "speaker": "NARRATOR",
+   "text": "The Hebrew word is ruach, meaning wind, breath and spirit.",
+   "chapter": "c01",
+   "intent": "explain",
+   "arousal": 6,
+   "world": "PAPER",
+   "visual_type": "VT-02",
+   "shot": "medium",
+   "camera": {
+    "move": "push_in",
+    "amount": 1.04
+   },
+   "layers": [
+    {
+     "asset": "bg-builtin-library",
+     "role": "bg"
+    }
+   ],
+   "text_blocks": [
+    {
+     "style": "keyword",
+     "text": "[Ruach]",
+     "case": "mixed",
+     "sub": "Wind, Breath, Spirit",
+     "sub_tone": "orange",
+     "at_word": "ruach",
+     "y": 0.45
+    }
+   ],
+   "sfx": [],
+   "transition_in": "cut"
+  },
+  {
+   "id": "s003",
+   "speaker": "NARRATOR",
+   "text": "Psalm one hundred four says he rides on the wings of the wind.",
+   "chapter": "c01",
+   "intent": "explain",
+   "arousal": 6,
+   "world": "PAPER",
+   "visual_type": "VT-03",
+   "shot": "medium",
+   "camera": {
+    "move": "push_in",
+    "amount": 1.04
+   },
+   "layers": [
+    {
+     "asset": "bg-builtin-bible_page",
+     "role": "bg"
+    }
+   ],
+   "text_blocks": [
+    {
+     "style": "verse_card",
+     "plain": true,
+     "ref": "Psalm 104:3",
+     "text": "He lays the beams of his rooms in the waters. He makes the clouds his chariot. He walks on the wings of the wind.",
+     "highlight": [
+      "wings of the wind"
+     ],
+     "at_word": 0
+    }
+   ],
+   "sfx": [],
+   "transition_in": "cut"
+  },
+  {
+   "id": "s004",
+   "speaker": "NARRATOR",
+   "text": "It is not a crystal sea. It is a crystal river.",
+   "chapter": "c01",
+   "intent": "explain",
+   "arousal": 6,
+   "world": "GLORY",
+   "visual_type": "VT-04",
+   "shot": "medium",
+   "camera": {
+    "move": "push_in",
+    "amount": 1.04
+   },
+   "layers": [
+    {
+     "asset": "bg-builtin-glory",
+     "role": "bg"
+    }
+   ],
+   "text_blocks": [
+    {
+     "style": "keyword",
+     "text": "Crystal Sea",
+     "case": "mixed",
+     "at_word": "crystal",
+     "exit": {
+      "type": "strike",
+      "at_word": "river"
+     },
+     "strike_to": "Crystal River"
+    }
+   ],
+   "sfx": [],
+   "transition_in": "cut"
+  },
+  {
+   "id": "s005",
+   "speaker": "NARRATOR",
+   "text": "Gods side above and the world side below.",
+   "chapter": "c01",
+   "intent": "explain",
+   "arousal": 6,
+   "world": "PAPER",
+   "visual_type": "VT-05",
+   "shot": "medium",
+   "camera": {
+    "move": "push_in",
+    "amount": 1.04
+   },
+   "layers": [
+    {
+     "asset": "bg-builtin-grid",
+     "role": "bg"
+    }
+   ],
+   "text_blocks": [
+    {
+     "style": "keyword",
+     "text": "God's Side",
+     "sub": "Good",
+     "case": "mixed",
+     "at_word": "Gods",
+     "y": 0.25
+    },
+    {
+     "style": "keyword",
+     "text": "World Side",
+     "sub": "Evil",
+     "case": "mixed",
+     "at_word": "world",
+     "y": 0.78
+    }
+   ],
+   "sfx": [],
+   "transition_in": "cut",
+   "connectors": [
+    {
+     "type": "divider",
+     "from": [
+      0.05,
+      0.52
+     ],
+     "to": [
+      0.95,
+      0.52
+     ],
+     "at_word": "side"
+    }
+   ]
+  },
+  {
+   "id": "s006",
+   "speaker": "NARRATOR",
+   "text": "Heaven water is calm, but earth water is chaotic.",
+   "chapter": "c01",
+   "intent": "explain",
+   "arousal": 6,
+   "world": "PAPER",
+   "visual_type": "VT-06",
+   "shot": "medium",
+   "camera": {
+    "move": "push_in",
+    "amount": 1.04
+   },
+   "layers": [
+    {
+     "asset": "bg-builtin-grid",
+     "role": "bg"
+    }
+   ],
+   "text_blocks": [
+    {
+     "style": "tiles",
+     "shape": "circle",
+     "at_word": "Heaven",
+     "y": 0.55,
+     "items": [
+      {
+       "asset": "bg-builtin-glory"
+      },
+      {
+       "asset": "bg-elah-valley-01",
+       "label": "Earth",
+       "at_word": "earth"
+      }
+     ]
+    },
+    {
+     "style": "keyword",
+     "text": "Perfect",
+     "sub": "Calm",
+     "case": "mixed",
+     "size": "small",
+     "at_word": "calm",
+     "x": 0.36,
+     "y": 0.2
+    },
+    {
+     "style": "keyword",
+     "text": "Cursed",
+     "sub": "Chaotic",
+     "case": "mixed",
+     "size": "small",
+     "tone": "red",
+     "at_word": "chaotic",
+     "x": 0.64,
+     "y": 0.2
+    }
+   ],
+   "sfx": [],
+   "transition_in": "cut"
+  },
+  {
+   "id": "s007",
+   "speaker": "NARRATOR",
+   "text": "Henry remembered the story his grandfather told him.",
+   "chapter": "c01",
+   "intent": "explain",
+   "arousal": 6,
+   "world": "DESERT",
+   "visual_type": "VT-07",
+   "shot": "medium",
+   "camera": {
+    "move": "push_in",
+    "amount": 1.04
+   },
+   "layers": [
+    {
+     "asset": "bg-builtin-desk",
+     "role": "bg"
+    },
+    {
+     "asset": "bg-elah-valley-01",
+     "role": "hero",
+     "style": "parchment",
+     "x": 0.5,
+     "feet_y": 0.85,
+     "height": 0.62,
+     "rot": -3,
+     "enter": {
+      "type": "drop",
+      "at_word": "remembered"
+     }
+    }
+   ],
+   "text_blocks": [
+    {
+     "style": "label",
+     "text": "Riding a Horse",
+     "tone": "orange",
+     "case": "mixed",
+     "at_word": "story",
+     "x": 0.5,
+     "y": 0.12
+    }
+   ],
+   "sfx": [],
+   "transition_in": "cut"
+  },
+  {
+   "id": "s008",
+   "speaker": "NARRATOR",
+   "text": "Then the beast rose from the sea.",
+   "chapter": "c01",
+   "intent": "explain",
+   "arousal": 6,
+   "world": "CURSE",
+   "visual_type": "VT-08",
+   "shot": "medium",
+   "camera": {
+    "move": "push_in",
+    "amount": 1.04
+   },
+   "layers": [
+    {
+     "asset": "bg-elah-valley-01",
+     "role": "bg"
+    },
+    {
+     "asset": "fx-builtin-halo",
+     "role": "fx",
+     "x": 0.6,
+     "feet_y": 0.5,
+     "height": 0.5,
+     "color": "red"
+    },
+    {
+     "asset": "ch-goliath-standing-01",
+     "role": "hero",
+     "x": 0.6,
+     "feet_y": 0.95,
+     "height": 0.8,
+     "enter": {
+      "type": "rise",
+      "at_word": "beast"
+     }
+    }
+   ],
+   "text_blocks": [
+    {
+     "style": "label",
+     "text": "Beast",
+     "at_word": "beast",
+     "x": 0.6,
+     "y": 0.1
+    }
+   ],
+   "sfx": [],
+   "transition_in": "cut",
+   "grade": "dark"
+  }
+ ],
+ "qc": {
+  "warnings": [],
+  "doubt_scenes": [
+   "s006",
+   "s013"
+  ]
+ }
+}

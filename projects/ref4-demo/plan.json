@@ -1,0 +1,733 @@
+{
+ "version": 1,
+ "meta": {
+  "title": "Ref 4 style demo - Did God command genocide",
+  "format": "argument",
+  "duration_target_min": 1,
+  "fps": 30,
+  "resolution": [
+   1920,
+   1080
+  ],
+  "language": "en",
+  "translation": "WEB"
+ },
+ "cast": {
+  "NARRATOR": {
+   "role": "narrator",
+   "asset": "ch-presenter-explain-01"
+  },
+  "VERSE": {
+   "role": "verse"
+  },
+  "RICHARD": {
+   "role": "character",
+   "asset": "ch-richard-pointing-01",
+   "trait": "sceptic, stocky, glasses"
+  }
+ },
+ "pronunciations": [
+  {
+   "from": "herem",
+   "to": "HEH-rem"
+  }
+ ],
+ "chapters": [
+  {
+   "id": "c01",
+   "title": "Three hard questions",
+   "number": 1,
+   "first_scene": "s001"
+  }
+ ],
+ "music_segments": [
+  {
+   "id": "m01",
+   "first_scene": "s001",
+   "last_scene": "s010",
+   "mood": "mystery",
+   "gain_db": -21
+  }
+ ],
+ "assets": [
+  {
+   "id": "ch-presenter-explain-01",
+   "kind": "ch",
+   "cutout": true,
+   "facing": "right",
+   "real_height": 1.0,
+   "batch": 1,
+   "prompt": "Full-body 2D cartoon character: a friendly storyteller character, simple rounded body, oval head with two small dot eyes and short eyebrows, no mouth, warm light skin, short dark hair, wearing a plain deep teal robe with a mustard-yellow sash and a small brown satchel, standing and explaining with one hand open towards the viewer, body turned three-quarters, facing right. Flat 2D cartoon cut-out illustration, clean thick black outlines, flat colours with soft cel shading, warm muted storybook palette, simple shapes, same style as a children's Bible explainer animation. Isolated single subject, centred, full body visible with a small margin, on a perfectly flat solid pure green background (#00FF00, chroma-key green screen), no shadow on the background, no ground, no floor, no gradient, no other objects, even lighting. No text."
+  },
+  {
+   "id": "ch-presenter-point-01",
+   "kind": "ch",
+   "cutout": true,
+   "facing": "right",
+   "real_height": 1.0,
+   "batch": 1,
+   "prompt": "Full-body 2D cartoon character: a friendly storyteller character, simple rounded body, oval head with two small dot eyes and short eyebrows, no mouth, warm light skin, short dark hair, wearing a plain deep teal robe with a mustard-yellow sash and a small brown satchel, pointing to the side with one arm stretched out, body turned three-quarters, facing right. Flat 2D cartoon cut-out illustration, clean thick black outlines, flat colours with soft cel shading, warm muted storybook palette, simple shapes, same style as a children's Bible explainer animation. Isolated single subject, centred, full body visible with a small margin, on a perfectly flat solid pure green background (#00FF00, chroma-key green screen), no shadow on the background, no ground, no floor, no gradient, no other objects, even lighting. No text."
+  },
+  {
+   "id": "ch-presenter-think-01",
+   "kind": "ch",
+   "cutout": true,
+   "facing": "right",
+   "real_height": 1.0,
+   "batch": 1,
+   "prompt": "Full-body 2D cartoon character: a friendly storyteller character, simple rounded body, oval head with two small dot eyes and short eyebrows, no mouth, warm light skin, short dark hair, wearing a plain deep teal robe with a mustard-yellow sash and a small brown satchel, thinking with one hand on the chin, head slightly tilted, body turned three-quarters, facing right. Flat 2D cartoon cut-out illustration, clean thick black outlines, flat colours with soft cel shading, warm muted storybook palette, simple shapes, same style as a children's Bible explainer animation. Isolated single subject, centred, full body visible with a small margin, on a perfectly flat solid pure green background (#00FF00, chroma-key green screen), no shadow on the background, no ground, no floor, no gradient, no other objects, even lighting. No text."
+  },
+  {
+   "id": "ch-presenter-shrug-01",
+   "kind": "ch",
+   "cutout": true,
+   "facing": "right",
+   "real_height": 1.0,
+   "batch": 1,
+   "prompt": "Full-body 2D cartoon character: a friendly storyteller character, simple rounded body, oval head with two small dot eyes and short eyebrows, no mouth, warm light skin, short dark hair, wearing a plain deep teal robe with a mustard-yellow sash and a small brown satchel, shrugging with both palms up, body turned three-quarters, facing right. Flat 2D cartoon cut-out illustration, clean thick black outlines, flat colours with soft cel shading, warm muted storybook palette, simple shapes, same style as a children's Bible explainer animation. Isolated single subject, centred, full body visible with a small margin, on a perfectly flat solid pure green background (#00FF00, chroma-key green screen), no shadow on the background, no ground, no floor, no gradient, no other objects, even lighting. No text."
+  },
+  {
+   "id": "ch-presenter-wow-01",
+   "kind": "ch",
+   "cutout": true,
+   "facing": "right",
+   "real_height": 1.0,
+   "batch": 1,
+   "prompt": "Full-body 2D cartoon character: a friendly storyteller character, simple rounded body, oval head with two small dot eyes and short eyebrows, no mouth, warm light skin, short dark hair, wearing a plain deep teal robe with a mustard-yellow sash and a small brown satchel, surprised with both hands raised, body turned three-quarters, facing right. Flat 2D cartoon cut-out illustration, clean thick black outlines, flat colours with soft cel shading, warm muted storybook palette, simple shapes, same style as a children's Bible explainer animation. Isolated single subject, centred, full body visible with a small margin, on a perfectly flat solid pure green background (#00FF00, chroma-key green screen), no shadow on the background, no ground, no floor, no gradient, no other objects, even lighting. No text."
+  },
+  {
+   "id": "ch-presenter-book-01",
+   "kind": "ch",
+   "cutout": true,
+   "facing": "right",
+   "real_height": 1.0,
+   "batch": 1,
+   "prompt": "Full-body 2D cartoon character: a friendly storyteller character, simple rounded body, oval head with two small dot eyes and short eyebrows, no mouth, warm light skin, short dark hair, wearing a plain deep teal robe with a mustard-yellow sash and a small brown satchel, holding an open brown Bible in both hands and reading it, body turned three-quarters, facing right. Flat 2D cartoon cut-out illustration, clean thick black outlines, flat colours with soft cel shading, warm muted storybook palette, simple shapes, same style as a children's Bible explainer animation. Isolated single subject, centred, full body visible with a small margin, on a perfectly flat solid pure green background (#00FF00, chroma-key green screen), no shadow on the background, no ground, no floor, no gradient, no other objects, even lighting. No text."
+  },
+  {
+   "id": "ch-richard-arms-crossed-01",
+   "kind": "ch",
+   "cutout": true,
+   "facing": "right",
+   "real_height": 1.0,
+   "batch": 1,
+   "prompt": "Full-body 2D cartoon character: Richard, a middle-aged man, stocky build, short grey hair, round glasses, simple oval head with two small dot eyes and frowning eyebrows, no mouth, warm light skin, wearing a brown jacket over a white shirt and dark trousers, standing with arms crossed, unconvinced, body turned three-quarters, facing right. Flat 2D cartoon cut-out illustration, clean thick black outlines, flat colours with soft cel shading, warm muted storybook palette, simple shapes, same style as a children's Bible explainer animation. Isolated single subject, centred, full body visible with a small margin, on a perfectly flat solid pure green background (#00FF00, chroma-key green screen), no shadow on the background, no ground, no floor, no gradient, no other objects, even lighting. No text."
+  },
+  {
+   "id": "ch-richard-pointing-01",
+   "kind": "ch",
+   "cutout": true,
+   "facing": "right",
+   "real_height": 1.0,
+   "batch": 1,
+   "prompt": "Full-body 2D cartoon character: Richard, a middle-aged man, stocky build, short grey hair, round glasses, simple oval head with two small dot eyes and frowning eyebrows, no mouth, warm light skin, wearing a brown jacket over a white shirt and dark trousers, pointing forward angrily at something, body turned three-quarters, facing right. Flat 2D cartoon cut-out illustration, clean thick black outlines, flat colours with soft cel shading, warm muted storybook palette, simple shapes, same style as a children's Bible explainer animation. Isolated single subject, centred, full body visible with a small margin, on a perfectly flat solid pure green background (#00FF00, chroma-key green screen), no shadow on the background, no ground, no floor, no gradient, no other objects, even lighting. No text."
+  },
+  {
+   "id": "ch-canaanite-army-01",
+   "kind": "ch",
+   "cutout": true,
+   "facing": "left",
+   "real_height": 1.0,
+   "batch": 1,
+   "prompt": "Full-body 2D cartoon group: a group of six ancient Canaanite soldiers with bronze helmets, round shields and spears, standing in a row, simple oval heads with two small dot eyes and stern eyebrows, no mouths, body turned three-quarters, facing left. Flat 2D cartoon cut-out illustration, clean thick black outlines, flat colours with soft cel shading, warm muted storybook palette, simple shapes, same style as a children's Bible explainer animation. Isolated single subject, centred, full body visible with a small margin, on a perfectly flat solid pure green background (#00FF00, chroma-key green screen), no shadow on the background, no ground, no floor, no gradient, no other objects, even lighting. No text."
+  },
+  {
+   "id": "pr-god-crown-symbol-01",
+   "kind": "pr",
+   "cutout": true,
+   "real_height": 1.2,
+   "batch": 1,
+   "screen": "green",
+   "prompt": "A large simple white crown-shaped symbol representing God, smooth rounded points, soft warm glow around it, no face. Flat 2D cartoon cut-out illustration, clean thick black outlines, flat colours with soft cel shading, warm muted storybook palette, simple shapes, same style as a children's Bible explainer animation. Isolated single subject, centred, whole object visible with a small margin, on a perfectly flat solid pure green background (#00FF00, chroma-key green screen), no shadow on the background, no ground, no floor, no gradient, no other objects, even lighting. No text."
+  },
+  {
+   "id": "pr-stone-tablets-01",
+   "kind": "pr",
+   "cutout": true,
+   "real_height": 0.4,
+   "batch": 1,
+   "screen": "green",
+   "prompt": "Two rounded ancient stone tablets side by side, grey stone with faint carved lines but no readable letters. Flat 2D cartoon cut-out illustration, clean thick black outlines, flat colours with soft cel shading, warm muted storybook palette, simple shapes, same style as a children's Bible explainer animation. Isolated single subject, centred, whole object visible with a small margin, on a perfectly flat solid pure green background (#00FF00, chroma-key green screen), no shadow on the background, no ground, no floor, no gradient, no other objects, even lighting. No text."
+  },
+  {
+   "id": "pr-skull-01",
+   "kind": "pr",
+   "cutout": true,
+   "real_height": 0.15,
+   "batch": 1,
+   "screen": "green",
+   "prompt": "A simple cartoon white skull, front view, friendly round cartoon shapes. Flat 2D cartoon cut-out illustration, clean thick black outlines, flat colours with soft cel shading, warm muted storybook palette, simple shapes, same style as a children's Bible explainer animation. Isolated single subject, centred, whole object visible with a small margin, on a perfectly flat solid pure green background (#00FF00, chroma-key green screen), no shadow on the background, no ground, no floor, no gradient, no other objects, even lighting. No text."
+  },
+  {
+   "id": "pr-sword-01",
+   "kind": "pr",
+   "cutout": true,
+   "real_height": 0.56,
+   "batch": 1,
+   "screen": "green",
+   "prompt": "An ancient bronze short sword pointing up, simple leather grip. Flat 2D cartoon cut-out illustration, clean thick black outlines, flat colours with soft cel shading, warm muted storybook palette, simple shapes, same style as a children's Bible explainer animation. Isolated single subject, centred, whole object visible with a small margin, on a perfectly flat solid pure green background (#00FF00, chroma-key green screen), no shadow on the background, no ground, no floor, no gradient, no other objects, even lighting. No text."
+  },
+  {
+   "id": "pr-bible-red-01",
+   "kind": "pr",
+   "cutout": true,
+   "real_height": 0.3,
+   "batch": 1,
+   "screen": "green",
+   "prompt": "A closed thick red leather Bible book with a small gold cross on the cover, standing upright, slightly turned. Flat 2D cartoon cut-out illustration, clean thick black outlines, flat colours with soft cel shading, warm muted storybook palette, simple shapes, same style as a children's Bible explainer animation. Isolated single subject, centred, whole object visible with a small margin, on a perfectly flat solid pure green background (#00FF00, chroma-key green screen), no shadow on the background, no ground, no floor, no gradient, no other objects, even lighting. No text."
+  },
+  {
+   "id": "bg-modern-office-01",
+   "kind": "bg",
+   "batch": 1,
+   "floor_y": 0.86,
+   "prompt": "Wide painted 2D storybook background of a modern quiet office with large windows showing a city in soft evening light, a plain desk with a laptop, a plant, warm wooden floor. Simple flat painted 2D storybook background, soft details, gentle painterly texture, warm muted palette, slightly soft depth, eye-level camera, empty open ground in the lower third where characters can stand. No people, no animals, no text, no letters, no watermark. 16:9 wide."
+  },
+  {
+   "id": "bg-jericho-walls-01",
+   "kind": "bg",
+   "batch": 1,
+   "floor_y": 0.86,
+   "prompt": "Wide painted 2D storybook background of the ancient walled city of Jericho on a dry plain at dusk, tall mud-brick walls and towers, a few palm trees, orange sky. Simple flat painted 2D storybook background, soft details, gentle painterly texture, warm muted palette, slightly soft depth, eye-level camera, empty open ground in the lower third where characters can stand. No people, no animals, no text, no letters, no watermark. 16:9 wide."
+  },
+  {
+   "id": "bg-canaan-hills-01",
+   "kind": "bg",
+   "batch": 1,
+   "floor_y": 0.86,
+   "prompt": "Wide painted 2D storybook background of dry rocky hills of ancient Canaan with a small fortified hill town in the distance, olive trees, midday light. Simple flat painted 2D storybook background, soft details, gentle painterly texture, warm muted palette, slightly soft depth, eye-level camera, empty open ground in the lower third where characters can stand. No people, no animals, no text, no letters, no watermark. 16:9 wide."
+  }
+ ],
+ "motifs": [
+  {
+   "id": "MOT-CROWN",
+   "asset": "pr-god-crown-symbol-01",
+   "scenes": [
+    "s001",
+    "s002"
+   ]
+  }
+ ],
+ "scenes": [
+  {
+   "id": "s001",
+   "speaker": "NARRATOR",
+   "text": "Richard Dawkins once called the God of the Old Testament the most unpleasant character in all fiction.",
+   "chapter": "c01",
+   "intent": "hook",
+   "arousal": 6,
+   "world": "DESERT",
+   "visual_type": "VT-01",
+   "shot": "medium",
+   "camera": {
+    "move": "push_in",
+    "amount": 1.05
+   },
+   "layers": [
+    {
+     "asset": "bg-canaan-hills-01",
+     "role": "bg",
+     "blur": 3
+    },
+    {
+     "asset": "pr-god-crown-symbol-01",
+     "role": "hero",
+     "x": 0.5,
+     "feet_y": 0.7,
+     "height": 0.45,
+     "enter": {
+      "type": "rise",
+      "at_word": "God"
+     },
+     "aura": true
+    }
+   ],
+   "text_blocks": [
+    {
+     "style": "keyword",
+     "text": "THE GOD",
+     "sub": "of the Old Testament",
+     "at_word": "God",
+     "y": 0.16
+    }
+   ],
+   "sfx": [],
+   "transition_in": "iris",
+   "mask": "circle",
+   "hud": false
+  },
+  {
+   "id": "s002",
+   "speaker": "NARRATOR",
+   "text": "Jealous. Petty. Unjust. Unforgiving.",
+   "chapter": "c01",
+   "intent": "explain",
+   "arousal": 6,
+   "world": "CURSE",
+   "visual_type": "VT-05",
+   "shot": "medium",
+   "camera": {
+    "move": "push_in",
+    "amount": 1.05
+   },
+   "layers": [
+    {
+     "asset": "bg-canaan-hills-01",
+     "role": "bg",
+     "blur": 6
+    },
+    {
+     "asset": "pr-god-crown-symbol-01",
+     "role": "support",
+     "x": 0.3,
+     "feet_y": 0.75,
+     "height": 0.5
+    }
+   ],
+   "text_blocks": [
+    {
+     "style": "checklist",
+     "items": [
+      "Jealous",
+      "Petty",
+      "Unjust",
+      "Unforgiving"
+     ],
+     "item_words": [
+      "Jealous",
+      "Petty",
+      "Unjust",
+      "Unforgiving"
+     ],
+     "at_word": "Jealous",
+     "x": 0.66,
+     "y": 0.5
+    }
+   ],
+   "sfx": [],
+   "transition_in": "cut",
+   "grade": "dark"
+  },
+  {
+   "id": "s003",
+   "speaker": "NARRATOR",
+   "text": "Meet Richard. He reads the Bible, and he agrees with every word of that.",
+   "chapter": "c01",
+   "intent": "explain",
+   "arousal": 6,
+   "world": "PAPER",
+   "visual_type": "VT-04",
+   "shot": "medium",
+   "camera": {
+    "move": "push_in",
+    "amount": 1.05
+   },
+   "layers": [
+    {
+     "asset": "bg-modern-office-01",
+     "role": "bg"
+    },
+    {
+     "asset": "ch-richard-arms-crossed-01",
+     "role": "hero",
+     "x": 0.36,
+     "feet_y": 1.0,
+     "height": 0.85,
+     "enter": {
+      "type": "slide_l",
+      "at_word": "Meet"
+     }
+    }
+   ],
+   "text_blocks": [
+    {
+     "style": "label",
+     "text": "Richard",
+     "size": "big",
+     "traits": [
+      "reads the Bible",
+      "middle aged",
+      "sceptic"
+     ],
+     "item_words": [
+      "reads",
+      "Bible",
+      "agrees"
+     ],
+     "at_word": "Richard",
+     "x": 0.72,
+     "y": 0.3
+    }
+   ],
+   "sfx": [],
+   "transition_in": "cut"
+  },
+  {
+   "id": "s004",
+   "speaker": "RICHARD",
+   "text": "God told Israel to destroy whole cities. How is that loving?",
+   "chapter": "c01",
+   "intent": "explain",
+   "arousal": 6,
+   "world": "PAPER",
+   "visual_type": "VT-03",
+   "shot": "medium",
+   "camera": {
+    "move": "push_in",
+    "amount": 1.05
+   },
+   "layers": [
+    {
+     "asset": "bg-modern-office-01",
+     "role": "bg",
+     "blur": 3
+    },
+    {
+     "asset": "ch-richard-pointing-01",
+     "role": "hero",
+     "x": 0.36,
+     "feet_y": 1.0,
+     "height": 0.85,
+     "talking": true
+    }
+   ],
+   "text_blocks": [
+    {
+     "style": "bubble",
+     "text": "How is that loving?",
+     "at_word": "How",
+     "x": 0.66,
+     "y": 0.25
+    },
+    {
+     "style": "emote",
+     "text": "?",
+     "at_word": "loving",
+     "x": 0.36,
+     "y": 0.12
+    }
+   ],
+   "sfx": [],
+   "transition_in": "cut"
+  },
+  {
+   "id": "s005",
+   "speaker": "NARRATOR",
+   "text": "Fair question. And I am not going to soften it.",
+   "chapter": "c01",
+   "intent": "explain",
+   "arousal": 6,
+   "world": "PAPER",
+   "visual_type": "VT-06",
+   "shot": "medium",
+   "camera": {
+    "move": "push_in",
+    "amount": 1.05
+   },
+   "layers": [
+    {
+     "asset": "ch-presenter-explain-01",
+     "role": "hero",
+     "x": 0.5,
+     "feet_y": 1.02,
+     "height": 0.85,
+     "enter": {
+      "type": "slide_up",
+      "at_word": 0
+     },
+     "poses": [
+      {
+       "asset": "ch-presenter-shrug-01",
+       "at_word": "not"
+      }
+     ]
+    }
+   ],
+   "text_blocks": [
+    {
+     "style": "keyword",
+     "text": "NO [SOFTENING]",
+     "at_word": "soften",
+     "x": 0.5,
+     "y": 0.14,
+     "size": "small"
+    }
+   ],
+   "sfx": [],
+   "transition_in": "cut",
+   "freeze_prev": true
+  },
+  {
+   "id": "s006",
+   "speaker": "NARRATOR",
+   "text": "We will look at three hard questions. Was it about race? What about the children? And why would God hand the sword to people?",
+   "chapter": "c01",
+   "intent": "explain",
+   "arousal": 6,
+   "world": "PAPER",
+   "visual_type": "VT-10",
+   "shot": "medium",
+   "camera": {
+    "move": "push_in",
+    "amount": 1.05
+   },
+   "layers": [
+    {
+     "asset": "bg-builtin-grid",
+     "role": "bg"
+    },
+    {
+     "asset": "ch-presenter-explain-01",
+     "role": "hero",
+     "x": 0.2,
+     "feet_y": 0.98,
+     "height": 0.72,
+     "poses": [
+      {
+       "asset": "ch-presenter-point-01",
+       "at_word": "race"
+      },
+      {
+       "asset": "ch-presenter-think-01",
+       "at_word": "children"
+      },
+      {
+       "asset": "ch-presenter-wow-01",
+       "at_word": "sword"
+      }
+     ]
+    }
+   ],
+   "text_blocks": [
+    {
+     "style": "numbered",
+     "items": [
+      "Was it about race?",
+      "What about the children?",
+      "Why give the sword to people?"
+     ],
+     "item_words": [
+      "race",
+      "children",
+      "sword"
+     ],
+     "at_word": "three",
+     "x": 0.62,
+     "y": 0.5
+    }
+   ],
+   "sfx": [],
+   "transition_in": "cut"
+  },
+  {
+   "id": "s007",
+   "speaker": "NARRATOR",
+   "text": "At Jericho, the walls fell and almost no one survived.",
+   "chapter": "c01",
+   "intent": "explain",
+   "arousal": 6,
+   "world": "CURSE",
+   "visual_type": "VT-02",
+   "shot": "medium",
+   "camera": {
+    "move": "pull_out",
+    "amount": 1.06
+   },
+   "layers": [
+    {
+     "asset": "bg-jericho-walls-01",
+     "role": "bg"
+    },
+    {
+     "asset": "ch-canaanite-army-01",
+     "role": "mid",
+     "x": 0.5,
+     "feet_y": 0.92,
+     "height": 0.4
+    },
+    {
+     "asset": "pr-skull-01",
+     "role": "hero",
+     "x": 0.78,
+     "feet_y": 0.78,
+     "height": 0.2,
+     "enter": {
+      "type": "pop",
+      "at_word": "survived"
+     },
+     "cross": {
+      "at_word": "survived"
+     }
+    }
+   ],
+   "text_blocks": [
+    {
+     "style": "keyword",
+     "text": "JERICHO",
+     "at_word": "Jericho",
+     "size": "small",
+     "y": 0.12
+    },
+    {
+     "style": "big_word",
+     "text": "FELL",
+     "at_word": "fell",
+     "x": 0.5,
+     "y": 0.42
+    }
+   ],
+   "sfx": [],
+   "transition_in": "cut",
+   "grade": "fire"
+  },
+  {
+   "id": "s008",
+   "speaker": "NARRATOR",
+   "text": "The Hebrew word is herem, something handed over to God completely.",
+   "chapter": "c01",
+   "intent": "explain",
+   "arousal": 6,
+   "world": "PAPER",
+   "visual_type": "VT-08",
+   "shot": "medium",
+   "camera": {
+    "move": "push_in",
+    "amount": 1.05
+   },
+   "layers": [
+    {
+     "asset": "bg-builtin-library",
+     "role": "bg"
+    },
+    {
+     "asset": "pr-sword-01",
+     "role": "support",
+     "x": 0.82,
+     "feet_y": 0.85,
+     "height": 0.5,
+     "enter": {
+      "type": "rise",
+      "at_word": "handed"
+     }
+    }
+   ],
+   "text_blocks": [
+    {
+     "style": "keyword",
+     "text": "[Herem]",
+     "case": "mixed",
+     "sub": "handed over to God\ncompletely",
+     "sub_tone": "orange",
+     "at_word": "herem",
+     "y": 0.42
+    }
+   ],
+   "sfx": [],
+   "transition_in": "cut"
+  },
+  {
+   "id": "s009",
+   "speaker": "VERSE",
+   "text": "But listen to Deuteronomy nine. It is not because of your righteousness.",
+   "chapter": "c01",
+   "intent": "explain",
+   "arousal": 6,
+   "world": "PAPER",
+   "visual_type": "VT-07",
+   "shot": "medium",
+   "camera": {
+    "move": "push_in",
+    "amount": 1.05
+   },
+   "layers": [
+    {
+     "asset": "bg-builtin-bible_page",
+     "role": "bg"
+    }
+   ],
+   "text_blocks": [
+    {
+     "style": "verse_card",
+     "plain": true,
+     "ref": "Deuteronomy 9:5",
+     "text": "Not for your righteousness, or for the uprightness of your heart, do you go in to possess their land; but for the wickedness of these nations…",
+     "highlight": [
+      "wickedness of these nations"
+     ],
+     "at_word": 0
+    }
+   ],
+   "sfx": [],
+   "transition_in": "cut"
+  },
+  {
+   "id": "s010",
+   "speaker": "NARRATOR",
+   "text": "So it was never about race. It was about sin, and God had waited four hundred years.",
+   "chapter": "c01",
+   "intent": "explain",
+   "arousal": 6,
+   "world": "PAPER",
+   "visual_type": "VT-12",
+   "shot": "medium",
+   "camera": {
+    "move": "push_in",
+    "amount": 1.05
+   },
+   "layers": [
+    {
+     "asset": "bg-builtin-grid",
+     "role": "bg"
+    },
+    {
+     "asset": "ch-presenter-book-01",
+     "role": "hero",
+     "x": 0.26,
+     "feet_y": 0.98,
+     "height": 0.72,
+     "poses": [
+      {
+       "asset": "ch-presenter-point-01",
+       "at_word": "sin"
+      }
+     ]
+    }
+   ],
+   "text_blocks": [
+    {
+     "style": "keyword",
+     "text": "Race",
+     "case": "mixed",
+     "at_word": "race",
+     "x": 0.66,
+     "y": 0.3,
+     "exit": {
+      "type": "strike",
+      "at_word": "sin"
+     },
+     "strike_to": "Sin"
+    },
+    {
+     "style": "counter",
+     "to": 400,
+     "text": "YEARS",
+     "at_word": "four",
+     "x": 0.66,
+     "y": 0.66
+    }
+   ],
+   "sfx": [],
+   "transition_in": "cut",
+   "pause_after": 0.8
+  }
+ ],
+ "qc": {
+  "warnings": [
+   "RICHARD uses the narrator voice until a character voice is chosen"
+  ],
+  "doubt_scenes": [
+   "s006",
+   "s009"
+  ]
+ }
+}

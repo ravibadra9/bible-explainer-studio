@@ -1,0 +1,147 @@
+{
+ "logo": {
+  "corner": "top_right",
+  "x_frac": [
+   0.755,
+   0.984
+  ],
+  "y_frac": [
+   0.015,
+   0.204
+  ],
+  "width_frac": 0.23,
+  "height_frac": 0.189,
+  "margin_right_frac": 0.016,
+  "margin_top_frac": 0.015,
+  "opacity_est": 0.19,
+  "opacity_p10_p90": [
+   0.13,
+   0.26
+  ],
+  "on_screen_pct": 33,
+  "first_seen_pct_of_video": 66
+ },
+ "music_soft_changes": {
+  "count": 36,
+  "per_10min": 4.1,
+  "times": [
+   "1:36",
+   "4:41",
+   "6:10",
+   "8:28",
+   "10:12",
+   "11:36",
+   "13:50",
+   "14:43",
+   "18:57",
+   "20:03",
+   "23:04",
+   "26:22",
+   "28:59",
+   "30:56",
+   "31:42",
+   "32:23",
+   "33:31",
+   "38:48",
+   "39:45",
+   "41:44",
+   "42:48",
+   "46:09",
+   "52:24",
+   "54:58",
+   "57:13",
+   "59:21",
+   "61:07",
+   "62:33",
+   "65:15",
+   "66:35",
+   "67:18",
+   "69:21",
+   "74:55",
+   "79:39",
+   "81:58",
+   "84:34"
+  ]
+ },
+ "music": {
+  "pauses_used": 1386,
+  "change_points": 17,
+  "changes_per_10min": 2.0,
+  "segment_len_s": {
+   "median": 186.6,
+   "min": 41.4,
+   "max": 897.6
+  },
+  "pauses_with_no_music_pct": 0,
+  "changes": [
+   {
+    "t": "1:36",
+    "words": "whether the first act was consensual or not. These are just some of the allegations brought to our great God in this court hearing, and thes"
+   },
+   {
+    "t": "4:41",
+    "words": "care about the slaves. As much as they care about something else, something they'd never be willing to admit. To start, we have to look at t"
+   },
+   {
+    "t": "6:10",
+    "words": "slavery actually looks like within Israel as a start. Because most slaves within Israel began with debt. There was no bank, no welfare,"
+   },
+   {
+    "t": "8:28",
+    "words": "but he lives in New York City and recently Henry made a huge mistake. He decided to knowingly buy an apartment in New York that doesn't have"
+   },
+   {
+    "t": "11:36",
+    "words": "their abusive master. So far, most of these things are pretty palatable. Joke and manage it, morally. But this is where things change. Becau"
+   },
+   {
+    "t": "13:50",
+    "words": "people and has come to save everyone. Now here's the thing. Richard is right on one point. The law in the Old Testament did permit owning pe"
+   },
+   {
+    "t": "20:03",
+    "words": "be enslaved for their entire existence. In order to get over this problem, we need to zoom out a little bit. Why was slavery permitted in th"
+   },
+   {
+    "t": "28:59",
+    "words": "of the king of kings? He already paid your debt. The choice is yours. Let the little children come to me and do not hinder them,"
+   },
+   {
+    "t": "31:42",
+    "words": "questions in the Bible ends in an unexpected place. Marcus, mate, you can sit this one out. Go relax. Have an apple or something. Before we "
+   },
+   {
+    "t": "32:23",
+    "words": "a rule you broke. Banned like it's never coming back. Our first story pictures Moses on the plains of Moab. He's an old man. Israel is sprea"
+   },
+   {
+    "t": "39:45",
+    "words": "simplest. And a lot of people quietly hold it. And others not so quietly. Richard is one of those. Richard reads these three commands and sa"
+   },
+   {
+    "t": "42:48",
+    "words": "he's trying to tear up. This is Lisa. She's a smart, strong, independent woman. She's highly educated and won't let anything get between her"
+   },
+   {
+    "t": "46:09",
+    "words": "right to give it. And Joe has reasons that are stronger than most people realize. First, God waited. You might not know this, but centuries "
+   },
+   {
+    "t": "61:07",
+    "words": "and the father would present the evidence of his daughter's virginity. The passage says that the father would spread her cloak before the el"
+   },
+   {
+    "t": "65:15",
+    "words": "entire Bible. The verdict? Either God is a moral monster. Or the men of Israel came up with their own law and signed God's name at the botto"
+   },
+   {
+    "t": "67:18",
+    "words": "asked his daughter what she wants and she requested a blessing from him. Rebecca was asked if she was willing to go with Isaac and she said "
+   },
+   {
+    "t": "74:55",
+    "words": "It says that they helped him teach the ways of God more accurately. Then you've got Phoebe who's called a Deacon in Romans 16 by Paul, and J"
+   }
+  ]
+ }
+}

@@ -1,0 +1,98 @@
+# Planner rules — sentence → scene (measured on the reference channel)
+
+Exact JSON fields: `docs/PLAN_FORMAT.md`. Device list with examples: `reference/DEVICE_CATALOG.md`.
+Targets: `reference/STYLE_PROFILE.md`. Their style is the base; ours adds depth, life and polish on top.
+
+## 1. Segmenting
+- One scene per sentence. A dialogue line is its own scene; a speaker change is always a new scene.
+- Fragments (≤ 4 words) keep their own scene, a hold, `pause_after: 0.8` after a punch.
+- Split sentences over ~22 words at ; : — "and / but / because / so". A list: one item per scene or a word stack.
+- Every quoted verse: its own scene (verse card or plain page).
+- Scene ids `s001…`, never renumbered.
+
+## 2. The rhythm (the most important rule)
+- **Hold one painting 10–40 s across 3–8 scenes**, changing the crop: `camera.frame` wide `{x,y,zoom:1}` →
+  medium (zoom 1.5–1.8 on the subject) → close (2.2–3 on a face, hand, object) → back wide. Same `bg` asset,
+  different crops = the reference's "one painting, many shots". New painting at a new place/time/idea.
+- **Something new every 1–3 s.** Scenes of 6+ words need 2–3 timed events (text in, word swap, label, layer entrance,
+  arrow, focus pull). Never a scene with only a background.
+- Camera: push_in ≈ 28 %, hold/drift ≈ 44 %, pull_out ≈ 15 %, pan ≈ 13 %; `amount` 1.04–1.08. Cards hold.
+- About **9–10 scene changes per minute** overall (journey 10–13, argument 7–9); the first 60 s faster.
+
+## 3. Text (3.5–4.5 keyword titles per minute, each held 4–5 s, on the spoken word)
+| Sentence has | Device |
+|---|---|
+| The key noun / idea | `keyword` (orange) on that word; add `sub` (1–3 lines) as the next phrases are spoken; `above` for a small lead-in |
+| A sequence of near-synonyms (warped, mangled, cursed) | consecutive `keyword` at the same spot → automatic **word swap** |
+| A negative / violent word (cursed, blood, death, withered) | `tone: red`; the climactic one `big_word` behind the character |
+| A number | `number` or keyword with the number first ("**3,000** [YEARS AGO]") |
+| A person's first appearance | `label` above them; main characters: `size: big` + `trait` |
+| A place | small `keyword` (`size: small`) or `label` |
+| A renamed place / person (Luz → Bethel) | two `label`s at the same spot |
+| A question | `keyword` "WHY?" or `emote "?"`; or the presenter asks it |
+| Shock / surprise | `emote "!"` over the head |
+| Dialogue / a saying of Jesus | `bubble` near the speaker (types in); a crowd → several `size: small` bubbles; God speaking → `edge` bubble |
+| A Hebrew/Greek word | library word study (`bg-builtin-library` + keyword `case: mixed` with `sub_tone: orange`), or a `dict` card on the grid with `original`, `translit`, `defs` |
+| A quoted verse | `verse_card` beside the subject (x 0.3 / 0.7), or `plain` on `bg-builtin-bible_page`; `highlight` the key phrase; the old title fades |
+| A correction ("not a sea — a river") | keyword with `exit: {type: strike}` + `strike_to` |
+| A contrast | split screen (`clip`) + arrow, or two `stack`s, or `tiles` `shape: circle` |
+| A recap of 2–4 things | `tiles` with labels popping on each word |
+| A list / notes | torn `note` (handwritten lines) |
+| Mixed-case phrases ("He Has Been / Sailing") | keyword `case: mixed` |
+Never two text animations starting within 0.2 s. Keep titles out of the top-right (logo) corner.
+
+## 4. Pictures and layers
+- Characters slide in from the edge (`slide_l/slide_r`), props `rise` or `pop`, big objects `drop`, plants `grow`.
+  Entrances land on the word that names them, never on frame 0 (except `cut`).
+- When a hero prop arrives: `focus` (background blur 5–6, grey 0.5).
+- Depth: a big blurred `fg` object or crowd from behind in ~1 of 6 scenes.
+- Holy figures `aura`; God = crown symbol / light / hands, never a face; angels `ghost` or `aura`; the Spirit a dove + `fx-builtin-rays`.
+- Grades: `dark` (grim), `night`, `fire` (temptation, anger, hell), `red` (bloodshed), `sepia` (despair), `spot`
+  (alone), `glow`/GLORY (resolution). The cross and the darkest moment get the slowest pace.
+- The talking character (`cast[speaker].asset`) bounces on its words automatically.
+- **Stop-motion poses**: presenter and main characters carry `poses` (3–8 drawings of the same character); swap a pose
+  every 1.5–3 s on meaning words (point on "this", think on "why", arms up on "suddenly"). This is the reference's
+  puppet feel without a rig.
+- **Argument devices**: `checklist` (accusations ticking), `numbered` (1 · 2 · 3 questions, `item_words`), `counter`
+  (`to: 24000`, a big number counting up), label `traits[]` (stacked character tags), layer `cross: {at_word}` (red slash).
+
+## 4b. Living scenes (Ref 5 motion study, 60 fps)
+In the reference the picture is never a still painting: 70–80 % of the sea area moves, clouds drift ~1 % of the width
+per second, boats bob and rock, walkers travel ~3.4 % of the width per second with a step bounce. So:
+- **Water scenes**: put `fx-builtin-waves_back` behind the boat and `fx-builtin-waves_front` in front of it
+  (`feet_y` = where the sea starts, ~0.6; `color: storm` for storms), boat layer `motion: boat` (or `boat_storm`),
+  `fx-builtin-ripples` at the boat on calm water / rivers.
+- **Sky**: `fx-builtin-clouds` (`feet_y` ≈ 0.1 = cloud height) on any open-sky scene; `color: storm` for dark clouds.
+- **Storms**: `fx-builtin-rain` + `fx-builtin-lightning`, waves `color: storm`, grade `dark`.
+- **Walking**: `motion: walk_r` / `walk_l` while a character travels; keep crowds and listeners on `idle_bob`.
+- Code-drawn water is a stylised stand-in; for a painted look ask for a separate sea-band image and let it scroll.
+
+## 5. Structure devices
+- **Opening**: first scene `transition_in: iris` + `mask: circle` (keyhole), `hud: false`; a fast montage of the stops.
+- **Chapters** (each stop / case): `chapters[]` with `icon`; first scene of a chapter = journey `stops` header
+  (last + next stop pictures, `number`) or a `chapter_title`; `transition_in: dissolve`; a new `music_segment`.
+- **Presenter interrupt** every 1–2 min: a scene with `freeze_prev: true` and the presenter `slide_up`.
+- **Frame character** (Henry etc.) returns every 3–5 min in the same room background.
+- **Travel / time jump** between eras: `bg-builtin-speedlines` + character `motion: spin_away`, `hud: false`.
+- **End**: last 15–20 s `fx-builtin-endscreen`, `exit_transition: iris_out`, `hud: false`.
+- Transitions: ~90 % `cut`; `dissolve` at chapters; `flash` for a sudden break; `iris` for the opening / a flashback.
+
+## 6. Sound and music
+- SFX are added automatically (pop on text, swoosh on rises, paper snap on verse cards, whoosh on world / chapter
+  changes). Add plan SFX only for story moments: `thud` / `boom_low` on a reveal, `riser` (pre-roll) into a big
+  reveal, `heartbeat`, `page_turn`, `typing`, `sparkle`.
+- `music_segments`: one per chapter or mood change, about every 2.5 min; clear changes every 3–7 min. Moods:
+  mystery, tension, reverent, somber, hopeful, epic, warm. Map: hook mystery · conflict tension · the cross somber ·
+  heaven / resolution hopeful or reverent · climax epic · frame-character scenes warm.
+
+## 7. Variety and honesty
+- No `visual_type` twice in a row, max 2 of one type in any 5 scenes, none above 22 % of scenes.
+- A world (colour mood) holds at least 3 scenes.
+- 3–5 motifs (`motifs[]`) — the same object returning, the last time strongest.
+- `qc.doubt_scenes`: name exactly the 2 scenes you are least sure about; `qc.warnings` for anything you bent.
+
+## 8. Asset budget
+25 min → about **200–230 images**: ~45–60 backgrounds (each reused for 3–8 crops), ~60–80 character poses,
+~70–90 props. Reuse before making a new one; same character = same description (see image rules).
+Code-drawn, no image needed: `bg-builtin-grid | bible_page | library | desk | night | glory | speedlines`,
+`fx-builtin-spotlight | rays | halo | portal | endscreen`.

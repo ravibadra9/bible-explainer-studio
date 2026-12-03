@@ -1,0 +1,201 @@
+{
+ "words": 16148,
+ "speech_span_min": 87.0,
+ "wpm": 186,
+ "pause_median_s": 0.46,
+ "pause_p90_s": 0.72,
+ "pauses_over_1s": 18,
+ "pauses_over_1s_per_min": 0.21,
+ "sentences": 1327,
+ "sent_median": 10.0,
+ "sent_mean": 12.2,
+ "sent_p90": 22.0,
+ "sent_max": 46,
+ "sent_le4_pct": 10,
+ "questions": 86,
+ "you_count": 237,
+ "we_count": 135,
+ "i_count": 94,
+ "speech_db_median": -22.9,
+ "pause_db_median": -31.3,
+ "music_under_voice_db": 8.4,
+ "intro_silence_s": 0.0,
+ "wpm_by_2min": [
+  {
+   "from_min": 0,
+   "wpm": 159
+  },
+  {
+   "from_min": 2,
+   "wpm": 172
+  },
+  {
+   "from_min": 4,
+   "wpm": 176
+  },
+  {
+   "from_min": 6,
+   "wpm": 184
+  },
+  {
+   "from_min": 8,
+   "wpm": 199
+  },
+  {
+   "from_min": 10,
+   "wpm": 186
+  },
+  {
+   "from_min": 12,
+   "wpm": 172
+  },
+  {
+   "from_min": 14,
+   "wpm": 170
+  },
+  {
+   "from_min": 16,
+   "wpm": 190
+  },
+  {
+   "from_min": 18,
+   "wpm": 164
+  },
+  {
+   "from_min": 20,
+   "wpm": 190
+  },
+  {
+   "from_min": 22,
+   "wpm": 179
+  },
+  {
+   "from_min": 24,
+   "wpm": 178
+  },
+  {
+   "from_min": 26,
+   "wpm": 161
+  },
+  {
+   "from_min": 28,
+   "wpm": 178
+  },
+  {
+   "from_min": 30,
+   "wpm": 196
+  },
+  {
+   "from_min": 32,
+   "wpm": 186
+  },
+  {
+   "from_min": 34,
+   "wpm": 198
+  },
+  {
+   "from_min": 36,
+   "wpm": 192
+  },
+  {
+   "from_min": 38,
+   "wpm": 212
+  },
+  {
+   "from_min": 40,
+   "wpm": 191
+  },
+  {
+   "from_min": 42,
+   "wpm": 188
+  },
+  {
+   "from_min": 44,
+   "wpm": 192
+  },
+  {
+   "from_min": 46,
+   "wpm": 190
+  },
+  {
+   "from_min": 48,
+   "wpm": 200
+  },
+  {
+   "from_min": 50,
+   "wpm": 192
+  },
+  {
+   "from_min": 52,
+   "wpm": 191
+  },
+  {
+   "from_min": 54,
+   "wpm": 189
+  },
+  {
+   "from_min": 56,
+   "wpm": 179
+  },
+  {
+   "from_min": 58,
+   "wpm": 184
+  },
+  {
+   "from_min": 60,
+   "wpm": 218
+  },
+  {
+   "from_min": 62,
+   "wpm": 189
+  },
+  {
+   "from_min": 64,
+   "wpm": 187
+  },
+  {
+   "from_min": 66,
+   "wpm": 209
+  },
+  {
+   "from_min": 68,
+   "wpm": 196
+  },
+  {
+   "from_min": 70,
+   "wpm": 179
+  },
+  {
+   "from_min": 72,
+   "wpm": 188
+  },
+  {
+   "from_min": 74,
+   "wpm": 184
+  },
+  {
+   "from_min": 76,
+   "wpm": 174
+  },
+  {
+   "from_min": 78,
+   "wpm": 190
+  },
+  {
+   "from_min": 80,
+   "wpm": 184
+  },
+  {
+   "from_min": 82,
+   "wpm": 170
+  },
+  {
+   "from_min": 84,
+   "wpm": 178
+  },
+  {
+   "from_min": 86,
+   "wpm": 177
+  }
+ ]
+}

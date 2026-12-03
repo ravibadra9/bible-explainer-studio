@@ -1,0 +1,81 @@
+{
+ "logo": {
+  "corner": "top_left",
+  "x_frac": [
+   0.01,
+   0.189
+  ],
+  "y_frac": [
+   0.011,
+   0.157
+  ],
+  "width_frac": 0.179,
+  "height_frac": 0.146,
+  "margin_right_frac": 0.811,
+  "margin_top_frac": 0.011,
+  "opacity_est": 0.01,
+  "opacity_p10_p90": [
+   0.0,
+   0.03
+  ],
+  "on_screen_pct": 5,
+  "first_seen_pct_of_video": 1
+ },
+ "music_soft_changes": {
+  "count": 10,
+  "per_10min": 4.1,
+  "times": [
+   "2:08",
+   "3:29",
+   "4:13",
+   "5:36",
+   "6:45",
+   "9:15",
+   "14:29",
+   "15:38",
+   "16:28",
+   "18:51"
+  ]
+ },
+ "music": {
+  "pauses_used": 310,
+  "change_points": 7,
+  "changes_per_10min": 2.8,
+  "segment_len_s": {
+   "median": 139.2,
+   "min": 43.8,
+   "max": 535.3
+  },
+  "pauses_with_no_music_pct": 0,
+  "changes": [
+   {
+    "t": "2:08",
+    "words": "To start, we have to look at the word the Bible uses to describe slaves. The word is EBED, and it rests on almost every single verse on this"
+   },
+   {
+    "t": "3:29",
+    "words": "what slavery actually looks like within Israel as a start. Because most slaves within Israel began with debt. There was no bank, no welfare,"
+   },
+   {
+    "t": "4:13",
+    "words": "to be released. And the master would send him off well -supplied. Whenever the state of that slave was, he walked out without paying anythin"
+   },
+   {
+    "t": "6:45",
+    "words": "abuse with slavery. If they're your property you can treat them as you want. But in Israel if you abused your slave it cost you the slave. A"
+   },
+   {
+    "t": "9:15",
+    "words": "a little bit. It's got him questioning the beliefs he's always held near. The God is a loving and personal God who loves all people and has "
+   },
+   {
+    "t": "14:29",
+    "words": "was sold as a slave and then soon ran pot of his household. After writing up all of the protections and benefits for slaves under Israel, Jo"
+   },
+   {
+    "t": "15:38",
+    "words": "In order to get over this problem, we need to zoom out a little bit. Why was slavery permitted in the first place? Let's think of slavery as"
+   }
+  ]
+ }
+}

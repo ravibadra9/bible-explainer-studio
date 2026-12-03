@@ -1,0 +1,73 @@
+{
+ "logo": {
+  "corner": "top_left",
+  "x_frac": [
+   0.012,
+   0.189
+  ],
+  "y_frac": [
+   0.011,
+   0.179
+  ],
+  "width_frac": 0.177,
+  "height_frac": 0.168,
+  "margin_right_frac": 0.811,
+  "margin_top_frac": 0.011,
+  "opacity_est": -0.01,
+  "opacity_p10_p90": [
+   -0.02,
+   0.0
+  ],
+  "on_screen_pct": 6,
+  "first_seen_pct_of_video": 5
+ },
+ "music_soft_changes": {
+  "count": 14,
+  "per_10min": 3.9,
+  "times": [
+   "0:49",
+   "4:34",
+   "6:12",
+   "7:19",
+   "11:03",
+   "11:48",
+   "14:56",
+   "18:31",
+   "20:22",
+   "22:02",
+   "24:55",
+   "25:39",
+   "27:03",
+   "29:35"
+  ]
+ },
+ "music": {
+  "pauses_used": 513,
+  "change_points": 4,
+  "changes_per_10min": 1.1,
+  "segment_len_s": {
+   "median": 396.6,
+   "min": 280.0,
+   "max": 709.0
+  },
+  "pauses_with_no_music_pct": 0,
+  "changes": [
+   {
+    "t": "11:48",
+    "words": "peeling back the veil and they are utterly destroyed. But watch what happens next. Because God made a wind blow over the earth and the water"
+   },
+   {
+    "t": "18:31",
+    "words": "surprise, this isn't the last time that God was going to part the waters. 40 years later after roaming in the desert, it happens again. Josh"
+   },
+   {
+    "t": "24:55",
+    "words": "of the sea and its chaos. But have a look at Peter. In an act of faith, he steps out of the boat when Jesus calls to him. He could only cros"
+   },
+   {
+    "t": "29:35",
+    "words": "years, not knowing what to do with himself. Until one day, he encounters something interesting. As he's drifting, he sails past"
+   }
+  ]
+ }
+}

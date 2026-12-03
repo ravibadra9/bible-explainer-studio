@@ -1,0 +1,282 @@
+{
+ "version": 1,
+ "meta": {
+  "title": "Motion test",
+  "format": "journey",
+  "duration_target_min": 1,
+  "fps": 30,
+  "resolution": [
+   1920,
+   1080
+  ],
+  "language": "en",
+  "translation": "WEB"
+ },
+ "cast": {
+  "NARRATOR": {
+   "role": "narrator"
+  }
+ },
+ "pronunciations": [],
+ "chapters": [
+  {
+   "id": "c01",
+   "title": "The Sea",
+   "number": 1,
+   "first_scene": "s001"
+  }
+ ],
+ "music_segments": [],
+ "assets": [
+  {
+   "id": "bg-elah-valley-01",
+   "kind": "bg",
+   "cutout": false,
+   "batch": 1
+  },
+  {
+   "id": "bg-room-01",
+   "kind": "bg",
+   "cutout": false,
+   "batch": 1
+  },
+  {
+   "id": "ch-david-standing-01",
+   "kind": "ch",
+   "cutout": true,
+   "batch": 1,
+   "facing": "right",
+   "real_height": 0.85
+  },
+  {
+   "id": "ch-goliath-standing-01",
+   "kind": "ch",
+   "cutout": true,
+   "batch": 1,
+   "facing": "left",
+   "real_height": 1.6
+  },
+  {
+   "id": "ch-presenter-01",
+   "kind": "ch",
+   "cutout": true,
+   "batch": 1,
+   "facing": "front",
+   "real_height": 1.0
+  },
+  {
+   "id": "ch-crowd-01",
+   "kind": "ch",
+   "cutout": true,
+   "batch": 1,
+   "facing": "right",
+   "real_height": 1.0
+  },
+  {
+   "id": "pr-tree-of-life-01",
+   "kind": "pr",
+   "cutout": true,
+   "batch": 1,
+   "real_height": 3.0
+  },
+  {
+   "id": "pr-apple-01",
+   "kind": "pr",
+   "cutout": true,
+   "batch": 1,
+   "real_height": 0.1
+  },
+  {
+   "id": "pr-ship-01",
+   "kind": "pr",
+   "cutout": true,
+   "batch": 1,
+   "real_height": 0.5
+  }
+ ],
+ "motifs": [],
+ "scenes": [
+  {
+   "id": "s001",
+   "speaker": "NARRATOR",
+   "text": "Henry has been sailing his little rowboat across the calm sea for days.",
+   "chapter": "c01",
+   "intent": "explain",
+   "arousal": 5,
+   "world": "DESERT",
+   "visual_type": "VT-01",
+   "shot": "wide",
+   "camera": {
+    "move": "drift",
+    "amount": 1.03
+   },
+   "layers": [
+    {
+     "asset": "bg-builtin-glory",
+     "role": "bg"
+    },
+    {
+     "asset": "fx-builtin-clouds",
+     "role": "fx",
+     "feet_y": 0.08
+    },
+    {
+     "asset": "fx-builtin-waves_back",
+     "role": "fx",
+     "feet_y": 0.6
+    },
+    {
+     "asset": "pr-ship-01",
+     "role": "hero",
+     "x": 0.5,
+     "feet_y": 0.82,
+     "height": 0.3,
+     "motion": "boat"
+    },
+    {
+     "asset": "fx-builtin-ripples",
+     "role": "fx",
+     "x": 0.5,
+     "feet_y": 0.82
+    },
+    {
+     "asset": "fx-builtin-waves_front",
+     "role": "fx",
+     "feet_y": 0.6
+    }
+   ],
+   "text_blocks": [
+    {
+     "style": "keyword",
+     "text": "He Has Been",
+     "sub": "Sailing\nHis Rowboat",
+     "case": "mixed",
+     "at_word": "sailing",
+     "y": 0.2
+    }
+   ],
+   "sfx": [],
+   "transition_in": "cut"
+  },
+  {
+   "id": "s002",
+   "speaker": "NARRATOR",
+   "text": "Then the storm came, and the waves grew taller than the boat.",
+   "chapter": "c01",
+   "intent": "explain",
+   "arousal": 5,
+   "world": "COSMOS",
+   "visual_type": "VT-02",
+   "shot": "wide",
+   "camera": {
+    "move": "drift",
+    "amount": 1.03
+   },
+   "layers": [
+    {
+     "asset": "bg-builtin-night",
+     "role": "bg"
+    },
+    {
+     "asset": "fx-builtin-clouds",
+     "role": "fx",
+     "feet_y": 0.05,
+     "color": "storm"
+    },
+    {
+     "asset": "fx-builtin-waves_back",
+     "role": "fx",
+     "feet_y": 0.55,
+     "color": "storm"
+    },
+    {
+     "asset": "pr-ship-01",
+     "role": "hero",
+     "x": 0.5,
+     "feet_y": 0.8,
+     "height": 0.3,
+     "motion": "boat_storm"
+    },
+    {
+     "asset": "fx-builtin-waves_front",
+     "role": "fx",
+     "feet_y": 0.55,
+     "color": "storm"
+    },
+    {
+     "asset": "fx-builtin-rain",
+     "role": "fx"
+    },
+    {
+     "asset": "fx-builtin-lightning",
+     "role": "fx",
+     "x": 0.7
+    }
+   ],
+   "text_blocks": [
+    {
+     "style": "keyword",
+     "text": "STORM",
+     "tone": "red",
+     "at_word": "storm",
+     "y": 0.2
+    }
+   ],
+   "sfx": [],
+   "transition_in": "cut",
+   "grade": "dark"
+  },
+  {
+   "id": "s003",
+   "speaker": "NARRATOR",
+   "text": "Jonah walked slowly along the shore toward the city.",
+   "chapter": "c01",
+   "intent": "explain",
+   "arousal": 5,
+   "world": "DESERT",
+   "visual_type": "VT-03",
+   "shot": "wide",
+   "camera": {
+    "move": "drift",
+    "amount": 1.03
+   },
+   "layers": [
+    {
+     "asset": "bg-elah-valley-01",
+     "role": "bg"
+    },
+    {
+     "asset": "fx-builtin-clouds",
+     "role": "fx",
+     "feet_y": 0.05
+    },
+    {
+     "asset": "ch-david-standing-01",
+     "role": "hero",
+     "x": 0.2,
+     "feet_y": 0.92,
+     "height": 0.4,
+     "motion": "walk_r"
+    }
+   ],
+   "text_blocks": [
+    {
+     "style": "label",
+     "text": "Jonah",
+     "at_word": "Jonah",
+     "x": 0.25,
+     "y": 0.4
+    }
+   ],
+   "sfx": [],
+   "transition_in": "cut"
+  }
+ ],
+ "qc": {
+  "warnings": [],
+  "doubt_scenes": [
+   "s006",
+   "s013"
+  ]
+ }
+}

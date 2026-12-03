@@ -1,0 +1,22 @@
+# big or private things stay on this PC only
+.venv/
+engine/node_modules/
+reference/*.mp4
+reference/analysis*/audio16k.wav
+reference/analysis*/shot_*.jpg
+cache/
+projects/*/build/
+projects/*/voice/
+projects/*/out/
+projects/*/assets/cut/
+projects/*/assets/review/
+projects/*/_old_standins/
+library/voice_tests/
+library/sfx/variants/
+app_settings.json
+.env
+*.log
+__pycache__/
+# the user's generated images and the Suno music stay on this PC (not pushed)
+projects/*/assets/
+library/music/

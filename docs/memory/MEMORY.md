@@ -1,0 +1,3 @@
+- [Style base locked](style-base-locked.md) — reference style lives in skill rules + catalog; plans must follow it
+- [Sound preferences](user-sound-preferences.md) — max varied audible SFX, hard ducking, loud voice (−16 LUFS)
+- [Presenter design](presenter-design.md) — teal robe + mustard sash presenter, pose sets swapped stop-motion

@@ -1,0 +1,498 @@
+{
+ "version": 1,
+ "meta": {
+  "title": "Look test - David and Goliath",
+  "format": "argument",
+  "duration_target_min": 0.4,
+  "fps": 30,
+  "resolution": [
+   1920,
+   1080
+  ],
+  "language": "en",
+  "translation": "WEB"
+ },
+ "cast": {
+  "NARRATOR": {
+   "role": "narrator"
+  }
+ },
+ "pronunciations": [],
+ "chapters": [
+  {
+   "id": "c01",
+   "title": "The Valley",
+   "number": 1,
+   "first_scene": "s001"
+  }
+ ],
+ "music_segments": [
+  {
+   "id": "m01",
+   "first_scene": "s001",
+   "last_scene": "s007",
+   "mood": "mystery",
+   "gain_db": -21
+  }
+ ],
+ "assets": [
+  {
+   "id": "bg-elah-valley-01",
+   "kind": "bg",
+   "cutout": false,
+   "batch": 2,
+   "floor_y": 0.86,
+   "prompt": "Wide painted 2D storybook background of the Valley of Elah in ancient Israel: two dry golden hills facing each other, small tents of an army camp on the left hill and on the right hill, a narrow shallow stream with smooth stones running through the valley floor, dry grass, a few olive trees, soft morning light, warm sand and ochre colours with a pale blue sky. Eye-level camera, wide shot, empty flat ground in the lower third where characters can stand. Flat 2D cartoon illustration, clean thick black outlines, soft cel shading, painterly background, slightly soft depth. No people, no text, no letters, no watermark. 16:9."
+  },
+  {
+   "id": "bg-elah-stream-02",
+   "kind": "bg",
+   "cutout": false,
+   "batch": 2,
+   "prompt": "Close painted 2D storybook background of a shallow clear stream in a dry valley in ancient Israel, smooth grey river stones in the water and on the bank, dry grass, golden hills behind, soft warm afternoon light. Eye-level camera, medium shot, empty bank area in the lower third. Flat 2D cartoon illustration, clean thick black outlines, soft cel shading, painterly, warm muted palette. No people, no text, no watermark. 16:9."
+  },
+  {
+   "id": "ch-david-standing-01",
+   "kind": "ch",
+   "cutout": true,
+   "batch": 1,
+   "facing": "right",
+   "real_height": 0.85,
+   "prompt": "Full-body 2D cartoon character: a young shepherd boy of about 15, slim, short curly brown hair, simple oval head with two small dot eyes and short eyebrows, no mouth, warm light skin, plain beige wool tunic with a brown rope belt, leather sandals, a small brown shepherd's bag at his hip, holding a leather sling loosely in his right hand, standing calmly, body turned three-quarters to the right, facing right. Flat 2D cartoon cut-out illustration, clean thick black outlines, soft cel shading, warm muted palette. Isolated single subject, centred, full body visible with a small margin, on a perfectly flat solid pure green background (#00FF00, chroma-key green screen), no shadow on the background, no ground, no floor, no gradient, no other objects, even lighting. No text."
+  },
+  {
+   "id": "ch-goliath-standing-01",
+   "kind": "ch",
+   "cutout": true,
+   "batch": 1,
+   "facing": "left",
+   "real_height": 1.6,
+   "prompt": "Full-body 2D cartoon character: a huge Philistine giant warrior, very tall and broad, bronze helmet with a crest, bronze scale armour, bronze leg guards, a large round bronze shield on his back, holding a long heavy spear upright in his right hand, thick dark beard, simple oval head with two small dot eyes and heavy angry eyebrows, no mouth, standing proudly, body turned three-quarters to the left, facing left. Flat 2D cartoon cut-out illustration, clean thick black outlines, soft cel shading, warm muted palette with bronze and dark red. Isolated single subject, centred, full body visible with a small margin, on a perfectly flat solid pure green background (#00FF00, chroma-key green screen), no shadow on the background, no ground, no floor, no gradient, no other objects, even lighting. No text."
+  },
+  {
+   "id": "ch-israelite-soldiers-01",
+   "kind": "ch",
+   "cutout": true,
+   "batch": 1,
+   "facing": "right",
+   "real_height": 1.0,
+   "prompt": "A small group of five ancient Israelite soldiers standing close together, worried, simple leather armour and tunics in brown and beige, round shields and short spears, simple oval heads with two small dot eyes and worried eyebrows, no mouths, warm light skin, all facing right, full bodies. Flat 2D cartoon cut-out illustration, clean thick black outlines, soft cel shading, warm muted palette. Isolated group, centred, full bodies visible with a small margin, on a perfectly flat solid pure green background (#00FF00, chroma-key green screen), no shadow on the background, no ground, no floor, no gradient, no other objects, even lighting. No text."
+  },
+  {
+   "id": "pr-five-stones-01",
+   "kind": "pr",
+   "cutout": true,
+   "batch": 1,
+   "real_height": 0.12,
+   "prompt": "Five smooth rounded river stones in grey and light brown tones, arranged loosely in a small row, simple soft highlights. Flat 2D cartoon cut-out illustration, clean thick black outlines, soft cel shading. Isolated objects, centred, with a small margin, on a perfectly flat solid pure green background (#00FF00, chroma-key green screen), no shadow on the background, no ground, no gradient, no other objects, even lighting. No text."
+  },
+  {
+   "id": "pr-sling-01",
+   "kind": "pr",
+   "cutout": true,
+   "batch": 2,
+   "real_height": 0.3,
+   "prompt": "An ancient shepherd's leather sling: two long brown leather cords with a small leather pouch in the middle, hanging in a gentle curve. Flat 2D cartoon cut-out illustration, clean thick black outlines, soft cel shading, warm brown palette. Isolated object, centred, with a small margin, on a perfectly flat solid pure green background (#00FF00, chroma-key green screen), no shadow on the background, no gradient, no other objects, even lighting. No text."
+  },
+  {
+   "id": "pr-open-scroll-01",
+   "kind": "pr",
+   "cutout": true,
+   "batch": 2,
+   "real_height": 0.5,
+   "prompt": "An old open parchment scroll with wooden rollers at both ends, aged cream and tan paper, faint wavy lines suggesting ancient writing but no readable letters. Flat 2D cartoon cut-out illustration, clean thick black outlines, soft cel shading, warm palette. Isolated object, centred, with a small margin, on a perfectly flat solid pure green background (#00FF00, chroma-key green screen), no shadow on the background, no gradient, no other objects, even lighting. No readable text, no letters."
+  }
+ ],
+ "motifs": [],
+ "scenes": [
+  {
+   "id": "s001",
+   "speaker": "NARRATOR",
+   "text": "Three thousand years ago, a shepherd boy stood alone in a valley.",
+   "chapter": "c01",
+   "intent": "hook",
+   "arousal": 7,
+   "world": "DESERT",
+   "visual_type": "VT-01",
+   "shot": "wide",
+   "camera": {
+    "move": "push_in",
+    "amount": 1.08
+   },
+   "layers": [
+    {
+     "asset": "bg-elah-valley-01",
+     "role": "bg"
+    },
+    {
+     "asset": "ch-david-standing-01",
+     "role": "hero",
+     "x": 0.6,
+     "feet_y": 0.9,
+     "height": 0.34,
+     "enter": {
+      "type": "fade",
+      "at_word": "shepherd"
+     }
+    }
+   ],
+   "text_blocks": [
+    {
+     "style": "keyword",
+     "text": "3,000 [YEARS AGO]",
+     "at_word": "Three"
+    },
+    {
+     "style": "label",
+     "text": "David",
+     "at_word": "boy",
+     "x": 0.6
+    }
+   ],
+   "sfx": [],
+   "transition_in": "cut",
+   "cues": [],
+   "notes": ""
+  },
+  {
+   "id": "s002",
+   "speaker": "NARRATOR",
+   "text": "He was holding five smooth stones.",
+   "chapter": "c01",
+   "intent": "explain",
+   "arousal": 6,
+   "world": "DESERT",
+   "visual_type": "VT-13",
+   "shot": "medium",
+   "camera": {
+    "move": "push_in",
+    "amount": 1.06
+   },
+   "layers": [
+    {
+     "asset": "bg-elah-stream-02",
+     "role": "bg"
+    },
+    {
+     "asset": "pr-five-stones-01",
+     "role": "hero",
+     "x": 0.5,
+     "feet_y": 0.7,
+     "height": 0.24,
+     "enter": {
+      "type": "rise",
+      "at_word": "five"
+     },
+     "motion": "float"
+    }
+   ],
+   "text_blocks": [
+    {
+     "style": "keyword",
+     "text": "5 [SMOOTH STONES]",
+     "at_word": "five"
+    }
+   ],
+   "sfx": [],
+   "transition_in": "cut",
+   "cues": [],
+   "notes": "",
+   "focus": {
+    "at_word": "five",
+    "bg_blur": 6,
+    "bg_grey": 0.55
+   },
+   "connectors": [
+    {
+     "type": "arrow",
+     "from": [
+      0.14,
+      0.86
+     ],
+     "to": [
+      0.36,
+      0.66
+     ],
+     "at_word": "smooth",
+     "label": "Brook"
+    }
+   ]
+  },
+  {
+   "id": "s003",
+   "speaker": "NARRATOR",
+   "text": "Across from him stood a giant, nearly nine feet tall.",
+   "chapter": "c01",
+   "intent": "reveal",
+   "arousal": 8,
+   "world": "DESERT",
+   "visual_type": "VT-04",
+   "shot": "close",
+   "camera": {
+    "move": "push_in",
+    "amount": 1.05
+   },
+   "layers": [
+    {
+     "asset": "bg-elah-valley-01",
+     "role": "bg",
+     "blur": 3
+    },
+    {
+     "asset": "ch-david-standing-01",
+     "role": "support",
+     "x": 0.16,
+     "feet_y": 0.93,
+     "height": 0.3
+    },
+    {
+     "asset": "ch-goliath-standing-01",
+     "role": "hero",
+     "x": 0.64,
+     "feet_y": 1.12,
+     "height": 1.08,
+     "enter": {
+      "type": "slide_r",
+      "at_word": "Across"
+     }
+    }
+   ],
+   "text_blocks": [
+    {
+     "style": "big_word",
+     "text": "GIANT",
+     "at_word": "giant",
+     "y": 0.36,
+     "x": 0.6
+    },
+    {
+     "style": "stack",
+     "text": "9 feet tall",
+     "at_word": "nine",
+     "x": 0.2,
+     "y": 0.3
+    }
+   ],
+   "sfx": [],
+   "transition_in": "cut",
+   "cues": [],
+   "notes": "",
+   "grade": "dark"
+  },
+  {
+   "id": "s004",
+   "speaker": "NARRATOR",
+   "text": "Most people think this story is about courage.",
+   "chapter": "c01",
+   "intent": "contrast",
+   "arousal": 5,
+   "world": "PAPER",
+   "visual_type": "VT-03",
+   "shot": "medium",
+   "camera": {
+    "move": "pull_out",
+    "amount": 1.06
+   },
+   "layers": [
+    {
+     "asset": "bg-builtin-grid",
+     "role": "bg"
+    },
+    {
+     "asset": "ch-israelite-soldiers-01",
+     "role": "hero",
+     "x": 0.34,
+     "feet_y": 0.95,
+     "height": 0.62,
+     "enter": {
+      "type": "rise",
+      "at_word": "people"
+     }
+    }
+   ],
+   "text_blocks": [
+    {
+     "style": "keyword",
+     "text": "COURAGE?",
+     "at_word": "courage",
+     "x": 0.72,
+     "y": 0.36
+    }
+   ],
+   "sfx": [],
+   "transition_in": "cut",
+   "cues": [],
+   "notes": "",
+   "connectors": [
+    {
+     "type": "arrow",
+     "from": 1,
+     "to": "t0",
+     "at_word": "about"
+    }
+   ]
+  },
+  {
+   "id": "s005",
+   "speaker": "NARRATOR",
+   "text": "But that is not what the text actually says.",
+   "chapter": "c01",
+   "intent": "reveal",
+   "arousal": 6,
+   "world": "PAPER",
+   "visual_type": "VT-05",
+   "shot": "medium",
+   "camera": {
+    "move": "push_in",
+    "amount": 1.05
+   },
+   "layers": [
+    {
+     "asset": "bg-builtin-bible_page",
+     "role": "bg"
+    },
+    {
+     "asset": "pr-open-scroll-01",
+     "role": "hero",
+     "x": 0.5,
+     "feet_y": 0.82,
+     "height": 0.46,
+     "enter": {
+      "type": "pop",
+      "at_word": "But"
+     },
+     "motion": "sway"
+    }
+   ],
+   "text_blocks": [
+    {
+     "style": "keyword",
+     "text": "THE [TEXT]",
+     "at_word": "text"
+    },
+    {
+     "style": "stack",
+     "text": "says something else",
+     "at_word": "says"
+    }
+   ],
+   "sfx": [],
+   "transition_in": "cut",
+   "cues": [],
+   "notes": ""
+  },
+  {
+   "id": "s006",
+   "speaker": "NARRATOR",
+   "text": "So what is it really about?",
+   "chapter": "c01",
+   "intent": "question",
+   "arousal": 6,
+   "world": "DESERT",
+   "visual_type": "VT-04",
+   "shot": "medium",
+   "camera": {
+    "move": "drift",
+    "amount": 1.03
+   },
+   "layers": [
+    {
+     "asset": "bg-elah-valley-01",
+     "role": "bg",
+     "blur": 5
+    },
+    {
+     "asset": "ch-david-standing-01",
+     "role": "hero",
+     "x": 0.32,
+     "feet_y": 0.98,
+     "height": 0.8,
+     "enter": {
+      "type": "slide_l",
+      "at_word": "So"
+     }
+    },
+    {
+     "asset": "pr-sling-01",
+     "role": "support",
+     "x": 0.7,
+     "feet_y": 0.6,
+     "height": 0.3,
+     "enter": {
+      "type": "pop",
+      "at_word": "really"
+     },
+     "motion": "float"
+    }
+   ],
+   "text_blocks": [
+    {
+     "style": "bubble",
+     "text": "What is it really about?",
+     "at_word": "what",
+     "x": 0.62,
+     "y": 0.24
+    }
+   ],
+   "sfx": [],
+   "transition_in": "cut",
+   "cues": [],
+   "notes": ""
+  },
+  {
+   "id": "s007",
+   "speaker": "NARRATOR",
+   "text": "To find out, we have to look at one small word, and it changes everything.",
+   "chapter": "c01",
+   "intent": "reveal",
+   "arousal": 8,
+   "world": "PAPER",
+   "visual_type": "VT-10",
+   "shot": "medium",
+   "camera": {
+    "move": "push_in",
+    "amount": 1.07
+   },
+   "layers": [
+    {
+     "asset": "bg-builtin-grid",
+     "role": "bg"
+    },
+    {
+     "asset": "pr-open-scroll-01",
+     "role": "support",
+     "x": 0.27,
+     "feet_y": 0.8,
+     "height": 0.42,
+     "motion": "sway"
+    }
+   ],
+   "text_blocks": [
+    {
+     "style": "note",
+     "text": "- one small word\n- changes everything",
+     "at_word": "look"
+    },
+    {
+     "style": "keyword",
+     "text": "ONE [WORD]",
+     "at_word": "word",
+     "x": 0.5,
+     "y": 0.16
+    }
+   ],
+   "sfx": [],
+   "transition_in": "cut",
+   "cues": [],
+   "notes": "",
+   "pause_after": 0.8
+  }
+ ],
+ "qc": {
+  "warnings": [],
+  "doubt_scenes": [
+   "s003",
+   "s007"
+  ]
+ }
+}

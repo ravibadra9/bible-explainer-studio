@@ -1,0 +1,286 @@
+{
+ "version": 1,
+ "meta": {
+  "title": "free voice test",
+  "format": "journey",
+  "duration_target_min": 0.4,
+  "fps": 30,
+  "resolution": [
+   1920,
+   1080
+  ],
+  "language": "en",
+  "translation": "WEB"
+ },
+ "cast": {
+  "NARRATOR": {
+   "role": "narrator"
+  },
+  "VERSE": {
+   "role": "verse"
+  },
+  "HENRY": {
+   "role": "character",
+   "asset": "ch-henry-standing-01",
+   "trait": "modern guy, glasses, round silhouette"
+  }
+ },
+ "pronunciations": [],
+ "chapters": [
+  {
+   "id": "c01",
+   "title": "The Two Trees",
+   "number": 1,
+   "first_scene": "s001"
+  }
+ ],
+ "music_segments": [],
+ "assets": [
+  {
+   "id": "bg-valley-01",
+   "kind": "bg",
+   "batch": 1
+  },
+  {
+   "id": "bg-grid-board-01",
+   "kind": "bg",
+   "batch": 1
+  },
+  {
+   "id": "ch-david-standing-01",
+   "kind": "ch",
+   "cutout": true,
+   "facing": "right",
+   "real_height": 0.8
+  },
+  {
+   "id": "pr-stone-01",
+   "kind": "pr",
+   "cutout": true,
+   "real_height": 0.07
+  }
+ ],
+ "motifs": [],
+ "scenes": [
+  {
+   "id": "s001",
+   "speaker": "NARRATOR",
+   "text": "Three thousand years ago, a shepherd boy stood alone in a valley.",
+   "chapter": "c01",
+   "intent": "explain",
+   "arousal": 5,
+   "world": "DESERT",
+   "visual_type": "VT-01",
+   "shot": "medium",
+   "camera": {
+    "move": "push_in",
+    "amount": 1.05
+   },
+   "layers": [
+    {
+     "asset": "bg-valley-01",
+     "role": "bg"
+    }
+   ],
+   "text_blocks": [],
+   "sfx": [],
+   "transition_in": "cut"
+  },
+  {
+   "id": "s002",
+   "speaker": "NARRATOR",
+   "text": "He was holding five smooth stones.",
+   "chapter": "c01",
+   "intent": "explain",
+   "arousal": 5,
+   "world": "DESERT",
+   "visual_type": "VT-02",
+   "shot": "medium",
+   "camera": {
+    "move": "push_in",
+    "amount": 1.05
+   },
+   "layers": [
+    {
+     "asset": "bg-valley-01",
+     "role": "bg"
+    },
+    {
+     "asset": "pr-stone-01",
+     "role": "hero",
+     "x": 0.5,
+     "feet_y": 0.7,
+     "height": 0.2,
+     "enter": {
+      "type": "pop",
+      "at_word": "five"
+     }
+    }
+   ],
+   "text_blocks": [
+    {
+     "style": "keyword",
+     "text": "5 STONES",
+     "at_word": "five"
+    }
+   ],
+   "sfx": [],
+   "transition_in": "cut"
+  },
+  {
+   "id": "s003",
+   "speaker": "NARRATOR",
+   "text": "Across from him stood a giant, nearly nine feet tall.",
+   "chapter": "c01",
+   "intent": "explain",
+   "arousal": 5,
+   "world": "DESERT",
+   "visual_type": "VT-03",
+   "shot": "medium",
+   "camera": {
+    "move": "push_in",
+    "amount": 1.05
+   },
+   "layers": [
+    {
+     "asset": "bg-valley-01",
+     "role": "bg"
+    },
+    {
+     "asset": "ch-david-standing-01",
+     "role": "hero",
+     "x": 0.3,
+     "feet_y": 0.97,
+     "enter": {
+      "type": "slide_l",
+      "at_word": 0
+     }
+    }
+   ],
+   "text_blocks": [
+    {
+     "style": "big_word",
+     "text": "GIANT",
+     "at_word": "giant"
+    }
+   ],
+   "sfx": [],
+   "transition_in": "cut"
+  },
+  {
+   "id": "s004",
+   "speaker": "NARRATOR",
+   "text": "Most people think this story is about courage.",
+   "chapter": "c01",
+   "intent": "explain",
+   "arousal": 5,
+   "world": "PAPER",
+   "visual_type": "VT-04",
+   "shot": "medium",
+   "camera": {
+    "move": "push_in",
+    "amount": 1.05
+   },
+   "layers": [
+    {
+     "asset": "bg-grid-board-01",
+     "role": "bg"
+    }
+   ],
+   "text_blocks": [],
+   "sfx": [],
+   "transition_in": "cut"
+  },
+  {
+   "id": "s005",
+   "speaker": "NARRATOR",
+   "text": "But that is not what the text actually says.",
+   "chapter": "c01",
+   "intent": "explain",
+   "arousal": 5,
+   "world": "PAPER",
+   "visual_type": "VT-05",
+   "shot": "medium",
+   "camera": {
+    "move": "push_in",
+    "amount": 1.05
+   },
+   "layers": [
+    {
+     "asset": "bg-grid-board-01",
+     "role": "bg"
+    }
+   ],
+   "text_blocks": [],
+   "sfx": [],
+   "transition_in": "cut"
+  },
+  {
+   "id": "s006",
+   "speaker": "NARRATOR",
+   "text": "So what is it really about?",
+   "chapter": "c01",
+   "intent": "explain",
+   "arousal": 5,
+   "world": "PAPER",
+   "visual_type": "VT-01",
+   "shot": "medium",
+   "camera": {
+    "move": "push_in",
+    "amount": 1.05
+   },
+   "layers": [
+    {
+     "asset": "bg-grid-board-01",
+     "role": "bg"
+    }
+   ],
+   "text_blocks": [],
+   "sfx": [],
+   "transition_in": "cut"
+  },
+  {
+   "id": "s007",
+   "speaker": "NARRATOR",
+   "text": "To find out, we have to look at one small word, and it changes everything.",
+   "chapter": "c01",
+   "intent": "explain",
+   "arousal": 5,
+   "world": "DESERT",
+   "visual_type": "VT-02",
+   "shot": "medium",
+   "camera": {
+    "move": "push_in",
+    "amount": 1.05
+   },
+   "layers": [
+    {
+     "asset": "bg-valley-01",
+     "role": "bg"
+    }
+   ],
+   "text_blocks": [
+    {
+     "style": "keyword",
+     "text": "ONE WORD",
+     "at_word": "word"
+    }
+   ],
+   "sfx": [],
+   "transition_in": "cut",
+   "pause_after": 0.8
+  }
+ ],
+ "qc": {
+  "warnings": [],
+  "doubt_scenes": [
+   "s002",
+   "s004"
+  ],
+  "cue_coverage": {
+   "script": {},
+   "planned": {}
+  }
+ },
+ "connectors": []
+}
