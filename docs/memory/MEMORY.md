@@ -7,3 +7,5 @@
 - [Frame study new refs](frame-study-new-refs.md) — 8 refs every frame; use devices I1–I33 in plans; ⏳ = engine to-do
 - [Narrator voice David](narrator-voice-david.md) — ElevenLabs David at speed 0.92, picked over Liam; word budget ×165
 - [Layout safety](layout-safety.md) — out-of-frame/overlap/too-fast/blank checks; layout.py + render_qa.py before handing over a render
+- [Pace and layers](pace-and-layers.md) — hold shots ≥4 s, props ≥1.5 s, carry over, 3–4 layers, weather FX, labels under props
+- [Signature devices](signature-devices.md) — our 7 unique devices (date/map, clock, morph, choice, lamp mascot, storm→dawn, recap); use in every plan

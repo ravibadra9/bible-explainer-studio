@@ -341,6 +341,13 @@ export const TextLayer: React.FC<{ t: TextBlock; f: number; fps: number; W: numb
       case "chapter_card": return <Tp.ChapterCard t={t} f={f} fps={fps} W={W} H={H} />;
       case "word_study": return <Tp.WordStudy t={t} f={f} fps={fps} W={W} H={H} />;
       case "count_tiles": return <Tp.CountTiles t={t} f={f} fps={fps} W={W} H={H} />;
+      case "date_stamp": return <Tp.DateStamp t={t} f={f} fps={fps} W={W} H={H} />;
+      case "map_inset": return <Tp.MapInset t={t} f={f} fps={fps} W={W} H={H} />;
+      case "clock": return <Tp.Clock t={t} f={f} fps={fps} W={W} H={H} />;
+      case "morph": return <Tp.Morph t={t} f={f} fps={fps} W={W} H={H} />;
+      case "choice": return <Tp.Choice t={t} f={f} fps={fps} W={W} H={H} />;
+      case "mascot": return <Tp.Mascot t={t} f={f} fps={fps} W={W} H={H} />;
+      case "recap": return <Tp.Recap t={t} f={f} fps={fps} W={W} H={H} />;
       case "verse_card":
         return <VerseCard t={t} g={g} fps={fps} W={W} H={H} scene={scene} />;
       default:

@@ -11,7 +11,7 @@ export type TextBlock = {
   rot?: number; behind?: boolean; above?: string; sub?: string; tone?: string; build?: number[]; exitFrame?: number | null;
   exit?: string; trait?: string; edge?: string; size?: string; original?: string; translit?: string; defs?: string[];
   tiles?: Tile[]; emote?: string; case?: string; subTone?: string; plain?: boolean; shape?: string; strikeTo?: string; number?: number; items?: string[]; itemFrames?: number[]; traits?: string[]; to?: number;
-  letters?: string; focus?: number | null; values?: number[]; y2?: number; fromN?: number; r?: number; point?: [number, number] | null;
+  letters?: string; focus?: number | null; values?: number[]; y2?: number; fromN?: number; r?: number; point?: [number, number] | null; points?: [string, number, number][];
 };
 export type Connector = { type: string; from: [number, number]; to: [number, number]; frame: number; label?: string;
   icon?: string | null; iconAspect?: number; travel?: number };

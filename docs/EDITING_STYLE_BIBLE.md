@@ -288,3 +288,7 @@ Rules it adds to every plan:
    flash → silhouette (I28), fg parallax (I30). ⏳ devices (motion blur, defocus transition, word/letter reveal,
    text behind figure, caption bar, slanted panels, dip to black) are the engine to-do list.
 8. Never copy: their characters, logo sting, sponsor ad, stock photos of real people, music.
+
+
+## 7. Our signature (2026-12-04)
+Seven devices the reference channel lacks — place/time stamp + map route, Bible clock, original-language morph, viewer choice, oil-lamp mascot, storm → dawn kit, recap cards. Fields: `docs/PLAN_FORMAT.md` "Signature devices"; rules: planner_rules "Our signature". Use all 7 in every video where the script allows.

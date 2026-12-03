@@ -35,6 +35,16 @@ export const FxLayer: React.FC<{ kind: string; f: number; W: number; H: number; 
             opacity: 0.3 + 0.6 * Math.abs(Math.sin((f + i * 13) / 22)) }} />)}
         </AbsoluteFill>
       );
+    case "dawn": { // storm kit (signature 6): the sky warms from storm-dark to sunrise over ~3 s, sun glow rising at the horizon
+      const k = Math.min(1, f / 90);
+      return (
+        <AbsoluteFill style={{ mixBlendMode: "screen", pointerEvents: "none" }}>
+          <AbsoluteFill style={{ background: `linear-gradient(180deg, rgba(255,170,90,${0.05 + 0.25 * k}) 0%, rgba(255,214,150,${0.1 + 0.35 * k}) 60%, rgba(255,240,200,${0.15 + 0.45 * k}) 100%)` }} />
+          <div style={{ position: "absolute", left: cx - r, top: cy - r * (0.2 + 0.6 * k), width: r * 2, height: r * 2, borderRadius: "50%",
+            background: "radial-gradient(circle, rgba(255,246,216,0.95) 0%, rgba(255,200,120,0.5) 35%, rgba(255,200,120,0) 70%)", opacity: k }} />
+        </AbsoluteFill>
+      );
+    }
     case "rays": // god rays fanning down from the top
       return (
         <AbsoluteFill style={{ mixBlendMode: "screen", opacity: 0.55 + 0.1 * Math.sin(f / 40),

@@ -109,3 +109,27 @@ render, `scripts/render_qa.py <video>` (blank / black screens). Plans must alrea
 4. **Readable speed**: a prop/character stays ≥ 0.8 s; never 3 things entering within 0.5 s (stagger ≥ 0.27 s);
    no pose swaps < 0.5 s apart; a whole shot ≥ 0.7 s.
 5. **No empty boards**: on grid / page / glow / desk backgrounds the main element is visible within 0.27 s.
+
+## Held shots, depth and motion (v3, 2026-12-04 — the user's review: "props show and vanish, too fast")
+1. **Hold the shot, change inside it.** "Something new every 1–3 s" = a new element INSIDE a held shot, not a new shot.
+   Group sentences: a scene with `"cont": true` continues the previous shot (same painting, layers stay, camera keeps
+   moving). Target: painting held 4–6 s median (reference 5–11 s); only callback montages and fast lists are quicker.
+2. **Props stay ≥ 1.5 s**; never re-enter an element that is already on screen (repeat it in the next sentence only to
+   give it a pose change at that sentence's word).
+3. **3–4 layers on every painting shot:** fx/ambient (clouds, rays, rain, stars, spotlight) · mid figures · hero ·
+   support prop · blurred foreground (`role: fg`, big, cut by the frame) for depth.
+4. **Script-driven motion everywhere a verb moves:** nailed → hammer shake; overturned → table shake + coins spin;
+   shouted → crowd shake; arrested at night → rain + lightning + torches sway; darkness → lightning + clouds;
+   washed → ripples; rolled away → stone spin_away; alive → float + glow; walked → walk_r/l. ≥ 3 moving/weather layers
+   per chapter (`app/layout.py` fails the plan otherwise).
+5. **Labels under props** (V1 "MORE WEALTH"): a list = props dropping in one by one in ONE shot, each with its label under it.
+6. Pose changes go in the sentence that contains their word (an `at_word` from another sentence fires at frame 0).
+
+## Our signature (use in EVERY video — this is what makes us different from the reference channel)
+1. **Place + time anchors:** `date_stamp` at every time jump; `map_inset` with a route when people move between places.
+2. **Bible clock:** for any story told over hours/days, a `clock` that returns at each chapter (tension, timeline).
+3. **Original-language morph:** every key Hebrew/Greek word = `morph` (original glows → English stamps in).
+4. **Viewer choice:** 1–2 `choice` moments per video ("What would YOU choose?") at the story's real decision points.
+5. **Mascot:** our oil-lamp `mascot` reacts once per chapter (wow / sad / scared / happy / think), never over a face.
+6. **Storm kit:** at the darkest moment: rain + lightning + thunder → a short dark beat (dip_black) → `fx-builtin-dawn` + rays + choir.
+7. **Recap cards:** a `recap` of 3 cards before the final call (save-worthy for Shorts/Reels).

@@ -1,7 +1,7 @@
 /** Batch 2 templates from the frame-by-frame study (reference/NEW_REFS_FRAME_STUDY.md §5).
  *  Every template is in frame fractions; items appear on their spoken words (itemFrames) or with a steady stagger. */
 import React from "react";
-import { interpolate, spring } from "remotion";
+import { Img, interpolate, spring, staticFile } from "remotion";
 import type { TextBlock } from "./types";
 import { BODY_FONT, TITLE_FONT } from "./fonts";
 import { Title } from "./Text";
@@ -381,5 +381,168 @@ export const Pointer: React.FC<{ from: [number, number]; to: [number, number]; k
           pathLength={100} strokeDasharray="100 100" strokeDashoffset={100 * (1 - k)} />))}
       {k > 0.95 ? <circle cx={x1} cy={y1} r={10 * u} fill="white" stroke="#141414" strokeWidth={4 * u} /> : null}
     </svg>
+  );
+};
+
+// ============================ Signature devices (our own, 2026-12-04) — what the reference channel does not do ============================
+
+/** S1a date stamp: small black stamp in a corner, types itself ("AD 33 · THURSDAY · NIGHT"). Grounds the story in time. */
+export const DateStamp: React.FC<P> = ({ t, f, fps, W, H }) => {
+  const u = H / 1080, g = f - t.frame, s = interpolate(g, [0, 3, 6], [1.5, 0.94, 1], clamp);
+  const txt = t.text.toUpperCase(), n = Math.min(txt.length, Math.floor(g / 1.2) + 1);
+  return (
+    <div style={{ position: "absolute", left: t.x * W, top: t.y * H, transform: `translate(-50%, -50%) scale(${s}) rotate(${t.rot ?? -2}deg)`,
+      background: "#0E0E0E", border: `${3 * u}px solid #EF9D17`, borderRadius: 8 * u, padding: `${8 * u}px ${18 * u}px`, whiteSpace: "nowrap",
+      boxShadow: `0 ${6 * u}px 0 rgba(0,0,0,0.3)`, opacity: interpolate(g, [0, 2], [0, 1], clamp) }}>
+      <span style={{ fontFamily: TITLE_FONT, fontWeight: 900, fontSize: 30 * u, color: "#FFB52E", letterSpacing: 2 * u }}>{txt.slice(0, n)}</span>
+      <span style={{ fontFamily: TITLE_FONT, fontWeight: 900, fontSize: 30 * u, color: "transparent", letterSpacing: 2 * u }}>{txt.slice(n)}</span>
+    </div>
+  );
+};
+
+/** S1b map inset: parchment card in a corner with a hand-drawn city, places as dots and a dashed route drawing
+ *  from place to place on their words. `points` = [[name, px, py], …] inside the card (0–1). */
+export const MapInset: React.FC<P> = ({ t, f, fps, W, H }) => {
+  const u = H / 1080, cw = 0.3 * W, ch = 0.36 * H, pts = t.points || [];
+  const s = spring({ frame: f - t.frame, fps, config: { damping: 15, stiffness: 140 } });
+  const at = (i: number) => itemAt(t, i, 18);
+  const seg = pts.map((p, i) => (i ? kIn(f, at(i) - 10, 14) : 1));
+  return (
+    <div style={{ position: "absolute", left: t.x * W - cw / 2, top: t.y * H - ch / 2, width: cw, height: ch, transform: `scale(${0.4 + 0.6 * s}) rotate(${(1 - s) * 6 + 1.5}deg)`,
+      opacity: Math.min(1, s * 1.5), background: "linear-gradient(160deg, #F3E6C8, #E2CC9C)", border: `${6 * u}px solid #3A2A14`, borderRadius: 14 * u,
+      boxShadow: `0 ${14 * u}px ${26 * u}px rgba(0,0,0,0.45)`, overflow: "hidden" }}>
+      <svg width={cw} height={ch} style={{ position: "absolute" }}>
+        <path d={`M ${cw * 0.05} ${ch * 0.82} Q ${cw * 0.3} ${ch * 0.62} ${cw * 0.55} ${ch * 0.8} T ${cw * 0.98} ${ch * 0.7}`} fill="none" stroke="#B89660" strokeWidth={4 * u} />
+        <polygon points={`${cw * 0.32},${ch * 0.22} ${cw * 0.72},${ch * 0.18} ${cw * 0.78},${ch * 0.55} ${cw * 0.36},${ch * 0.6}`} fill="rgba(140,100,50,0.15)"
+          stroke="#7A5A2E" strokeWidth={4 * u} strokeDasharray={`${10 * u} ${5 * u}`} />
+        {pts.map((p, i) => i ? <line key={i} x1={pts[i - 1][1] * cw} y1={pts[i - 1][2] * ch} x2={(pts[i - 1][1] + (p[1] - pts[i - 1][1]) * seg[i]) * cw}
+          y2={(pts[i - 1][2] + (p[2] - pts[i - 1][2]) * seg[i]) * ch} stroke="#D9261C" strokeWidth={5 * u} strokeDasharray={`${12 * u} ${8 * u}`} /> : null)}
+        {pts.map((p, i) => { const k = kIn(f, at(i), 6); return <circle key={`c${i}`} cx={p[1] * cw} cy={p[2] * ch} r={11 * u * k} fill="#D9261C" stroke="#fff" strokeWidth={3 * u} />; })}
+      </svg>
+      {pts.map((p, i) => { const k = kIn(f, at(i) + 2, 6); return (
+        <div key={`l${i}`} style={{ position: "absolute", left: p[1] * cw, top: p[2] * ch + 16 * u, transform: `translateX(-50%) scale(${0.6 + 0.4 * k})`, opacity: k,
+          fontFamily: TITLE_FONT, fontWeight: 900, fontSize: 22 * u, color: "#2A1C0A", whiteSpace: "nowrap" }}>{String(p[0]).toUpperCase()}</div>); })}
+      {t.ref ? <div style={{ position: "absolute", left: 0, right: 0, top: 8 * u, textAlign: "center", fontFamily: TITLE_FONT, fontWeight: 900, fontSize: 24 * u,
+        color: "#3A2A14", letterSpacing: 3 * u }}>{t.ref.toUpperCase()}</div> : null}
+    </div>
+  );
+};
+
+/** S2 Bible clock: a clock face whose hour hand sweeps from `from` to `to` (hours), the day under it. Returns each chapter. */
+export const Clock: React.FC<P> = ({ t, f, fps, W, H }) => {
+  const u = H / 1080, R = (t.r ?? 0.13) * H, s = spring({ frame: f - t.frame, fps, config: { damping: 13, stiffness: 150 } });
+  const k = interpolate(f - t.frame, [6, 40], [0, 1], { ...clamp, easing: (x) => x * x * (3 - 2 * x) });
+  const hr = (t.fromN ?? 0) + ((t.to ?? 0) - (t.fromN ?? 0)) * k, ha = (hr % 12) * 30, ma = hr * 360;
+  return (
+    <div style={{ position: "absolute", left: t.x * W - R, top: t.y * H - R, width: R * 2, transform: `scale(${s})`, textAlign: "center" }}>
+      <svg width={R * 2} height={R * 2}>
+        <circle cx={R} cy={R} r={R - 5 * u} fill="#F6F0E2" stroke="#141414" strokeWidth={8 * u} />
+        {Array.from({ length: 12 }, (_, i) => <line key={i} x1={R} y1={14 * u} x2={R} y2={(i % 3 ? 26 : 36) * u} stroke="#141414" strokeWidth={(i % 3 ? 3 : 6) * u}
+          transform={`rotate(${i * 30} ${R} ${R})`} />)}
+        <line x1={R} y1={R} x2={R} y2={R * 0.42} stroke="#141414" strokeWidth={9 * u} strokeLinecap="round" transform={`rotate(${ha} ${R} ${R})`} />
+        <line x1={R} y1={R} x2={R} y2={R * 0.22} stroke="#D9261C" strokeWidth={5 * u} strokeLinecap="round" transform={`rotate(${ma} ${R} ${R})`} />
+        <circle cx={R} cy={R} r={9 * u} fill="#141414" />
+      </svg>
+      {t.text ? <div style={{ marginTop: 8 * u, opacity: kIn(f, t.frame + 8) }}><Tag text={t.text.toUpperCase()} u={u} size={28} /></div> : null}
+    </div>
+  );
+};
+
+/** S3 original-language morph: the Hebrew/Greek word glows in gold, then dissolves into the English word, which stamps in. */
+export const Morph: React.FC<P> = ({ t, f, fps, W, H }) => {
+  const u = H / 1080, g = f - t.frame, m = (t.itemFrames?.[0] ?? t.frame + 30) - t.frame;
+  const a = interpolate(g, [0, 8, m - 4, m + 6], [0, 1, 1, 0], clamp), b = interpolate(g, [m, m + 4], [0, 1], clamp);
+  const glow = 0.6 + 0.4 * Math.sin(g / 5);
+  return (
+    <div style={{ position: "absolute", left: t.x * W, top: t.y * H, transform: "translate(-50%, -50%)", textAlign: "center", whiteSpace: "nowrap" }}>
+      <div style={{ opacity: a, filter: `blur(${interpolate(g, [m - 4, m + 6], [0, 14], clamp)}px)`, transform: `scale(${1 + interpolate(g, [m - 4, m + 6], [0, 0.4], clamp)})`,
+        fontFamily: "'Times New Roman', 'Noto Serif', serif", fontWeight: 700, fontSize: 130 * u, color: "#FFE48A",
+        textShadow: `0 0 ${24 * u * glow}px rgba(255,214,110,0.95), 0 0 ${60 * u * glow}px rgba(255,180,60,0.6), 0 ${4 * u}px 0 #5C4300` }}>{t.original || ""}</div>
+      <div style={{ position: "absolute", left: "50%", top: "50%", transform: `translate(-50%, -50%) scale(${interpolate(g - m, [0, 3, 6], [1.6, 0.95, 1], clamp)})`, opacity: b }}>
+        <Title text={t.text} size={110} u={u} tone={t.tone || "orange"} />
+        {t.sub ? <div style={{ marginTop: 6 * u }}><Tag text={t.sub} u={u} size={30} /></div> : null}
+      </div>
+    </div>
+  );
+};
+
+/** S4 viewer choice: the question on top, two option cards (A / B, pictures from `tiles`), a 3-second countdown ring. */
+export const Choice: React.FC<P> = ({ t, f, fps, W, H }) => {
+  const u = H / 1080, g = f - t.frame, its = t.items || [], tl = t.tiles || [];
+  const cw = 0.27 * W, chh = 0.4 * H, ring = interpolate(g, [12, 12 + 3 * fps], [1, 0], clamp);
+  return (
+    <div style={{ position: "absolute", left: 0, top: 0, width: W, height: H }}>
+      <div style={{ position: "absolute", left: W / 2, top: 0.15 * H, transform: "translate(-50%, -50%)", opacity: kIn(f, t.frame) }}>
+        <Title text={t.text} size={70} u={u} mixed={t.case === "mixed"} /></div>
+      {[0, 1].map((i) => { const s = spring({ frame: g - 4 - i * 5, fps, config: { damping: 13, stiffness: 150 } }); return (
+        <div key={i} style={{ position: "absolute", left: (i ? 0.7 : 0.3) * W - cw / 2, top: 0.55 * H - chh / 2, width: cw, height: chh,
+          transform: `scale(${s}) rotate(${i ? 3 : -3}deg)`, background: "#fff", border: `${7 * u}px solid #141414`, borderRadius: 20 * u, overflow: "hidden",
+          boxShadow: `0 ${12 * u}px 0 rgba(0,0,0,0.25)` }}>
+          {tl[i]?.src ? <Img src={staticFile(tl[i].src!)} style={{ width: "100%", height: "72%", objectFit: "contain", background: "#EFE6D2" }} /> : <div style={{ height: "72%", background: "#EFE6D2" }} />}
+          <div style={{ position: "absolute", left: 14 * u, top: 12 * u, width: 56 * u, height: 56 * u, borderRadius: "50%", background: i ? "#2E6FD8" : "#D9261C",
+            color: "#fff", fontFamily: TITLE_FONT, fontWeight: 900, fontSize: 34 * u, display: "flex", alignItems: "center", justifyContent: "center" }}>{i ? "B" : "A"}</div>
+          <div style={{ height: "28%", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: TITLE_FONT, fontWeight: 900, fontSize: 40 * u,
+            color: "#141414" }}>{String(tl[i]?.label || (typeof its[i] === "string" ? its[i] : "")).toUpperCase()}</div>
+        </div>); })}
+      <svg width={120 * u} height={120 * u} style={{ position: "absolute", left: W / 2 - 60 * u, top: 0.55 * H - 60 * u, opacity: kIn(f, t.frame + 10) }}>
+        <circle cx={60 * u} cy={60 * u} r={48 * u} fill="#141414" />
+        <circle cx={60 * u} cy={60 * u} r={48 * u} fill="none" stroke="#FFB52E" strokeWidth={10 * u} pathLength={1} strokeDasharray="1" strokeDashoffset={1 - ring}
+          transform={`rotate(-90 ${60 * u} ${60 * u})`} />
+        <text x={60 * u} y={74 * u} textAnchor="middle" fontFamily={TITLE_FONT} fontWeight={900} fontSize={42 * u} fill="#fff">{Math.max(1, Math.ceil(ring * 3))}</text>
+      </svg>
+    </div>
+  );
+};
+
+/** S5 mascot: our own little oil-lamp companion (drawn in code). Peeks in from a corner and reacts: `emote` = wow / happy /
+ *  sad / scared / think. Optional short line in a bubble (`text`). */
+export const Mascot: React.FC<P> = ({ t, f, fps, W, H }) => {
+  const u = H / 1080, g = f - t.frame, s = spring({ frame: g, fps, config: { damping: 10, stiffness: 160 } }), e = t.emote || "wow";
+  const S0 = 220 * u, shake = e === "scared" ? Math.sin(g * 2.4) * 4 * u : 0, hop = e === "happy" ? -Math.abs(Math.sin(g / 5)) * 14 * u : 0;
+  const fl = 1 + 0.12 * Math.sin(g / 2.5);
+  const eyeH = e === "wow" || e === "scared" ? 20 : e === "sad" ? 8 : 14;
+  return (
+    <div style={{ position: "absolute", left: t.x * W - S0 / 2, top: t.y * H - S0 / 2, width: S0, height: S0,
+      transform: `translate(${shake}px, ${(1 - s) * 260 * u + hop}px) rotate(${(1 - s) * -20}deg)` }}>
+      <svg width={S0} height={S0} viewBox="0 0 220 220">
+        <path d={`M110 ${40 - 18 * fl} C ${96} 30, ${100} 52, 110 62 C 120 52, 124 30, 110 ${40 - 18 * fl} Z`} fill="#FF9A1F" stroke="#7A3A06" strokeWidth="4" />
+        <path d="M110 30 C 104 40, 106 50, 110 56 C 114 50, 116 40, 110 30 Z" fill="#FFE07A" />
+        <rect x="104" y="60" width="12" height="16" rx="3" fill="#3A2A14" />
+        <path d="M30 120 C 30 84, 80 74, 110 76 C 150 74, 200 88, 196 120 C 192 156, 150 172, 110 172 C 66 172, 30 156, 30 120 Z" fill="#E8B44A" stroke="#5C3A08" strokeWidth="6" />
+        <path d="M196 112 C 214 104, 216 132, 198 130" fill="none" stroke="#5C3A08" strokeWidth="8" strokeLinecap="round" />
+        <ellipse cx="88" cy="116" rx="10" ry={eyeH / 2 + 2} fill="#fff" /><ellipse cx="132" cy="116" rx="10" ry={eyeH / 2 + 2} fill="#fff" />
+        <circle cx={e === "think" ? 92 : 88} cy={e === "think" ? 110 : 118} r="5" fill="#141414" /><circle cx={e === "think" ? 136 : 132} cy={e === "think" ? 110 : 118} r="5" fill="#141414" />
+        {e === "wow" || e === "scared" ? <ellipse cx="110" cy="146" rx="9" ry="12" fill="#5C1A06" /> :
+          e === "sad" ? <path d="M94 152 Q110 138 126 152" fill="none" stroke="#5C1A06" strokeWidth="6" strokeLinecap="round" /> :
+          e === "think" ? <path d="M98 148 L124 144" stroke="#5C1A06" strokeWidth="6" strokeLinecap="round" /> :
+          <path d="M92 142 Q110 162 128 142" fill="none" stroke="#5C1A06" strokeWidth="6" strokeLinecap="round" />}
+        <ellipse cx="110" cy="180" rx="60" ry="10" fill="rgba(0,0,0,0.25)" />
+      </svg>
+      {t.text ? <div style={{ position: "absolute", left: S0 * 0.5, bottom: S0 * 0.95, transform: "translateX(-50%)", opacity: kIn(f, t.frame + 6),
+        background: "#fff", border: `${4 * u}px solid #141414`, borderRadius: 22 * u, padding: `${6 * u}px ${16 * u}px`, whiteSpace: "nowrap",
+        fontFamily: TITLE_FONT, fontWeight: 900, fontSize: 30 * u, color: "#141414" }}>{t.text}</div> : null}
+    </div>
+  );
+};
+
+/** S7 recap cards: 3 tilted picture cards fanned out, each with its title, popping in one by one (save-worthy summary). */
+export const Recap: React.FC<P> = ({ t, f, fps, W, H }) => {
+  const u = H / 1080, tl = t.tiles || [], n = Math.max(1, tl.length), cw = Math.min(0.28 * W, (0.9 * W) / n - 30 * u), chh = cw * 1.2;
+  return (
+    <div style={{ position: "absolute", left: 0, top: 0, width: W, height: H }}>
+      {t.text ? <div style={{ position: "absolute", left: W / 2, top: 0.13 * H, transform: "translate(-50%, -50%)", opacity: kIn(f, t.frame) }}>
+        <Title text={t.text} size={70} u={u} /></div> : null}
+      {tl.map((c, i) => { const at = c.frame || t.frame + 6 + i * 10, s = spring({ frame: f - at, fps, config: { damping: 12, stiffness: 150 } });
+        const cx = W / 2 + (i - (n - 1) / 2) * (cw + 34 * u), rot = (i - (n - 1) / 2) * 6;
+        return (
+          <div key={i} style={{ position: "absolute", left: cx - cw / 2, top: 0.56 * H - chh / 2, width: cw, height: chh, opacity: f < at ? 0 : 1,
+            transform: `translateY(${(1 - s) * 300 * u}px) rotate(${rot}deg)`, background: "#fff", padding: 14 * u, boxSizing: "border-box",
+            boxShadow: `0 ${16 * u}px ${30 * u}px rgba(0,0,0,0.4)` }}>
+            <div style={{ width: "100%", height: "78%", background: "#EFE6D2", overflow: "hidden" }}>
+              {c.src ? <Img src={staticFile(c.src)} style={{ width: "100%", height: "100%", objectFit: "contain" }} /> : null}</div>
+            <div style={{ height: "22%", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: TITLE_FONT, fontWeight: 900,
+              fontSize: 40 * u, color: "#141414" }}>{c.label.toUpperCase()}</div>
+          </div>); })}
+    </div>
   );
 };

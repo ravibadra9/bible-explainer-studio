@@ -139,3 +139,21 @@ After the voice is made, the app aligns every word and turns anchors into exact 
 - Layer `pixelate: 18` (block size px) — mosaic censor (E19). Layer `clip: [x0, x1]` + `skew: 0.05` — slanted panels with white
   dividers (C6).
 - Scene `lens: {at_word, dur_s, from: [x,y], to: [x,y], r, zoom}` — magnifier travelling over the scene (E15).
+
+## Held shots (v3)
+- Scene `"cont": true` — this sentence continues the previous shot: same background and camera move, layers already on
+  screen stay (no re-entry), new layers/texts arrive at their words; texts in the same spot replace each other.
+  The first scene of a chapter can't be `cont`. Weather/light layers: `{"asset": "fx-builtin-<rain|lightning|clouds|rays|
+  stars|spotlight|burst|ripples|waves_back|waves_front|halo>", "role": "fx", "x", "feet_y", "height"}`.
+
+## Signature devices (ours — what the reference channel does not do, 2026-12-04)
+| style / layer | fields | what it is |
+|---|---|---|
+| `date_stamp` | `text` ("AD 33 · Thursday · Night"), x/y (default top-left) | black stamp that types itself — grounds the story in time (S1) |
+| `map_inset` | `ref` (city), `points: [[name, px, py], …]` (0–1 inside the card), `item_words` | parchment map card; places pop, red dashed route draws place to place (S1) |
+| `clock` | `from`, `to` (hours, e.g. 21 → 24), `text` (day), `r` | Bible clock: hour hand sweeps; return it every chapter of a timeline story (S2) |
+| `morph` | `original` (Hebrew/Greek), `text` (English), `sub` (transliteration), `item_words[0]` = morph moment | the original word glows gold, then morphs into the English word (S3) |
+| `choice` | `text` (question), `items: [{asset, label}, {asset, label}]` | viewer choice: A / B picture cards + 3-second countdown ring (S4) |
+| `mascot` | `emote` (wow / happy / sad / scared / think), `text` (short line) | our oil-lamp companion peeks in and reacts — once per chapter (S5) |
+| layer `fx-builtin-dawn` | `x`, `feet_y`, `height` | storm kit: sky warms to sunrise over 3 s (S6: storm → dark beat → dawn) |
+| `recap` | `text` (title), `items: [{asset, label, at_word}, …]` | 3 tilted picture cards summing up the video (S7) |

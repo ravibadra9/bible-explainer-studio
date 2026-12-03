@@ -13,7 +13,7 @@ W, H = 1920, 1080
 CHAR = 0.70           # Montserrat 900 capitals: average glyph width per font size
 CHAR_MIX = 0.58       # mixed case
 M_X, M_Y = 0.025, 0.035  # safe margins (fraction of frame)
-MIN_ON = 24           # a prop / character must stay on screen ≥ 0.8 s
+MIN_ON = 45           # a prop / character must stay on screen ≥ 1.5 s (user 2026-12-04: props vanished too fast at 0.8 s)
 BUSY_WIN, BUSY_N = 15, 3  # ≥3 things entering within 0.5 s = too fast to read
 BLANK = 8             # nothing visible on an empty board after 0.27 s = dead air (render scan: 21 blanks before this)
 LAG = {"rise": 6, "slide_l": 6, "slide_r": 6, "slide_up": 6, "drop": 6, "pop": 3, "fade": 6, "ghost": 8, "peek": 6, "grow": 8, "draw": 6}
@@ -31,7 +31,7 @@ def first_visible(sc):
         v.append(f + (0 if t.get("anim") == "cut" else 3))
     return min(v + [sc["dur"]])
 PLAIN_BG = {"grid", "bible_page", "desk", "night", "glory", "speedlines", "library"}
-FULLFRAME = {"stops", "roadmap", "chapter_card", "pause", "sticky", "ruler", "distance", "bible_map", "orbit",
+FULLFRAME = {"choice", "recap", "stops", "roadmap", "chapter_card", "pause", "sticky", "ruler", "distance", "bible_map", "orbit",
              "pyramid", "measure", "bars"}
 
 
@@ -112,7 +112,18 @@ def text_box(t):
         return (0.0, y0, 1.0, y0 + bh / H)
     elif st == "progress":
         n = max(1, len(t.get("items") or []))
-        w, h = n * min(260, (W * 0.8) / n - 14) + (n - 1) * 14, 70
+        w, h = n * min(380, (W * 0.84) / n - 16) + (n - 1) * 16, 90
+    elif st == "date_stamp":
+        w, h = len(txt) * 30 * CHAR + 2 * len(txt) + 40, 62
+    elif st == "map_inset":
+        w, h = 0.3 * W, 0.36 * H
+    elif st == "clock":
+        R = (t.get("r") or 0.13) * H; w, h = 2 * R, 2 * R + (60 if t.get("text") else 0)
+        return (t["x"] - w / W / 2, t["y"] - R / H, t["x"] + w / W / 2, t["y"] - R / H + h / H)
+    elif st == "morph":
+        w, h = max(len(t.get("original") or "") * 70, _title_w(txt, 110)), 160 + (50 if t.get("sub") else 0)
+    elif st == "mascot":
+        w, h = 240, 300 if t.get("text") else 230
     elif st in ("acronym", "evidence", "equation", "quote_badge", "word_study", "count_tiles", "branch"):
         w, h = {"acronym": (0.8 * W, 330), "evidence": (0.62 * W, 520), "equation": (0.55 * W, 110), "quote_badge": (0.5 * W, 160),
                 "word_study": (0.38 * W, 330), "count_tiles": (0.55 * W, 300), "branch": (0.45 * W, 0.34 * H)}[st]
@@ -251,6 +262,39 @@ def check(tl):
             first = first_visible(sc)
             if first > BLANK:
                 add("blank", "error", f"empty {bg['builtin']} board for {first / fps:.1f} s before anything appears", 0)
+    out += pace(tl)
+    return out
+
+
+def pace(tl):
+    """Editor-level checks over the whole video (v3): held shots, depth layers, motion/weather, labels under props."""
+    import statistics
+    fps, out = tl["fps"], []
+    def add(sid, f, kind, level, msg):
+        out.append({"scene": sid, "t": round(f / fps, 1), "kind": kind, "level": level, "msg": msg})
+    shots = [sc for sc in tl["scenes"] if not any(t["style"] in ("chapter_card", "verse_card") for t in sc["texts"])]
+    if shots:
+        med = statistics.median(sc["dur"] / fps for sc in shots)
+        if med < 4.0:
+            add(shots[0]["id"], 0, "pace", "error", f"shots too short: median {med:.1f} s (hold a shot 4–6 s and add elements inside it)")
+    for sc in tl["scenes"]:
+        bg = next((L for L in sc["layers"] if L["role"] == "bg"), None)
+        painting = bg is not None and not bg.get("builtin")
+        if sc["dur"] < 45 and painting:
+            add(sc["id"], sc["from"], "pace", "warn", f"shot only {sc['dur'] / fps:.1f} s on a painting")
+        n = len({L["label"] for L in sc["layers"] if L["role"] != "bg"})
+        if painting and sc["dur"] >= 90 and n < 3:
+            add(sc["id"], sc["from"], "layers", "warn", f"only {n} layer(s) over the painting (aim 3–4: ambient/mid, hero, support, fg/fx)")
+    for ch in tl.get("chapters") or []:
+        scs = [sc for sc in tl["scenes"] if ch["from"] <= sc["from"] < ch["to"]]
+        moving = sum(1 for sc in scs for L in sc["layers"] if L["role"] == "fx" or L.get("motion") in
+                     ("boat", "boat_storm", "walk_r", "walk_l", "cloud", "float", "sway", "shake", "spin_away", "drift"))
+        if scs and moving < 3:
+            add(scs[0]["id"], scs[0]["from"], "motion", "error", f"chapter '{ch['title']}' has only {moving} moving/weather layers (aim ≥ 3)")
+    under = sum(1 for sc in tl["scenes"] for t in sc["texts"] if t["style"] in ("label", "stack") and any(
+        L["kind"] == "pr" and abs(L["x"] - t["x"]) < 0.1 and 0 <= t["y"] - L["feetY"] < 0.12 for L in sc["layers"]))
+    if tl["scenes"] and under < 3:
+        add(tl["scenes"][0]["id"], 0, "labels", "warn", f"only {under} labels under props (reference: icon + label under it, e.g. MORE WEALTH)")
     return out
 
 

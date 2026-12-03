@@ -11,7 +11,10 @@ from PIL import Image
 # default heights of the batch-2 templates (frame study 2026-12-04)
 NEW_Y = {"acronym": 0.45, "evidence": 0.5, "sticky": 0.5, "ruler": 0.76, "orbit": 0.5, "branch": 0.36, "equation": 0.5,
          "quote_badge": 0.4, "bars": 0.56, "pause": 0.5, "measure": 0.3, "progress": 0.9, "bible_map": 0.4, "distance": 0.6,
-         "pyramid": 0.5, "chapter_card": 0.5, "word_study": 0.45, "count_tiles": 0.5}
+         "pyramid": 0.5, "chapter_card": 0.5, "word_study": 0.45, "count_tiles": 0.5,
+         # signature devices (our own): date stamp top-left, map / clock in a corner, morph centre, mascot bottom-right
+         "date_stamp": 0.1, "map_inset": 0.3, "clock": 0.24, "morph": 0.45, "choice": 0.5, "mascot": 0.82, "recap": 0.5}
+NEW_X = {"date_stamp": 0.17, "map_inset": 0.8, "clock": 0.88, "mascot": 0.9}
 SHOT_ADULT = {"wide": 0.25, "medium": 0.68, "close": 1.2, "card": 0.68}
 WPM = 176
 
@@ -162,6 +165,8 @@ def resolve(project: Path, settings: dict | None = None, fix: bool = True):
                 else:
                     y = 0.30
             x = tb.get("x")
+            if x is None and st in NEW_X:
+                x = NEW_X[st]
             if x is None:
                 hero = next((l for l in layers if l["role"] == "hero"), None)
                 x = hero["x"] if (st == "label" and hero) else 0.7 if st == "note" else 0.5
@@ -192,7 +197,7 @@ def resolve(project: Path, settings: dict | None = None, fix: bool = True):
                         bld.append(t0 + i_ * 6)
             ex = tb.get("exit")
             tiles = None
-            if st in ("tiles", "stops", "roadmap"):
+            if st in ("tiles", "stops", "roadmap", "recap", "choice"):
                 tiles = []
                 for it in tb.get("items", []):
                     inf = img(it["asset"]) if it.get("asset") else None
@@ -208,7 +213,7 @@ def resolve(project: Path, settings: dict | None = None, fix: bool = True):
                           "number": tb.get("number"), "items": tb.get("items"), "traits": tb.get("traits"), "to": tb.get("to"),
                           "itemFrames": [fr(w) for w in tb.get("item_words", [])] or None,
                           "letters": tb.get("letters"), "focus": tb.get("focus"), "values": tb.get("values"), "y2": tb.get("y2"),
-                          "fromN": tb.get("from"), "r": tb.get("r"), "point": tb.get("point"),
+                          "fromN": tb.get("from"), "r": tb.get("r"), "point": tb.get("point"), "points": tb.get("points"), "emote": tb.get("emote"),
                           "exit": ex.get("type", "cut") if isinstance(ex, dict) else None,
                           "exitFrame": fr(ex["at_word"]) if isinstance(ex, dict) and "at_word" in ex else None})
         # word swaps (B3/B5/B13/B21): a new title/label in the same spot replaces the old one; a verse card replaces titles
@@ -261,7 +266,8 @@ def resolve(project: Path, settings: dict | None = None, fix: bool = True):
                    "ruler": "tick", "orbit": "whoosh_soft", "branch": "whoosh_soft", "equation": "click", "quote_badge": "pop",
                    "bars": "riser", "pause": "stamp", "measure": "swoosh_up", "progress": "click", "bible_map": "page_turn",
                    "distance": "whip", "pyramid": "stamp", "chapter_card": "page_turn", "word_study": "page_turn",
-                   "count_tiles": "click", "caption_bar": "whoosh_soft"}.get(t["style"])
+                   "count_tiles": "click", "caption_bar": "whoosh_soft", "date_stamp": "typing", "map_inset": "paper_snap",
+                   "clock": "tick", "morph": "magic", "choice": "ding", "mascot": "boing", "recap": "paper_snap"}.get(t["style"])
             if t["style"] == "keyword" and t.get("tone") == "red":
                 snd = "hit"
             if not snd and lvl != "less":
@@ -326,6 +332,80 @@ def resolve(project: Path, settings: dict | None = None, fix: bool = True):
             "words": [[w, round(a * fps), round(b * fps)] for w, a, b in ws], "speaker": s.get("speaker"), "lens": lens,
             "sfx": sorted(sfx, key=lambda y: y["frame"])})
         frame += dur
+
+    # ---- shot continuity (v3, 2026-12-04): a plan scene with "cont": true continues the previous shot. Its sentence
+    # plays over the same painting; layers already on screen STAY (no re-entry, no flicker), new layers and texts are
+    # added at their words, the camera keeps moving through the whole shot. The reference holds a shot 5–11 s and
+    # adds elements inside it; this is how a plan says so while keeping one scene per sentence for the voice.
+    by_id = {s_["id"]: s_ for s_ in scenes}
+    merged = []
+    for sc in out_scenes:
+        if not (by_id[sc["id"]].get("cont") and merged):
+            merged.append(sc)
+            continue
+        P = merged[-1]
+        off = sc["from"] - P["from"]
+        have = {L_["label"]: L_ for L_ in P["layers"]}
+        for L_ in sc["layers"]:
+            if L_["role"] == "bg":
+                continue
+            if L_["label"] in have:  # already on screen: it stays; a talking presenter keeps talking
+                tgt = have[L_["label"]]
+                if L_.get("talk"):
+                    tgt["talk"] = (tgt.get("talk") or []) + [x + off for x in L_["talk"]]
+                for p_ in (L_.get("poses") or []):
+                    tgt["poses"] = (tgt.get("poses") or []) + [dict(p_, frame=p_["frame"] + off)]
+                if L_.get("exitFrame") is not None:
+                    tgt["exitFrame"] = L_["exitFrame"] + off
+                continue
+            L_ = dict(L_)
+            if L_["enter"] == "cut":
+                L_["enter"], L_["enterFrame"] = "pop", 0
+            L_["enterFrame"] += off
+            for k_ in ("exitFrame", "cross", "tintFrame", "fillFrame"):
+                if L_.get(k_) is not None:
+                    L_[k_] += off
+            if L_.get("poses"):
+                L_["poses"] = [dict(p_, frame=p_["frame"] + off) for p_ in L_["poses"]]
+            if L_.get("talk"):
+                L_["talk"] = [x + off for x in L_["talk"]]
+            P["layers"].append(L_)
+            have[L_["label"]] = L_
+        for t in sc["texts"]:
+            t["frame"] += off
+            if t.get("exitFrame") is not None:
+                t["exitFrame"] += off
+            for k_ in ("build", "itemFrames"):
+                if t.get(k_):
+                    t[k_] = [x + off for x in t[k_]]
+            for tl_ in (t.get("tiles") or []):
+                tl_["frame"] += off
+            P["texts"].append(t)
+        for c in sc["connectors"]:
+            c["frame"] += off
+            P["connectors"].append(c)
+        P["sfx"] = sorted(P["sfx"] + [dict(x, frame=x["frame"] + off) for x in sc["sfx"]], key=lambda y: y["frame"])
+        P["words"] += [[w, a + off, b + off] for w, a, b in sc["words"]]
+        if not P.get("focus") and sc.get("focus"):
+            P["focus"] = dict(sc["focus"], frame=sc["focus"]["frame"] + off)
+        if not P.get("lens") and sc.get("lens"):
+            P["lens"] = dict(sc["lens"], frame=sc["lens"]["frame"] + off)
+        P["dur"] = sc["from"] + sc["dur"] - P["from"]
+        P["sentences"] = P.get("sentences", [P["id"]]) + [sc["id"]]
+    for P in merged:  # word swaps across the whole shot: a new text in the same spot replaces the old one
+        tx = sorted(P["texts"], key=lambda t: t["frame"])
+        for j, t in enumerate(tx):
+            for o in tx[:j]:
+                if o.get("exitFrame") is not None and o["exitFrame"] <= t["frame"]:
+                    continue
+                if o["frame"] >= t["frame"]:
+                    continue
+                same = o["style"] == t["style"] and abs(o["x"] - t["x"]) < 0.08 and abs(o["y"] - t["y"]) < 0.05
+                card = t["style"] == "verse_card" and o["style"] in ("keyword", "stack", "number", "big_word")
+                if (same and t["style"] in ("keyword", "number", "big_word", "caption_bar", "label")) or card:
+                    o["exitFrame"], o["exit"] = t["frame"], o.get("exit") or ("fade" if card else "cut")
+        P["texts"] = tx
+    out_scenes = merged
 
     # the scene before a defocus / dip-to-black scene blurs out / fades to black at its end
     for a_, b_ in zip(out_scenes, out_scenes[1:]):
