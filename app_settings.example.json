@@ -1,0 +1,29 @@
+{
+ "narrator": {
+  "voice_id": "elevenlabs_gSaBu1pZi4Eb56QGbOoS",
+  "name": "David - Engaging, Professional & Clear"
+ },
+ "verse": {
+  "voice_id": "elevenlabs_gSaBu1pZi4Eb56QGbOoS",
+  "name": "David - Engaging, Professional & Clear"
+ },
+ "verse_separate": false,
+ "model": "eleven_multilingual_v2",
+ "speed": 0.92,
+ "provider": "elevenlabs",
+ "sfx_level": "max",
+ "pause_target": 0.26,
+ "pause_keep_short": 0.15,
+ "mix_lufs": -16.0,
+ "mix_lra": 3.0,
+ "mix_peak": -1.5,
+ "music_under_db": 14.0,
+ "duck_db": 8.0,
+ "audio_logo": true,
+ "logo_file": "",
+ "logo_corner": "top_right",
+ "logo_width_pct": 14.0,
+ "logo_opacity_pct": 18.0,
+ "logo_margin_pct": 1.5,
+ "last_project": ""
+}

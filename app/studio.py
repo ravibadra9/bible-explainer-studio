@@ -49,9 +49,17 @@ def save_settings(s):
 def get_key():
     try:
         import keyring
-        return keyring.get_password(KEYRING_SERVICE, "ai33") or ""
+        k = keyring.get_password(KEYRING_SERVICE, "ai33") or ""
     except Exception:
-        return ""
+        k = ""
+    # headless machines (agents, servers) have no keyring: read AI33_API_KEY from the environment or .env
+    if not k:
+        k = os.environ.get("AI33_API_KEY", "")
+    if not k and (ROOT / ".env").exists():
+        for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+            if line.strip().startswith("AI33_API_KEY="):
+                k = line.split("=", 1)[1].strip()
+    return k
 
 
 def set_key(k):
