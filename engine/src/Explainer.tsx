@@ -1,5 +1,6 @@
 import React from "react";
-import { AbsoluteFill, Audio, Img, Sequence, interpolate, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, Audio, Img, Sequence, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { interpolate } from "./safe";
 import { Scene } from "./Scene";
 import type { Timeline } from "./types";
 import { TITLE_FONT } from "./fonts";

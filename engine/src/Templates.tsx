@@ -1,7 +1,8 @@
 /** Batch 2 templates from the frame-by-frame study (reference/NEW_REFS_FRAME_STUDY.md §5).
  *  Every template is in frame fractions; items appear on their spoken words (itemFrames) or with a steady stagger. */
 import React from "react";
-import { Img, interpolate, spring, staticFile } from "remotion";
+import { Img, spring, staticFile } from "remotion";
+import { interpolate } from "./safe";
 import type { TextBlock } from "./types";
 import { BODY_FONT, TITLE_FONT } from "./fonts";
 import { Title } from "./Text";
@@ -450,7 +451,9 @@ export const Clock: React.FC<P> = ({ t, f, fps, W, H }) => {
 
 /** S3 original-language morph: the Hebrew/Greek word glows in gold, then dissolves into the English word, which stamps in. */
 export const Morph: React.FC<P> = ({ t, f, fps, W, H }) => {
-  const u = H / 1080, g = f - t.frame, m = (t.itemFrames?.[0] ?? t.frame + 30) - t.frame;
+  // m = morph moment; at least 14 frames after it appears (a plan with the morph on the first word crashed the
+  // render on 2026-12-05: interpolate got [0, 8, -4, 6])
+  const u = H / 1080, g = f - t.frame, m = Math.max(14, (t.itemFrames?.[0] ?? t.frame + 30) - t.frame);
   const a = interpolate(g, [0, 8, m - 4, m + 6], [0, 1, 1, 0], clamp), b = interpolate(g, [m, m + 4], [0, 1], clamp);
   const glow = 0.6 + 0.4 * Math.sin(g / 5);
   return (

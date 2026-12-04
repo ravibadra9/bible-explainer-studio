@@ -1,5 +1,6 @@
 import React from "react";
-import { Img, interpolate, random, spring, staticFile } from "remotion";
+import { Img, random, spring, staticFile } from "remotion";
+import { interpolate } from "./safe";
 import type { SceneT, TextBlock } from "./types";
 import { BODY_FONT, HAND_FONT, TITLE_FONT } from "./fonts";
 import * as Tp from "./Templates";

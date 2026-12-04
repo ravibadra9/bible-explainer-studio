@@ -1,5 +1,6 @@
 import React from "react";
-import { interpolate, staticFile } from "remotion";
+import { staticFile } from "remotion";
+import { interpolate } from "./safe";
 import type { Connector } from "./types";
 import { ORANGE } from "./Text";
 

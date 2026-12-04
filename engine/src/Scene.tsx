@@ -1,5 +1,6 @@
 import React from "react";
-import { AbsoluteFill, Easing, Img, interpolate, random, spring, staticFile, useCurrentFrame } from "remotion";
+import { AbsoluteFill, Easing, Img, random, spring, staticFile, useCurrentFrame } from "remotion";
+import { interpolate } from "./safe";
 import type { Layer, SceneT } from "./types";
 import { TextLayer } from "./Text";
 import { ConnectorLayer } from "./Connector";

@@ -101,12 +101,14 @@ def run(project: Path, quality=1080, progress=None, section_s=SECTION_S, stats=N
         p = subprocess.Popen(cmd, cwd=ENGINE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
                              encoding="utf-8", errors="replace", shell=(sys.platform == "win32"), creationflags=NOWIN)
         procs[name] = p
-        last = []
+        last, err_lines = [], []
         for line in p.stdout:
             if stop.is_set():
                 _kill(p)
                 break
             last = (last + [line])[-20:]
+            if "error" in line.lower() and not line.lstrip().startswith("at "):
+                err_lines = (err_lines + [line])[-4:]  # the stack after an error can be longer than 20 lines
             m = re.search(r"Rendered (\d+)/(\d+)", line)
             if m:
                 with lock:
@@ -119,7 +121,11 @@ def run(project: Path, quality=1080, progress=None, section_s=SECTION_S, stats=N
             raise Stopped()
         if code != 0 or not tmp.exists():
             tmp.unlink(missing_ok=True)
-            raise RuntimeError("".join(last[-6:]))
+            # show the real message, not the React stack ("at performUnitOfWork …") or colour codes
+            clean = [re.sub(r"\x1b\[[0-9;]*m", "", x).rstrip() for x in err_lines + last]
+            clean = [x for x in clean if x.strip() and not x.lstrip().startswith("at ")]
+            err = [x for x in clean if "error" in x.lower()]
+            raise RuntimeError("\n".join((err or clean)[-4:]))
         tmp.replace(parts_dir / f"part_{i:03d}.mp4")
 
     def worker(name, gl0, conc):
