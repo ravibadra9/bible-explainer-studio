@@ -78,6 +78,8 @@ After the voice is made, the app aligns every word and turns anchors into exact 
 **Scene**
 - `camera.frame: {x, y, zoom}` — a crop of the same painting (one painting, many shots: wide 1.0, medium 1.6, close 2.2–3).
 - `freeze_prev: true` — presenter interrupt: the previous shot freezes, blurs and greys; this scene's non-background layers play in front.
+- `meta.opening` (required): cold_open | question_slam | number_hook | myth_hook | pov_drop | quote_open | object_reveal | keyhole —
+  never the same as another project's (planner_rules 'Opening menu'); scene 1 never `mask: circle`.
 - `transition_in: iris | flash | dissolve | cut`, `exit_transition: iris_out`, `mask: circle` (keyhole / porthole), `hud: false` (hide chapter HUD).
 - `grade` adds `fire` (orange-red wash), `sepia`, `spot` (dark circle around the centre).
 - Chapters may carry `icon` (an asset id) → round medallion top-left; the chapter title shows faintly at the top centre.

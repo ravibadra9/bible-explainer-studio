@@ -45,11 +45,15 @@ cp app_settings.example.json app_settings.json
 `CLAUDE.md` → `.claude/skills/bible-explainer-studio/SKILL.md` → `references/script_rules.md` →
 `references/planner_rules.md` (**"Our signature"** + **"Pace comes first"** are mandatory) →
 `references/image_prompt_rules.md` → `docs/PLAN_FORMAT.md` (every field) → `docs/EDITING_STYLE_BIBLE.md`.
-Copy the **structure** of `projects/why-jesus-killed-v3/build_plan.py` (writes plan.json from Python helpers — do the same).
+Copy only the **method** of `projects/why-jesus-killed-v3/build_plan.py` (Python helpers that write plan.json) — **never its
+devices, their order, its opening or its on-screen lines.** `planfile.py` fails a plan that is ≥ 60 % like another project
+or opens the same way. Read the **Opening menu** and **Taste rules** in `planner_rules.md` before planning.
 
 **3. Script** → `projects/<slug>/script.md`. Words = minutes × 165 (±5 %). Verses: World English Bible, word for word.
 
 **4. Edit plan** → `projects/<slug>/build_plan.py` → `projects/<slug>/plan.json`.
+Set `meta.opening` (a type from the Opening menu that no other project uses). Find this topic's own 3–4 big moments
+and give each ONE signature device (max 2.5 per minute, one card per shot); vary the camera; end with room to read.
 
 **5. Gate A — plan checks (fix until clean):**
 ```bash

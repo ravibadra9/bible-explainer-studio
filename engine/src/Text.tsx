@@ -458,7 +458,7 @@ const VerseCard: React.FC<{ t: TextBlock; g: number; fps: number; W: number; H: 
   if (t.plain) { // full-screen printed Bible page: underlined reference, text below, no card
     const k = interpolate(g, [0, 12], [0, 1], clamp);
     return (
-      <div style={{ position: "absolute", left: W * 0.5, top: H * 0.47, transform: `translate(-50%, -50%) scale(${0.96 + 0.04 * k})`, opacity: k, textAlign: "center", width: W * 0.56 }}>
+      <div style={{ position: "absolute", left: W * (t.x ?? 0.5), top: H * 0.47, transform: `translate(-50%, -50%) scale(${0.96 + 0.04 * k})`, opacity: k, textAlign: "center", width: W * 0.56 }}>
         <div style={{ fontFamily: TITLE_FONT, fontWeight: 900, fontSize: 66 * u, color: "#1A1A1A", textDecoration: "underline", textUnderlineOffset: 10 * u }}>{(t.ref || "").toUpperCase()}</div>
         <div style={{ marginTop: 22 * u, fontFamily: BODY_FONT, fontWeight: 600, fontSize: 40 * u, lineHeight: 1.45, color: "#2A2522" }}>
           {words.map((w, i) => <span key={i} style={{ opacity: Math.max(0, Math.min(1, shown - i)), marginRight: 9 * u, display: "inline-block",

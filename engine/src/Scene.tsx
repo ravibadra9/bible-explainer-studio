@@ -273,8 +273,9 @@ export const Scene: React.FC<{ scene: SceneT; prev?: SceneT | null; W: number; H
     // transitions in
     let mask: string | undefined;
     const iris = (r: number) => `circle(${r}% at 50% 50%)`;
-    if (scene.transitionIn === "iris") mask = iris(interpolate(f, [0, 16], [0, 75], { ...clamp, easing: Easing.out(Easing.cubic) }));
-    if (scene.mask === "circle") mask = iris(scene.transitionIn === "iris" ? Math.min(42, interpolate(f, [0, 16], [0, 75], clamp)) : 42);
+    // iris opens from a 30 % circle, never from black (2026-12-05: frame 0 of a video was completely black)
+    if (scene.transitionIn === "iris") mask = iris(interpolate(f, [0, 16], [30, 75], { ...clamp, easing: Easing.out(Easing.cubic) }));
+    if (scene.mask === "circle") mask = iris(scene.transitionIn === "iris" ? Math.min(42, interpolate(f, [0, 16], [30, 75], clamp)) : 42);
     if (scene.exitTransition === "iris_out") {
       const k = interpolate(f, [scene.dur - 18, scene.dur], [75, 0], { ...clamp, easing: Easing.in(Easing.cubic) });
       mask = iris(Math.min(k, scene.mask === "circle" ? 42 : 75));

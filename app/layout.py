@@ -32,7 +32,7 @@ def first_visible(sc):
     return min(v + [sc["dur"]])
 PLAIN_BG = {"grid", "bible_page", "desk", "night", "glory", "speedlines", "library"}
 FULLFRAME = {"choice", "recap", "stops", "roadmap", "chapter_card", "pause", "sticky", "ruler", "distance", "bible_map", "orbit",
-             "pyramid", "measure", "bars", "golden_thread", "myth_bible", "compare", "artifact", "guess"}
+             "pyramid", "measure", "bars", "golden_thread", "myth_bible", "compare", "artifact", "guess", "size_compare", "cross_section"}
 # signature batch 2 (2026-12-04): card devices dim the held painting and must stay up long enough to read (pace rule:
 # a shot holds ≥ 4 s); overlays sit on the shot and need the normal 1.5 s
 CARD_DEVICES = {"golden_thread": 150, "myth_bible": 120, "compare": 120, "artifact": 120, "guess": 150}
@@ -51,30 +51,35 @@ def _title_w(text, size, mixed=False):
     return (sum(len(w) for w in words) * (CHAR_MIX if mixed else CHAR) + (len(words) - 1) * 0.22) * size
 
 
-def text_box(t):
+def text_box(t, W=W, H=H):
     """(x0, y0, x1, y1) in frame fractions, or None when the style fills the frame on purpose."""
     st, mixed = t["style"], t.get("case") == "mixed"
+    u = min(W, H) / 1080
     txt = _clean(t)
     w = h = 0.0
     if st in ("keyword", "number"):
         S = 150 if st == "number" else 62 if t.get("size") == "small" else 100
-        w = _title_w(txt, S, mixed) + 48
-        h = S * 1.05 + 20 + (40 if t.get("above") else 0) + 46 * len((t.get("sub") or "").split("\n") if t.get("sub") else [])
+        w = (_title_w(txt, S, mixed) + 48) * u
+        h = (S * 1.05 + 20 + (40 if t.get("above") else 0) + 46 * len((t.get("sub") or "").split("\n") if t.get("sub") else [])) * u
         if t.get("sub"):
-            w = max(w, max(len(x) for x in t["sub"].split("\n")) * 42 * CHAR_MIX + 48)
+            w = max(w, (max(len(x) for x in t["sub"].split("\n")) * 42 * CHAR_MIX + 48) * u)
     elif st == "big_word":
-        w, h = _title_w(txt, 230, mixed), 245
+        w, h = _title_w(txt, 230, mixed) * u, 245 * u
     elif st == "counter":
         num = f"{int(t.get('to') or 0):,}"
-        w, h = _title_w(f"{num} {txt}", 130), 140
+        w, h = _title_w(f"{num} {txt}", 130) * u, 140 * u
     elif st == "chapter_title":
-        w = max(_title_w((t.get("ref") or "").upper(), 170), _title_w(txt, 76)); h = 180 + 90
+        w = max(_title_w((t.get("ref") or "").upper(), 170), _title_w(txt, 76)) * u; h = (180 + 90) * u
     elif st == "stack":
-        w, h = len(txt) * 54 * CHAR_MIX + 36, 54 * 1.25 + 12
+        w, h = (len(txt) * 54 * CHAR_MIX + 36) * u, (54 * 1.25 + 12) * u
     elif st == "label":
         F = 88 if t.get("size") == "big" else 44
-        w = len(txt) * (F * CHAR + 2) + 48
-        h = F * 1.3 + 18 + 50 * len(t.get("traits") or []) + (62 if t.get("trait") else 0)
+        w = (len(txt) * (F * CHAR + 2) + 48) * u
+        h = (F * 1.3 + 18 + 50 * len(t.get("traits") or []) + (62 if t.get("trait") else 0)) * u
+    elif st == "icon_bar":
+        n = max(1, len(t.get("icons") or t.get("items") or ["car", "plane", "ship"]))
+        sz = min(130 * u, (W * 0.72) / n)
+        w, h = n * sz + (n - 1) * 20 * u + (120 * u if t.get("eqText") else 0), sz + 16 * u
     elif st == "bubble":
         if t.get("edge"):
             x0 = -0.04 if t["edge"] == "left" else 0.54
@@ -86,8 +91,9 @@ def text_box(t):
         w = min(maxw, max(0.06 * W, tw)) + 2 * pad
         h = lines * fs * 1.3 + 2 * (10 if small else 18) + 34
     elif st == "verse_card":
-        if t.get("plain"):
-            return (0.22, 0.2, 0.78, 0.8)
+        if t.get("plain"):  # printed Bible page: 0.56 wide around its x (engine Text.tsx)
+            x = t.get("x", 0.5)
+            return (x - 0.28, 0.2, x + 0.28, 0.8)
         side = t["x"] < 0.4 or t["x"] > 0.6
         cw, fs = (0.44 * W, 42) if side else (0.62 * W, 54)
         chars = len(t.get("text") or "")
@@ -130,8 +136,9 @@ def text_box(t):
         w, h = 240, 300 if t.get("text") else 230
     elif st == "hidden_lamp":
         w = h = (t.get("r") or 0.05) * H
-    elif st == "pov":
-        return None  # viewfinder overlay around the edges, on purpose
+    elif st == "pov":  # the viewfinder corners sit at the edges on purpose; its caption is a real box
+        y = t.get("y", 0.86)
+        return (0.25, y - 0.06, 0.75, y + 0.06)
     elif st in ("acronym", "evidence", "equation", "quote_badge", "word_study", "count_tiles", "branch"):
         w, h = {"acronym": (0.8 * W, 330), "evidence": (0.62 * W, 520), "equation": (0.55 * W, 110), "quote_badge": (0.5 * W, 160),
                 "word_study": (0.38 * W, 330), "count_tiles": (0.55 * W, 300), "branch": (0.45 * W, 0.34 * H)}[st]
@@ -194,13 +201,14 @@ def _limits(tl):
 
 def check(tl):
     out, fps = [], tl["fps"]
+    w_tl, h_tl = tl.get("width", W), tl.get("height", H)
     lim = _limits(tl)
     prev_bg = None
     for sc in tl["scenes"]:
         dur, sid = sc["dur"], sc["id"]
         def add(kind, level, msg, f=0):
             out.append({"scene": sid, "t": round((sc["from"] + f) / fps, 1), "kind": kind, "level": level, "msg": msg})
-        texts = [(t, text_box(t)) for t in sc["texts"]]
+        texts = [(t, text_box(t, w_tl, h_tl)) for t in sc["texts"]]
         layers = [L for L in sc["layers"] if L["role"] not in ("bg", "fx")]
         # 1. out of frame -------------------------------------------------------------
         for t, b in texts:
@@ -283,6 +291,7 @@ def check(tl):
             first = first_visible(sc)
             if first > BLANK:
                 add("blank", "error", f"empty {bg['builtin']} board for {first / fps:.1f} s before anything appears", 0)
+    out += check_more(tl)
     out += pace(tl)
     return out
 
@@ -300,6 +309,8 @@ def pace(tl):
             add(shots[0]["id"], 0, "pace", "error", f"shots too short: median {med:.1f} s (hold a shot 4–6 s and add elements inside it)")
     for sc in tl["scenes"]:
         bg = next((L for L in sc["layers"] if L["role"] == "bg"), None)
+        if sc.get("map"):
+            continue
         painting = bg is not None and not bg.get("builtin")
         if sc["dur"] < 45 and painting:
             add(sc["id"], sc["from"], "pace", "warn", f"shot only {sc['dur'] / fps:.1f} s on a painting")
@@ -317,22 +328,29 @@ def pace(tl):
                 add(sc["id"], sc["from"] + a, "pace", "error", f"`{t['style']}` is on screen only {(e - a) / fps:.1f} s (needs ≥ {need / fps:.1f} s: hold the shot)")
             if t["style"] in CARD_DEVICES and (bg is None or bg.get("builtin")):
                 add(sc["id"], sc["from"] + a, "layers", "warn", f"`{t['style']}` sits on a plain board; put it on a painting so the scrim keeps depth behind it")
+    is_geo = tl.get("format") == "geoglobe"
     for ch in tl.get("chapters") or []:
+        if is_geo:
+            continue
         scs = [sc for sc in tl["scenes"] if ch["from"] <= sc["from"] < ch["to"]]
         moving = sum(1 for sc in scs for L in sc["layers"] if L["role"] == "fx" or L.get("motion") in
                      ("boat", "boat_storm", "walk_r", "walk_l", "cloud", "float", "sway", "shake", "spin_away", "drift"))
+        moving += sum(1 for sc in scs if sc.get("map"))
         if scs and moving < 3:
             add(scs[0]["id"], scs[0]["from"], "motion", "error", f"chapter '{ch['title']}' has only {moving} moving/weather layers (aim ≥ 3)")
     under = sum(1 for sc in tl["scenes"] for t in sc["texts"] if t["style"] in ("label", "stack") and any(
         L["kind"] == "pr" and abs(L["x"] - t["x"]) < 0.1 and 0 <= t["y"] - L["feetY"] < 0.12 for L in sc["layers"]))
-    if tl["scenes"] and under < 3:
+    if tl["scenes"] and not is_geo and under < 3:
         add(tl["scenes"][0]["id"], 0, "labels", "warn", f"only {under} labels under props (reference: icon + label under it, e.g. MORE WEALTH)")
     return out
 
 
 def fix(tl):
     """Safety fixes in place. Returns a list of what was changed (each is also a check() issue that is now gone)."""
-    done, fps = [], tl["fps"]
+    done = pre_fix(tl) + move_fix(tl)
+    fps = tl["fps"]
+    lbox = logo_box(tl)
+    w_tl, h_tl = tl.get("width", W), tl.get("height", H)
     lim = _limits(tl)
     for sc in tl["scenes"]:
         dur = sc["dur"]
@@ -386,11 +404,11 @@ def fix(tl):
         if moved:
             done.append(f"{sc['id']}: spread {moved} entrance(s) so they can be read")
         # C. texts inside the frame, off faces, not on top of each other
-        texts = [t for t in sc["texts"] if text_box(t)]
+        texts = [t for t in sc["texts"] if text_box(t, w_tl, h_tl)]
         for t in texts:
-            b = text_box(t)
+            b = text_box(t, w_tl, h_tl)
             if b[2] - b[0] > lim[2] - lim[0] and t["style"] in ("keyword",) and t.get("size") != "small":
-                t["size"] = "small"; b = text_box(t); done.append(f"{sc['id']}: '{t['text'][:18]}' made smaller to fit")
+                t["size"] = "small"; b = text_box(t, w_tl, h_tl); done.append(f"{sc['id']}: '{t['text'][:18]}' made smaller to fit")
             dx = max(0, lim[0] - b[0]) - max(0, b[2] - lim[2]); dy = max(0, lim[1] - b[1]) - max(0, b[3] - lim[3])
             if t["style"] != "caption_bar" and (abs(dx) > 1e-4 or abs(dy) > 1e-4):
                 t["x"] += dx; t["y"] += dy; done.append(f"{sc['id']}: '{t['text'][:18]}' moved inside the frame")
@@ -407,13 +425,15 @@ def fix(tl):
         for t in sorted(texts, key=lambda x: x["frame"]):
             if t["style"] == "caption_bar":
                 placed.append(t); continue
-            b = text_box(t)
+            b = text_box(t, w_tl, h_tl)
             def bad(bx):
                 if t.get("behind") is not True and faces_hit(t, bx):
                     return True
+                if lbox and _inter(bx, lbox) > 0.02 * _area(lbox):  # the channel logo's corner is a no-go zone
+                    return True
                 for o in placed:
                     oa, oe = _span_t(o, dur); ta, te = _span_t(t, dur)
-                    ob = text_box(o)
+                    ob = text_box(o, w_tl, h_tl)
                     if ob and min(oe, te) - max(oa, ta) > 3 and _inter(bx, ob) > 0.08 * min(_area(bx), _area(ob)):
                         return True
                 return False
@@ -427,7 +447,7 @@ def fix(tl):
                         done.append(f"{sc['id']}: '{t['text'][:18]}' moved to y={y:.2f} (was overlapping)"); t["y"] = y; break
                 else:  # no free place: the earlier text leaves when this one arrives
                     for o in placed:
-                        ob = text_box(o)
+                        ob = text_box(o, w_tl, h_tl)
                         if ob and _inter(b, ob) > 0 and (o.get("exitFrame") is None or o["exitFrame"] > t["frame"]):
                             o["exitFrame"], o["exit"] = t["frame"], o.get("exit") or "fade"
                             done.append(f"{sc['id']}: '{o['text'][:18]}' leaves when '{t['text'][:18]}' arrives")
@@ -443,7 +463,260 @@ def fix(tl):
             elif tx:
                 min(tx, key=lambda t: t["frame"])["frame"] = 2
             done.append(f"{sc['id']}: main element now arrives at once (board was empty {f0 / fps:.1f} s)")
+    done += post_fix(tl)
     return done
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# 2026-12-05 review of an agent's video ("Why Jesus Didn't Ask for Help"): what slipped through the checks above
+#  - up to 6 texts on screen at once (clock + POV + SILENT + map + 2 labels)       -> MAX_TEXTS groups at a time
+#  - prophecy / choice cards drawn over the presenter's face for 9 s              -> characters under a card fade out
+#  - a crown prop sitting on the channel logo                                       -> nothing inside the logo's box
+#  - a verse faded out 2.5 s before the next text came: blank page               -> a text stays until the next arrives
+#  - the Bible-page verse ran across the presenter's face                          -> it moves beside the presenter
+#  - paintings with nothing on them for ~1 s at a cut                              -> the first element arrives at once
+#  - soldiers walking over Jesus' face                                             -> the front figure steps aside
+MAX_TEXTS = 3          # text groups visible at the same time (all labels = 1 group, a stack = 1 group)
+GAP = 30               # a text that leaves ≥ 1 s before the next one arrives stays until then
+CARDS = set(CARD_DEVICES) | {"choice", "recap"}
+NOT_COUNTED = {"hidden_lamp", "pov", "caption_bar"}
+BIG_TEXT = {"verse_card", "word_study", "evidence", "quote_badge", "acronym", "note", "dict", "equation"}
+
+
+def _group(t):
+    return t["style"] if t["style"] in ("label", "stack") else id(t)
+
+
+def _visible_at(t, f, dur):
+    a, e = _span_t(t, dur)
+    return a <= f < e
+
+
+def logo_box(tl):
+    lg = tl.get("logo") or None
+    if not lg:
+        return None
+    w = (lg.get("widthPct") or 14) / 100
+    h = w * (lg.get("aspect") or 1.0) * 16 / 9
+    if lg.get("x") is not None and lg.get("y") is not None:
+        x0, y0 = lg["x"], lg["y"]
+    else:
+        m = (lg.get("marginPct") or 1.5) / 100
+        x0 = 1 - m - w if "right" in (lg.get("corner") or "top_right") else m
+        y0 = m if "top" in (lg.get("corner") or "top_right") else 1 - m - h
+    return (x0 - 0.01, y0 - 0.01, x0 + w + 0.01, y0 + h + 0.01)
+
+
+def _chars(sc):
+    return [L for L in sc["layers"] if L["role"] not in ("bg", "fx", "fg") and L["kind"] == "ch" and not L.get("silhouette")]
+
+
+def pre_fix(tl):
+    """Before the overlap fixes: close text gaps, move the Bible-page verse off faces."""
+    done = []
+    for sc in tl["scenes"]:
+        dur = sc["dur"]
+        texts = [t for t in sc["texts"] if t["style"] not in NOT_COUNTED]
+        for t in texts:  # a text that leaves long before the next one arrives stays until then (no dead air)
+            e = t.get("exitFrame")
+            if e is None or e >= dur - 3:
+                continue
+            others = [o for o in texts if o is not t and _visible_at(o, e + GAP // 2, dur)]
+            nxt = [o["frame"] for o in texts if o is not t and o["frame"] >= e]
+            if not others and (not nxt or min(nxt) - e > GAP):
+                t["exitFrame"] = min(nxt) if nxt else None
+                done.append(f"{sc['id']}: '{t['text'][:18]}' stays until the next text (no empty gap)")
+        for t in sc["texts"]:  # Bible page beside the presenter, not across the face
+            if t["style"] != "verse_card" or not t.get("plain"):
+                continue
+            ta, te = _span_t(t, dur)
+            faces = [_apply(_face(L), sc) for L in _chars(sc) if min(_span_l(L, dur)[1], te) - max(_span_l(L, dur)[0], ta) > 3]
+            if not faces:
+                continue
+            for x in (t.get("x", 0.5), 0.62, 0.38, 0.66, 0.34):
+                b = (x - 0.28, 0.2, x + 0.28, 0.8)
+                if b[0] >= M_X and b[2] <= 1 - M_X and not any(_inter(b, fb) > 0.1 * _area(fb) for fb in faces):
+                    if x != t.get("x", 0.5):
+                        t["x"] = x
+                        done.append(f"{sc['id']}: Bible-page verse moved to x={x} (was over a face)")
+                    break
+    return done
+
+
+def move_fix(tl):
+    """Before the text fixes: figures step off each other's faces, and nothing sits in the logo's corner."""
+    done = []
+    lb = logo_box(tl)
+    for sc in tl["scenes"]:
+        dur, sid = sc["dur"], sc["id"]
+        (fx, fy, z), s = _zoom(sc)
+        layers = [L for L in sc["layers"] if L["role"] not in ("bg", "fx", "fg")]
+        # 3. a figure in front never covers another figure's face: the smaller one steps aside
+        chars = _chars(sc)
+        for i, A in enumerate(chars):
+            for B in chars[i + 1:]:
+                fa, fb = _apply(_face(A), sc), _apply(_face(B), sc)
+                ba, bb = _apply(layer_box(A), sc), _apply(layer_box(B), sc)
+                (a0, a1), (b0, b1) = _span_l(A, dur), _span_l(B, dur)
+                if min(a1, b1) - max(a0, b0) <= 3:
+                    continue
+                order = sc["layers"]
+                front, back = (B, A) if order.index(B) > order.index(A) else (A, B)  # later in the list = drawn on top
+                fbk, bfr = _apply(_face(back), sc), _apply(layer_box(front), sc)
+                if _inter(bfr, fbk) <= 0.3 * _area(fbk):
+                    continue
+                k = max(0.01, z * s)
+                w = (bfr[2] - bfr[0]) / k
+                moved = False
+                for dx in sorted(((fbk[2] - bfr[0] + 0.01), -(bfr[2] - fbk[0] + 0.01)), key=abs):  # the shorter step first
+                    nx = front["x"] + dx / k
+                    if M_X < nx - w / 2 and nx + w / 2 < 1 - M_X:
+                        front["x"] = round(nx, 4)
+                        done.append(f"{sid}: {front['label']} stepped aside (it covered the face of {back['label']})")
+                        moved = True
+                        break
+                if not moved:  # no room to step aside: the covered figure is drawn in front instead
+                    order.remove(back)
+                    order.insert(order.index(front) + 1, back)
+                    done.append(f"{sid}: {back['label']} now drawn in front of {front['label']} (its face was covered)")
+        # 4. nothing inside the logo's box
+        if lb:
+            right = (lb[0] + lb[2]) / 2 > 0.5
+            for L in layers:
+                b = _apply(layer_box(L), sc)
+                if _inter(b, lb) > 0.02 * _area(lb):
+                    dx = (lb[0] - b[2]) if right else (lb[2] - b[0])
+                    L["x"] = round(L["x"] + dx / max(0.01, z * s), 4)
+                    done.append(f"{sid}: {L['label']} moved out of the logo's corner")
+            for t in sc["texts"]:
+                b = text_box(t)
+                if not b or t["style"] in NOT_COUNTED:
+                    continue
+                if _inter(b, lb) > 0.02 * _area(lb):
+                    dx = (lb[0] - b[2]) if right else (lb[2] - b[0])
+                    if M_X <= b[0] + dx and b[2] + dx <= 1 - M_X:
+                        t["x"] = round(t["x"] + dx, 4)
+                    else:
+                        t["y"] = round(t["y"] + (lb[3] - b[1]), 4)
+                    done.append(f"{sid}: '{t['text'][:18]}' moved out of the logo's corner")
+    return done
+
+
+def post_fix(tl):
+    done = []
+    lb = logo_box(tl)
+    for sc in tl["scenes"]:
+        dur, sid = sc["dur"], sc["id"]
+        (fx, fy, z), s = _zoom(sc)
+        layers = [L for L in sc["layers"] if L["role"] not in ("bg", "fx", "fg")]
+        # 1. not more than MAX_TEXTS groups at once: the oldest leaves when a new one arrives
+        texts = sorted([t for t in sc["texts"] if t["style"] not in NOT_COUNTED], key=lambda t: t["frame"])
+        for t in texts:
+            vis = [o for o in texts if o is not t and o["frame"] <= t["frame"] and _visible_at(o, t["frame"], dur)]
+            groups = {}
+            for o in vis:
+                groups.setdefault(_group(o), []).append(o)
+            if _group(t) in groups:
+                continue  # one more label / stack item joins its group
+            while len(groups) >= MAX_TEXTS:
+                old_k = min(groups, key=lambda k: min(o["frame"] for o in groups[k]))
+                for o in groups.pop(old_k):
+                    o["exitFrame"], o["exit"] = t["frame"], o.get("exit") or "fade"
+                done.append(f"{sid}: an older text leaves when '{t['text'][:18] or t['style']}' arrives (max {MAX_TEXTS} at once)")
+        # 2. a card device has the screen to itself: other texts leave and characters under it fade out
+        for t in sc["texts"]:
+            if t["style"] not in CARDS:
+                continue
+            ta, te = _span_t(t, dur)
+            for o in sc["texts"]:
+                if o is t or o["style"] in ("hidden_lamp",) or not _visible_at(o, ta, dur) or o["frame"] > ta:
+                    continue
+                o["exitFrame"], o["exit"] = ta, o.get("exit") or "fade"
+                done.append(f"{sid}: '{(o['text'] or o['style'])[:18]}' leaves when the `{t['style']}` card arrives")
+            for L in _chars(sc):
+                la, le = _span_l(L, dur)
+                fb = _apply(_face(L), sc)
+                cx, cy = (fb[0] + fb[2]) / 2, (fb[1] + fb[3]) / 2
+                if not (0.04 < cx < 0.96 and 0.1 < cy < 0.88) or le <= ta or la >= te:
+                    continue
+                if la <= ta:
+                    L["exitFrame"] = ta
+                else:
+                    L["enterFrame"] = te if te < dur else L["enterFrame"]
+                    if te >= dur:
+                        L["exitFrame"] = L["enterFrame"]
+                done.append(f"{sid}: {L['label']} fades out under the `{t['style']}` card (its face was covered)")
+        # 4b. a big text card (verse, word study…) that still covers a background figure's face: that figure fades out
+        for t in sc["texts"]:
+            if t["style"] not in BIG_TEXT:
+                continue
+            bx = text_box(t)
+            if not bx:
+                continue
+            ta, te = _span_t(t, dur)
+            for L in _chars(sc):
+                if L["role"] == "hero":
+                    continue
+                la, le = _span_l(L, dur)
+                fb = _apply(_face(L), sc)
+                if min(le, te) - max(la, ta) > 3 and _inter(bx, fb) > 0.25 * _area(fb):
+                    L["exitFrame"] = ta if la <= ta else L["enterFrame"]
+                    done.append(f"{sid}: {L['label']} fades out under '{t['text'][:18]}' (its face was covered)")
+        # 5. no empty painting at a cut: something arrives within 0.6 s
+        bg = next((L for L in sc["layers"] if L["role"] == "bg"), None)
+        if bg and not bg.get("builtin") and first_visible(sc) > 18:
+            f0 = first_visible(sc)
+            big = sorted([L for L in layers if L["enter"] != "cut"], key=lambda L: -L["h"] * L["aspect"])
+            tx = [t for t in sc["texts"] if t["style"] not in NOT_COUNTED]
+            if big:
+                big[0]["enterFrame"] = 2
+            elif tx:
+                min(tx, key=lambda t: t["frame"])["frame"] = 2
+            done.append(f"{sid}: first element arrives at once (painting was empty {f0 / tl['fps']:.1f} s)")
+    return done
+
+
+def check_more(tl):
+    out, fps = [], tl["fps"]
+    lb = logo_box(tl)
+    for sc in tl["scenes"]:
+        dur, sid = sc["dur"], sc["id"]
+        def add(kind, level, msg, f=0):
+            out.append({"scene": sid, "t": round((sc["from"] + f) / fps, 1), "kind": kind, "level": level, "msg": msg})
+        texts = [t for t in sc["texts"] if t["style"] not in NOT_COUNTED]
+        for t in texts:
+            g = {_group(o) for o in texts if _visible_at(o, t["frame"], dur)}
+            if len(g) > MAX_TEXTS:
+                add("clutter", "error", f"{len(g)} texts on screen at once (max {MAX_TEXTS})", t["frame"]); break
+        for t in sc["texts"]:
+            if t["style"] not in CARDS:
+                continue
+            ta, te = _span_t(t, dur)
+            for L in _chars(sc):
+                la, le = _span_l(L, dur)
+                fb = _apply(_face(L), sc)
+                cx, cy = (fb[0] + fb[2]) / 2, (fb[1] + fb[3]) / 2
+                if 0.04 < cx < 0.96 and 0.1 < cy < 0.88 and min(le, te) - max(la, ta) > 6:
+                    add("over_face", "error", f"`{t['style']}` card covers the face of {L['label']}", max(la, ta))
+        if lb:
+            for L in sc["layers"]:
+                if L["role"] in ("bg", "fx", "fg"):
+                    continue
+                if _inter(_apply(layer_box(L), sc), lb) > 0.02 * _area(lb):
+                    add("logo", "error", f"{L['label']} sits on the logo", _span_l(L, dur)[0])
+            for t in texts:
+                b = text_box(t)
+                if b and _inter(b, lb) > 0.02 * _area(lb):
+                    add("logo", "error", f"text '{t['text'][:18]}' sits on the logo", t["frame"])
+        bg = next((L for L in sc["layers"] if L["role"] == "bg"), None)
+        if bg and not bg.get("builtin") and first_visible(sc) > 18:
+            add("blank", "warn", f"painting with nothing on it for {first_visible(sc) / fps:.1f} s at the cut", 0)
+    if tl["scenes"]:  # the very first frame must show a picture (no black iris start, no keyhole)
+        s0 = tl["scenes"][0]
+        if s0.get("mask") == "circle":
+            out.append({"scene": s0["id"], "t": 0.0, "kind": "opening", "level": "error",
+                        "msg": "keyhole circle on the opening: most of the frame stays black — pick another opening (planner_rules 'Opening menu')"})
+    return out
 
 
 if __name__ == "__main__":

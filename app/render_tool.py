@@ -15,6 +15,7 @@ import customtkinter as ctk
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import nowindow  # noqa: E402,F401  (no console windows for ffmpeg / npx)
 from ai33 import Ai33  # noqa: E402
 from paidcache import PaidCache  # noqa: E402
 from sysmon import SysMon  # noqa: E402

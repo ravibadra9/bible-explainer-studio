@@ -68,14 +68,24 @@ per second, boats bob and rock, walkers travel ~3.4 % of the width per second wi
 - Code-drawn water is a stylised stand-in; for a painted look ask for a separate sea-band image and let it scroll.
 
 ## 5. Structure devices
-- **Opening**: first scene `transition_in: iris` + `mask: circle` (keyhole), `hud: false`; a fast montage of the stops.
+- **Opening menu** (2026-12-05: every video opened with the same keyhole iris — the owner called it boring and bad).
+  Pick ONE per video, set `meta.opening`, and never repeat the opening type of another project (`planfile.py` checks):
+  `cold_open` (4 quick 1–1.5 s shots of the video's strongest later moments, then the title slam) ·
+  `question_slam` (the key painting + the question as a `big_word` on word 1, hard camera push) ·
+  `number_hook` (a `counter` or `compare` on frame 1: "12 LEGIONS", "700 YEARS") ·
+  `myth_hook` (`myth_bible` on frame 1: what people think vs. what the text says) ·
+  `pov_drop` (`pov` "YOU ARE HERE" on a wide painting with sound + weather) ·
+  `quote_open` (the spoken line as a `quote_badge` over the speaker) ·
+  `object_reveal` (one prop fills the frame — nail, coin, scroll — and the camera pulls out to the scene) ·
+  `keyhole` (iris only, never `mask: circle` on scene 1; at most 1 video in 5).
+  Frame 0 always shows a picture and a text arrives on the first word. `hud: false` on the opening.
 - **Chapters** (each stop / case): `chapters[]` with `icon`; first scene of a chapter = journey `stops` header
   (last + next stop pictures, `number`) or a `chapter_title`; `transition_in: dissolve`; a new `music_segment`.
 - **Presenter interrupt** every 1–2 min: a scene with `freeze_prev: true` and the presenter `slide_up`.
 - **Frame character** (Henry etc.) returns every 3–5 min in the same room background.
 - **Travel / time jump** between eras: `bg-builtin-speedlines` + character `motion: spin_away`, `hud: false`.
 - **End**: last 15–20 s `fx-builtin-endscreen`, `exit_transition: iris_out`, `hud: false`.
-- Transitions: ~90 % `cut`; `dissolve` at chapters; `flash` for a sudden break; `iris` for the opening / a flashback.
+- Transitions: ~90 % `cut`; `dissolve` at chapters; `flash` for a sudden break; `iris` for a flashback (opening only when meta.opening = keyhole).
 
 ## 6. Sound and music
 - SFX are added automatically (pop on text, swoosh on rises, paper snap on verse cards, whoosh on world / chapter
@@ -125,7 +135,7 @@ render, `scripts/render_qa.py <video>` (blank / black screens). Plans must alrea
 5. **Labels under props** (V1 "MORE WEALTH"): a list = props dropping in one by one in ONE shot, each with its label under it.
 6. Pose changes go in the sentence that contains their word (an `at_word` from another sentence fires at frame 0).
 
-## Our signature (use in EVERY video — this is what makes us different from the reference channel)
+## Our signature (our own devices — pick the ones THIS topic needs; at most 2.5 per minute, one card per shot)
 1. **Place + time anchors:** `date_stamp` at every time jump; `map_inset` with a route when people move between places.
 2. **Bible clock:** for any story told over hours/days, a `clock` that returns at each chapter (tension, timeline).
 3. **Original-language morph:** every key Hebrew/Greek word = `morph` (original glows → English stamps in).
@@ -149,4 +159,22 @@ layers visible — and stay up ≥ 4–5 s (`app/layout.py` fails them otherwise
 
 **Variety is checked, not hoped for** (`app/planfile.py` fails the plan): `keyword` ≤ 25 % of all texts; the same device
 at most 2 times in a row (labels exempt, a stack in one scene counts once); ≥ 5 kinds of device per chapter; ≥ 6
-different signature devices per video. The v3 plan used `keyword` for 31 of 91 texts and no signature device at all.
+different signature devices only in videos of 10+ minutes — short videos use fewer (max 2.5 per minute). The v3 plan used `keyword` for 31 of 91 texts and no signature device at all.
+
+
+## Taste rules (2026-12-05 review — the owner called an agent's video "bekar"; all of these are now checked)
+- **Your own structure.** Never copy another plan's device order or on-screen lines (no "Good question!" mascot on every
+  video). Read the topic, find ITS strongest 3–4 moments, and build the video around them. `planfile.py` fails a plan
+  whose device order is ≥ 60 % like another project's.
+- **Fewer, bigger devices.** Signature devices at most 2.5 per minute (min 3) and only ONE card device per shot
+  (golden_thread, myth_bible, compare, artifact, guess, choice, recap, map_inset, clock, pov). A 1-minute video with 13
+  signature devices looked like a checklist, not a story.
+- **Max 3 texts on screen at once** (all labels = 1, a stack = 1). The layout fix makes the oldest leave.
+- **Cards never cover a face.** Characters under a card fade out while it is up (layout fix) — so plan card moments on
+  a painting without the hero's face in the middle, or let the hero leave first.
+- **Figures don't cover each other's faces** (soldiers in front of Jesus): put the crowd beside the hero, not on him.
+- **Camera:** one move for at most half of the shots — mix push_in, pull_out, pan_lr, pan_rl, tilt_up and crops.
+- **Clouds in the sky** (`feet_y` ≈ 0.1), never on the ground.
+- **The logo corner stays empty** (no prop or text inside the channel logo's box; the layout fix moves them).
+- **No dead air:** a text stays until the next one arrives; a painting never sits empty after a cut.
+- **The end can be read:** a last `recap` / `choice` needs `pause_after` ≥ 3 on the last scene.

@@ -450,6 +450,12 @@ def resolve(project: Path, settings: dict | None = None, fix: bool = True):
                 "widthPct": settings.get("logo_width_pct", 14), "opacity": settings.get("logo_opacity_pct", 18) / 100,
                 "marginPct": settings.get("logo_margin_pct", 1.5),
                 "x": settings.get("logo_x"), "y": settings.get("logo_y")}  # free position from the Render Tool (top-left, 0–1)
+        try:  # height/width of the logo picture, so layout.py can keep props and texts out of the logo's corner
+            from PIL import Image
+            with Image.open(build / "logo.png") as im_:
+                logo["aspect"] = im_.height / im_.width
+        except Exception:
+            logo["aspect"] = 1.0
     chapters, sid_from = [], {x["id"]: x["from"] for x in out_scenes}
     chs = [c for c in plan.get("chapters", []) if c.get("first_scene") in sid_from]
     for i_, c in enumerate(chs):

@@ -99,10 +99,13 @@ export const FxLayer: React.FC<{ kind: string; f: number; W: number; H: number; 
           {Array.from({ length: 6 }, (_, i) => {
             const sp = (0.25 + (i % 3) * 0.15) * u, w0 = W * (0.18 + (i % 3) * 0.06);
             const x = ((W * (i * 0.21) + f * sp * (i % 2 ? 1 : 0.7)) % (W + w0)) - w0;
-            const yy = H * ((y || 0.12) + (i % 3) * 0.07);
-            return <div key={i} style={{ position: "absolute", left: x, top: yy, width: w0, height: w0 * 0.32, opacity: 0.9 - (i % 3) * 0.15 }}>
+            // always in the sky (2026-12-05: a plan put feet_y 0.5 and white ovals covered the ground and the figures)
+            const yy = H * (Math.min(0.22, y || 0.1) + (i % 3) * 0.05);
+            const dark = color === "storm" || color === "night";
+            return <div key={i} style={{ position: "absolute", left: x, top: yy, width: w0, height: w0 * 0.32, opacity: (dark ? 0.55 : 0.6) - (i % 3) * 0.12,
+              filter: `blur(${(3 + (i % 3) * 2) * u}px)` }}>
               {[0, 0.22, 0.48, 0.7].map((cx, j) => <div key={j} style={{ position: "absolute", left: `${cx * 100}%`, bottom: 0, width: `${30 + (j % 2) * 14}%`,
-                height: `${70 + (j % 2) * 30}%`, borderRadius: "50%", background: color === "storm" ? "#5E6B73" : "#FFFFFF", border: `${3 * u}px solid rgba(40,60,80,0.35)` }} />)}
+                height: `${70 + (j % 2) * 30}%`, borderRadius: "50%", background: dark ? "#4A5560" : "#FFFFFF" }} />)}
             </div>;
           })}
         </AbsoluteFill>

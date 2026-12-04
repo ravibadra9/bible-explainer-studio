@@ -102,7 +102,7 @@ Ask these five questions for every sentence, in this order:
 
 | Sentence type | Best edit (mix of refs) |
 |---|---|
-| Hook / first line | Ref 1 keyhole iris **plus** a 3–5 shot cold-open montage (1.5 s each) of the chapters; first text by 0.5 s; never a long dark hold |
+| Hook / first line | a different opening every video from the **Opening menu** (planner_rules; `meta.opening`) — the keyhole iris only now and then, never `mask: circle`; first text by 0.5 s; never a black first frame |
 | Hard question / accusation | Ref 4 checklist or numbered questions; presenter think pose; Richard bubble + "?" emote |
 | Introducing a person | slide in on their name; Ref 4 big label + trait (traits stack for main characters) |
 | Place / time | wide painting + small place title; time jump → Ref 1 speed lines + counter "700 YEARS" |
@@ -296,3 +296,10 @@ Seven devices the reference channel lacks — place/time stamp + map route, Bibl
 Batch 2 (2026-12-04), nine more: golden thread (prophecy → fulfilment), movie vs Bible, then vs today, evidence cabinet, guess-then-reveal, POV "you are here", hidden lamp easter egg, original-language pronunciation on `morph`, shofar audio logo per chapter. All sit on held shots (pace first). `app/planfile.py` now fails plans that lean on `keyword` (> 25 %), repeat a device 3 times in a row, use < 5 devices in a chapter or < 6 signature devices.
 
 **User rule (2026-12-04): no shofar / audio logo.** The user called it useless ("bekar hai"); `audio_logo` is off by default and must not be added back.
+
+**Owner review (2026-12-05) of an agent's 1-minute video — "bekar", and every video starts the same.** Found: black
+first frame + keyhole circle on every opening (a forced rule), clouds drawn as white ovals on the ground, 13 signature
+devices in 64 s (a checklist, not a story), 6 texts on screen at once, prophecy/choice cards over the presenter's face,
+soldiers over Jesus' face, a prop on the channel logo, a 2.5 s blank Bible page, push_in on every shot, a copied device
+order ("Good question!" mascot again), a recap cut off by the end. All are now rules (planner_rules "Opening menu" +
+"Taste rules") and checks (`planfile.py` originality/camera/density/end, `layout.py` clutter/cards/faces/logo/gaps).
