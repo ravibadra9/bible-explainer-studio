@@ -19,7 +19,7 @@
  "mix_peak": -1.5,
  "music_under_db": 14.0,
  "duck_db": 8.0,
- "audio_logo": true,
+ "audio_logo": false,
  "logo_file": "",
  "logo_corner": "top_right",
  "logo_width_pct": 14.0,

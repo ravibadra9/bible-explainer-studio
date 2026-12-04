@@ -58,8 +58,13 @@ export const Explainer: React.FC<{ timeline: Timeline | null }> = ({ timeline })
           src={staticFile(logo.src)}
           style={{
             position: "absolute", width: (logo.widthPct / 100) * W, opacity: logo.opacity,
-            [logo.corner.includes("top") ? "top" : "bottom"]: (logo.marginPct / 100) * H,
-            [logo.corner.includes("right") ? "right" : "left"]: (logo.marginPct / 100) * W,
+            // free position (Render Tool drag & drop): x, y = top-left corner as a fraction of the frame
+            ...(logo.x != null && logo.y != null
+              ? { left: logo.x * W, top: logo.y * H }
+              : {
+                  [logo.corner.includes("top") ? "top" : "bottom"]: (logo.marginPct / 100) * H,
+                  [logo.corner.includes("right") ? "right" : "left"]: (logo.marginPct / 100) * W,
+                }),
           }}
         />
       ) : null}

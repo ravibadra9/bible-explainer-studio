@@ -3,7 +3,7 @@
 **User:** beginner, writes Hinglish. Reply in simple English, short steps, short messages. Show the ai33pro cost
 before every paid step and wait for a yes. Never paste API keys. Keep command output short (print summaries only).
 
-**Other agents / new machine:** read `AGENT_START.md` first (install, step-by-step pipeline, quality gates, what to ask).
+**Any AI agent making a video for the Render Tool:** `FOR_ANY_AI_AGENT.md`. **Other agents / new machine:** read `AGENT_START.md` first (install, step-by-step pipeline, quality gates, what to ask).
 
 **Start here:** `HANDOFF.md` (what's done, what's next) → `docs/EDITING_STYLE_BIBLE.md` (the locked, mixed editing
 style of all 5 references, technique names, editor decision guide, mistakes never to repeat).

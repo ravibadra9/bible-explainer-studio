@@ -169,3 +169,11 @@ usage page); treat music cost estimates as unsure.
 
 **Next ideas:** sound-per-device study (which SFX each device uses); WEB Bible local copy for verse checks; one art
 style for backgrounds and characters; then a full new video with the new devices and rate again (target 90–95 %).
+
+## 2026-12-04 (late) — Render Tool + agent directions
+- `Render Tool.bat` → `app/render_tool.py`: paste any agent's plan.json, pick images (folder/zip), own sounds, logo
+  (drag on a preview, size, opacity, lock), output folder → Check only (free) / START. Live CPU/RAM/GPU/VRAM, speed, ETA.
+- `app/render.py`: 30 s sections, GPU worker (`--gl=angle`) + CPU worker (`--gl=swangle`) in parallel, resume, GPU-crash retry on CPU.
+- Voice parts and SFX are requested in parallel (`voice.prefetch`, `sound.make_library(workers=4)`); own SFX by file name.
+- Shofar / `audio_logo` removed (owner). v3 plan fixed: passes planfile (0 ✗) and layout (0 errors), 12 signature devices.
+- Any agent: `FOR_ANY_AI_AGENT.md` (fetch → topic → plan.json + image prompts / assets.zip, never paid steps or render).

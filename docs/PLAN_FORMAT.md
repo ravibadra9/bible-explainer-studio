@@ -165,7 +165,7 @@ After the voice is made, the app aligns every word and turns anchors into exact 
 | `pov` | `text` ("JERUSALEM · AD 33"), `sub` ("You are in the crowd"), y | viewfinder overlay "YOU ARE HERE"; the shot stays (N6) |
 | `hidden_lamp` | x, y, `r` (size, default 0.05) | tiny oil lamp hidden in the painting — easter egg (N7) |
 | morph `say` | `say: "audio/say-<name>.mp3"`, `say_gain_db` | plays the Hebrew/Greek pronunciation at the morph moment (N8; make with `app/say_word.py`, paid) |
-| audio logo | automatic; Settings `audio_logo: false` turns it off | shofar call at the start of every chapter (N9, `library/sfx/shofar.mp3`) |
+| audio logo | REMOVED 2026-12-04 (user: not wanted). Off by default; do not use | — |
 
 Card devices (golden_thread … guess) dim the held painting with a see-through scrim and must stay on screen ≥ 4–5 s;
 `pov` ≥ 2 s, `hidden_lamp` ≥ 1.5 s (`app/layout.py`). Variety limits: see planner_rules "Our signature".

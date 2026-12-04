@@ -211,6 +211,19 @@ def check(tl):
                 bb = (lim[0], bb[1], lim[2], bb[3])
             if bb[0] < lim[0] - 0.005 or bb[2] > lim[2] + 0.005 or bb[1] < lim[1] - 0.005 or bb[3] > lim[3] + 0.005:
                 add("out_of_frame", "error", f"text '{t['text'][:24]}' leaves the frame", t["frame"])
+        for t, b in texts:  # compare: same width estimate as engine Compare (it shortens the bars so the label fits)
+            if t["style"] != "compare":
+                continue
+            vals = t.get("values") or [1, 1]
+            def lab(v):
+                n = f"{round(v):,}" if abs(v) >= 100 else (f"{v:.0f}" if float(v).is_integer() else f"{v:.1f}")
+                s = f"{n} {t.get('text') or ''}".strip().upper()
+                return ((len(s) - s.count(" ")) * CHAR + s.count(" ") * 0.22) * 54
+            room = (0.95 - 0.12) * 1920 - 24
+            longest = max(lab(v) for v in vals[:2])
+            if room - longest < 0.35 * 1920:
+                add("out_of_frame", "warn", f"compare label '{t.get('text') or ''}' is long: bars get short"
+                    f"{' and the number shrinks' if room - longest < 0.25 * 1920 else ''} — use a shorter unit", t["frame"])
         for L in layers:
             if L["role"] == "fg":
                 continue

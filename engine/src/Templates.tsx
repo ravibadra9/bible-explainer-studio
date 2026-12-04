@@ -619,12 +619,13 @@ export const MythBible: React.FC<P> = ({ t, f, fps, W, H }) => {
       <Scrim k={kIn(f, t.frame, 8)} W={W} H={H} a={0.5} />
       {t.text ? <div style={{ position: "absolute", left: W / 2, top: 0.14 * H, transform: "translate(-50%, -50%)", opacity: kIn(f, t.frame) }}>
         <Title text={t.text} size={64} u={u} /></div> : null}
-      <div style={{ position: "absolute", left: 0.27 * W - cw / 2, top: y - chh / 2, transform: `scale(${k1}) rotate(${-3 + (1 - k1) * -10}deg)`,
-        filter: f >= hit + 4 ? "grayscale(0.85)" : "none" }}>
-        {card("MOVIES SAY", its[0], "#F1ECE4", "#555")}
-        <svg width={cw} height={chh} style={{ position: "absolute", left: 0, top: 0, opacity: xo, transform: `scale(${xs})` }}>
-          {[[0.15, 0.15, 0.85, 0.85], [0.85, 0.15, 0.15, 0.85]].map(([a, b, c, d], i) => (
-            <line key={i} x1={a * cw} y1={b * chh} x2={c * cw} y2={d * chh} stroke="#D9261C" strokeWidth={26 * u} strokeLinecap="round" />))}
+      <div style={{ position: "absolute", left: 0.27 * W - cw / 2, top: y - chh / 2, transform: `scale(${k1}) rotate(${-3 + (1 - k1) * -10}deg)` }}>
+        {/* 2026-12-04 fix: grey only the card, not the X (it turned brown); the X is thinner and multiplied, so the
+            "MOVIES SAY" tag and the myth stay readable under it */}
+        <div style={{ filter: f >= hit + 4 ? "grayscale(0.85)" : "none" }}>{card("MOVIES SAY", its[0], "#F1ECE4", "#555")}</div>
+        <svg width={cw} height={chh} style={{ position: "absolute", left: 0, top: 0, opacity: xo * 0.9, transform: `scale(${xs})`, mixBlendMode: "multiply" }}>
+          {[[0.1, 0.12, 0.9, 0.88], [0.9, 0.12, 0.1, 0.88]].map(([a, b, c, d], i) => (
+            <line key={i} x1={a * cw} y1={b * chh} x2={c * cw} y2={d * chh} stroke="#D9261C" strokeWidth={18 * u} strokeLinecap="round" />))}
         </svg>
       </div>
       <div style={{ position: "absolute", left: 0.73 * W - cw / 2, top: y - chh / 2, opacity: f < hit + 10 ? 0 : 1,
@@ -637,14 +638,24 @@ export const MythBible: React.FC<P> = ({ t, f, fps, W, H }) => {
  *  numbers count up, optional pictures from `tiles` at the bar ends. `text` = unit ("METRES", "DAYS' WAGES"). */
 export const Compare: React.FC<P> = ({ t, f, fps, W, H }) => {
   const u = H / 1080, its = t.items || ["THEN", "TODAY"], vals = t.values || [1, 1], tl = t.tiles || [];
-  const mx = Math.max(...vals.map((v) => Math.abs(v)), 1e-6), full = 0.62 * W, x0 = 0.12 * W, bh = 0.11 * H;
+  const mx = Math.max(...vals.map((v) => Math.abs(v)), 1e-6), x0 = 0.12 * W, bh = 0.11 * H, gap = 24 * u;
+  // keep the number label inside the frame (2026-12-04 fix: "2,000 SILVER COINS" ran off the right edge): estimate each
+  // final label's width (Montserrat 900 caps ≈ 0.70 × size per letter, 0.22 per space — same as app/layout.py) and
+  // shorten both bars together (still to scale) so the longest label fits; below 25 % width the font shrinks instead
+  const fmt = (v: number) => (Math.abs(v) >= 100 ? Math.round(v).toLocaleString("en-US") : v.toFixed(Number.isInteger(v) ? 0 : 1));
+  const labW = (i: number) => {
+    const s = `${fmt(vals[i] ?? 0)} ${t.text || ""}`.trim(), sp = (s.match(/ /g) || []).length;
+    return ((s.length - sp) * 0.7 + sp * 0.22) * 54 * u + (tl[i]?.src ? bh * 0.9 : 0);
+  };
+  const room = 0.95 * W - x0 - gap, maxLab = Math.max(labW(0), labW(1));
+  const full = Math.max(0.25 * W, Math.min(0.62 * W, room - maxLab)), fs = 54 * Math.min(1, (room - full) / maxLab);
   return (
     <Abs W={W} H={H}>
       <Scrim k={kIn(f, t.frame, 8)} W={W} H={H} a={0.45} />
       {[0, 1].map((i) => {
         const at = itemAt(t, i, 30), k = interpolate(f - at, [0, 28], [0, 1], { ...clamp, easing: ease3 });
         const y = (t.y + (i ? 0.13 : -0.13)) * H, w = (Math.abs(vals[i] ?? 0) / mx) * full * k, n = (vals[i] ?? 0) * k;
-        const shown = Math.abs(vals[i] ?? 0) >= 100 ? Math.round(n).toLocaleString("en-US") : n.toFixed(Number.isInteger(vals[i]) ? 0 : 1);
+        const shown = Math.abs(vals[i] ?? 0) >= 100 ? Math.round(n).toLocaleString("en-US") : n.toFixed(Number.isInteger(vals[i] ?? 0) ? 0 : 1);
         return (
           <React.Fragment key={i}>
             <div style={{ position: "absolute", left: x0, top: y - bh / 2 - 52 * u, opacity: kIn(f, at - 4) }}>
@@ -654,8 +665,8 @@ export const Compare: React.FC<P> = ({ t, f, fps, W, H }) => {
               opacity: f < at ? 0 : 1 }} />
             {tl[i]?.src ? <Img src={staticFile(tl[i].src!)} style={{ position: "absolute", left: x0 + w - bh * 0.6, top: y - bh * 1.05, height: bh * 1.5,
               opacity: k }} /> : null}
-            <div style={{ position: "absolute", left: x0 + w + 24 * u + (tl[i]?.src ? bh * 0.9 : 0), top: y, transform: "translateY(-50%)", opacity: f < at ? 0 : 1 }}>
-              <Title text={`${shown} ${t.text || ""}`.trim()} size={54} u={u} tone={i ? "white" : "gold"} /></div>
+            <div style={{ position: "absolute", left: x0 + w + gap + (tl[i]?.src ? bh * 0.9 : 0), top: y, transform: "translateY(-50%)", opacity: f < at ? 0 : 1 }}>
+              <Title text={`${shown} ${t.text || ""}`.trim()} size={fs} u={u} tone={i ? "white" : "gold"} /></div>
           </React.Fragment>
         );
       })}

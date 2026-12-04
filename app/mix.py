@@ -126,7 +126,7 @@ def run(project: Path, st: dict, progress=None):
                 if not vp.exists():
                     continue
             else:
-                if sid not in sound.SFX or not sound.sfx_path(sid).exists():
+                if not sound.sfx_path(sid).exists():  # known ids, or the user's own file with that name
                     continue
                 # round-robin variants (pitch 0.88 / 1.0 / 1.14) so the same sound never repeats back to back
                 vars_ = sorted((sound.LIB / "sfx" / "variants").glob(f"{sid}_v*.wav")) or [sound.sfx_path(sid)]

@@ -125,6 +125,29 @@ def read_wav(p):
         return np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32) / 32768
 
 
+def prefetch(project: Path, st, api, cache, workers=4, progress=None):
+    """Send all voice chunks at the same time (up to `workers`), so make_voice() then finds them in the cache.
+    Same inputs -> same cache keys as make_voice(), so nothing is paid twice. Returns the number of chunks."""
+    from concurrent.futures import ThreadPoolExecutor, as_completed
+    plan = json.loads((project / "plan.json").read_text(encoding="utf-8"))
+    dict_id = dictionary_id(api, plan, cache.root)
+    chunks = make_chunks(plan, st)
+
+    def one(ch):
+        p = chunk_params(ch, st, dict_id)
+        return cache.run(api, "tts", p, lambda: api.submit_tts(ch["text"], p["voice_id"], p["model_id"], p["speed"], dict_id),
+                         label=ch["text"][:60])
+    done = 0
+    with ThreadPoolExecutor(max_workers=max(1, workers)) as ex:
+        futs = [ex.submit(one, ch) for ch in chunks]
+        for f in as_completed(futs):
+            f.result()  # re-raise the first error
+            done += 1
+            if progress:
+                progress(done, len(chunks), f"voice part {done} of {len(chunks)} ready")
+    return len(chunks)
+
+
 def make_voice(project: Path, st, api, cache, progress=None):
     plan = json.loads((project / "plan.json").read_text(encoding="utf-8"))
     scenes = {s["id"]: s for s in plan["scenes"]}

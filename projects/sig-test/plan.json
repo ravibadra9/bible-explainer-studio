@@ -1,0 +1,362 @@
+{
+ "version": 1,
+ "meta": {
+  "title": "Signature batch 2 template check",
+  "format": "journey",
+  "duration_target_min": 0.4,
+  "fps": 30,
+  "resolution": [
+   1920,
+   1080
+  ],
+  "language": "en",
+  "translation": "WEB"
+ },
+ "cast": {
+  "NARRATOR": {
+   "role": "narrator"
+  },
+  "VERSE": {
+   "role": "verse"
+  },
+  "HENRY": {
+   "role": "character",
+   "asset": "ch-henry-standing-01",
+   "trait": "modern guy, glasses, round silhouette"
+  }
+ },
+ "pronunciations": [
+  {
+   "from": "Moriah",
+   "to": "mo-RYE-uh"
+  }
+ ],
+ "chapters": [
+  {
+   "id": "c01",
+   "title": "The Two Trees",
+   "number": 1,
+   "first_scene": "s001"
+  }
+ ],
+ "music_segments": [
+  {
+   "id": "m01",
+   "first_scene": "s001",
+   "last_scene": "s007",
+   "mood": "mystery",
+   "gain_db": -21
+  }
+ ],
+ "assets": [
+  {
+   "id": "bg-eden-garden-01",
+   "kind": "bg",
+   "prompt": "…",
+   "floor_y": 0.86,
+   "batch": 1
+  },
+  {
+   "id": "bg-grid-board-01",
+   "kind": "bg",
+   "prompt": "…",
+   "batch": 1
+  },
+  {
+   "id": "pr-tree-of-life-01",
+   "kind": "pr",
+   "cutout": true,
+   "facing": "front",
+   "real_height": 3.0,
+   "prompt": "…",
+   "batch": 1
+  },
+  {
+   "id": "ch-henry-standing-01",
+   "kind": "ch",
+   "cutout": true,
+   "facing": "right",
+   "real_height": 1.0,
+   "prompt": "…",
+   "batch": 1
+  },
+  {
+   "id": "pr-apple-01",
+   "kind": "pr",
+   "cutout": true,
+   "facing": "front",
+   "real_height": 0.07,
+   "prompt": "…",
+   "batch": 1
+  }
+ ],
+ "motifs": [],
+ "qc": {
+  "warnings": [
+   "test project: template stills only"
+  ],
+  "doubt_scenes": [],
+  "cue_coverage": {
+   "script": {},
+   "planned": {}
+  }
+ },
+ "scenes": [
+  {
+   "id": "s001",
+   "speaker": "NARRATOR",
+   "text": "This is a test sentence that runs long enough to keep the card on screen for several seconds so we can see it.",
+   "chapter": "c01",
+   "intent": "explain",
+   "arousal": 5,
+   "world": "EDEN",
+   "visual_type": "VT-01",
+   "shot": "wide",
+   "camera": {
+    "move": "push_in"
+   },
+   "layers": [
+    {
+     "asset": "bg-eden-garden-01",
+     "role": "bg"
+    }
+   ],
+   "text_blocks": [
+    {
+     "style": "golden_thread",
+     "ref": "Isaiah 53:5",
+     "sub": "He was pierced for our transgressions",
+     "items": [
+      "John 19:34"
+     ],
+     "trait": "A soldier pierced his side",
+     "text": "Prophecy fulfilled",
+     "item_words": [
+      3
+     ],
+     "at_word": 0
+    }
+   ],
+   "sfx": [],
+   "transition_in": "cut",
+   "cues": [],
+   "notes": "template check"
+  },
+  {
+   "id": "s002",
+   "speaker": "NARRATOR",
+   "text": "This is a test sentence that runs long enough to keep the card on screen for several seconds so we can see it.",
+   "chapter": "c01",
+   "intent": "explain",
+   "arousal": 5,
+   "world": "EDEN",
+   "visual_type": "VT-01",
+   "shot": "wide",
+   "camera": {
+    "move": "push_in"
+   },
+   "layers": [
+    {
+     "asset": "bg-eden-garden-01",
+     "role": "bg"
+    }
+   ],
+   "text_blocks": [
+    {
+     "style": "myth_bible",
+     "items": [
+      "Jesus was killed by the Jews alone",
+      "Romans and leaders both acted"
+     ],
+     "ref": "Acts 4:27",
+     "text": "Myth vs Bible",
+     "item_words": [
+      4
+     ],
+     "at_word": 0
+    }
+   ],
+   "sfx": [],
+   "transition_in": "cut",
+   "cues": [],
+   "notes": "template check"
+  },
+  {
+   "id": "s003",
+   "speaker": "NARRATOR",
+   "text": "This is a test sentence that runs long enough to keep the card on screen for several seconds so we can see it.",
+   "chapter": "c01",
+   "intent": "explain",
+   "arousal": 5,
+   "world": "EDEN",
+   "visual_type": "VT-01",
+   "shot": "wide",
+   "camera": {
+    "move": "push_in"
+   },
+   "layers": [
+    {
+     "asset": "bg-eden-garden-01",
+     "role": "bg"
+    }
+   ],
+   "text_blocks": [
+    {
+     "style": "compare",
+     "items": [
+      "Then",
+      "Today"
+     ],
+     "values": [
+      30,
+      2000
+     ],
+     "text": "silver coins",
+     "item_words": [
+      2,
+      6
+     ],
+     "at_word": 0
+    }
+   ],
+   "sfx": [],
+   "transition_in": "cut",
+   "cues": [],
+   "notes": "template check"
+  },
+  {
+   "id": "s004",
+   "speaker": "NARRATOR",
+   "text": "This is a test sentence that runs long enough to keep the card on screen for several seconds so we can see it.",
+   "chapter": "c01",
+   "intent": "explain",
+   "arousal": 5,
+   "world": "EDEN",
+   "visual_type": "VT-01",
+   "shot": "wide",
+   "camera": {
+    "move": "push_in"
+   },
+   "layers": [
+    {
+     "asset": "bg-eden-garden-01",
+     "role": "bg"
+    }
+   ],
+   "text_blocks": [
+    {
+     "style": "artifact",
+     "text": "Pilate Stone",
+     "sub": "Found 1961 · Caesarea",
+     "ref": "Luke 23:1",
+     "at_word": 0
+    }
+   ],
+   "sfx": [],
+   "transition_in": "cut",
+   "cues": [],
+   "notes": "template check"
+  },
+  {
+   "id": "s005",
+   "speaker": "NARRATOR",
+   "text": "This is a test sentence that runs long enough to keep the card on screen for several seconds so we can see it.",
+   "chapter": "c01",
+   "intent": "explain",
+   "arousal": 5,
+   "world": "EDEN",
+   "visual_type": "VT-01",
+   "shot": "wide",
+   "camera": {
+    "move": "push_in"
+   },
+   "layers": [
+    {
+     "asset": "bg-eden-garden-01",
+     "role": "bg"
+    }
+   ],
+   "text_blocks": [
+    {
+     "style": "guess",
+     "text": "How many coins did Judas get?",
+     "trait": "30 pieces of silver",
+     "item_words": [
+      12
+     ],
+     "at_word": 0
+    }
+   ],
+   "sfx": [],
+   "transition_in": "cut",
+   "cues": [],
+   "notes": "template check"
+  },
+  {
+   "id": "s006",
+   "speaker": "NARRATOR",
+   "text": "This is a test sentence that runs long enough to keep the card on screen for several seconds so we can see it.",
+   "chapter": "c01",
+   "intent": "explain",
+   "arousal": 5,
+   "world": "EDEN",
+   "visual_type": "VT-01",
+   "shot": "wide",
+   "camera": {
+    "move": "push_in"
+   },
+   "layers": [
+    {
+     "asset": "bg-eden-garden-01",
+     "role": "bg"
+    }
+   ],
+   "text_blocks": [
+    {
+     "style": "pov",
+     "text": "JERUSALEM · AD 33",
+     "sub": "You are in the crowd",
+     "y": 0.5,
+     "at_word": 0
+    }
+   ],
+   "sfx": [],
+   "transition_in": "cut",
+   "cues": [],
+   "notes": "template check"
+  },
+  {
+   "id": "s007",
+   "speaker": "NARRATOR",
+   "text": "This is a test sentence that runs long enough to keep the card on screen for several seconds so we can see it.",
+   "chapter": "c01",
+   "intent": "explain",
+   "arousal": 5,
+   "world": "EDEN",
+   "visual_type": "VT-01",
+   "shot": "wide",
+   "camera": {
+    "move": "push_in"
+   },
+   "layers": [
+    {
+     "asset": "bg-eden-garden-01",
+     "role": "bg"
+    }
+   ],
+   "text_blocks": [
+    {
+     "style": "hidden_lamp",
+     "x": 0.82,
+     "y": 0.7,
+     "r": 0.05,
+     "at_word": 0
+    }
+   ],
+   "sfx": [],
+   "transition_in": "cut",
+   "cues": [],
+   "notes": "template check"
+  }
+ ]
+}

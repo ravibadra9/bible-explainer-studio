@@ -6,6 +6,7 @@ reportlab>=4.0                   # prompt PDFs
 requests>=2.31                   # ai33pro API
 faster-whisper>=1.1              # word timing of the voice (downloads a small model on first use)
 keyring>=25.0                    # stores the ai33pro key on a desktop (headless: use the AI33_API_KEY env var)
-customtkinter>=5.2               # only for the desktop app (app/studio.py); not needed on a server
+customtkinter>=5.2               # only for the desktop apps (app/studio.py, app/render_tool.py); not needed on a server
+psutil>=5.9                      # Render Tool: live CPU / RAM usage
 # optional: AI background remover for images that are not on a flat green screen
 # rembg[cpu]>=2.0

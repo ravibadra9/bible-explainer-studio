@@ -1,5 +1,7 @@
 # AGENT START — read this first, then work step by step
 
+> **Making a package for the owner's Render Tool?** Follow `FOR_ANY_AI_AGENT.md` (topic → plan.json + image prompts / assets.zip). This file is the full reference.
+
 You are working in **Bible Explainer Studio**: it turns a Bible topic into a finished long-form (≈25 min) 16:9
 animated explainer MP4. You write the script and the edit plan; the code renders it. This file tells you what to
 install, the exact order of steps, the quality gates, and what you must ask the owner before doing.

@@ -334,8 +334,8 @@ def resolve(project: Path, settings: dict | None = None, fix: bool = True):
                                 "pre_roll": False, "gain_db": tb.get("say_gain_db", 0)})
                 else:
                     print(f"  ! {s['id']}: pronunciation clip not found: {tb['say']}")
-        # audio logo (2026-12-04): the shofar call opens every chapter (Settings "audio_logo", on by default)
-        if (settings or {}).get("audio_logo", True) and any(c.get("first_scene") == s["id"] for c in plan.get("chapters", [])):
+        # audio logo: OFF by default (user removed the shofar 2026-12-04: "bekar hai"); Settings "audio_logo": true brings it back
+        if (settings or {}).get("audio_logo", False) and any(c.get("first_scene") == s["id"] for c in plan.get("chapters", [])):
             sfx.append({"id": "shofar", "frame": 0, "pre_roll": False, "gain_db": 0, "auto": True})
         prev = out_scenes[-1] if out_scenes else None
         if s.get("transition_in") in ("defocus", "slide_down"):
@@ -448,7 +448,8 @@ def resolve(project: Path, settings: dict | None = None, fix: bool = True):
         shutil.copy(project.parent.parent / settings["logo_file"], build / "logo.png")
         logo = {"src": "logo.png", "corner": settings.get("logo_corner", "top_right"),
                 "widthPct": settings.get("logo_width_pct", 14), "opacity": settings.get("logo_opacity_pct", 18) / 100,
-                "marginPct": settings.get("logo_margin_pct", 1.5)}
+                "marginPct": settings.get("logo_margin_pct", 1.5),
+                "x": settings.get("logo_x"), "y": settings.get("logo_y")}  # free position from the Render Tool (top-left, 0–1)
     chapters, sid_from = [], {x["id"]: x["from"] for x in out_scenes}
     chs = [c for c in plan.get("chapters", []) if c.get("first_scene") in sid_from]
     for i_, c in enumerate(chs):

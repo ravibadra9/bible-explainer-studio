@@ -667,11 +667,11 @@
    ],
    "text_blocks": [
     {
-     "style": "keyword",
-     "text": "2,000 [YEARS AGO]",
+     "style": "date_stamp",
+     "text": "AD 33 · JERUSALEM",
      "at_word": 0,
-     "anim": "slam_big",
-     "y": 0.14
+     "x": 0.2,
+     "y": 0.1
     },
     {
      "style": "caption_bar",
@@ -1002,6 +1002,14 @@
      "at_word": "changed",
      "build": true,
      "y": 0.14
+    },
+    {
+     "style": "hidden_lamp",
+     "text": "",
+     "at_word": 0,
+     "x": 0.93,
+     "y": 0.62,
+     "r": 0.04
     }
    ],
    "sfx": [
@@ -1326,11 +1334,12 @@
    ],
    "text_blocks": [
     {
-     "style": "keyword",
-     "text": "GOOD [QUESTION]",
+     "style": "mascot",
+     "text": "Good question!",
      "at_word": "question",
-     "y": 0.14,
-     "x": 0.68
+     "emote": "think",
+     "x": 0.5,
+     "y": 0.3
     }
    ],
    "sfx": [
@@ -2084,11 +2093,13 @@
    ],
    "text_blocks": [
     {
-     "style": "keyword",
+     "style": "big_word",
      "text": "OVERTURNED",
      "at_word": "overturned",
      "anim": "slam",
-     "y": 0.14
+     "x": 0.62,
+     "y": 0.3,
+     "behind": false
     }
    ],
    "sfx": [
@@ -2264,7 +2275,11 @@
       0.55
      ],
      "anim": "fly_r",
-     "rot": 4
+     "rot": 4,
+     "exit": {
+      "type": "fade",
+      "at_word": "loud"
+     }
     }
    ],
    "sfx": [
@@ -2302,20 +2317,32 @@
    "layers": [],
    "text_blocks": [
     {
-     "style": "caption_bar",
-     "text": "One man must die — for the nation",
-     "at_word": "one",
-     "case": "mixed"
+     "style": "myth_bible",
+     "text": "",
+     "at_word": 0,
+     "items": [
+      "A tragic mistake",
+      "A planned decision"
+     ],
+     "ref": "John 11:50",
+     "item_words": [
+      "die"
+     ]
     }
    ],
    "sfx": [
     {
      "id": "boom_low",
      "at_word": "die"
+    },
+    {
+     "id": "stamp",
+     "at_word": "die"
     }
    ],
    "transition_in": "cut",
-   "cont": true
+   "cont": true,
+   "notes": "Myth vs Bible (N2) on the held Caiaphas painting."
   },
   {
    "id": "s029",
@@ -2748,11 +2775,28 @@
    "layers": [],
    "text_blocks": [
     {
-     "style": "keyword",
-     "text": "TO [PILATE]",
-     "at_word": "Pilate",
-     "y": 0.14,
-     "x": 0.62
+     "style": "map_inset",
+     "text": "",
+     "at_word": "brought",
+     "ref": "Jerusalem",
+     "points": [
+      [
+       "Gethsemane",
+       0.78,
+       0.35
+      ],
+      [
+       "Pilate",
+       0.3,
+       0.62
+      ]
+     ],
+     "item_words": [
+      "brought",
+      "Pilate"
+     ],
+     "x": 0.8,
+     "y": 0.26
     }
    ],
    "sfx": [
@@ -2882,13 +2926,21 @@
    ],
    "text_blocks": [
     {
-     "style": "keyword",
-     "text": "NO [CRIME]",
-     "at_word": "crime",
-     "y": 0.14
+     "style": "clock",
+     "text": "Friday · early morning",
+     "at_word": "questioned",
+     "to": 7,
+     "r": 0.1,
+     "x": 0.86,
+     "y": 0.2,
+     "from": 5
     }
    ],
    "sfx": [
+    {
+     "id": "tick",
+     "at_word": "questioned"
+    },
     {
      "id": "stamp",
      "at_word": "crime"
@@ -3131,6 +3183,13 @@
      "x": 0.6,
      "y": 0.22,
      "rot": -4
+    },
+    {
+     "style": "pov",
+     "text": "JERUSALEM · AD 33",
+     "at_word": 0,
+     "sub": "You are in the crowd",
+     "y": 0.88
     }
    ],
    "sfx": [
@@ -3190,14 +3249,45 @@
       "type": "pop",
       "at_word": "choice"
      }
+    },
+    {
+     "asset": "fx-builtin-rays",
+     "role": "fx",
+     "x": 0.5,
+     "feet_y": 0.5,
+     "height": 1.0,
+     "enter": {
+      "type": "cut"
+     }
+    },
+    {
+     "asset": "ch-crowd-angry-01",
+     "role": "fg",
+     "x": 0.05,
+     "feet_y": 1.4,
+     "height": 0.9,
+     "blur": 9,
+     "motion": "drift",
+     "enter": {
+      "type": "cut"
+     }
     }
    ],
    "text_blocks": [
     {
-     "style": "keyword",
-     "text": "A [CHOICE]",
+     "style": "choice",
+     "text": "Who would YOU set free?",
      "at_word": "choice",
-     "y": 0.14
+     "items": [
+      {
+       "asset": "ch-jesus-teaching-01",
+       "label": "JESUS"
+      },
+      {
+       "asset": "ch-barabbas-01",
+       "label": "BARABBAS"
+      }
+     ]
     }
    ],
    "sfx": [
@@ -3224,49 +3314,19 @@
    },
    "layers": [
     {
-     "asset": "ch-jesus-teaching-01",
-     "role": "hero",
-     "x": 0.25,
-     "feet_y": 0.98,
-     "motion": "idle_bob",
-     "height": 0.56,
+     "asset": "pr-prisoner-chains-01",
+     "role": "support",
+     "x": 0.92,
+     "feet_y": 0.99,
+     "motion": "shake",
+     "height": 0.1,
      "enter": {
-      "type": "slide_l",
-      "at_word": "Jesus"
-     }
-    },
-    {
-     "asset": "ch-barabbas-01",
-     "role": "hero",
-     "x": 0.76,
-     "feet_y": 0.98,
-     "motion": "idle_bob",
-     "height": 0.56,
-     "enter": {
-      "type": "slide_r",
-      "at_word": "Barabbas"
+      "type": "drop",
+      "at_word": "prisoner"
      }
     }
    ],
-   "text_blocks": [
-    {
-     "style": "label",
-     "text": "JESUS",
-     "at_word": "Jesus",
-     "x": 0.25,
-     "y": 0.9,
-     "anim": "pop"
-    },
-    {
-     "style": "label",
-     "text": "BARABBAS",
-     "at_word": "Barabbas",
-     "trait": "a prisoner",
-     "x": 0.76,
-     "y": 0.88,
-     "anim": "pop"
-    }
-   ],
+   "text_blocks": [],
    "sfx": [
     {
      "id": "whip",
@@ -3985,19 +4045,15 @@
    ],
    "text_blocks": [
     {
-     "style": "ruler",
-     "text": "YEARS EARLIER",
+     "style": "golden_thread",
+     "text": "About 700 years apart",
      "at_word": "seven",
-     "from": 0,
-     "to": 700
-    },
-    {
-     "style": "label",
-     "text": "ISAIAH",
-     "at_word": "Isaiah",
-     "x": 0.5,
-     "y": 0.56,
-     "anim": "pop"
+     "ref": "Isaiah 53:5",
+     "sub": "He was pierced for our transgressions",
+     "items": [
+      "1 Peter 2:24"
+     ],
+     "trait": "who his own self bore our sins in his body on the tree"
     }
    ],
    "sfx": [
@@ -4011,7 +4067,8 @@
     }
    ],
    "transition_in": "cut",
-   "grade": "sepia"
+   "grade": "sepia",
+   "notes": "Golden thread (N1) held over two sentences: Isaiah's prophecy -> fulfilled at the cross."
   },
   {
    "id": "s054",
@@ -4021,55 +4078,44 @@
    "intent": "scripture",
    "arousal": 7,
    "world": "PAPER",
-   "visual_type": "VT-07",
-   "shot": "card",
+   "visual_type": "VT-15",
+   "shot": "wide",
    "camera": {
-    "move": "push_in",
-    "amount": 1.07
+    "move": "pan_rl",
+    "amount": 1.07,
+    "frame": {
+     "x": 0.5,
+     "y": 0.5,
+     "zoom": 1.08
+    }
    },
    "layers": [
     {
-     "asset": "bg-builtin-bible_page",
-     "role": "bg"
-    },
-    {
      "asset": "pr-old-scroll-01",
      "role": "support",
-     "x": 0.88,
-     "feet_y": 0.9,
+     "x": 0.9,
+     "feet_y": 0.95,
      "motion": "pulse",
-     "height": 0.14,
+     "height": 0.12,
      "enter": {
       "type": "pop",
-      "at_word": "He"
+      "at_word": "pierced"
      }
     }
    ],
-   "text_blocks": [
-    {
-     "style": "verse_card",
-     "text": "He was pierced for our transgressions. He was crushed for our iniquities.",
-     "at_word": 0,
-     "plain": true,
-     "ref": "Isaiah 53:5",
-     "highlight": [
-      "pierced for our transgressions",
-      "crushed for our iniquities"
-     ],
-     "anim": "cut"
-    }
-   ],
+   "text_blocks": [],
    "sfx": [
-    {
-     "id": "page_turn",
-     "at_word": 0
-    },
     {
      "id": "boom_low",
      "at_word": "pierced"
+    },
+    {
+     "id": "choir_swell",
+     "at_word": "crushed"
     }
    ],
-   "transition_in": "cut"
+   "transition_in": "cut",
+   "cont": true
   },
   {
    "id": "s055",
@@ -4162,25 +4208,17 @@
     {
      "asset": "pr-heart-01",
      "role": "support",
-     "x": 0.82,
-     "feet_y": 0.45,
+     "x": 0.92,
+     "feet_y": 0.99,
      "motion": "pulse",
-     "height": 0.16,
+     "height": 0.12,
      "enter": {
       "type": "pop",
       "at_word": "ours"
      }
     }
    ],
-   "text_blocks": [
-    {
-     "style": "keyword",
-     "text": "FOR [OURS]",
-     "at_word": "ours",
-     "y": 0.82,
-     "anim": "slam"
-    }
-   ],
+   "text_blocks": [],
    "sfx": [
     {
      "id": "heartbeat",
@@ -4641,17 +4679,26 @@
    ],
    "text_blocks": [
     {
-     "style": "keyword",
-     "text": "ONE [GREEK WORD]",
+     "style": "morph",
+     "text": "FINISHED",
      "at_word": "Greek",
-     "y": 0.12,
-     "x": 0.7
+     "original": "Τετέλεσται",
+     "sub": "tetelestai",
+     "item_words": [
+      "word"
+     ],
+     "x": 0.7,
+     "y": 0.4
     }
    ],
    "sfx": [
     {
      "id": "wind_gust",
      "at_word": "cry"
+    },
+    {
+     "id": "sparkle",
+     "at_word": "word"
     }
    ],
    "transition_in": "cut",
@@ -4679,17 +4726,12 @@
    "layers": [],
    "text_blocks": [
     {
-     "style": "word_study",
-     "text": "Tetelestai",
+     "style": "caption_bar",
+     "text": "Tetelestai = paid in full",
      "at_word": 0,
-     "sub": "Paid in full.",
-     "trait": "finished",
-     "item_words": [
-      "Tetelestai"
-     ],
-     "x": 0.7,
-     "y": 0.5,
-     "anim": "type"
+     "case": "mixed",
+     "tone": "white",
+     "size": "small"
     }
    ],
    "sfx": [
@@ -4846,6 +4888,17 @@
      }
     },
     {
+     "asset": "fx-builtin-dawn",
+     "role": "fx",
+     "x": 0.5,
+     "feet_y": 0.5,
+     "height": 1.0,
+     "enter": {
+      "type": "fade",
+      "at_word": "Three"
+     }
+    },
+    {
      "asset": "pr-tomb-stone-01",
      "role": "support",
      "x": 0.66,
@@ -4859,10 +4912,11 @@
    ],
    "text_blocks": [
     {
-     "style": "keyword",
-     "text": "3 [DAYS LATER]",
+     "style": "date_stamp",
+     "text": "SUNDAY · DAWN",
      "at_word": "Three",
-     "y": 0.14
+     "x": 0.2,
+     "y": 0.1
     }
    ],
    "sfx": [
@@ -5080,37 +5134,30 @@
     {
      "asset": "bg-builtin-grid",
      "role": "bg"
-    },
-    {
-     "asset": "ch-presenter-count-01",
-     "role": "hero",
-     "x": 0.2,
-     "feet_y": 1.0,
-     "motion": "idle_bob",
-     "height": 0.76,
-     "enter": {
-      "type": "slide_l",
-      "at_word": "Three"
-     }
     }
    ],
    "text_blocks": [
     {
-     "style": "sticky",
-     "text": "",
+     "style": "recap",
+     "text": "Three whys, one answer",
      "at_word": 0,
      "items": [
-      "Power",
-      "Politics",
-      "Love"
-     ],
-     "item_words": [
-      "Three",
-      "whys",
-      "answer"
-     ],
-     "x": 0.62,
-     "y": 0.52
+      {
+       "asset": "ch-religious-leaders-01",
+       "label": "POWER",
+       "at_word": "Three"
+      },
+      {
+       "asset": "ch-pilate-01",
+       "label": "POLITICS",
+       "at_word": "whys"
+      },
+      {
+       "asset": "pr-heart-01",
+       "label": "LOVE",
+       "at_word": "answer"
+      }
+     ]
     }
    ],
    "sfx": [
@@ -5217,11 +5264,12 @@
    ],
    "text_blocks": [
     {
-     "style": "keyword",
-     "text": "FOR [POLITICS]",
+     "style": "quote_badge",
+     "text": "For politics",
      "at_word": "politics",
-     "y": 0.14,
-     "x": 0.32
+     "x": 0.32,
+     "y": 0.2,
+     "rot": -3
     }
    ],
    "sfx": [
@@ -5447,13 +5495,12 @@
    ],
    "text_blocks": [
     {
-     "style": "big_word",
-     "text": "WHY?",
+     "style": "quote_badge",
+     "text": "Why was he killed?",
      "at_word": "Why",
-     "tone": "red",
-     "anim": "slam",
-     "y": 0.25,
-     "behind": false
+     "x": 0.5,
+     "y": 0.22,
+     "rot": 3
     }
    ],
    "sfx": [
@@ -5614,6 +5661,7 @@
  "qc": {
   "warnings": [
    "v3: held shots (cont), 3–4 layers (fx/ambient + mid + hero + support + blurred fg), script-driven motion, labels under props.",
+   "v3.1 (2026-12-04): keyword cut to <25 %; signature devices added: date_stamp x2, hidden_lamp, mascot, myth_bible, map_inset, clock, pov, choice, golden_thread, morph, storm->dawn, recap.",
    "Mix c00: clouds/stars/rays fx, slam_big, list build with labels under props + red slashes, word build, big word, sticky framework, quote badge, tracker.",
    "Mix c01: dip, slide-down, rays/spotlight, equation, word study, orbit, bars, stack, pointer tag, caption, card, strike.",
    "Mix c02: thunderstorm (rain + lightning) arrest, torches, chains, pointer tags, crowd shake, quote badge, slanted split, lens, ripples, counter, dark-sun storm.",

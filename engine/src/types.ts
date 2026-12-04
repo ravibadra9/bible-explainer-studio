@@ -26,6 +26,6 @@ export type SceneT = {
 export type Chapter = { title: string; number?: number; from: number; to: number; icon?: string | null };
 export type Timeline = {
   fps: number; width: number; height: number; durationInFrames: number; title: string; scenes: SceneT[];
-  logo: { src: string; corner: string; widthPct: number; opacity: number; marginPct: number } | null;
+  logo: { src: string; corner: string; widthPct: number; opacity: number; marginPct: number; x?: number | null; y?: number | null } | null;
   audio: string | null; estimatedTiming: boolean; chapters?: Chapter[]; letterbox?: boolean;
 };

@@ -59,7 +59,7 @@ P = "ch-presenter-"
 # ============================== c00 THE QUESTION ==============================
 SHOT([bg("bg-golgotha-dusk-01"), fx("clouds"), L("pr-roman-cross-01", x=0.5, fy=0.86, h=0.5, enter="cut", motion="none"),
       L("pr-hammer-nails-01", "support", x=0.78, fy=0.9, h=0.13, enter="drop", at="nailed", motion="shake"), FG("ch-crowd-followers-01", 0.1, 1.4, 0.9)],
-     [T("keyword", "2,000 [YEARS AGO]", 0, anim="slam_big", y=0.14), T("caption_bar", "a teacher from a tiny village", "teacher", case="mixed", tone="white", size="small")],
+     [T("date_stamp", "AD 33 · JERUSALEM", 0, x=0.2, y=0.1), T("caption_bar", "a teacher from a tiny village", "teacher", case="mixed", tone="white", size="small")],
      [("boom_low", 0), ("wind_gust", "teacher"), ("hammer_clang", "nailed")], cam("push_in", 1.12, 0.5, 0.6), "DESERT", "VT-02", "wide", "hook", 9,
      grade="dark", hud=False, notes="Cold open: title slam on frame 1, drifting clouds, blurred crowd in front (3 depth layers).")
 ADD([L("ch-jesus-teaching-01", "mid", x=0.25, fy=0.97, h=0.5, enter="fade", at="He", motion="sway")],
@@ -74,7 +74,7 @@ ADD([L("pr-gold-crown-01", "support", x=0.78, fy=0.7, h=0.22, enter="drop", at="
     [UNDER("NO THRONE", 0.78, 0.77, "throne")], [("glass", "throne"), ("stamp", "throne")], "list", 8)
 SHOT([bg("bg-galilee-hill-01"), fx("clouds"), L("ch-crowd-followers-01", "hero", x=0.5, fy=0.99, h=0.55, enter="rise", at="And", motion="sway"),
       L("ch-disciples-01", "mid", x=0.15, fy=0.92, h=0.36, enter="slide_l", at="death", motion="sway")],
-     [T("keyword", "CHANGED [THE WORLD]", "changed", build=True, y=0.14)], [("choir_swell", "changed")],
+     [T("keyword", "CHANGED [THE WORLD]", "changed", build=True, y=0.14), T("hidden_lamp", "", 0, x=0.93, y=0.62, r=0.04)], [("choir_swell", "changed")],
      cam("pull_out", 1.2, 0.5, 0.6), "EDEN", "VT-02", "wide", "reveal", 8, transition_in="defocus")
 SHOT([bg("bg-builtin-night"), fx("stars"), L(P + "think-01", x=0.27, fy=1.02, h=0.82, enter="peek", at="So")],
      [T("big_word", "WHY?", "why", tone="red", anim="slam", x=0.62, y=0.42, behind=False), T("caption_bar", "Why was Jesus killed?", "killed", edge="top", case="mixed", size="small")],
@@ -89,7 +89,7 @@ ADD([L(P + "count-01", x=0.2, fy=1.0, h=0.78, enter="cut", poses=[{"asset": P + 
 SHOT([bg("bg-modern-office-01"), fx("rays", 0.8), L("ch-richard-pointing-01", x=0.3, fy=0.98, h=0.72, enter="slide_r", at="If", motion="shake")],
      [T("label", "RICHARD", 0, trait="the sceptic", x=0.3, y=0.9, anim="cut"), T("quote_badge", "If he was innocent, why didn't anyone stop it?", "innocent", x=0.68, y=0.32)],
      [("pop", "innocent")], cam("pan_lr", 1.0), "EDEN", "VT-06", "medium", "question", 7)
-ADD([L(P + "point-01", "hero", x=0.72, fy=0.98, h=0.72, enter="slide_r", at="Good")], [T("keyword", "GOOD [QUESTION]", "question", y=0.14, x=0.68)],
+ADD([L(P + "point-01", "hero", x=0.72, fy=0.98, h=0.72, enter="slide_r", at="Good")], [T("mascot", "Good question!", "question", emote="think", x=0.5, y=0.3)],
     [("ding", "question")], "explain", 6)
 ADD([], [T("progress", "", "charges", items=["The charges", "The trial", "The deeper why"], number=1, y=0.82)],
     [("click", "charges"), ("click", "trial"), ("click", "why")], "list", 6)
@@ -125,15 +125,16 @@ SHOT([bg("bg-temple-court-01"), fx("rays", 0.6), L("ch-jesus-teaching-01", x=0.3
      transition_in="slide_down")
 ADD([L("pr-money-table-01", "support", x=0.72, fy=0.93, h=0.28, enter="drop", at="overturned", motion="shake"),
      L("pr-coin-pouch-01", "support", x=0.86, fy=0.72, h=0.12, enter="drop", at="tables", motion="spin")],
-    [T("keyword", "OVERTURNED", "overturned", anim="slam", y=0.14)], [("thud", "overturned"), ("coin", "tables")], "emotion_peak", 9)
+    [T("big_word", "OVERTURNED", "overturned", anim="slam", x=0.62, y=0.3, behind=False)], [("thud", "overturned"), ("coin", "tables")], "emotion_peak", 9)
 ADD([L("ch-religious-leaders-01", "mid", x=0.86, fy=0.97, h=0.46, enter="slide_r", at="threat", motion="shake")],
     [T("stack", "POWER", "power", anim="fly_r", x=0.6, y=0.3), T("stack", "TEMPLE", "temple", anim="fly_r", x=0.6, y=0.38), T("stack", "MONEY", "money", anim="fly_r", x=0.6, y=0.46)],
     [("click", "power"), ("click", "temple"), ("coin", "money")], "list", 8)
 SHOT([bg("bg-temple-court-01"), fx("spotlight", 0.38, 0.95, 0.9), L("ch-caiaphas-01", x=0.38, fy=0.98, h=0.66, enter="slide_l", at="So"),
       L("pr-torch-01", "support", x=0.84, fy=0.82, h=0.3, enter="pop", at="high", motion="sway"), FG("ch-religious-leaders-01", 0.04, 1.42, 0.95)],
-     [T("label", "CAIAPHAS", "Caiaphas", trait="the high priest", x=0.72, y=0.28, point=[0.44, 0.55], anim="fly_r", rot=4)],
+     [T("label", "CAIAPHAS", "Caiaphas", trait="the high priest", x=0.72, y=0.28, point=[0.44, 0.55], anim="fly_r", rot=4, exit={"type": "fade", "at_word": "loud"})],
      [("pop", "Caiaphas"), ("flame_whoosh", "high")], cam("push_in", 1.12, 0.45, 0.55), "CURSE", "VT-05", "medium", "explain", 7, grade="dark")
-ADD([], [T("caption_bar", "One man must die — for the nation", "one", case="mixed")], [("boom_low", "die")], "reveal", 8)
+ADD([], [T("myth_bible", "", 0, items=["A tragic mistake", "A planned decision"], ref="John 11:50", item_words=["die"])], [("boom_low", "die"), ("stamp", "die")],
+    "reveal", 8, notes="Myth vs Bible (N2) on the held Caiaphas painting.")
 SHOT([bg("bg-builtin-grid")], [T("chapter_card", "Why", 0, number=1, tone="yellow")], [("page_turn", 0)], cam("push_in", 1.0), "PAPER", "VT-13", "card", "callback", 7)
 SHOT([bg("bg-builtin-grid"), L(P + "shrug-01", x=0.22, fy=1.0, h=0.76, enter="slide_l", at="Not")],
      [T("keyword", "A MISTAKE", "mistake", x=0.62, y=0.4)], [("stamp", "mistake")], cam("push_in", 1.0), "PAPER", "VT-10", "medium", "contrast", 7)
@@ -154,12 +155,13 @@ SHOT([bg("bg-gethsemane-night-01"), fx("rain"), fx("lightning", at="arrested"), 
      [T("label", "GETHSEMANE", "Gethsemane", x=0.2, y=0.2, point=[0.4, 0.6], anim="fly_l", rot=-4)],
      [("thunder", "arrested"), ("flame_whoosh", "arrested"), ("crickets_night", 0)], cam("pan_rl", 1.12, 0.5, 0.6), "COSMOS", "VT-04", "wide", "explain", 8,
      transition_in="defocus", grade="night", notes="Thunderstorm arrest: rain + lightning, torches arriving, chains.")
-ADD([], [T("keyword", "TO [PILATE]", "Pilate", y=0.14, x=0.62)], [("whip", "brought")], "explain", 7)
+ADD([], [T("map_inset", "", "brought", ref="Jerusalem", points=[["Gethsemane", 0.78, 0.35], ["Pilate", 0.3, 0.62]], item_words=["brought", "Pilate"], x=0.8, y=0.26)],
+    [("whip", "brought")], "explain", 7)
 SHOT([bg("bg-pilate-court-01"), fx("rays", 0.6), L("ch-pilate-01", x=0.64, fy=0.98, h=0.66, enter="slide_r", at="Pilate"), FG("ch-crowd-angry-01", 0.06, 1.4, 0.9)],
      [T("label", "PILATE", "Pilate", trait="Roman governor of Judea", x=0.3, y=0.3, point=[0.6, 0.58], anim="fly_l", rot=-4)],
      [("pop", "Pilate")], cam("push_in", 1.1, 0.55, 0.55), "DESERT", "VT-05", "medium", "definition", 6)
 ADD([L("ch-jesus-teaching-01", "mid", x=0.3, fy=0.98, h=0.6, enter="slide_l", at="questioned", motion="walk_r")],
-    [T("keyword", "NO [CRIME]", "crime", y=0.14)], [("stamp", "crime")], "reveal", 7)
+    [T("clock", "Friday · early morning", "questioned", to=7, r=0.1, x=0.86, y=0.2, **{"from": 5})], [("tick", "questioned"), ("stamp", "crime")], "reveal", 7)
 SHOT([bg("bg-pilate-court-01"), fx("spotlight", 0.62, 0.95, 0.9), L("ch-pilate-01", x=0.62, fy=0.98, h=0.66, enter="cut")],
      [T("keyword", "TREASON", "treason", tone="red", anim="slam", y=0.14, x=0.3)], [("hit", "treason")], cam("push_in", 1.3, 0.55, 0.5), "CURSE", "VT-05", "close", "reveal", 8)
 ADD([L("pr-gold-crown-01", "support", x=0.26, fy=0.66, h=0.2, enter="drop", at="king", motion="pulse")],
@@ -167,13 +169,12 @@ ADD([L("pr-gold-crown-01", "support", x=0.26, fy=0.66, h=0.2, enter="drop", at="
 SHOT([bg("bg-crowd-square-01"), fx("rays", 0.5), L("ch-religious-leaders-01", "mid", x=0.2, fy=0.97, h=0.5, enter="slide_l", at="leaders", motion="shake")],
      [T("keyword", "PRESSED [HARDER]", "pressed", y=0.14)], [("thud", "pressed")], cam("push_in", 1.08, 0.5, 0.6, amount=1.09), "CURSE", "VT-08", "wide", "emotion_peak", 8, grade="red")
 ADD([L("ch-crowd-angry-01", "hero", x=0.6, fy=1.0, h=0.62, enter="rise", at="crowd", motion="shake"), FG("pr-torch-01", 0.92, 1.1, 0.7, 4)],
-    [T("quote_badge", "Crucify him!", "Crucify", x=0.6, y=0.22, rot=-4)], [("crowd_shout", "Crucify"), ("hit", "Crucify")], "emotion_peak", 10)
+    [T("quote_badge", "Crucify him!", "Crucify", x=0.6, y=0.22, rot=-4), T("pov", "JERUSALEM · AD 33", 0, sub="You are in the crowd", y=0.88)], [("crowd_shout", "Crucify"), ("hit", "Crucify")], "emotion_peak", 10)
 SHOT([bg("bg-pilate-court-01", clip=[0, 0.5], skew=0.05), bg("bg-crowd-square-01", clip=[0.5, 1.0], skew=0.05),
-      L("pr-scales-01", "support", x=0.5, fy=0.42, h=0.24, enter="pop", at="choice", motion="sway")],
-     [T("keyword", "A [CHOICE]", "choice", y=0.14)], [("ding", "choice")], cam("push_in", 1.0), "DESERT", "VT-14", "medium", "contrast", 7)
-ADD([L("ch-jesus-teaching-01", x=0.25, fy=0.98, h=0.56, enter="slide_l", at="Jesus"), L("ch-barabbas-01", x=0.76, fy=0.98, h=0.56, enter="slide_r", at="Barabbas")],
-    [T("label", "JESUS", "Jesus", x=0.25, y=0.9, anim="pop"), T("label", "BARABBAS", "Barabbas", trait="a prisoner", x=0.76, y=0.88, anim="pop")],
-    [("whip", "Jesus"), ("whip", "Barabbas")], "contrast", 8)
+      L("pr-scales-01", "support", x=0.5, fy=0.42, h=0.24, enter="pop", at="choice", motion="sway"), fx("rays", 0.5), FG("ch-crowd-angry-01", 0.05, 1.4, 0.9)],
+     [T("choice", "Who would YOU set free?", "choice", items=[{"asset": "ch-jesus-teaching-01", "label": "JESUS"}, {"asset": "ch-barabbas-01", "label": "BARABBAS"}])],
+     [("ding", "choice")], cam("push_in", 1.0), "DESERT", "VT-14", "medium", "contrast", 7)
+ADD([L("pr-prisoner-chains-01", "support", x=0.92, fy=0.99, h=0.1, enter="drop", at="prisoner", motion="shake")], [], [("whip", "Jesus"), ("whip", "Barabbas")], "contrast", 8)
 SHOT([bg("bg-crowd-square-01"), fx("rays", 0.5), L("ch-crowd-angry-01", x=0.5, fy=1.0, h=0.6, enter="cut", motion="shake"),
       L("ch-barabbas-01", "mid", x=0.85, fy=0.96, h=0.46, enter="rise", at="Barabbas", motion="float")],
      [T("keyword", "BARABBAS", "Barabbas", tone="red", y=0.14, anim="slam")], [("crowd_shout", "chose")], cam("pan_lr", 1.12, 0.5, 0.6), "CURSE", "VT-08", "wide", "reveal", 9,
@@ -205,16 +206,15 @@ SHOT([bg("bg-builtin-glory"), fx("rays", 0.5), L("pr-god-crown-symbol-01", x=0.5
      [T("chapter_title", "The Deeper Why", "deeper", ref="WHY 3", y=0.82, anim="slam_big")], [("choir_swell", "deeper")],
      cam("push_in", 1.0), "GLORY", "VT-03", "wide", "reveal", 8, transition_in="flash")
 SHOT([bg("bg-golgotha-dusk-01"), fx("clouds"), fx("rays", 0.5), L("pr-old-scroll-01", "support", x=0.5, fy=0.5, h=0.2, enter="pop", at="Isaiah", motion="float")],
-     [T("ruler", "YEARS EARLIER", "seven", **{"from": 0, "to": 700}), UNDER("ISAIAH", 0.5, 0.56, "Isaiah")],
-     [("tick", "seven"), ("page_turn", "Isaiah")], cam("pan_rl", 1.08, 0.5, 0.5), "PAPER", "VT-15", "wide", "explain", 7, grade="sepia")
-SHOT([bg("bg-builtin-bible_page"), L("pr-old-scroll-01", "support", x=0.88, fy=0.9, h=0.14, enter="pop", at="He", motion="pulse")],
-     [T("verse_card", lines[len(scenes)][0], 0, plain=True, ref="Isaiah 53:5", highlight=["pierced for our transgressions", "crushed for our iniquities"], anim="cut")],
-     [("page_turn", 0), ("boom_low", "pierced")], cam("push_in", 1.0), "PAPER", "VT-07", "card", "scripture", 7)
+     [T("golden_thread", "About 700 years apart", "seven", ref="Isaiah 53:5", sub="He was pierced for our transgressions",
+        items=["1 Peter 2:24"], trait="who his own self bore our sins in his body on the tree")],
+     [("tick", "seven"), ("page_turn", "Isaiah")], cam("pan_rl", 1.08, 0.5, 0.5), "PAPER", "VT-15", "wide", "explain", 7, grade="sepia",
+     notes="Golden thread (N1) held over two sentences: Isaiah's prophecy -> fulfilled at the cross.")
+ADD([L("pr-old-scroll-01", "support", x=0.9, fy=0.95, h=0.12, enter="pop", at="pierced", motion="pulse")], [], [("boom_low", "pierced"), ("choir_swell", "crushed")], "scripture", 7)
 SHOT([bg("bg-golgotha-dusk-01"), fx("rays", 0.5), L("ch-jesus-cross-01", x=0.5, fy=0.99, h=0.8, enter="cut", motion="none")],
      [T("equation", "His sins", "sins", shape="=", items=["0"], x=0.5, y=0.14)], [("click", "sins")], cam("push_in", 1.15, 0.5, 0.4), "GLORY", "VT-02", "medium", "definition", 7,
      grade="glow")
-ADD([L("pr-heart-01", "support", x=0.82, fy=0.45, h=0.16, enter="pop", at="ours", motion="pulse")], [T("keyword", "FOR [OURS]", "ours", y=0.82, anim="slam")],
-    [("heartbeat", "ours")], "reveal", 9)
+ADD([L("pr-heart-01", "support", x=0.92, fy=0.99, h=0.12, enter="pop", at="ours", motion="pulse")], [], [("heartbeat", "ours")], "reveal", 9)
 SHOT([bg("bg-builtin-bible_page"), L("pr-gift-box-01", "support", x=0.88, fy=0.9, h=0.15, enter="pop", at="For", motion="pulse")],
      [T("verse_card", lines[len(scenes)][0], 0, plain=True, ref="Romans 6:23", highlight=["wages of sin is death", "free gift of God is eternal life"], anim="cut")],
      [("page_turn", 0), ("sparkle", "gift")], cam("push_in", 1.0), "PAPER", "VT-07", "card", "scripture", 7)
@@ -233,14 +233,15 @@ SHOT([bg("bg-builtin-grid"), L(P + "book-01", x=0.18, fy=1.0, h=0.72, enter="sli
      [T("word_study", "Ransom", "ransom", sub="A price paid to set someone free.", trait="freedom", item_words=["paid"], x=0.55, y=0.42),
       UNDER("SET FREE", 0.82, 0.88, "free")], [("page_turn", "ransom"), ("sparkle", "free")], cam("push_in", 1.0), "PAPER", "VT-11", "medium", "definition", 7)
 SHOT([bg("bg-golgotha-dusk-01"), fx("clouds"), fx("lightning"), L("ch-jesus-cross-01", x=0.34, fy=0.99, h=0.8, enter="cut", motion="none"), FG("ch-crowd-followers-01", 0.95, 1.4, 0.9)],
-     [T("keyword", "ONE [GREEK WORD]", "Greek", y=0.12, x=0.7)], [("wind_gust", "cry")], cam("push_in", 1.1, 0.4, 0.45), "COSMOS", "VT-02", "medium", "reveal", 8, grade="dark")
-ADD([], [T("word_study", "Tetelestai", 0, sub="Paid in full.", trait="finished", item_words=["Tetelestai"], x=0.7, y=0.5, anim="type")], [("typing", 0)], "definition", 8)
+     [T("morph", "FINISHED", "Greek", original="Τετέλεσται", sub="tetelestai", item_words=["word"], x=0.7, y=0.4)], [("wind_gust", "cry"), ("sparkle", "word")],
+     cam("push_in", 1.1, 0.4, 0.45), "COSMOS", "VT-02", "medium", "reveal", 8, grade="dark")
+ADD([], [T("caption_bar", "Tetelestai = paid in full", 0, case="mixed", tone="white", size="small")], [("typing", 0)], "definition", 8)
 SHOT([bg("bg-builtin-glory"), fx("rays", 0.5), L("pr-god-crown-symbol-01", "mid", x=0.5, fy=0.4, h=0.18, enter="cut", motion="pulse")],
      [T("keyword", "IT IS [FINISHED]", "finished", anim="slam_big", y=0.55)], [("choir_swell", "finished")], cam("push_in", 1.0), "GLORY", "VT-12", "medium", "emotion_peak", 10)
 ADD([L("pr-debt-paper-01", "support", x=0.8, fy=0.9, h=0.32, enter="drop", at="debt", motion="none", cross={"at_word": "paid"})],
     [UNDER("PAID", 0.8, 0.95, "paid", size="big", rot=-8)], [("stamp", "paid")], "reveal", 9)
-SHOT([bg("bg-tomb-garden-01"), fx("clouds"), L("pr-tomb-stone-01", "support", x=0.66, fy=0.94, h=0.36, enter="cut", motion="spin_away", at="tomb")],
-     [T("keyword", "3 [DAYS LATER]", "Three", y=0.14)], [("stone_roll", "tomb")], cam("pan_lr", 1.12, 0.5, 0.55), "EDEN", "VT-02", "wide", "reveal", 8, transition_in="dip_black")
+SHOT([bg("bg-tomb-garden-01"), fx("clouds"), fx("dawn", at="Three"), L("pr-tomb-stone-01", "support", x=0.66, fy=0.94, h=0.36, enter="cut", motion="spin_away", at="tomb")],
+     [T("date_stamp", "SUNDAY · DAWN", "Three", x=0.2, y=0.1)], [("stone_roll", "tomb")], cam("pan_lr", 1.12, 0.5, 0.55), "EDEN", "VT-02", "wide", "reveal", 8, transition_in="dip_black")
 ADD([fx("rays", 0.5, at="alive"), L("ch-jesus-risen-01", "hero", x=0.42, fy=0.97, h=0.62, enter="ghost", at="alive", aura=True, motion="float")],
     [T("keyword", "ALIVE", "alive", y=0.14, anim="slam")], [("choir_swell", "alive")], "emotion_peak", 9)
 ADD([L("ch-disciples-01", "mid", x=0.14, fy=0.98, h=0.42, enter="rise", at="fishermen", motion="sway")],
@@ -248,14 +249,16 @@ ADD([L("ch-disciples-01", "mid", x=0.14, fy=0.98, h=0.42, enter="rise", at="fish
 SHOT([bg("bg-modern-office-01"), fx("rays", 0.8), L(P + "point-01", x=0.72, fy=0.98, h=0.72, enter="slide_r", at="So"), L("ch-richard-arms-crossed-01", x=0.27, fy=0.98, h=0.7, enter="cut")],
      [T("caption_bar", "So, why was Jesus killed?", "why", edge="top", case="mixed", size="small")], [("whoosh_soft", 0)], cam("push_in", 1.0), "EDEN", "VT-06", "medium", "callback", 7,
      transition_in="defocus")
-SHOT([bg("bg-builtin-grid"), L(P + "count-01", x=0.2, fy=1.0, h=0.76, enter="slide_l", at="Three")],
-     [T("sticky", "", 0, items=["Power", "Politics", "Love"], item_words=["Three", "whys", "answer"], x=0.62, y=0.52)], [("paper_snap", "whys"), ("ding", "answer")],
+SHOT([bg("bg-builtin-grid")],
+     [T("recap", "Three whys, one answer", 0, items=[{"asset": "ch-religious-leaders-01", "label": "POWER", "at_word": "Three"},
+        {"asset": "ch-pilate-01", "label": "POLITICS", "at_word": "whys"}, {"asset": "pr-heart-01", "label": "LOVE", "at_word": "answer"}])],
+     [("paper_snap", "whys"), ("ding", "answer")],
      cam("push_in", 1.0), "PAPER", "VT-10", "medium", "callback", 8)
 SHOT([bg("bg-temple-court-01"), L("ch-religious-leaders-01", x=0.3, fy=0.98, h=0.62, enter="cut", motion="shake")],
      [T("keyword", "FOR [POWER]", "power", y=0.14, x=0.68)], [("coin", "power")], cam("push_in", 1.2, 0.4, 0.55), "CURSE", "VT-05", "medium", "callback", 7,
      notes="Callback montage (S9): quick on purpose.")
 SHOT([bg("bg-pilate-court-01"), L("ch-pilate-01", x=0.66, fy=0.98, h=0.66, enter="cut")],
-     [T("keyword", "FOR [POLITICS]", "politics", y=0.14, x=0.32)], [("sword_ring", "politics")], cam("push_in", 1.2, 0.6, 0.55), "DESERT", "VT-05", "medium", "callback", 7)
+     [T("quote_badge", "For politics", "politics", x=0.32, y=0.2, rot=-3)], [("sword_ring", "politics")], cam("push_in", 1.2, 0.6, 0.55), "DESERT", "VT-05", "medium", "callback", 7)
 SHOT([bg("bg-builtin-glory"), fx("burst", 0.5, 0.55, 0.8), L("pr-heart-01", "hero", x=0.5, fy=0.66, h=0.3, enter="pop", at=0, motion="pulse"),
       L("pr-god-crown-symbol-01", "support", x=0.5, fy=0.32, h=0.18, enter="fade", at="God", motion="pulse")],
      [T("keyword", "FOR [LOVE]", "love", y=0.84, anim="slam")], [("choir_swell", "love")], cam("push_in", 1.0), "GLORY", "VT-12", "card", "emotion_peak", 10)
@@ -265,7 +268,7 @@ SHOT([bg("bg-builtin-bible_page"), L("pr-heart-01", "support", x=0.88, fy=0.9, h
 SHOT([bg("bg-builtin-speedlines"), L(P + "point-01", x=0.5, fy=1.0, h=0.8, enter="rise", at="That")],
      [T("big_word", "YOU", "you", tone="orange", anim="slam_big", y=0.25, behind=False)], [("hit", "you")], cam("push_in", 1.0), "GLORY", "VT-12", "medium", "emotion_peak", 10)
 ADD([L(P + "point-01", x=0.5, fy=1.0, h=0.8, enter="cut", poses=[{"asset": P + "think-01", "at_word": "Why"}])],
-    [T("big_word", "WHY?", "Why", tone="red", anim="slam", y=0.25, behind=False)], [("hit", "Why")], "callback", 9)
+    [T("quote_badge", "Why was he killed?", "Why", x=0.5, y=0.22, rot=3)], [("hit", "Why")], "callback", 9)
 ADD([fx("rays", 0.5, at="live"), L(P + "point-01", x=0.5, fy=1.0, h=0.8, enter="cut", poses=[{"asset": P + "wave-01", "at_word": "live"}])], [T("big_word", "LIVE", "live", tone="orange", anim="slam_big", y=0.25, behind=False), T("caption_bar", "So you could live", "So", case="mixed", tone="white")],
     [("choir_swell", "live")], "emotion_peak", 10)
 SHOT([bg("bg-galilee-hill-01"), fx("clouds"), L(P + "explain-01", x=0.5, fy=0.98, h=0.7, enter="cut", motion="idle_bob"), FG("ch-crowd-followers-01", 0.08, 1.4, 0.9)],
@@ -288,6 +291,7 @@ plan = {"version": 1, "meta": dict(SRC["meta"]), "cast": SRC["cast"], "pronuncia
         "scenes": scenes,
         "qc": {"warnings": [
             "v3: held shots (cont), 3–4 layers (fx/ambient + mid + hero + support + blurred fg), script-driven motion, labels under props.",
+            "v3.1 (2026-12-04): keyword cut to <25 %; signature devices added: date_stamp x2, hidden_lamp, mascot, myth_bible, map_inset, clock, pov, choice, golden_thread, morph, storm->dawn, recap.",
             "Mix c00: clouds/stars/rays fx, slam_big, list build with labels under props + red slashes, word build, big word, sticky framework, quote badge, tracker.",
             "Mix c01: dip, slide-down, rays/spotlight, equation, word study, orbit, bars, stack, pointer tag, caption, card, strike.",
             "Mix c02: thunderstorm (rain + lightning) arrest, torches, chains, pointer tags, crowd shake, quote badge, slanted split, lens, ripples, counter, dark-sun storm.",

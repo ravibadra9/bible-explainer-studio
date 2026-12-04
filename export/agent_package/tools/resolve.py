@@ -334,8 +334,8 @@ def resolve(project: Path, settings: dict | None = None, fix: bool = True):
                                 "pre_roll": False, "gain_db": tb.get("say_gain_db", 0)})
                 else:
                     print(f"  ! {s['id']}: pronunciation clip not found: {tb['say']}")
-        # audio logo (2026-12-04): the shofar call opens every chapter (Settings "audio_logo", on by default)
-        if (settings or {}).get("audio_logo", True) and any(c.get("first_scene") == s["id"] for c in plan.get("chapters", [])):
+        # audio logo: OFF by default (user removed the shofar 2026-12-04: "bekar hai"); Settings "audio_logo": true brings it back
+        if (settings or {}).get("audio_logo", False) and any(c.get("first_scene") == s["id"] for c in plan.get("chapters", [])):
             sfx.append({"id": "shofar", "frame": 0, "pre_roll": False, "gain_db": 0, "auto": True})
         prev = out_scenes[-1] if out_scenes else None
         if s.get("transition_in") in ("defocus", "slide_down"):

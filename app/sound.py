@@ -88,24 +88,55 @@ def estimate(plan, timeline):
     return {"sfx_to_make": s_todo, "music_to_make": m_todo, "credits": cs + MUSIC_CREDITS * len(m_todo)}
 
 
-def make_library(api, cache, plan, timeline, progress=None):
+AUDIO_EXT = {".mp3", ".wav", ".ogg", ".m4a", ".flac", ".aac"}
+
+
+def sfx_ids_in(timeline_or_plan):
+    return sorted({x["id"] for s in timeline_or_plan["scenes"] for x in s.get("sfx", []) if not x.get("file")})
+
+
+def import_user_sfx(folder: Path, wanted=None):
+    """Copy the user's own sound files into the library when the file name matches an SFX id
+    ('Hammer Clang.wav' -> hammer_clang). Files already in the library are kept (no re-making, no paying).
+    Returns the list of ids taken from the folder."""
+    import re, subprocess
+    if not folder or not Path(folder).is_dir():
+        return []
+    (LIB / "sfx").mkdir(parents=True, exist_ok=True)
+    taken = []
+    for p in Path(folder).rglob("*"):
+        if not p.is_file() or p.suffix.lower() not in AUDIO_EXT:
+            continue
+        sid = re.sub(r"[^a-z0-9]+", "_", p.stem.lower()).strip("_")
+        if (wanted is not None and sid not in wanted) or sfx_path(sid).exists():
+            continue
+        if p.suffix.lower() == ".mp3":
+            shutil.copy2(p, sfx_path(sid))
+        else:
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(p), "-b:a", "192k", str(sfx_path(sid))], check=True,
+                           creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+        taken.append(sid)
+    return taken
+
+
+def make_library(api, cache, plan, timeline, progress=None, workers=4):
+    """Make the missing SFX and music beds. SFX are sent in parallel (up to `workers`), music runs beside them."""
+    from concurrent.futures import ThreadPoolExecutor, as_completed
     (LIB / "sfx").mkdir(parents=True, exist_ok=True)
     (LIB / "music").mkdir(parents=True, exist_ok=True)
     todo_s = [s for s in sfx_needed(timeline) if not sfx_path(s).exists()]
     todo_m = [m for m in moods_needed(plan) if not music_paths(m)]
     n = len(todo_s) + len(todo_m)
     k = 0
-    for sid in todo_s:
-        if progress:
-            progress(k, n, f"sound effect: {sid}")
+
+    def one_sfx(sid):
         prompt, secs = SFX[sid][0], SFX[sid][1]
         f, _ = cache.run(api, "sfx", {"text": prompt, "seconds": secs}, lambda p=prompt, s=secs: api.submit_sfx(p, s),
                          label=f"sfx {sid}")
         shutil.copy(f, sfx_path(sid))
-        k += 1
-    for mood in todo_m:
-        if progress:
-            progress(k, n, f"music: {mood} (takes a few minutes)")
+        return f"sound effect ready: {sid}"
+
+    def one_music(mood):
         params = {"text": MOODS[mood], "instrumental": True}
         f, task = cache.run(api, "music", params, lambda d=MOODS[mood]: api.submit_music(d, True), label=f"music {mood}")
         shutil.copy(f, LIB / "music" / f"{mood}-01.mp3")
@@ -115,6 +146,14 @@ def make_library(api, cache, plan, timeline, progress=None):
                 api.download(urls[1], LIB / "music" / f"{mood}-02.mp3")
             except Exception:
                 pass
-        k += 1
+        return f"music ready: {mood}"
+
+    with ThreadPoolExecutor(max_workers=max(1, workers)) as ex:
+        futs = [ex.submit(one_sfx, s) for s in todo_s] + [ex.submit(one_music, m) for m in todo_m]
+        for f in as_completed(futs):
+            msg = f.result()
+            k += 1
+            if progress:
+                progress(k, n, msg)
     if progress:
         progress(n, n, "sound library ready")

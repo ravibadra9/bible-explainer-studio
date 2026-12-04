@@ -141,7 +141,7 @@ render, `scripts/render_qa.py <video>` (blank / black screens). Plans must alrea
 13. **POV:** once per chapter at a big moment = `pov` overlay ("JERUSALEM · AD 33" / "You are in the crowd") on a deep shot.
 14. **Hidden lamp:** one tiny `hidden_lamp` per video in a quiet corner of a painting; near the end ask "Where did you spot the lamp?".
 15. **Original-language voice:** a key `morph` carries `say` (pronunciation clip, `app/say_word.py`, paid — ask first).
-16. **Audio logo:** the shofar opens every chapter automatically (`library/sfx/shofar.mp3`, Settings `audio_logo`).
+16. **Audio logo: REMOVED** (user 2026-12-04: the shofar is not wanted). Never add it; `audio_logo` stays off.
 
 **Pace comes first (pace-and-layers):** every device above sits ON a held shot (median shot ≥ 4 s, 3–4 layers). Card
 devices (golden_thread, myth_bible, compare, artifact, guess) go on a painting — their see-through scrim keeps the
