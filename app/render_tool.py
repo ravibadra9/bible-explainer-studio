@@ -471,7 +471,9 @@ class Tool(ctk.CTk):
         if d["gpu"] is None:
             v.configure(text="not measured")
         else:
-            v.configure(text=f"{d['gpu']:.0f} %  ·  {d['gpu_temp']:.0f}°C")
+            t = d["gpu_temp"] or 0
+            v.configure(text=f"{d['gpu']:.0f} %  ·  {t:.0f}°C",
+                        text_color=BAD if t >= render.HOT_REST else WARN if t >= render.HOT_SLOW else ("gray10", "gray90"))
             b.set(d["gpu"] / 100)
         v, b = self.tiles["vram"]
         if d["vram_total"]:
@@ -484,8 +486,10 @@ class Tool(ctk.CTk):
             self.tiles["elapsed"][0].configure(text=hms(rs["elapsed_s"]))
             self.tiles["sections"][0].configure(text=f"{rs['sections_done']} / {rs['sections']}")
             self.tiles["sections"][1].set(rs["done_frames"] / max(1, rs["total"]))
-            ws = [f"{k} worker ({'graphics card' if v['gl'] == 'angle' else 'processor'}): section {v['section']}, "
-                  f"frame {v['frame']}/{v['of']}" for k, v in rs["workers"].items()]
+            ws = [f"{k} worker: {v['note']}" if not v.get("section") else
+                  f"{k} worker ({'graphics card' if v['gl'] == 'angle' else 'processor'}): section {v['section']}, "
+                  f"frame {v['frame']}/{v['of']}" + (f"  ·  {v['note']}" if v.get("note") else "")
+                  for k, v in sorted(rs["workers"].items())]
             self.workers_lbl.configure(text="\n".join(ws) or "")
         if d.get("gpu_name"):
             self.tiles["gpu"][0].master.winfo_children()[0].configure(text=f"GPU · {d['gpu_name'].replace('NVIDIA GeForce ', '')}")
@@ -753,12 +757,15 @@ class Tool(ctk.CTk):
             self.step(6, "run")
             q = 1080 if self.ts.get("quality", "1080p").startswith("1080") else 720
             wk = render.default_workers()
-            self.log("Render workers: " + " + ".join(f"{n} ({'graphics card' if g == 'angle' else 'processor'}, {c} tabs)" for n, g, c in wk))
+            self.log("Render workers: " + " + ".join(f"{n} ({'graphics card' if g == 'angle' else 'processor'}, {c} tabs"
+                                                     f"{', only when the GPU has room' if x else ''})" for n, g, c, x in wk))
+            self.log(f"GPU heat rules: half speed at {render.HOT_SLOW}°C, rest at {render.HOT_REST}°C until {render.COOL_OK}°C, "
+                     f"emergency stop at {render.HOT_KILL}°C (the CPU keeps rendering).")
 
             def stats(sn):
                 self.render_stats = sn
             final = render.run(project, q, lambda f, m: self.step(6, "run", f"{f * 100:.0f}%", f), stats=stats,
-                               stop=self.stop_ev, workers=wk, gpu_busy=self.mon.gpu_busy)
+                               stop=self.stop_ev, workers=wk, monitor=lambda: self.mon.data)
             self.step(6, "ok")
 
             # 8 ---------------------------------------------------------------- final check + copy

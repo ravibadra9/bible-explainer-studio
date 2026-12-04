@@ -23,6 +23,15 @@ class Stopped(Exception):
     pass
 
 
+class TooHot(Exception):
+    pass
+
+
+# GPU heat / load rules (°C, %). The GPU worker draws as much as it can; the CPU worker keeps going all the time.
+HOT_SLOW, HOT_REST, COOL_OK, HOT_KILL = 78, 85, 72, 90   # half tabs · rest until COOL_OK · stop the section now
+GPU_FULL, VRAM_FULL = 95, 0.90                            # GPU full -> its next section is drawn on the CPU
+
+
 def default_workers():
     """[(name, gl, concurrency)]: a GPU worker always (Chrome falls back by itself if there is no GPU), plus a CPU
     worker on machines with enough cores and memory."""
@@ -32,9 +41,11 @@ def default_workers():
         ram_gb = psutil.virtual_memory().total / 2 ** 30
     except Exception:
         ram_gb = 8
-    w = [("GPU", "angle", max(2, cores // 2))]
+    w = [("GPU", "angle", max(2, cores // 2), False)]
     if cores >= 8 and ram_gb >= 12:
-        w.append(("CPU", "swangle", max(2, cores // 4)))
+        w.append(("CPU", "swangle", max(2, cores // 4), False))
+    if cores >= 12 and ram_gb >= 16:  # a 2nd GPU worker that only starts a section while the GPU has room
+        w.append(("GPU-2", "angle", max(2, cores // 4), True))
     return w
 
 
@@ -47,8 +58,11 @@ def _kill(p):
 
 
 def run(project: Path, quality=1080, progress=None, section_s=SECTION_S, stats=None, stop: threading.Event | None = None,
-        workers=None, gpu_busy=None):
-    """progress(fraction, message); stats(dict) with fps / eta / per-worker state; stop = Event to pause (parts kept)."""
+        workers=None, gpu_busy=None, monitor=None):
+    """progress(fraction, message); stats(dict) with fps / eta / per-worker state; stop = Event to pause (parts kept).
+    monitor() -> {"gpu": %, "gpu_temp": °C, "vram_used", "vram_total", "cpu": %, "ram_used", "ram_total"} (app/sysmon.py)
+    turns on the heat / load rules above; without it every worker just renders."""
+    mon = monitor or (lambda: {})
     tl_path = project / "build" / "timeline.json"
     tl = json.loads(tl_path.read_text(encoding="utf-8"))
     fps, total = tl["fps"], tl["durationInFrames"]
@@ -109,6 +123,12 @@ def run(project: Path, quality=1080, progress=None, section_s=SECTION_S, stats=N
             last = (last + [line])[-20:]
             if "error" in line.lower() and not line.lstrip().startswith("at "):
                 err_lines = (err_lines + [line])[-4:]  # the stack after an error can be longer than 20 lines
+            if gl == "angle" and (mon().get("gpu_temp") or 0) >= HOT_KILL:
+                _kill(p)  # far too hot: stop this section now, it goes back in the queue
+                p.wait()
+                procs.pop(name, None)
+                tmp.unlink(missing_ok=True)
+                raise TooHot()
             m = re.search(r"Rendered (\d+)/(\d+)", line)
             if m:
                 with lock:
@@ -128,31 +148,68 @@ def run(project: Path, quality=1080, progress=None, section_s=SECTION_S, stats=N
             raise RuntimeError("\n".join((err or clean)[-4:]))
         tmp.replace(parts_dir / f"part_{i:03d}.mp4")
 
-    def worker(name, gl0, conc):
+    def idle(name, note, secs=3):
+        with lock:
+            live[name] = {"section": 0, "frame": 0, "of": 0, "gl": "angle", "note": note}
+        report(f"{name}: {note}")
+        stop.wait(secs)
+        with lock:
+            live.pop(name, None)
+
+    def gpu_room(d):
+        if not d or d.get("gpu") is None:
+            return False
+        ram_free = (d.get("ram_total") or 0) - (d.get("ram_used") or 0)
+        return d["gpu"] < 60 and d.get("cpu", 100) < 80 and ram_free > 6 and (d.get("gpu_temp") or 0) < HOT_SLOW - 3
+
+    def worker(name, gl0, conc, extra=False):
         nonlocal done_frames
         while not stop.is_set() and not errors:
+            gl, c, note = gl0, conc, ""
+            if gl0 == "angle":
+                d = mon()
+                t = d.get("gpu_temp") or 0
+                if t >= HOT_REST:  # rest the GPU until it cools; the CPU worker keeps rendering
+                    while not stop.is_set() and (mon().get("gpu_temp") or 0) > COOL_OK:
+                        idle(name, f"cooling down ({mon().get('gpu_temp') or t:.0f}°C)")
+                    continue
+                if extra and not gpu_room(d):
+                    if todo.empty():
+                        return
+                    idle(name, "waiting (GPU has no spare room)", 5)
+                    continue
+                if t >= HOT_SLOW:
+                    c, note = max(2, conc // 2), f"half speed, GPU hot ({t:.0f}°C)"
+                full = (d.get("gpu") or 0) >= GPU_FULL or (d.get("vram_total") and d["vram_used"] / d["vram_total"] >= VRAM_FULL)
+                if full or (gpu_busy and gpu_busy()):
+                    gl, note = "swangle", "GPU full: this section on the CPU"
             try:
                 i = todo.get_nowait()
             except queue.Empty:
                 return
-            gl = gl0
-            if gl0 == "angle" and gpu_busy and gpu_busy():
-                gl = "swangle"  # graphics card is full: draw this section on the CPU
             with lock:
-                live[name] = {"section": i + 1, "frame": 0, "of": sections[i][1] - sections[i][0] + 1, "gl": gl}
+                live[name] = {"section": i + 1, "frame": 0, "of": sections[i][1] - sections[i][0] + 1, "gl": gl, "note": note}
+            if note:
+                report(f"{name}: {note}")
             try:
                 try:
-                    render_section(name, i, gl, conc)
+                    render_section(name, i, gl, c)
                 except RuntimeError:
                     if gl == "swangle":
                         raise
                     with lock:
                         live[name].update(frame=0, gl="swangle", retry=True)
                     report(f"{name}: section {i + 1} failed on the GPU, trying again on the CPU")
-                    render_section(name, i, "swangle", conc)
+                    render_section(name, i, "swangle", c)
             except Stopped:
                 todo.put(i)
                 return
+            except TooHot:
+                todo.put(i)
+                with lock:
+                    live.pop(name, None)
+                report(f"{name}: GPU over {HOT_KILL}°C, section {i + 1} stopped and put back; cooling down")
+                continue
             except Exception as e:  # noqa: BLE001
                 errors.append(f"Section {i + 1} failed. Press Render again to continue from here.\n{e}")
                 stop.set()
