@@ -1,10 +1,66 @@
-# HANDOFF — read this first (written 2026-12-03; **latest state: section "Update 2026-12-04" at the end**)
+# HANDOFF — read this first (Status now = 2026-12-04, ~9 PM IST)
 
-## Who / how to talk
+**Talking to the user:** beginner, writes Hinglish → simple English, short steps, short messages. Show the ai33pro cost
+before every paid step and wait for a yes. Never paste API keys. **User rule (2026-12-04): do nothing without asking;
+never render until the user says so.** New machine / other agent: `AGENT_START.md` first.
+
+## Status now (this section wins over everything under "History")
+
+### Done
+- **Style is locked and studied:** `docs/EDITING_STYLE_BIBLE.md` = mixed style of all references (§1 technique names,
+  §3 decision table, §4 hard rules, §5 frame studies of Ref 3 / Ref A / Ref 4, §6 eight new refs, §7 signature devices).
+  8 new reference videos studied every frame → `reference/NEW_REFS_FRAME_STUDY.md` (136 devices). ≈ 222 devices total.
+- **Voice:** narrator + verse = ElevenLabs **David** (`elevenlabs_gSaBu1pZi4Eb56QGbOoS`), speed **0.92**, word budget
+  = minutes × 165. `app_settings.json` is not in git (example: `app_settings.example.json`).
+- **Engine:** new devices batch 1 + batch 2 (`engine/src/Templates.tsx`), held shots (`"cont": true`), 16 signature
+  devices (date/map, clock, morph, choice, oil-lamp mascot, storm→dawn, recap, golden thread, myth vs Bible, compare,
+  artifact, guess, POV, hidden lamp, `say` pronunciation, shofar chapter logo). Fields: `docs/PLAN_FORMAT.md`.
+  ⚠ Engine TypeScript of batch 2 not compiled yet on this PC (`npm install` in `engine/` not run).
+- **Quality gates:** `app/planfile.py` (now FAILS on keyword > 25 %, same device 3× in a row, < 5 devices per chapter,
+  < 6 signature devices) · `app/plan_stats.py` · `app/layout.py <proj>` (out of frame, overlaps, too-fast props,
+  shots ≥ 4 s, 3–4 layers, motion per chapter; 0 errors needed) · `scripts/render_qa.py <video>` (no blanks).
+  Run Python with `-I -X utf8` in Git Bash, or the ✓/✗ signs crash the print.
+- **Projects:**
+  - `projects/why-jesus-killed-v3/` — our latest plan (47 held shots, 37 FX layers), rendered 2026-12-04 01:50
+    (before signature batch 2). v2 and the other agent's version are kept for comparison (75 % vs our older 72 %).
+  - `projects/who-was-jesus/` — pilot. v1 rendered (3:08). **Plan v2** written 2026-12-03 (`build_plan.py`, 72 scenes,
+    same words → cached voice 0 credits, same 56 images; v1 kept as `build_plan_v1.py` / `plan_v1.json`). User said
+    "not now" to its preview. ⚠ v2 is **outdated**: it fails the new planfile variety checks (50/99 texts are plain
+    keywords) and its painting changes every ~2.5 s, against the newer "held shots ≥ 4 s" rule (memory pace-and-layers).
+    Re-plan it like v3 before any render.
+- **Bundles for other AIs:** `export/package.zip` (agent package + validators; rubric `export/RATING_RUBRIC.md`) and
+  **`export/muse_bundle.zip`** (24 MB: `00_PROMPT_FOR_MUSE.md` + style rules + all frame sheets) so muse.ai can study
+  more references frame by frame in the same format as bible §5. Its answers → paste back → add to the bible.
+- GitHub: `origin` = github.com/ravibadra9/bible-explainer-studio (logged in, main up to date at `6e5114f`).
+  Images, voice, music, renders stay on this PC (git-ignored).
+
+### Next (in this order — ask the user before each)
+1. `cd engine && npm install`, then check one still frame of each batch-2 template.
+2. Re-plan the pilot `who-was-jesus` (or the next new video) with held shots + signature devices, so it passes planfile,
+   plan_stats and layout.py. Then ask → 720p preview → `render_qa.py` → 1080p.
+3. If the user brings muse.ai results: add each video as a §5 section + §1/§3 rows in the bible (same format).
+4. Ideas: sound-per-device study, local WEB Bible for verse checks, one art style for backgrounds and characters,
+   then a full new video and rate it again (target 90–95 %).
+
+### Open questions waiting on the user
+- Render v4 / a new video with the 16 signature devices? (user said: templates only until asked)
+- Paid extras need a yes each time: `say` pronunciation clips and the shofar logo (ai33pro; show the cost first).
+- Character voice for Richard not chosen yet.
+- Ref 5 opening replica (`projects/ref5-opening`) still waits for the user's 14 images (`PROMPTS.md`).
+- Credits: the why-jesus-killed run cost 10,825 by balance but 6,968 by our ledger (3,857 unexplained); check the
+  ai33pro usage page. Remind once: regenerate the ai33pro key that was pasted in an old chat.
+
+---
+
+# History (older notes — may be outdated; "Status now" above wins)
+
+## Old HANDOFF (written 2026-12-03, updated until 2026-12-04 early morning)
+
+### Who / how to talk
 The user is a beginner, writes Hinglish; reply in **simple English, short steps, short messages**. They said not to worry
 about ai33pro credits for quality, but still **show the cost estimate before every paid step**. Never paste API keys.
 
-## Read these files (they hold everything decided)
+### Read these files (they hold everything decided)
 1. `PLAN.md` — every decision, rules, milestones and status (long; skim headings).
 2. `docs/memory/*.md` — memory notes (style locked, sound preferences, presenter design). Same notes exist in
    Claude's project memory.
@@ -13,7 +69,7 @@ about ai33pro credits for quality, but still **show the cost estimate before eve
 4. `reference/DEVICE_CATALOG.md` (~80 devices from 5 reference videos), `reference/STYLE_PROFILE.md` (numbers),
    `reference/REF5_OPENING_BREAKDOWN.md`, `docs/PLAN_FORMAT.md` (all plan.json fields incl. v1.1 additions).
 
-## What works (all tested)
+### What works (all tested)
 - App `Start Studio.bat` (CustomTkinter, 3 pages: Studio steps 1–4, Render, Settings). Steps 1 plan, 2 images
   (folder/zip → green/magenta key / AI remover → ✅⚠️❌), 3 voice+music+SFX (cost first, never-pay-twice cache),
   **Render** (`app/render.py`: 2-min sections, resume, frame-exact MPEG-TS join, adds mix.wav, opens MP4).
@@ -25,7 +81,7 @@ about ai33pro credits for quality, but still **show the cost estimate before eve
 - Sound: 30 SFX (`library/sfx`; the 9 new ones have no pitch variants yet), music moods made: **mystery, warm, somber, hopeful** (`library/music`).
   Max SFX, hard ducking, mix −16 LUFS (user preferences).
 
-## Status (updated 2026-12-03, 9 PM; the old chat was exported to Downloads as a backup)
+### Status (updated 2026-12-03, 9 PM; the old chat was exported to Downloads as a backup)
 **Pilot "Who Was Jesus? Why He Died?" v1 is rendered:** `projects/who-was-jesus/out/Who_Was_Jesus_Why_He_Died_1080p.mp4`
 (3:08, 53 scenes, 56 images all imported, voice + 4 music moods + 30 SFX mixed; ≈14,800 ai33pro credits spent; the
 voice is cached, so re-planning with the SAME script text costs 0 credits).
@@ -39,7 +95,7 @@ Files: `build_plan.py` (scenes; re-run → plan.json), `fill_prompts.py` (prompt
 5. Small: code clouds look like white blobs on painted skies (remove); end-screen boxes behind the presenter;
    an empty grid moment at ~1:04.
 
-## Next (in this order)
+### Next (in this order)
 1. Frame study (user will give the reference paths in the new chat): Ref 3 is DONE (`docs/EDITING_STYLE_BIBLE.md` §5,
    sheets in `reference/study_Ref3/`). DONE too (2026-12-03): Ref A and Ref 4 sections in §5 (sheets in `reference/study_RefA/`, `reference/study_Ref4/`). Older note: Ref A (`reference/bible_animations.mp4`, sheets in
    `reference/study_RefA/`, 13 × 2 min), Ref 4 (only rough study so far) and any new references the user gives.
@@ -55,7 +111,7 @@ Files: `build_plan.py` (scenes; re-run → plan.json), `fill_prompts.py` (prompt
    add `--gl=angle`, bundle once for all sections, 720p preview before the 1080p final.
 6. Master prompt for other AI agents (paused by the user; source = CLAUDE.md + EDITING_STYLE_BIBLE + skill rules).
 
-## Other open items
+### Other open items
 - GitHub: folder is a git repo (1 clean commit, images/music/videos/keys ignored). `gh` installed; `gh auth login --web`
   was started (code 6908-1D90, may have expired) — if the user says done, check `gh auth status`, then
   `gh repo create bible-explainer-studio --private --source . --push`. Re-run login if needed.
@@ -65,7 +121,7 @@ Files: `build_plan.py` (scenes; re-run → plan.json), `fill_prompts.py` (prompt
   (`PROMPTS.md`). Ref 4 demo (`projects/ref4-demo`) done with real images.
 - Remind once: regenerate the ai33pro key that was pasted in chat.
 
-## Update 2026-12-03 (late): plan v2 written
+### Update 2026-12-03 (late): plan v2 written
 - Frame study done for Ref A and Ref 4 (bible §5), user confirmed.
 - `projects/who-was-jesus/build_plan.py` = **v2** (v1 kept as `build_plan_v1.py` / `plan_v1.json`): 72 scenes (v1: 53),
   same spoken text per chapter (asserted → cached voice, 0 credits), same 56 assets (0 new images), no `hold`,
@@ -74,7 +130,7 @@ Files: `build_plan.py` (scenes; re-run → plan.json), `fill_prompts.py` (prompt
   → 1080 final. Layout check (`app/layout_check.py`) is still not built.
 
 
-## Update 2026-12-04 — what is new (read this; it overrides older lines above)
+### Update 2026-12-04 — what is new (read this; it overrides older lines above)
 **Voice:** narrator + verse = **David - Engaging, Professional & Clear** `elevenlabs_gSaBu1pZi4Eb56QGbOoS`, speed **0.92**
 (picked by the user after matching the competitor narrator; Liam ranked #208 of 407). Word budget = minutes × **165**.
 `app_settings.json` is not in git — set these two values in Settings on a new PC. Tools: `scripts/voice_print.py`.
