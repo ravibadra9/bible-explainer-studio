@@ -7,7 +7,15 @@ ASSET_RE = re.compile(r"^(bg|ch|pr|fx|card)-[a-z0-9]+(-[a-z0-9]+)*-\d{2}$")
 WORLDS = {"EDEN", "EXILE", "PAPER", "DESERT", "CURSE", "COSMOS", "GLORY"}
 SHOTS = {"wide", "medium", "close", "card"}
 ENTERS = {"cut", "rise", "slide_l", "slide_r", "slide_up", "pop", "drop", "fade", "draw", "grow", "ghost", "peek"}
-TEXT_STYLES = {"keyword", "stack", "label", "verse_card", "bubble", "big_word", "number", "chapter_title", "note", "dict", "tiles", "emote", "stops", "checklist", "numbered", "counter", "roadmap", "caption_bar", "acronym", "evidence", "sticky", "ruler", "orbit", "branch", "equation", "quote_badge", "bars", "pause", "measure", "progress", "bible_map", "distance", "pyramid", "chapter_card", "word_study", "count_tiles", "date_stamp", "map_inset", "clock", "morph", "choice", "mascot", "recap"}
+TEXT_STYLES = {"keyword", "stack", "label", "verse_card", "bubble", "big_word", "number", "chapter_title", "note", "dict", "tiles", "emote", "stops", "checklist", "numbered", "counter", "roadmap", "caption_bar", "acronym", "evidence", "sticky", "ruler", "orbit", "branch", "equation", "quote_badge", "bars", "pause", "measure", "progress", "bible_map", "distance", "pyramid", "chapter_card", "word_study", "count_tiles", "date_stamp", "map_inset", "clock", "morph", "choice", "mascot", "recap", "golden_thread", "myth_bible", "compare", "artifact", "guess", "pov", "hidden_lamp"}
+# Device variety (2026-12-04): the v3 plan used `keyword` for 31 of 91 texts and none of the signature devices, so
+# variety is now enforced here instead of only written in the rules.
+SIGNATURE = ("date_stamp", "map_inset", "clock", "morph", "choice", "mascot", "recap",
+             "golden_thread", "myth_bible", "compare", "artifact", "guess", "pov", "hidden_lamp")
+KEYWORD_MAX = 0.25        # keyword titles: at most this share of all texts
+SAME_RUN_MAX = 2          # the same device at most this many times in a row (labels exempt)
+CHAPTER_KINDS_MIN = 5     # different devices per chapter (chapters with 8+ texts)
+SIGNATURE_MIN = 6         # different signature devices per video (plans with 40+ texts)
 BUILTIN = ("bg-builtin-grid", "bg-builtin-bible_page", "bg-builtin-desk", "bg-builtin-night", "bg-builtin-glory", "bg-builtin-speedlines", "bg-builtin-library")
 
 
@@ -66,9 +74,47 @@ def check(path: Path):
                 warnings.append(f"{sid} text {i}: unknown style '{tb.get('style')}'")
             if "at_word" in tb and not anchor_ok(tb["at_word"], w):
                 errors.append(f"{sid} text {i}: word '{tb['at_word']}' is not in the line")
+            for aid in tb.get("pics", []):
+                if aid not in assets:
+                    errors.append(f"{sid} text {i}: picture '{aid}' is not in the assets list")
+            if tb.get("say") and not (Path(path).parent / tb["say"]).exists():
+                warnings.append(f"{sid} text {i}: pronunciation clip '{tb['say']}' not made yet (app/say_word.py, paid)")
         for x in s.get("sfx", []):
             if "at_word" in x and not anchor_ok(x["at_word"], w):
                 errors.append(f"{sid} sfx: word '{x['at_word']}' is not in the line")
+    # device variety (errors) ---------------------------------------------------------------------------------
+    blocks = [(s.get("id", "?"), s.get("chapter"), tb.get("style", "keyword")) for s in scenes for tb in s.get("text_blocks", [])]
+    if blocks:
+        n_kw = sum(1 for _, _, st in blocks if st == "keyword")
+        if len(blocks) >= 12 and n_kw > KEYWORD_MAX * len(blocks):
+            errors.append(f"variety: {n_kw} of {len(blocks)} texts are plain `keyword` titles (max {int(KEYWORD_MAX * len(blocks))}); "
+                          f"swap some for other devices")
+        run, prev, prev_sid = 0, None, None
+        for sid, _, st in blocks:
+            if st == prev and sid == prev_sid:  # several blocks of one device in the same scene (a stack) count once
+                continue
+            run = run + 1 if st == prev else 1
+            prev, prev_sid = st, sid
+            if st != "label" and run == SAME_RUN_MAX + 1:
+                errors.append(f"variety: {sid}: `{st}` used {run} times in a row (max {SAME_RUN_MAX})")
+        by_ch = {}
+        for _, ch, st in blocks:
+            by_ch.setdefault(ch, []).append(st)
+        for ch, sts in by_ch.items():
+            if ch is not None and len(sts) >= 8 and len(set(sts)) < CHAPTER_KINDS_MIN:
+                errors.append(f"variety: chapter {ch} uses only {len(set(sts))} kinds of device ({', '.join(sorted(set(sts)))}); "
+                              f"use at least {CHAPTER_KINDS_MIN}")
+        used = {st for _, _, st in blocks}
+        sig = [x for x in SIGNATURE if x in used]
+        if len(blocks) >= 40 and len(sig) < SIGNATURE_MIN:
+            errors.append(f"variety: only {len(sig)} signature devices used ({', '.join(sig) or 'none'}); use at least {SIGNATURE_MIN}")
+        miss = [x for x in SIGNATURE if x not in used]
+        if not any(str(L.get("asset", "")) == "fx-builtin-dawn" for s in scenes for L in s.get("layers", [])):
+            miss.append("fx-builtin-dawn (storm → dawn)")
+        if not any(tb.get("style") == "morph" and tb.get("say") for s in scenes for tb in s.get("text_blocks", [])):
+            miss.append("morph `say` (pronunciation)")
+        if miss:
+            warnings.append("signature devices not used yet: " + ", ".join(miss))
     # anti-repeat (warnings only)
     vts = [s.get("visual_type") for s in scenes]
     for k in range(1, len(vts)):

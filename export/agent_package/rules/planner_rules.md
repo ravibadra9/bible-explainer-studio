@@ -133,3 +133,20 @@ render, `scripts/render_qa.py <video>` (blank / black screens). Plans must alrea
 5. **Mascot:** our oil-lamp `mascot` reacts once per chapter (wow / sad / scared / happy / think), never over a face.
 6. **Storm kit:** at the darkest moment: rain + lightning + thunder → a short dark beat (dip_black) → `fx-builtin-dawn` + rays + choir.
 7. **Recap cards:** a `recap` of 3 cards before the final call (save-worthy for Shorts/Reels).
+8. **Golden thread:** every prophecy → fulfilment = `golden_thread` (OT card, gold thread, NT card lights up). ≥ 1 per video.
+9. **Movie vs Bible:** when the script corrects a popular idea = `myth_bible` (red X on the myth, the Bible card slides in).
+10. **Then vs today:** an ancient size, crowd, sum or time = `compare` (two bars to scale + the modern thing), not a plain number.
+11. **Evidence cabinet:** an archaeological find = `artifact` (museum case, spotlight, plaque "CONFIRMS: <verse>").
+12. **Guess, then reveal:** 1–2 per video = `guess` (question, 3-2-1 "pause and guess", answer stamps in).
+13. **POV:** once per chapter at a big moment = `pov` overlay ("JERUSALEM · AD 33" / "You are in the crowd") on a deep shot.
+14. **Hidden lamp:** one tiny `hidden_lamp` per video in a quiet corner of a painting; near the end ask "Where did you spot the lamp?".
+15. **Original-language voice:** a key `morph` carries `say` (pronunciation clip, `app/say_word.py`, paid — ask first).
+16. **Audio logo:** the shofar opens every chapter automatically (`library/sfx/shofar.mp3`, Settings `audio_logo`).
+
+**Pace comes first (pace-and-layers):** every device above sits ON a held shot (median shot ≥ 4 s, 3–4 layers). Card
+devices (golden_thread, myth_bible, compare, artifact, guess) go on a painting — their see-through scrim keeps the
+layers visible — and stay up ≥ 4–5 s (`app/layout.py` fails them otherwise). Never place one in a 2-second shot.
+
+**Variety is checked, not hoped for** (`app/planfile.py` fails the plan): `keyword` ≤ 25 % of all texts; the same device
+at most 2 times in a row (labels exempt, a stack in one scene counts once); ≥ 5 kinds of device per chapter; ≥ 6
+different signature devices per video. The v3 plan used `keyword` for 31 of 91 texts and no signature device at all.

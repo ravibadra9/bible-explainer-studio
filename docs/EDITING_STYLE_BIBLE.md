@@ -292,3 +292,5 @@ Rules it adds to every plan:
 
 ## 7. Our signature (2026-12-04)
 Seven devices the reference channel lacks — place/time stamp + map route, Bible clock, original-language morph, viewer choice, oil-lamp mascot, storm → dawn kit, recap cards. Fields: `docs/PLAN_FORMAT.md` "Signature devices"; rules: planner_rules "Our signature". Use all 7 in every video where the script allows.
+
+Batch 2 (2026-12-04), nine more: golden thread (prophecy → fulfilment), movie vs Bible, then vs today, evidence cabinet, guess-then-reveal, POV "you are here", hidden lamp easter egg, original-language pronunciation on `morph`, shofar audio logo per chapter. All sit on held shots (pace first). `app/planfile.py` now fails plans that lean on `keyword` (> 25 %), repeat a device 3 times in a row, use < 5 devices in a chapter or < 6 signature devices.

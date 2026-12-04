@@ -41,6 +41,9 @@ SFX = {
     "crickets_night": ("quiet night ambience with soft crickets, calm, no music", 2.0, -18, False),
     "flame_whoosh": ("torch flame igniting with a short fiery whoosh, no music", 0.8, -14, False),
     "sword_ring": ("metal sword drawn from a sheath with a bright ring, short, no music", 0.8, -12, False),
+    # audio logo (2026-12-04): opens every chapter — the channel's sound signature
+    "shofar": ("single ancient ram's horn shofar blast, one long clear call rising slightly at the end, reverent, "
+               "solo, natural room echo, no music, no drums", 3.0, -10, False),
 }
 SFX_CREDITS_PER_S = 60
 

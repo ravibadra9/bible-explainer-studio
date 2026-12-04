@@ -348,6 +348,13 @@ export const TextLayer: React.FC<{ t: TextBlock; f: number; fps: number; W: numb
       case "choice": return <Tp.Choice t={t} f={f} fps={fps} W={W} H={H} />;
       case "mascot": return <Tp.Mascot t={t} f={f} fps={fps} W={W} H={H} />;
       case "recap": return <Tp.Recap t={t} f={f} fps={fps} W={W} H={H} />;
+      case "golden_thread": return <Tp.GoldenThread t={t} f={f} fps={fps} W={W} H={H} />;
+      case "myth_bible": return <Tp.MythBible t={t} f={f} fps={fps} W={W} H={H} />;
+      case "compare": return <Tp.Compare t={t} f={f} fps={fps} W={W} H={H} />;
+      case "artifact": return <Tp.Artifact t={t} f={f} fps={fps} W={W} H={H} />;
+      case "guess": return <Tp.Guess t={t} f={f} fps={fps} W={W} H={H} />;
+      case "pov": return <Tp.Pov t={t} f={f} fps={fps} W={W} H={H} />;
+      case "hidden_lamp": return <Tp.HiddenLamp t={t} f={f} fps={fps} W={W} H={H} />;
       case "verse_card":
         return <VerseCard t={t} g={g} fps={fps} W={W} H={H} scene={scene} />;
       default:

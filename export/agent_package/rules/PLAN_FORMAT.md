@@ -157,3 +157,15 @@ After the voice is made, the app aligns every word and turns anchors into exact 
 | `mascot` | `emote` (wow / happy / sad / scared / think), `text` (short line) | our oil-lamp companion peeks in and reacts — once per chapter (S5) |
 | layer `fx-builtin-dawn` | `x`, `feet_y`, `height` | storm kit: sky warms to sunrise over 3 s (S6: storm → dark beat → dawn) |
 | `recap` | `text` (title), `items: [{asset, label, at_word}, …]` | 3 tilted picture cards summing up the video (S7) |
+| `golden_thread` | `ref` + `sub` (OT ref + words), `items[0]` + `trait` (NT ref + words), `text` (caption), `item_words[0]` = thread starts | prophecy → fulfilment: gold thread draws OT card → NT card (N1) |
+| `myth_bible` | `items: [myth, truth]`, `ref` (verse), `text` (optional header), `item_words[0]` = red X | "Movies say / The Bible says" myth buster (N2) |
+| `compare` | `items: [then, today]` labels, `values: [a, b]` (same unit), `text` (unit), `pics: [asset, asset]` (optional), `item_words` | then vs today: two bars to scale, numbers count up (N3) |
+| `artifact` | `text` (name), `sub` ("Found 1961 · Caesarea"), `ref` (verse it confirms), `pics: [asset]` | evidence cabinet: museum case + spotlight + brass plaque (N4) |
+| `guess` | `text` (question), `trait` (answer), `item_words[0]` = reveal (default 3.5 s) | pause-and-guess 3-2-1, then the answer stamps in (N5) |
+| `pov` | `text` ("JERUSALEM · AD 33"), `sub` ("You are in the crowd"), y | viewfinder overlay "YOU ARE HERE"; the shot stays (N6) |
+| `hidden_lamp` | x, y, `r` (size, default 0.05) | tiny oil lamp hidden in the painting — easter egg (N7) |
+| morph `say` | `say: "audio/say-<name>.mp3"`, `say_gain_db` | plays the Hebrew/Greek pronunciation at the morph moment (N8; make with `app/say_word.py`, paid) |
+| audio logo | automatic; Settings `audio_logo: false` turns it off | shofar call at the start of every chapter (N9, `library/sfx/shofar.mp3`) |
+
+Card devices (golden_thread … guess) dim the held painting with a see-through scrim and must stay on screen ≥ 4–5 s;
+`pov` ≥ 2 s, `hidden_lamp` ≥ 1.5 s (`app/layout.py`). Variety limits: see planner_rules "Our signature".

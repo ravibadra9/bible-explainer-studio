@@ -8,4 +8,4 @@
 - [Narrator voice David](narrator-voice-david.md) — ElevenLabs David at speed 0.92, picked over Liam; word budget ×165
 - [Layout safety](layout-safety.md) — out-of-frame/overlap/too-fast/blank checks; layout.py + render_qa.py before handing over a render
 - [Pace and layers](pace-and-layers.md) — hold shots ≥4 s, props ≥1.5 s, carry over, 3–4 layers, weather FX, labels under props
-- [Signature devices](signature-devices.md) — our 7 unique devices (date/map, clock, morph, choice, lamp mascot, storm→dawn, recap); use in every plan
+- [Signature devices](signature-devices.md) — our 16 unique devices (batch 1: date/map, clock, morph, choice, mascot, storm→dawn, recap; batch 2: golden thread, myth vs Bible, compare, artifact, guess, pov, hidden lamp, pronunciation, shofar); variety enforced by planfile.py; ask before anything, never render unasked

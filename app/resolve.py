@@ -13,8 +13,10 @@ NEW_Y = {"acronym": 0.45, "evidence": 0.5, "sticky": 0.5, "ruler": 0.76, "orbit"
          "quote_badge": 0.4, "bars": 0.56, "pause": 0.5, "measure": 0.3, "progress": 0.9, "bible_map": 0.4, "distance": 0.6,
          "pyramid": 0.5, "chapter_card": 0.5, "word_study": 0.45, "count_tiles": 0.5,
          # signature devices (our own): date stamp top-left, map / clock in a corner, morph centre, mascot bottom-right
-         "date_stamp": 0.1, "map_inset": 0.3, "clock": 0.24, "morph": 0.45, "choice": 0.5, "mascot": 0.82, "recap": 0.5}
-NEW_X = {"date_stamp": 0.17, "map_inset": 0.8, "clock": 0.88, "mascot": 0.9}
+         "date_stamp": 0.1, "map_inset": 0.3, "clock": 0.24, "morph": 0.45, "choice": 0.5, "mascot": 0.82, "recap": 0.5,
+         # signature batch 2: cards sit on the held painting behind a see-through scrim; pov / hidden_lamp are overlays
+         "golden_thread": 0.56, "myth_bible": 0.55, "compare": 0.52, "artifact": 0.45, "guess": 0.5, "pov": 0.8, "hidden_lamp": 0.85}
+NEW_X = {"date_stamp": 0.17, "map_inset": 0.8, "clock": 0.88, "mascot": 0.9, "hidden_lamp": 0.08}
 SHOT_ADULT = {"wide": 0.25, "medium": 0.68, "close": 1.2, "card": 0.68}
 WPM = 176
 
@@ -197,7 +199,12 @@ def resolve(project: Path, settings: dict | None = None, fix: bool = True):
                         bld.append(t0 + i_ * 6)
             ex = tb.get("exit")
             tiles = None
-            if st in ("tiles", "stops", "roadmap", "recap", "choice"):
+            if st in ("artifact", "compare"):  # pictures come from `pics` (asset ids); `items` stay plain labels
+                tiles = []
+                for aid in tb.get("pics", []):
+                    inf = img(aid) if aid else None
+                    tiles.append({"src": inf["src"] if inf else None, "label": "", "frame": t0})
+            elif st in ("tiles", "stops", "roadmap", "recap", "choice"):
                 tiles = []
                 for it in tb.get("items", []):
                     inf = img(it["asset"]) if it.get("asset") else None
@@ -267,7 +274,9 @@ def resolve(project: Path, settings: dict | None = None, fix: bool = True):
                    "bars": "riser", "pause": "stamp", "measure": "swoosh_up", "progress": "click", "bible_map": "page_turn",
                    "distance": "whip", "pyramid": "stamp", "chapter_card": "page_turn", "word_study": "page_turn",
                    "count_tiles": "click", "caption_bar": "whoosh_soft", "date_stamp": "typing", "map_inset": "paper_snap",
-                   "clock": "tick", "morph": "magic", "choice": "ding", "mascot": "boing", "recap": "paper_snap"}.get(t["style"])
+                   "clock": "tick", "morph": "magic", "choice": "ding", "mascot": "boing", "recap": "paper_snap",
+                   "golden_thread": "magic", "myth_bible": "paper_snap", "compare": "riser", "artifact": "sparkle",
+                   "guess": "tick", "pov": "heartbeat"}.get(t["style"])
             if t["style"] == "keyword" and t.get("tone") == "red":
                 snd = "hit"
             if not snd and lvl != "less":
@@ -276,6 +285,13 @@ def resolve(project: Path, settings: dict | None = None, fix: bool = True):
                 add(snd, t["frame"], gain=-3 if t["style"] in small else 0)
             if t.get("exit") == "shatter" and t.get("exitFrame") is not None:
                 add("thud", t["exitFrame"])
+            itf0 = (t.get("itemFrames") or [None])[0]
+            if t["style"] == "myth_bible":  # the red X stamps on the myth
+                add("stamp", itf0 if itf0 is not None else t["frame"] + 36)
+            if t["style"] == "guess":  # the answer lands
+                add("ding", itf0 if itf0 is not None else t["frame"] + round(3.5 * fps))
+            if t["style"] == "golden_thread":  # the thread lands on the fulfilment
+                add("choir_swell", (itf0 if itf0 is not None else t["frame"] + 30) + 30, gain=-4)
         for L in layers:
             if L["role"] == "bg" or L["enter"] == "cut":
                 continue
@@ -308,6 +324,19 @@ def resolve(project: Path, settings: dict | None = None, fix: bool = True):
                     add("click", p_["frame"], gain=-8)
             if fo and fr(fo.get("at_word", 0)) > 0:
                 add("riser", fr(fo.get("at_word", 0)), pre=True, gain=-6)
+        # S3+ (2026-12-04): a morph can play the original word's pronunciation (`say`: clip under the project folder,
+        # made with app/say_word.py) at the morph moment. Plays even when another sound is near (it is speech, not an SFX).
+        for tb, t in zip([b for b in s.get("text_blocks", [])], texts):
+            if t["style"] == "morph" and tb.get("say"):
+                clip = (project / tb["say"]).resolve()
+                if clip.exists():
+                    sfx.append({"id": "say", "file": str(clip), "frame": (t.get("itemFrames") or [t["frame"] + 30])[0] - 6,
+                                "pre_roll": False, "gain_db": tb.get("say_gain_db", 0)})
+                else:
+                    print(f"  ! {s['id']}: pronunciation clip not found: {tb['say']}")
+        # audio logo (2026-12-04): the shofar call opens every chapter (Settings "audio_logo", on by default)
+        if (settings or {}).get("audio_logo", True) and any(c.get("first_scene") == s["id"] for c in plan.get("chapters", [])):
+            sfx.append({"id": "shofar", "frame": 0, "pre_roll": False, "gain_db": 0, "auto": True})
         prev = out_scenes[-1] if out_scenes else None
         if s.get("transition_in") in ("defocus", "slide_down"):
             add("whoosh_soft", 0, pre=True)

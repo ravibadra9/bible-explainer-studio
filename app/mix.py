@@ -16,7 +16,7 @@ SR = vt.SR
 SFX_LEVEL = {"pop": -3, "thud": 0, "boom_low": 0, "whoosh_soft": -4, "swoosh_up": -4, "riser": -6,
              "paper_snap": -3, "typing": -8, "page_turn": -5, "sparkle": -6, "heartbeat": -3,
              "ding": -4, "boing": -5, "whip": -4, "click": -5, "glass": -5, "coin": -5, "stamp": -1, "magic": -5, "tick": -7, "hit": 0,
-             "hammer_clang": 0, "crowd_shout": -3, "stone_roll": -2, "thunder": -2, "choir_swell": -5,
+             "shofar": -2, "say": 2, "hammer_clang": 0, "crowd_shout": -3, "stone_roll": -2, "thunder": -2, "choir_swell": -5,
              "wind_gust": -8, "crickets_night": -10, "flame_whoosh": -5, "sword_ring": -4}
 
 
@@ -121,12 +121,17 @@ def run(project: Path, st: dict, progress=None):
     for s in tl["scenes"]:
         for x in s.get("sfx", []):
             sid = x["id"]
-            if sid not in sound.SFX or not sound.sfx_path(sid).exists():
-                continue
-            # round-robin variants (pitch 0.88 / 1.0 / 1.14) so the same sound never repeats back to back
-            vars_ = sorted((sound.LIB / "sfx" / "variants").glob(f"{sid}_v*.wav")) or [sound.sfx_path(sid)]
-            rr[sid] = rr.get(sid, -1) + 1
-            vp = vars_[rr[sid] % len(vars_)]
+            if x.get("file"):  # a project clip (e.g. a Hebrew/Greek pronunciation for a morph): played as it is
+                vp = Path(x["file"])
+                if not vp.exists():
+                    continue
+            else:
+                if sid not in sound.SFX or not sound.sfx_path(sid).exists():
+                    continue
+                # round-robin variants (pitch 0.88 / 1.0 / 1.14) so the same sound never repeats back to back
+                vars_ = sorted((sound.LIB / "sfx" / "variants").glob(f"{sid}_v*.wav")) or [sound.sfx_path(sid)]
+                rr[sid] = rr.get(sid, -1) + 1
+                vp = vars_[rr[sid] % len(vars_)]
             if vp not in cache:
                 y = vt.decode(vp)
                 on = np.argmax(np.abs(y) > 0.05 * np.max(np.abs(y)))  # trim silence before the hit, so it lands on time
@@ -139,7 +144,7 @@ def run(project: Path, st: dict, progress=None):
             # level relative to the voice (dB): SFX_LEVEL below, plus the settings' sfx_boost
             gain = 10 ** ((vlevel + SFX_LEVEL.get(sid, -6) + st.get("sfx_boost_db", 0) + x.get("gain_db", 0)) / 20)
             t = (s["from"] + x["frame"]) / fps
-            a = int(t * SR) - (len(y) if (x.get("pre_roll", sound.SFX[sid][3])) else 0)
+            a = int(t * SR) - (len(y) if (x.get("pre_roll", sound.SFX[sid][3] if sid in sound.SFX else False)) else 0)
             a0, b0 = max(0, a), min(N, a + len(y))
             if b0 > a0:
                 fx[a0:b0] += y[a0 - a:b0 - a] * gain

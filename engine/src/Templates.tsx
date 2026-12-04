@@ -546,3 +546,219 @@ export const Recap: React.FC<P> = ({ t, f, fps, W, H }) => {
     </div>
   );
 };
+
+// ============================ Signature devices batch 2 (our own, 2026-12-04) ============================
+// Pace rule (pace-and-layers): every device here sits ON a held shot. Card devices dim the painting with a see-through
+// scrim (the painting and its layers stay visible behind, so depth is kept) and must stay on screen ≥ 4 s;
+// overlays (pov, hidden_lamp) leave the shot untouched.
+
+/** See-through dark scrim over the held painting (never a flat full-screen card). */
+const Scrim: React.FC<{ k: number; W: number; H: number; a?: number }> = ({ k, W, H, a = 0.55 }) => (
+  <div style={{ position: "absolute", left: 0, top: 0, width: W, height: H, opacity: k,
+    background: `radial-gradient(ellipse at 50% 50%, rgba(10,8,6,${a * 0.75}) 0%, rgba(10,8,6,${a}) 100%)` }} />
+);
+
+/** Parchment verse card used by golden_thread. */
+const VerseSlip: React.FC<{ refTxt: string; body?: string; u: number; w: number; tone: "ot" | "nt"; glow: number }> = ({ refTxt, body, u, w, tone, glow }) => (
+  <div style={{ width: w, background: "linear-gradient(160deg, #F6ECD4, #E6D3A8)", border: `${5 * u}px solid #3A2A14`, borderRadius: 14 * u,
+    padding: `${18 * u}px ${24 * u}px`, boxSizing: "border-box", textAlign: "center",
+    boxShadow: `0 ${12 * u}px ${24 * u}px rgba(0,0,0,0.45), 0 0 ${40 * u * glow}px rgba(255,200,80,${0.85 * glow})` }}>
+    <div style={{ display: "inline-block", background: tone === "ot" ? "#6B3E12" : "#1F3D7A", color: "#fff", fontFamily: TITLE_FONT, fontWeight: 900,
+      fontSize: 22 * u, letterSpacing: 2 * u, padding: `${3 * u}px ${12 * u}px`, borderRadius: 6 * u }}>{tone === "ot" ? "OLD TESTAMENT" : "NEW TESTAMENT"}</div>
+    <div style={{ marginTop: 8 * u, fontFamily: TITLE_FONT, fontWeight: 900, fontSize: 44 * u, color: "#2A1C0A" }}>{refTxt.toUpperCase()}</div>
+    {body ? <div style={{ marginTop: 8 * u, fontFamily: "'Times New Roman', 'Noto Serif', serif", fontStyle: "italic", fontSize: 30 * u, color: "#3A2A14",
+      lineHeight: 1.35, whiteSpace: "normal" }}>“{body}”</div> : null}
+  </div>
+);
+
+/** N1 golden thread (prophecy → fulfilment): OT verse card on the left, a gold thread draws across the screen on
+ *  `item_words[0]` and lands on the NT card on the right, which lights up. `ref` + `sub` = OT ref + words,
+ *  `items[0]` + `trait` = NT ref + words, `text` = caption under the thread ("700 YEARS BEFORE"). */
+export const GoldenThread: React.FC<P> = ({ t, f, fps, W, H }) => {
+  const u = H / 1080, g = f - t.frame, cw = 0.3 * W, land = itemAt(t, 0, 30);
+  const k1 = spring({ frame: g, fps, config: { damping: 14, stiffness: 140 } });
+  const draw = interpolate(f - land, [0, 36], [0, 1], { ...clamp, easing: (x) => x * x * (3 - 2 * x) });
+  const k2 = spring({ frame: f - land - 30, fps, config: { damping: 12, stiffness: 150 } });
+  const x0 = 0.2 * W + cw / 2 - 20 * u, x1 = 0.8 * W - cw / 2 + 20 * u, y = t.y * H;
+  const pulse = 0.5 + 0.5 * Math.sin(g / 6), bx = x0 + (x1 - x0) * draw, by = y - Math.sin(Math.PI * draw) * 0.16 * H;
+  return (
+    <Abs W={W} H={H}>
+      <Scrim k={kIn(f, t.frame, 10)} W={W} H={H} />
+      <svg width={W} height={H} style={{ position: "absolute" }}>
+        <path d={`M ${x0} ${y} Q ${(x0 + x1) / 2} ${y - 0.32 * H} ${x1} ${y}`} fill="none" stroke="#FFD35A" strokeWidth={9 * u} strokeLinecap="round"
+          pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - draw} style={{ filter: `drop-shadow(0 0 ${10 * u}px rgba(255,200,60,0.95))` }} />
+        {draw > 0 && draw < 1 ? <circle cx={bx} cy={by} r={14 * u} fill="#FFF4C0" style={{ filter: `drop-shadow(0 0 ${18 * u}px #FFC93A)` }} /> : null}
+      </svg>
+      <div style={{ position: "absolute", left: 0.2 * W - cw / 2, top: y, transform: `translateY(-50%) scale(${0.6 + 0.4 * k1})`, opacity: Math.min(1, k1 * 1.4) }}>
+        <VerseSlip refTxt={t.ref || ""} body={t.sub} u={u} w={cw} tone="ot" glow={draw > 0 ? 0.5 * pulse : 0} /></div>
+      <div style={{ position: "absolute", left: 0.8 * W - cw / 2, top: y, transform: `translateY(-50%) scale(${0.6 + 0.4 * k2})`, opacity: f < land + 30 ? 0 : Math.min(1, k2 * 1.4) }}>
+        <VerseSlip refTxt={(t.items || [""])[0]} body={t.trait} u={u} w={cw} tone="nt" glow={0.6 + 0.4 * pulse} /></div>
+      {t.text ? <div style={{ position: "absolute", left: W / 2, top: y - 0.2 * H, transform: "translate(-50%, -50%)", opacity: kIn(f, land + 12, 10) }}>
+        <Title text={t.text} size={58} u={u} tone="gold" /></div> : null}
+    </Abs>
+  );
+};
+
+/** N2 movie vs Bible (myth buster): left card "MOVIES SAY" with the popular idea (`items[0]`), a red X stamps on it on
+ *  `item_words[0]`, then the right card "THE BIBLE SAYS" (`items[1]`, `ref`) slides in. `text` = optional header. */
+export const MythBible: React.FC<P> = ({ t, f, fps, W, H }) => {
+  const u = H / 1080, its = t.items || ["", ""], hit = itemAt(t, 0, 36), cw = 0.36 * W, chh = 0.42 * H, y = t.y * H;
+  const k1 = spring({ frame: f - t.frame, fps, config: { damping: 13, stiffness: 150 } });
+  const xs = interpolate(f - hit, [0, 3, 6], [2.2, 0.9, 1], clamp), xo = interpolate(f - hit, [0, 2], [0, 1], clamp);
+  const k2 = spring({ frame: f - hit - 10, fps, config: { damping: 13, stiffness: 140 } });
+  const card = (head: string, body: string, bg: string, hd: string) => (
+    <div style={{ width: cw, height: chh, background: bg, border: `${6 * u}px solid ${INK}`, borderRadius: 18 * u, boxSizing: "border-box",
+      boxShadow: `0 ${12 * u}px 0 rgba(0,0,0,0.3)`, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", padding: 28 * u, gap: 22 * u }}>
+      <Tag text={head} u={u} size={34} bg={hd} />
+      <div style={{ fontFamily: TITLE_FONT, fontWeight: 900, fontSize: 50 * u, color: INK, textAlign: "center", lineHeight: 1.15, whiteSpace: "normal" }}>{body}</div>
+      {head !== "MOVIES SAY" && t.ref ? <div style={{ fontFamily: TITLE_FONT, fontWeight: 900, fontSize: 32 * u, color: "#E8920F" }}>{t.ref.toUpperCase()}</div> : null}
+    </div>
+  );
+  return (
+    <Abs W={W} H={H}>
+      <Scrim k={kIn(f, t.frame, 8)} W={W} H={H} a={0.5} />
+      {t.text ? <div style={{ position: "absolute", left: W / 2, top: 0.14 * H, transform: "translate(-50%, -50%)", opacity: kIn(f, t.frame) }}>
+        <Title text={t.text} size={64} u={u} /></div> : null}
+      <div style={{ position: "absolute", left: 0.27 * W - cw / 2, top: y - chh / 2, transform: `scale(${k1}) rotate(${-3 + (1 - k1) * -10}deg)`,
+        filter: f >= hit + 4 ? "grayscale(0.85)" : "none" }}>
+        {card("MOVIES SAY", its[0], "#F1ECE4", "#555")}
+        <svg width={cw} height={chh} style={{ position: "absolute", left: 0, top: 0, opacity: xo, transform: `scale(${xs})` }}>
+          {[[0.15, 0.15, 0.85, 0.85], [0.85, 0.15, 0.15, 0.85]].map(([a, b, c, d], i) => (
+            <line key={i} x1={a * cw} y1={b * chh} x2={c * cw} y2={d * chh} stroke="#D9261C" strokeWidth={26 * u} strokeLinecap="round" />))}
+        </svg>
+      </div>
+      <div style={{ position: "absolute", left: 0.73 * W - cw / 2, top: y - chh / 2, opacity: f < hit + 10 ? 0 : 1,
+        transform: `translateX(${(1 - k2) * 0.3 * W}px) rotate(${2 * k2}deg)` }}>{card("THE BIBLE SAYS", its[1] || "", "#FFF7DF", "#1F3D7A")}</div>
+    </Abs>
+  );
+};
+
+/** N3 then vs today: two bars drawn to scale (`values` = [then, today], same unit), labels `items` = [then, today],
+ *  numbers count up, optional pictures from `tiles` at the bar ends. `text` = unit ("METRES", "DAYS' WAGES"). */
+export const Compare: React.FC<P> = ({ t, f, fps, W, H }) => {
+  const u = H / 1080, its = t.items || ["THEN", "TODAY"], vals = t.values || [1, 1], tl = t.tiles || [];
+  const mx = Math.max(...vals.map((v) => Math.abs(v)), 1e-6), full = 0.62 * W, x0 = 0.12 * W, bh = 0.11 * H;
+  return (
+    <Abs W={W} H={H}>
+      <Scrim k={kIn(f, t.frame, 8)} W={W} H={H} a={0.45} />
+      {[0, 1].map((i) => {
+        const at = itemAt(t, i, 30), k = interpolate(f - at, [0, 28], [0, 1], { ...clamp, easing: ease3 });
+        const y = (t.y + (i ? 0.13 : -0.13)) * H, w = (Math.abs(vals[i] ?? 0) / mx) * full * k, n = (vals[i] ?? 0) * k;
+        const shown = Math.abs(vals[i] ?? 0) >= 100 ? Math.round(n).toLocaleString("en-US") : n.toFixed(Number.isInteger(vals[i]) ? 0 : 1);
+        return (
+          <React.Fragment key={i}>
+            <div style={{ position: "absolute", left: x0, top: y - bh / 2 - 52 * u, opacity: kIn(f, at - 4) }}>
+              <Tag text={String(its[i]).toUpperCase()} u={u} size={30} bg={i ? "#1F3D7A" : "#6B3E12"} /></div>
+            <div style={{ position: "absolute", left: x0, top: y - bh / 2, width: w, height: bh, borderRadius: 12 * u, border: `${5 * u}px solid ${INK}`,
+              boxSizing: "border-box", background: i ? "linear-gradient(90deg, #5B8DEF, #2E5FC8)" : "linear-gradient(90deg, #F2B544, #D9861A)",
+              opacity: f < at ? 0 : 1 }} />
+            {tl[i]?.src ? <Img src={staticFile(tl[i].src!)} style={{ position: "absolute", left: x0 + w - bh * 0.6, top: y - bh * 1.05, height: bh * 1.5,
+              opacity: k }} /> : null}
+            <div style={{ position: "absolute", left: x0 + w + 24 * u + (tl[i]?.src ? bh * 0.9 : 0), top: y, transform: "translateY(-50%)", opacity: f < at ? 0 : 1 }}>
+              <Title text={`${shown} ${t.text || ""}`.trim()} size={54} u={u} tone={i ? "white" : "gold"} /></div>
+          </React.Fragment>
+        );
+      })}
+    </Abs>
+  );
+};
+
+/** N4 evidence cabinet: a museum display — glass case with the artifact picture (`tiles[0]`) under a spotlight, brass
+ *  plaque with the name (`text`), where/when found (`sub`) and the verse it confirms (`ref`). */
+export const Artifact: React.FC<P> = ({ t, f, fps, W, H }) => {
+  const u = H / 1080, g = f - t.frame, cw = 0.34 * W, chh = 0.5 * H, cx = t.x * W, cy = t.y * H - 0.05 * H;
+  const s = spring({ frame: g, fps, config: { damping: 14, stiffness: 130 } }), lamp = interpolate(g, [0, 4, 6, 10], [0, 1, 0.5, 1], clamp);
+  const pl = kIn(f, itemAt(t, 0, 20), 8), src = t.tiles?.[0]?.src;
+  return (
+    <Abs W={W} H={H}>
+      <Scrim k={kIn(f, t.frame, 8)} W={W} H={H} a={0.62} />
+      <div style={{ position: "absolute", left: cx - cw * 0.9, top: 0, width: cw * 1.8, height: cy + chh / 2, opacity: lamp * 0.9,
+        background: "linear-gradient(180deg, rgba(255,236,180,0.55), rgba(255,236,180,0.05))", clipPath: "polygon(42% 0, 58% 0, 100% 100%, 0 100%)" }} />
+      <div style={{ position: "absolute", left: cx - cw / 2, top: cy - chh / 2, width: cw, height: chh, transform: `translateY(${(1 - s) * 80 * u}px)`, opacity: Math.min(1, s * 1.5) }}>
+        <div style={{ position: "absolute", left: "8%", right: "8%", top: "6%", bottom: "16%", display: "flex", alignItems: "center", justifyContent: "center" }}>
+          {src ? <Img src={staticFile(src)} style={{ maxWidth: "100%", maxHeight: "100%", objectFit: "contain", filter: `drop-shadow(0 ${14 * u}px ${18 * u}px rgba(0,0,0,0.6))` }} /> : null}</div>
+        <div style={{ position: "absolute", inset: 0, border: `${4 * u}px solid rgba(255,255,255,0.75)`, borderRadius: 10 * u,
+          background: "linear-gradient(115deg, rgba(255,255,255,0.18) 0%, rgba(255,255,255,0) 30%, rgba(255,255,255,0) 62%, rgba(255,255,255,0.12) 70%, rgba(255,255,255,0) 78%)" }} />
+        <div style={{ position: "absolute", left: -20 * u, right: -20 * u, bottom: -26 * u, height: 0.16 * chh, background: "linear-gradient(180deg, #3B2A1C, #1E140C)",
+          borderRadius: 8 * u, boxShadow: `0 ${10 * u}px ${20 * u}px rgba(0,0,0,0.6)` }} />
+      </div>
+      <div style={{ position: "absolute", left: cx, top: cy + chh / 2 + 70 * u, transform: `translate(-50%, 0) translateY(${(1 - pl) * 20 * u}px)`, opacity: pl,
+        background: "linear-gradient(160deg, #E7C46A, #B88A2E)", border: `${4 * u}px solid #5C4310`, borderRadius: 10 * u, padding: `${10 * u}px ${30 * u}px`,
+        textAlign: "center", whiteSpace: "nowrap", boxShadow: `0 ${6 * u}px 0 rgba(0,0,0,0.35)` }}>
+        <div style={{ fontFamily: TITLE_FONT, fontWeight: 900, fontSize: 40 * u, color: "#2A1C04" }}>{t.text.toUpperCase()}</div>
+        {t.sub ? <div style={{ fontFamily: BODY_FONT, fontWeight: 700, fontSize: 26 * u, color: "#3A2A08" }}>{t.sub}</div> : null}
+        {t.ref ? <div style={{ marginTop: 4 * u, fontFamily: TITLE_FONT, fontWeight: 900, fontSize: 26 * u, color: "#7A1A0A" }}>CONFIRMS: {t.ref.toUpperCase()}</div> : null}
+      </div>
+    </Abs>
+  );
+};
+
+/** N5 guess, then reveal: the question (`text`), a big 3-2-1 countdown ("pause and guess"), then the answer (`trait`)
+ *  stamps in on `item_words[0]` (default 3.5 s after the start). Different from `choice`: there is one right answer. */
+export const Guess: React.FC<P> = ({ t, f, fps, W, H }) => {
+  const u = H / 1080, g = f - t.frame, rv = t.itemFrames?.[0] ?? t.frame + Math.round(3.5 * fps);
+  const c0 = t.frame + 10, step = Math.max(8, Math.floor((rv - c0) / 3));
+  const n = 3 - Math.floor((f - c0) / step), inStep = (f - c0) % step;
+  const pop = interpolate(inStep, [0, 4, 8], [1.6, 0.92, 1], clamp), ans = interpolate(f - rv, [0, 3, 6], [1.8, 0.94, 1], clamp);
+  return (
+    <Abs W={W} H={H}>
+      <Scrim k={kIn(f, t.frame, 8)} W={W} H={H} a={0.55} />
+      <div style={{ position: "absolute", left: W / 2, top: 0.2 * H, transform: "translate(-50%, -50%)", opacity: kIn(f, t.frame) }}>
+        <Title text={t.text} size={66} u={u} mixed={t.case === "mixed"} /></div>
+      {f >= c0 && f < rv ? (
+        <div style={{ position: "absolute", left: W / 2, top: 0.55 * H, transform: `translate(-50%, -50%) scale(${pop})`, width: 260 * u, height: 260 * u,
+          borderRadius: "50%", background: "#141414", border: `${10 * u}px solid #FFB52E`, display: "flex", alignItems: "center", justifyContent: "center" }}>
+          <span style={{ fontFamily: TITLE_FONT, fontWeight: 900, fontSize: 170 * u, color: "#fff", lineHeight: 1 }}>{Math.max(1, Math.min(3, n))}</span></div>) : null}
+      {f >= c0 && f < rv ? <div style={{ position: "absolute", left: W / 2, top: 0.8 * H, transform: "translate(-50%, -50%)", opacity: 0.7 + 0.3 * Math.sin(g / 4) }}>
+        <Tag text="PAUSE AND GUESS" u={u} size={34} /></div> : null}
+      {f >= rv ? <div style={{ position: "absolute", left: W / 2, top: 0.55 * H, transform: `translate(-50%, -50%) scale(${ans}) rotate(-2deg)` }}>
+        <Tag text={(t.trait || "").toUpperCase()} u={u} size={78} bg="#FFB52E" color={INK} style={{ border: `${6 * u}px solid ${INK}` }} /></div> : null}
+    </Abs>
+  );
+};
+
+/** N6 POV ("you are here"): camera viewfinder corners, a soft vignette, a blinking REC dot and the place/time (`text`)
+ *  with a line under it (`sub`, "You are standing in the crowd"). An overlay: the shot and its layers stay as they are. */
+export const Pov: React.FC<P> = ({ t, f, fps, W, H }) => {
+  const u = H / 1080, g = f - t.frame, k = kIn(f, t.frame, 10), m = 60 * u, L = 120 * u, th = 7 * u;
+  const corner = (x: number, y: number, sx: number, sy: number, i: number) => (
+    <div key={i} style={{ position: "absolute", left: x, top: y, width: L, height: L, transform: `scale(${sx}, ${sy})`, transformOrigin: "0 0",
+      borderLeft: `${th}px solid rgba(255,255,255,0.92)`, borderTop: `${th}px solid rgba(255,255,255,0.92)` }} />
+  );
+  const inset = (1 - k) * 40 * u;
+  return (
+    <Abs W={W} H={H}>
+      <div style={{ position: "absolute", inset: 0, opacity: k, background: "radial-gradient(ellipse at 50% 50%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.55) 100%)" }} />
+      <div style={{ opacity: k }}>
+        {corner(m - inset, m - inset, 1, 1, 0)}{corner(W - m + inset, m - inset, -1, 1, 1)}
+        {corner(m - inset, H - m + inset, 1, -1, 2)}{corner(W - m + inset, H - m + inset, -1, -1, 3)}
+      </div>
+      <div style={{ position: "absolute", left: m + 40 * u, top: m + 30 * u, display: "flex", alignItems: "center", gap: 12 * u, opacity: k }}>
+        <div style={{ width: 22 * u, height: 22 * u, borderRadius: "50%", background: "#E8302A", opacity: Math.floor(g / 15) % 2 ? 0.25 : 1 }} />
+        <span style={{ fontFamily: TITLE_FONT, fontWeight: 900, fontSize: 28 * u, color: "#fff", letterSpacing: 3 * u, textShadow: `0 ${2 * u}px ${4 * u}px #000` }}>YOU ARE HERE</span>
+      </div>
+      <div style={{ position: "absolute", left: W / 2, top: t.y * H, transform: `translate(-50%, -50%) translateY(${(1 - kIn(f, t.frame + 6, 10)) * 20 * u}px)`,
+        opacity: kIn(f, t.frame + 6, 10), textAlign: "center" }}>
+        <Title text={t.text} size={60} u={u} tone="white" />
+        {t.sub ? <div style={{ marginTop: 6 * u }}><Tag text={t.sub} u={u} size={30} /></div> : null}
+      </div>
+    </Abs>
+  );
+};
+
+/** N7 hidden lamp (easter egg): a tiny version of our oil-lamp mascot tucked into the scene, no pop, no sound, just a
+ *  flicker. `r` = size (fraction of height, default 0.05). Ask "where did you spot the lamp?" near the end. */
+export const HiddenLamp: React.FC<P> = ({ t, f, fps, W, H }) => {
+  const S0 = (t.r ?? 0.05) * H, g = f - t.frame, fl = 1 + 0.15 * Math.sin(g / 2.2);
+  return (
+    <div style={{ position: "absolute", left: t.x * W - S0 / 2, top: t.y * H - S0 / 2, width: S0, height: S0, opacity: kIn(f, t.frame, 20) * 0.95 }}>
+      <svg width={S0} height={S0} viewBox="0 0 220 220">
+        <path d={`M110 ${40 - 18 * fl} C 96 30, 100 52, 110 62 C 120 52, 124 30, 110 ${40 - 18 * fl} Z`} fill="#FF9A1F" stroke="#7A3A06" strokeWidth="5" />
+        <path d="M30 120 C 30 84, 80 74, 110 76 C 150 74, 200 88, 196 120 C 192 156, 150 172, 110 172 C 66 172, 30 156, 30 120 Z" fill="#E8B44A" stroke="#5C3A08" strokeWidth="8" />
+        <path d="M196 112 C 214 104, 216 132, 198 130" fill="none" stroke="#5C3A08" strokeWidth="10" strokeLinecap="round" />
+        <circle cx="88" cy="118" r="7" fill="#141414" /><circle cx="132" cy="118" r="7" fill="#141414" />
+        <path d="M94 142 Q110 156 126 142" fill="none" stroke="#5C1A06" strokeWidth="7" strokeLinecap="round" />
+      </svg>
+    </div>
+  );
+};

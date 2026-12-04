@@ -32,7 +32,11 @@ def first_visible(sc):
     return min(v + [sc["dur"]])
 PLAIN_BG = {"grid", "bible_page", "desk", "night", "glory", "speedlines", "library"}
 FULLFRAME = {"choice", "recap", "stops", "roadmap", "chapter_card", "pause", "sticky", "ruler", "distance", "bible_map", "orbit",
-             "pyramid", "measure", "bars"}
+             "pyramid", "measure", "bars", "golden_thread", "myth_bible", "compare", "artifact", "guess"}
+# signature batch 2 (2026-12-04): card devices dim the held painting and must stay up long enough to read (pace rule:
+# a shot holds ≥ 4 s); overlays sit on the shot and need the normal 1.5 s
+CARD_DEVICES = {"golden_thread": 150, "myth_bible": 120, "compare": 120, "artifact": 120, "guess": 150}
+OVERLAY_DEVICES = {"pov": 60, "hidden_lamp": 45}
 
 
 def _clean(t):
@@ -124,6 +128,10 @@ def text_box(t):
         w, h = max(len(t.get("original") or "") * 70, _title_w(txt, 110)), 160 + (50 if t.get("sub") else 0)
     elif st == "mascot":
         w, h = 240, 300 if t.get("text") else 230
+    elif st == "hidden_lamp":
+        w = h = (t.get("r") or 0.05) * H
+    elif st == "pov":
+        return None  # viewfinder overlay around the edges, on purpose
     elif st in ("acronym", "evidence", "equation", "quote_badge", "word_study", "count_tiles", "branch"):
         w, h = {"acronym": (0.8 * W, 330), "evidence": (0.62 * W, 520), "equation": (0.55 * W, 110), "quote_badge": (0.5 * W, 160),
                 "word_study": (0.38 * W, 330), "count_tiles": (0.55 * W, 300), "branch": (0.45 * W, 0.34 * H)}[st]
@@ -285,6 +293,17 @@ def pace(tl):
         n = len({L["label"] for L in sc["layers"] if L["role"] != "bg"})
         if painting and sc["dur"] >= 90 and n < 3:
             add(sc["id"], sc["from"], "layers", "warn", f"only {n} layer(s) over the painting (aim 3–4: ambient/mid, hero, support, fg/fx)")
+    for sc in tl["scenes"]:  # signature devices: long enough on screen, and on a painting (depth stays behind the scrim)
+        bg = next((L for L in sc["layers"] if L["role"] == "bg"), None)
+        for t in sc["texts"]:
+            need = CARD_DEVICES.get(t["style"]) or OVERLAY_DEVICES.get(t["style"])
+            if not need:
+                continue
+            a, e = _span_t(t, sc["dur"])
+            if e - a < need:
+                add(sc["id"], sc["from"] + a, "pace", "error", f"`{t['style']}` is on screen only {(e - a) / fps:.1f} s (needs ≥ {need / fps:.1f} s: hold the shot)")
+            if t["style"] in CARD_DEVICES and (bg is None or bg.get("builtin")):
+                add(sc["id"], sc["from"] + a, "layers", "warn", f"`{t['style']}` sits on a plain board; put it on a painting so the scrim keeps depth behind it")
     for ch in tl.get("chapters") or []:
         scs = [sc for sc in tl["scenes"] if ch["from"] <= sc["from"] < ch["to"]]
         moving = sum(1 for sc in scs for L in sc["layers"] if L["role"] == "fx" or L.get("motion") in
