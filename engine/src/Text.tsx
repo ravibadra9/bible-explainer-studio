@@ -4,6 +4,11 @@ import { interpolate } from "./safe";
 import type { SceneT, TextBlock } from "./types";
 import { BODY_FONT, HAND_FONT, TITLE_FONT } from "./fonts";
 import * as Tp from "./Templates";
+import * as GeoTp from "./GeoTemplates";
+import * as GeoDv from "./GeoDevices";
+import * as GeoDv2 from "./GeoDevices2";
+import * as GeoDv3 from "./GeoDevices3";
+import * as GeoDv4 from "./GeoDevices4";
 
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 export const ORANGE = "#EF9D17";
@@ -110,7 +115,7 @@ export const TextLayer: React.FC<{ t: TextBlock; f: number; fps: number; W: numb
   ({ t, f, fps, W, H, scene }) => {
     const g = f - t.frame;
     if (g < 0) return null;
-    const u = H / 1080;
+    const u = Math.min(W, H) / 1080;
     let fadeOut = 1;
     if (t.exitFrame != null && f >= t.exitFrame && t.exit === "strike") {
       // crossed out in red, the correction appears underneath (stays on screen)
@@ -356,6 +361,39 @@ export const TextLayer: React.FC<{ t: TextBlock; f: number; fps: number; W: numb
       case "guess": return <Tp.Guess t={t} f={f} fps={fps} W={W} H={H} />;
       case "pov": return <Tp.Pov t={t} f={f} fps={fps} W={W} H={H} />;
       case "hidden_lamp": return <Tp.HiddenLamp t={t} f={f} fps={fps} W={W} H={H} />;
+      case "size_compare": return <GeoTp.SizeCompare t={t} f={f} fps={fps} W={W} H={H} />;
+      case "icon_bar": return <GeoTp.IconBar t={t} f={f} fps={fps} W={W} H={H} />;
+      case "cross_section": return <GeoTp.CrossSection t={t} f={f} fps={fps} W={W} H={H} />;
+      case "year_slam": return <GeoDv.YearSlam t={t} f={f} fps={fps} W={W} H={H} />;
+      case "film_strip": return <GeoDv.FilmStrip t={t} f={f} fps={fps} W={W} H={H} />;
+      case "rank_list": return <GeoDv.RankList t={t} f={f} fps={fps} W={W} H={H} />;
+      case "map_title": return <GeoDv.MapTitle t={t} f={f} fps={fps} W={W} H={H} />;
+      case "crowd": return <GeoDv.Crowd t={t} f={f} fps={fps} W={W} H={H} />;
+      case "timeline": return <GeoDv2.Timeline t={t} f={f} fps={fps} W={W} H={H} />;
+      case "scribble": return <GeoDv2.Scribble t={t} f={f} fps={fps} W={W} H={H} />;
+      case "stamp": return <GeoDv2.Stamp t={t} f={f} fps={fps} W={W} H={H} />;
+      case "sticker": return <GeoDv2.Sticker t={t} f={f} fps={fps} W={W} H={H} />;
+      case "split": return <GeoDv2.Split t={t} f={f} fps={fps} W={W} H={H} />;
+      case "document": return <GeoDv2.DocumentProp t={t} f={f} fps={fps} W={W} H={H} />;
+      case "particles": return <GeoDv2.Particles2 t={t} f={f} fps={fps} W={W} H={H} />;
+      case "word_swap": return <GeoDv3.WordSwap t={t} f={f} fps={fps} W={W} H={H} />;
+      case "acronym_geo": return <GeoDv3.Acronym2 t={t} f={f} fps={fps} W={W} H={H} />;
+      case "typewriter": return <GeoDv3.Typewriter t={t} f={f} fps={fps} W={W} H={H} />;
+      case "reasons": return <GeoDv3.Reasons t={t} f={f} fps={fps} W={W} H={H} />;
+      case "chart": return <GeoDv3.Chart t={t} f={f} fps={fps} W={W} H={H} />;
+      case "title_card": return <GeoDv3.TitleCard t={t} f={f} fps={fps} W={W} H={H} />;
+      case "badge": return <GeoDv3.Badge t={t} f={f} fps={fps} W={W} H={H} />;
+      case "flag_char": return <GeoDv3.FlagChar t={t} f={f} fps={fps} W={W} H={H} />;
+      case "ui": return <GeoDv3.UiMock t={t} f={f} fps={fps} W={W} H={H} />;
+      case "fx": return <GeoDv3.Fx t={t} f={f} fps={fps} W={W} H={H} />;
+      case "science": return <GeoDv3.Science t={t} f={f} fps={fps} W={W} H={H} />;
+      case "depth": return <GeoDv3.Depth t={t} f={f} fps={fps} W={W} H={H} />;
+      case "curved_text": return <GeoDv4.CurvedText t={t} f={f} fps={fps} W={W} H={H} />;
+      case "checklist_geo": return <GeoDv4.ChecklistGeo t={t} f={f} fps={fps} W={W} H={H} />;
+      case "signpost": return <GeoDv4.Signpost t={t} f={f} fps={fps} W={W} H={H} />;
+      case "world_card": return <GeoDv4.WorldCard t={t} f={f} fps={fps} W={W} H={H} />;
+      case "explosion": return <GeoDv4.Explosion t={t} f={f} fps={fps} W={W} H={H} />;
+      case "page_curl": return <GeoDv4.PageCurl t={t} f={f} fps={fps} W={W} H={H} />;
       case "verse_card":
         return <VerseCard t={t} g={g} fps={fps} W={W} H={H} scene={scene} />;
       default:

@@ -32,7 +32,7 @@ def first_visible(sc):
     return min(v + [sc["dur"]])
 PLAIN_BG = {"grid", "bible_page", "desk", "night", "glory", "speedlines", "library"}
 FULLFRAME = {"choice", "recap", "stops", "roadmap", "chapter_card", "pause", "sticky", "ruler", "distance", "bible_map", "orbit",
-             "pyramid", "measure", "bars", "golden_thread", "myth_bible", "compare", "artifact", "guess", "size_compare", "cross_section"}
+             "pyramid", "measure", "bars", "golden_thread", "myth_bible", "compare", "artifact", "guess", "size_compare", "cross_section", "rank_list", "split", "document", "title_card", "science", "depth", "world_card"}
 # signature batch 2 (2026-12-04): card devices dim the held painting and must stay up long enough to read (pace rule:
 # a shot holds ≥ 4 s); overlays sit on the shot and need the normal 1.5 s
 CARD_DEVICES = {"golden_thread": 150, "myth_bible": 120, "compare": 120, "artifact": 120, "guess": 150}

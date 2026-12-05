@@ -221,6 +221,10 @@ def resolve(project: Path, settings: dict | None = None, fix: bool = True):
                           "itemFrames": [fr(w) for w in tb.get("item_words", [])] or None,
                           "letters": tb.get("letters"), "focus": tb.get("focus"), "values": tb.get("values"), "y2": tb.get("y2"),
                           "fromN": tb.get("from"), "r": tb.get("r"), "point": tb.get("point"), "points": tb.get("points"), "emote": tb.get("emote"),
+                          "codes": tb.get("codes"), "icons": tb.get("icons"),
+                          **({"focus": fr(tb["highlight_word"])} if st == "document" and tb.get("highlight_word") is not None else {}),
+                          "crossAllFrame": fr(tb["cross_all_word"]) if tb.get("cross_all_word") is not None else None,
+                          "eqText": tb.get("eq_text"),
                           "exit": ex.get("type", "cut") if isinstance(ex, dict) else None,
                           "exitFrame": fr(ex["at_word"]) if isinstance(ex, dict) and "at_word" in ex else None})
         # word swaps (B3/B5/B13/B21): a new title/label in the same spot replaces the old one; a verse card replaces titles
@@ -351,6 +355,101 @@ def resolve(project: Path, settings: dict | None = None, fix: bool = True):
         if lens:
             add("whoosh_soft", lens["frame"], gain=-4)
         cam = s.get("camera") or {"move": "hold"}
+        mp = s.get("map")
+        map_out = None
+        if isinstance(mp, dict):
+            wps = []
+            for wp in mp.get("waypoints", []):
+                wpc = dict(wp)
+                if "at_word" in wpc:
+                    wpc["frame"] = fr(wpc.pop("at_word"))
+                wps.append(wpc)
+            hls = []
+            for h_ in mp.get("highlights", []):
+                ho = dict(h_)
+                if "at_word" in ho:
+                    ho["frame"] = fr(ho.pop("at_word"))
+                if isinstance(ho.get("exit"), dict) and "at_word" in ho["exit"]:
+                    ho["exitFrame"] = fr(ho["exit"]["at_word"])
+                if isinstance(ho.get("face"), dict):
+                    fc = dict(ho["face"])
+                    if "at_word" in fc:
+                        fc["frame"] = fr(fc.pop("at_word"))
+                    if "bubble_word" in fc:
+                        fc["bubbleFrame"] = fr(fc.pop("bubble_word"))
+                    ho["face"] = fc
+                hls.append(ho)
+            rts = []
+            for r_ in mp.get("routes", []):
+                ro = dict(r_)
+                if "at_word" in ro:
+                    ro["frame"] = fr(ro.pop("at_word"))
+                if "dur_s" in ro:
+                    ro["dur"] = round(float(ro.pop("dur_s")) * fps)
+                rts.append(ro)
+            pns = []
+            for p_ in mp.get("pins", []):
+                po = dict(p_)
+                if "at_word" in po:
+                    po["frame"] = fr(po.pop("at_word"))
+                if isinstance(po.get("exit"), dict) and "at_word" in po["exit"]:
+                    po["exitFrame"] = fr(po.pop("exit")["at_word"])
+                if "move_at_word" in po:
+                    po["moveFrame"] = fr(po.pop("move_at_word"))
+                if "move_dur_s" in po:
+                    po["moveDur"] = round(float(po.pop("move_dur_s")) * fps)
+                if "move_to" in po:
+                    po["moveTo"] = po.pop("move_to")
+                if po.get("asset"):
+                    pinf = img(po.pop("asset"))
+                    po["src"] = pinf["src"] if pinf else None
+                pns.append(po)
+            bks = []
+            for b_ in mp.get("brackets", []):
+                bo = dict(b_)
+                if "at_word" in bo:
+                    bo["frame"] = fr(bo.pop("at_word"))
+                bks.append(bo)
+            def _timed(lst):
+                out_ = []
+                for it in lst or []:
+                    o_ = dict(it)
+                    if "at_word" in o_:
+                        o_["frame"] = fr(o_.pop("at_word"))
+                    if isinstance(o_.get("exit"), dict) and "at_word" in o_["exit"]:
+                        o_["exitFrame"] = fr(o_.pop("exit")["at_word"])
+                    if "stagger_s" in o_:
+                        o_["stagger"] = round(float(o_.pop("stagger_s")) * fps)
+                    if o_.get("cities_min_pop"):  # D10: fill dots from Natural Earth populated places
+                        o_["points"] = list(o_.get("points") or []) + _cities(o_.pop("cities_min_pop"), o_.pop("bbox", None))
+                    out_.append(o_)
+                return out_
+            for h_ in hls:
+                if isinstance(h_.get("spread"), dict) and "dur_s" in h_["spread"]:
+                    h_["spread"] = dict(h_["spread"]); h_["spread"]["dur"] = round(float(h_["spread"].pop("dur_s")) * fps)
+            map_out = {
+                "circles": _timed(mp.get("circles")), "lines": _timed(mp.get("lines")), "dots": _timed(mp.get("dots")),
+                "layers": _timed(mp.get("layers")),
+                "shapes": _timed(mp.get("shapes")), "forces": _timed(mp.get("forces")),
+                "grid": (lambda c: (dict({k_: v_ for k_, v_ in c.items() if k_ not in ("at_word", "dur_s")}, frame=fr(c["at_word"]) if "at_word" in c else 0,
+                                         **({"dur": round(float(c["dur_s"]) * fps)} if "dur_s" in c else {}))) if c else None)(mp.get("grid")),
+                "triangulate": (lambda c: (dict({k_: v_ for k_, v_ in c.items() if k_ != "at_word"}, frame=fr(c["at_word"]) if "at_word" in c else 0)) if c else None)(mp.get("triangulate")),
+                "choropleth": (lambda c: (dict(c, frame=fr(c["at_word"])) if "at_word" in c else c) if c else None)(mp.get("choropleth")),
+                "timezones": (lambda c: (dict(c, frame=fr(c["at_word"])) if "at_word" in c else c) if c else None)(mp.get("timezones")),
+                "projection": mp.get("projection", "mercator"),
+                "basemap": mp.get("basemap", "satellite"),
+                "darkMode": bool(mp.get("dark_mode", mp.get("darkMode"))),
+                "darkFrame": fr(mp["dark_at_word"]) if mp.get("dark_at_word") is not None else 0,
+                "from": mp.get("from", {"lng": 0, "lat": 20, "zoom": 1.5}),
+                "to": mp.get("to"),
+                "waypoints": wps or None,
+                "ease": mp.get("ease", "inOut"),
+                "highlights": hls,
+                "routes": rts,
+                "pins": pns,
+                "brackets": bks,
+            }
+        caps = s.get("captions") if "captions" in s else meta.get("captions")
         out_scenes.append({
             "id": s["id"], "from": frame, "dur": dur, "world": s.get("world", "PAPER"), "grade": s.get("grade"),
             "camera": {"move": cam.get("move", "hold"), "amount": cam.get("amount", 1.05), "frame": cam.get("frame")},
@@ -359,6 +458,7 @@ def resolve(project: Path, settings: dict | None = None, fix: bool = True):
             "layers": layers, "texts": texts, "connectors": conns,
             "focus": {"frame": fr(fo.get("at_word", 0)), "blur": fo.get("bg_blur", 5), "grey": fo.get("bg_grey", 0.5)} if fo else None,
             "words": [[w, round(a * fps), round(b * fps)] for w, a, b in ws], "speaker": s.get("speaker"), "lens": lens,
+            "map": map_out, "captions": caps,
             "sfx": sorted(sfx, key=lambda y: y["frame"])})
         frame += dur
 
@@ -404,6 +504,8 @@ def resolve(project: Path, settings: dict | None = None, fix: bool = True):
             t["frame"] += off
             if t.get("exitFrame") is not None:
                 t["exitFrame"] += off
+            if t.get("crossAllFrame") is not None:
+                t["crossAllFrame"] += off
             for k_ in ("build", "itemFrames"):
                 if t.get(k_):
                     t[k_] = [x + off for x in t[k_]]
@@ -419,6 +521,20 @@ def resolve(project: Path, settings: dict | None = None, fix: bool = True):
             P["focus"] = dict(sc["focus"], frame=sc["focus"]["frame"] + off)
         if not P.get("lens") and sc.get("lens"):
             P["lens"] = dict(sc["lens"], frame=sc["lens"]["frame"] + off)
+        if P.get("map") and sc.get("map"):
+            pm, sm = P["map"], sc["map"]
+            for k_ in ("highlights", "routes", "pins", "brackets"):
+                for item in sm.get(k_, []):
+                    it = dict(item)
+                    if it.get("frame") is not None:
+                        it["frame"] += off
+                    if it.get("exitFrame") is not None:
+                        it["exitFrame"] += off
+                    if it.get("moveFrame") is not None:
+                        it["moveFrame"] += off
+                    pm.setdefault(k_, []).append(it)
+            if sm.get("to"):
+                pm["to"] = sm["to"]
         P["dur"] = sc["from"] + sc["dur"] - P["from"]
         P["sentences"] = P.get("sentences", [P["id"]]) + [sc["id"]]
     for P in merged:  # word swaps across the whole shot: a new text in the same spot replaces the old one
@@ -462,12 +578,66 @@ def resolve(project: Path, settings: dict | None = None, fix: bool = True):
         ic = img(c["icon"]) if c.get("icon") else None
         chapters.append({"title": c.get("title", ""), "number": c.get("number"), "from": sid_from[c["first_scene"]],
                          "to": sid_from[chs[i_ + 1]["first_scene"]] if i_ + 1 < len(chs) else frame, "icon": ic["src"] if ic else None})
-    tl = {"fps": fps, "width": W, "height": H, "durationInFrames": frame, "title": meta.get("title", ""), "chapters": chapters,
+    tl = {"fps": fps, "width": W, "height": H, "durationInFrames": frame, "title": meta.get("title", ""), "format": meta.get("format"), "chapters": chapters,
           "scenes": out_scenes, "logo": logo, "audio": "voice/mix.wav" if (build / "voice" / "mix.wav").exists() else None,
           "estimatedTiming": real is None, "letterbox": bool(meta.get("letterbox"))}
     # layout safety net (app/layout.py): nothing outside the frame, no overlaps, nothing on faces, props stay ≥0.8 s,
     # no empty boards. What could not be fixed stays in "layout_issues" for the app / the checker to show.
     sys.path.insert(0, str(Path(__file__).resolve().parent))
+    uses_geo = any(sc.get("map") or any(t.get("style") in ("size_compare", "rank_list", "split", "badge", "flag_char", "world_card") for t in sc["texts"]) for sc in out_scenes)
+    if uses_geo:
+        import geo_data
+        codes = set()
+        for sc in out_scenes:
+            mp = sc.get("map") or {}
+            for h_ in mp.get("highlights", []):
+                if h_.get("flag"):
+                    codes.add(h_["flag"])
+            for p_ in mp.get("pins", []):
+                if p_.get("flag"):
+                    codes.add(p_["flag"])
+            for t_ in sc["texts"]:
+                if t_.get("style") in ("rank_list", "split", "badge", "flag_char"):
+                    codes.update(c for c in (t_.get("codes") or []) if c)
+        geo_data.prepare_build_geo(build, codes or None)
+        # extra Natural Earth layers asked for by map.layers (graticule | plates | rivers | lakes)
+        LAYER_SRC = {"graticule": "ne_50m_graticules_10.geojson", "plates": "tectonic_boundaries.geojson",
+                     "rivers": "ne_10m_rivers_lake_centerlines.geojson", "lakes": "ne_10m_lakes.geojson"}
+        want = {l_.get("name") for sc in out_scenes for l_ in ((sc.get("map") or {}).get("layers") or [])}
+        for nm in want:
+            src_ = geo_data.ensure_extra(LAYER_SRC[nm]) if nm in LAYER_SRC else None
+            if src_ and not (build / "geo" / f"{nm}.geojson").exists():
+                shutil.copy(src_, build / "geo" / f"{nm}.geojson")
+    # GeoGlobe stickers (D66/D68): copy emoji / icon SVGs named in sticker texts into build/stickers/
+    EMOJI = {"shocked": "1f631", "mindblown": "1f92f", "sad": "1f61e", "cry": "1f622", "angry": "1f620", "laugh": "1f602", "thinking": "1f914",
+             "skull": "1f480", "fire": "1f525", "money": "1f4b0", "crown": "1f451", "check": "2705", "cross": "274c", "warning": "26a0",
+             "globe": "1f30d", "ship": "1f6a2", "plane": "2708", "house": "1f3e0", "people": "1f465", "cold": "1f976", "hot": "1f975",
+             "eyes": "1f440", "party": "1f389", "medal": "1f947", "bomb": "1f4a3", "cool": "1f60e", "melting": "1fae0", "scream": "1f631",
+             "wink": "1f609", "car": "1f697", "train": "1f686", "oil": "1f6e2", "gold": "1fa99", "bridge": "1f309", "volcano": "1f30b",
+             "tornado": "1f32a", "snow": "2744", "sun": "2600", "rain": "1f327", "fish": "1f41f", "horse": "1f40e", "cow": "1f404"}
+    lib = Path(__file__).resolve().parent.parent / "library"
+    for sc in out_scenes:
+        for t_ in sc["texts"]:
+            if t_.get("style") != "sticker":
+                continue
+            for nm in t_.get("icons") or []:
+                kind, _, key = nm.partition(":")
+                dst = build / "stickers" / f"{kind}_{key}.svg"
+                if dst.exists():
+                    continue
+                dst.parent.mkdir(parents=True, exist_ok=True)
+                if kind == "emoji":
+                    src = lib / "emoji" / f"{EMOJI.get(key, key)}.svg"
+                    if src.exists():
+                        shutil.copy(src, dst)
+                    else:
+                        missing.append(f"emoji:{key}")
+                elif kind == "icon":
+                    src = lib / "icons" / f"{key}.svg"
+                    if src.exists():
+                        dst.write_text(src.read_text(encoding="utf-8").replace("currentColor", "#FFFFFF").replace('stroke-width="2"', 'stroke-width="2.4"'), encoding="utf-8")
+                    else:
+                        missing.append(f"icon:{key}")
     import layout
     tl["layout_fixes"] = layout.fix(tl) if fix else []
     tl["layout_issues"] = layout.check(tl)

@@ -1,0 +1,446 @@
+{
+ "version": 1,
+ "meta": {
+  "title": "GeoGlobe Device Pack V2b",
+  "format": "geoglobe",
+  "duration_target_min": 0.5,
+  "fps": 30,
+  "resolution": [
+   1080,
+   1920
+  ],
+  "language": "en",
+  "captions": true
+ },
+ "cast": {},
+ "pronunciations": {},
+ "chapters": [
+  {
+   "id": "c01",
+   "title": "Test",
+   "first_scene": "s001"
+  }
+ ],
+ "music_segments": [],
+ "assets": [],
+ "motifs": [],
+ "scenes": [
+  {
+   "id": "s001",
+   "speaker": "NARRATOR",
+   "text": "In eighteen hundred three, the United States doubled in size, and by eighteen forty eight it reached the Pacific.",
+   "chapter": "c01",
+   "world": "COSMOS",
+   "hud": false,
+   "captions": true,
+   "shot": "wide",
+   "intent": "explain",
+   "arousal": 7,
+   "visual_type": "VT-01",
+   "camera": {
+    "move": "hold"
+   },
+   "transition_in": "cut",
+   "layers": [],
+   "text_blocks": [
+    {
+     "style": "timeline",
+     "defs": [
+      "1776",
+      "1803",
+      "1848"
+     ],
+     "item_words": [
+      "In",
+      "eighteen",
+      "forty"
+     ],
+     "at_word": "In",
+     "y": 0.7
+    }
+   ],
+   "sfx": [],
+   "map": {
+    "projection": "mercator",
+    "basemap": "parchment",
+    "from": {
+     "lng": -98,
+     "lat": 40,
+     "zoom": 2.4,
+     "pitch": 0
+    },
+    "to": {
+     "lng": -98,
+     "lat": 40,
+     "zoom": 2.7,
+     "pitch": 0
+    },
+    "routes": [
+     {
+      "points": [
+       [
+        -80,
+        38
+       ],
+       [
+        -92,
+        40
+       ],
+       [
+        -105,
+        42
+       ],
+       [
+        -120,
+        43
+       ]
+      ],
+      "color": "#E8262B",
+      "width": 10,
+      "arrow": true,
+      "at_word": "doubled",
+      "dur_s": 1.6
+     },
+     {
+      "points": [
+       [
+        -95,
+        30
+       ],
+       [
+        -103,
+        33
+       ],
+       [
+        -112,
+        35
+       ]
+      ],
+      "color": "#2F6BFF",
+      "width": 8,
+      "arrow": true,
+      "dashed": true,
+      "at_word": "reached"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s002",
+   "speaker": "NARRATOR",
+   "text": "But this tiny line on the map is where the story gets strange.",
+   "chapter": "c01",
+   "world": "COSMOS",
+   "hud": false,
+   "captions": true,
+   "shot": "wide",
+   "intent": "explain",
+   "arousal": 7,
+   "visual_type": "VT-02",
+   "camera": {
+    "move": "hold"
+   },
+   "transition_in": "cut",
+   "layers": [],
+   "text_blocks": [
+    {
+     "style": "scribble",
+     "shape": "circle",
+     "x": 0.5,
+     "y": 0.44,
+     "r": 0.24,
+     "y2": 0.75,
+     "tone": "yellow",
+     "text": "Gibraltar?",
+     "at_word": "tiny"
+    },
+    {
+     "style": "scribble",
+     "shape": "arrow",
+     "x": 0.2,
+     "y": 0.22,
+     "point": [
+      0.42,
+      0.36
+     ],
+     "tone": "white",
+     "at_word": "story"
+    }
+   ],
+   "sfx": [],
+   "map": {
+    "projection": "mercator",
+    "basemap": "satellite",
+    "from": {
+     "lng": -5.35,
+     "lat": 36.14,
+     "zoom": 10.5,
+     "pitch": 0
+    },
+    "to": {
+     "lng": -5.35,
+     "lat": 36.14,
+     "zoom": 11.2,
+     "pitch": 20
+    }
+   }
+  },
+  {
+   "id": "s003",
+   "speaker": "NARRATOR",
+   "text": "Officials called the report fake, and the island was closed to visitors.",
+   "chapter": "c01",
+   "world": "COSMOS",
+   "hud": false,
+   "captions": true,
+   "shot": "wide",
+   "intent": "explain",
+   "arousal": 7,
+   "visual_type": "VT-03",
+   "camera": {
+    "move": "hold"
+   },
+   "transition_in": "cut",
+   "layers": [],
+   "text_blocks": [
+    {
+     "style": "stamp",
+     "text": "FAKE",
+     "x": 0.5,
+     "y": 0.35,
+     "at_word": "fake"
+    },
+    {
+     "style": "stamp",
+     "text": "CLOSED",
+     "x": 0.5,
+     "y": 0.55,
+     "tone": "black",
+     "rot": 8,
+     "size": "s",
+     "at_word": "closed"
+    }
+   ],
+   "sfx": [],
+   "map": {
+    "projection": "mercator",
+    "basemap": "satellite_dark",
+    "from": {
+     "lng": -75,
+     "lat": 25,
+     "zoom": 4,
+     "pitch": 0
+    },
+    "to": {
+     "lng": -72,
+     "lat": 26,
+     "zoom": 4.6,
+     "pitch": 10
+    }
+   }
+  },
+  {
+   "id": "s004",
+   "speaker": "NARRATOR",
+   "text": "No cars, no planes, no ships can reach it, and people were shocked.",
+   "chapter": "c01",
+   "world": "COSMOS",
+   "hud": false,
+   "captions": true,
+   "shot": "wide",
+   "intent": "explain",
+   "arousal": 7,
+   "visual_type": "VT-04",
+   "camera": {
+    "move": "hold"
+   },
+   "transition_in": "cut",
+   "layers": [],
+   "text_blocks": [
+    {
+     "style": "sticker",
+     "icons": [
+      "icon:car",
+      "icon:plane",
+      "icon:ship"
+     ],
+     "shape": "badge",
+     "tone": "blue",
+     "item_words": [
+      "cars",
+      "planes",
+      "ships"
+     ],
+     "cross_all_word": "reach",
+     "at_word": "No",
+     "x": 0.5,
+     "y": 0.32
+    },
+    {
+     "style": "sticker",
+     "icons": [
+      "emoji:shocked",
+      "emoji:mindblown"
+     ],
+     "item_words": [
+      "people",
+      "shocked"
+     ],
+     "at_word": "people",
+     "x": 0.5,
+     "y": 0.55,
+     "size": "s"
+    }
+   ],
+   "sfx": [],
+   "map": {
+    "projection": "mercator",
+    "basemap": "satellite",
+    "from": {
+     "lng": -12.3,
+     "lat": -37.1,
+     "zoom": 7,
+     "pitch": 0
+    },
+    "to": {
+     "lng": -12.3,
+     "lat": -37.1,
+     "zoom": 8,
+     "pitch": 20
+    }
+   }
+  },
+  {
+   "id": "s005",
+   "speaker": "NARRATOR",
+   "text": "North Korea against South Korea. And a newspaper in nineteen fifty three said the war had ended.",
+   "chapter": "c01",
+   "world": "COSMOS",
+   "hud": false,
+   "captions": true,
+   "shot": "wide",
+   "intent": "explain",
+   "arousal": 7,
+   "visual_type": "VT-05",
+   "camera": {
+    "move": "hold"
+   },
+   "transition_in": "cut",
+   "layers": [],
+   "text_blocks": [
+    {
+     "style": "split",
+     "items": [
+      "NORTH KOREA",
+      "SOUTH KOREA"
+     ],
+     "codes": [
+      "KP",
+      "KR"
+     ],
+     "defs": [
+      "26M people",
+      "52M people"
+     ],
+     "traits": [
+      "red",
+      "blue"
+     ],
+     "item_words": [
+      "North",
+      "South"
+     ],
+     "at_word": "North",
+     "exit": {
+      "at_word": "And"
+     }
+    },
+    {
+     "style": "document",
+     "text": "Armistice Signed In Korea",
+     "sub": "Daily Chronicle \u00b7 July 27, 1953",
+     "items": [
+      "After three years of fighting,",
+      "the two sides agreed to stop",
+      "the guns along the 38th parallel.",
+      "But no peace treaty was signed,",
+      "so the war had never ended."
+     ],
+     "highlight": [
+      "38th parallel"
+     ],
+     "highlight_word": "war",
+     "at_word": "newspaper"
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "id": "s006",
+   "speaker": "NARRATOR",
+   "text": "Snow fell for days, then a storm, then fireworks over the city.",
+   "chapter": "c01",
+   "world": "COSMOS",
+   "hud": false,
+   "captions": true,
+   "shot": "wide",
+   "intent": "explain",
+   "arousal": 7,
+   "visual_type": "VT-06",
+   "camera": {
+    "move": "hold"
+   },
+   "transition_in": "cut",
+   "layers": [],
+   "text_blocks": [
+    {
+     "style": "particles",
+     "shape": "snow",
+     "at_word": "Snow",
+     "exit": {
+      "at_word": "storm"
+     }
+    },
+    {
+     "style": "particles",
+     "shape": "rain",
+     "at_word": "storm",
+     "exit": {
+      "at_word": "fireworks"
+     }
+    },
+    {
+     "style": "particles",
+     "shape": "fog",
+     "at_word": "storm",
+     "exit": {
+      "at_word": "fireworks"
+     }
+    },
+    {
+     "style": "particles",
+     "shape": "fireworks",
+     "at_word": "fireworks"
+    }
+   ],
+   "sfx": [],
+   "map": {
+    "projection": "mercator",
+    "basemap": "satellite",
+    "from": {
+     "lng": 140.7,
+     "lat": 40.8,
+     "zoom": 7,
+     "pitch": 20
+    },
+    "to": {
+     "lng": 140.7,
+     "lat": 40.8,
+     "zoom": 7.6,
+     "pitch": 30
+    }
+   }
+  }
+ ],
+ "qc": {}
+}

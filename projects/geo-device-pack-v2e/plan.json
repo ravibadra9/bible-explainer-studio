@@ -1,0 +1,327 @@
+{
+ "version": 1,
+ "meta": {
+  "title": "GeoGlobe Device Pack V2e",
+  "format": "geoglobe",
+  "duration_target_min": 0.6,
+  "fps": 30,
+  "resolution": [
+   1080,
+   1920
+  ],
+  "language": "en",
+  "captions": true
+ },
+ "cast": {},
+ "pronunciations": {},
+ "chapters": [
+  {
+   "id": "c01",
+   "title": "Test",
+   "first_scene": "s001"
+  }
+ ],
+ "music_segments": [],
+ "assets": [],
+ "motifs": [],
+ "scenes": [
+  {
+   "id": "s001",
+   "speaker": "NARRATOR",
+   "text": "On a normal map, Europe looks simple and clean.",
+   "chapter": "c01",
+   "world": "COSMOS",
+   "hud": false,
+   "captions": true,
+   "shot": "wide",
+   "intent": "explain",
+   "arousal": 7,
+   "visual_type": "VT-01",
+   "camera": {
+    "move": "hold"
+   },
+   "transition_in": "cut",
+   "layers": [],
+   "text_blocks": [],
+   "sfx": [],
+   "map": {
+    "basemap": "light",
+    "from": {
+     "lng": 12,
+     "lat": 50,
+     "zoom": 2.8
+    },
+    "to": {
+     "lng": 12,
+     "lat": 50,
+     "zoom": 3.1
+    }
+   }
+  },
+  {
+   "id": "s002",
+   "speaker": "NARRATOR",
+   "text": "Every country gets its own colour on a political map.",
+   "chapter": "c01",
+   "world": "COSMOS",
+   "hud": false,
+   "captions": true,
+   "shot": "wide",
+   "intent": "explain",
+   "arousal": 7,
+   "visual_type": "VT-02",
+   "camera": {
+    "move": "hold"
+   },
+   "transition_in": "cut",
+   "layers": [],
+   "text_blocks": [],
+   "sfx": [],
+   "map": {
+    "basemap": "political",
+    "from": {
+     "lng": 15,
+     "lat": 48,
+     "zoom": 2.6
+    },
+    "to": {
+     "lng": 18,
+     "lat": 48,
+     "zoom": 2.9
+    }
+   }
+  },
+  {
+   "id": "s003",
+   "speaker": "NARRATOR",
+   "text": "The Alps and the Himalayas rise out of the shaded relief.",
+   "chapter": "c01",
+   "world": "COSMOS",
+   "hud": false,
+   "captions": true,
+   "shot": "wide",
+   "intent": "explain",
+   "arousal": 7,
+   "visual_type": "VT-03",
+   "camera": {
+    "move": "hold"
+   },
+   "transition_in": "cut",
+   "layers": [],
+   "text_blocks": [],
+   "sfx": [],
+   "map": {
+    "basemap": "relief",
+    "from": {
+     "lng": 45,
+     "lat": 38,
+     "zoom": 2.6
+    },
+    "to": {
+     "lng": 60,
+     "lat": 34,
+     "zoom": 3.0
+    }
+   }
+  },
+  {
+   "id": "s004",
+   "speaker": "NARRATOR",
+   "text": "From space, the planet is crossed by lines of latitude and cracked into tectonic plates.",
+   "chapter": "c01",
+   "world": "COSMOS",
+   "hud": false,
+   "captions": true,
+   "shot": "wide",
+   "intent": "explain",
+   "arousal": 7,
+   "visual_type": "VT-04",
+   "camera": {
+    "move": "hold"
+   },
+   "transition_in": "cut",
+   "layers": [],
+   "text_blocks": [],
+   "sfx": [],
+   "map": {
+    "projection": "globe",
+    "basemap": "satellite",
+    "from": {
+     "lng": -150,
+     "lat": 10,
+     "zoom": 1.4
+    },
+    "to": {
+     "lng": -120,
+     "lat": 15,
+     "zoom": 1.6
+    },
+    "layers": [
+     {
+      "name": "graticule",
+      "at_word": "lines"
+     },
+     {
+      "name": "plates",
+      "at_word": "tectonic"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s005",
+   "speaker": "NARRATOR",
+   "text": "Catholics make up most of the population in Brazil, Italy and Poland, and fewer in Germany.",
+   "chapter": "c01",
+   "world": "COSMOS",
+   "hud": false,
+   "captions": true,
+   "shot": "wide",
+   "intent": "explain",
+   "arousal": 7,
+   "visual_type": "VT-05",
+   "camera": {
+    "move": "hold"
+   },
+   "transition_in": "cut",
+   "layers": [],
+   "text_blocks": [],
+   "sfx": [],
+   "map": {
+    "basemap": "satellite_dark",
+    "from": {
+     "lng": -20,
+     "lat": 25,
+     "zoom": 1.2
+    },
+    "to": {
+     "lng": -15,
+     "lat": 25,
+     "zoom": 1.35
+    },
+    "choropleth": {
+     "values": {
+      "BR": 65,
+      "IT": 79,
+      "PL": 85,
+      "DE": 27,
+      "FR": 47,
+      "ES": 58,
+      "MX": 78,
+      "AR": 63,
+      "US": 21,
+      "PH": 80
+     },
+     "legend": "% Catholic",
+     "at_word": "Catholics"
+    }
+   }
+  },
+  {
+   "id": "s006",
+   "speaker": "NARRATOR",
+   "text": "The world is split into twenty four time zones, and Los Angeles sits at minus eight.",
+   "chapter": "c01",
+   "world": "COSMOS",
+   "hud": false,
+   "captions": true,
+   "shot": "wide",
+   "intent": "explain",
+   "arousal": 7,
+   "visual_type": "VT-06",
+   "camera": {
+    "move": "hold"
+   },
+   "transition_in": "cut",
+   "layers": [],
+   "text_blocks": [],
+   "sfx": [],
+   "map": {
+    "basemap": "satellite",
+    "from": {
+     "lng": 0,
+     "lat": 15,
+     "zoom": 0.7
+    },
+    "to": {
+     "lng": 0,
+     "lat": 15,
+     "zoom": 0.8
+    },
+    "timezones": {
+     "at_word": "world",
+     "highlight": [
+      -8
+     ]
+    }
+   }
+  },
+  {
+   "id": "s007",
+   "speaker": "NARRATOR",
+   "text": "The Earth spins on an axis tilted by twenty three and a half degrees.",
+   "chapter": "c01",
+   "world": "COSMOS",
+   "hud": false,
+   "captions": true,
+   "shot": "wide",
+   "intent": "explain",
+   "arousal": 7,
+   "visual_type": "VT-07",
+   "camera": {
+    "move": "hold"
+   },
+   "transition_in": "cut",
+   "layers": [],
+   "text_blocks": [
+    {
+     "style": "science",
+     "shape": "tilt",
+     "text": "AXIS TILT",
+     "at_word": "Earth"
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "id": "s008",
+   "speaker": "NARRATOR",
+   "text": "The Mariana Trench is so deep that Mount Everest would fit inside with room to spare.",
+   "chapter": "c01",
+   "world": "COSMOS",
+   "hud": false,
+   "captions": true,
+   "shot": "wide",
+   "intent": "explain",
+   "arousal": 7,
+   "visual_type": "VT-08",
+   "camera": {
+    "move": "hold"
+   },
+   "transition_in": "cut",
+   "layers": [],
+   "text_blocks": [
+    {
+     "style": "depth",
+     "number": 10994,
+     "points": [
+      [
+       "Mount Everest",
+       8849,
+       0
+      ],
+      [
+       "Burj Khalifa",
+       828,
+       0
+      ]
+     ],
+     "text": "MARIANA TRENCH",
+     "at_word": "Mariana"
+    }
+   ],
+   "sfx": []
+  }
+ ],
+ "qc": {}
+}

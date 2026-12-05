@@ -1,0 +1,331 @@
+{
+ "version": 1,
+ "meta": {
+  "title": "GeoGlobe Device Pack V2c",
+  "format": "geoglobe",
+  "duration_target_min": 0.4,
+  "fps": 30,
+  "resolution": [
+   1080,
+   1920
+  ],
+  "language": "en",
+  "captions": true
+ },
+ "cast": {},
+ "pronunciations": {},
+ "chapters": [
+  {
+   "id": "c01",
+   "title": "Test",
+   "first_scene": "s001"
+  }
+ ],
+ "music_segments": [],
+ "assets": [],
+ "motifs": [],
+ "scenes": [
+  {
+   "id": "s001",
+   "speaker": "NARRATOR",
+   "text": "This tiny island in the ocean is forbidden to every visitor.",
+   "chapter": "c01",
+   "world": "COSMOS",
+   "hud": false,
+   "captions": true,
+   "shot": "wide",
+   "intent": "explain",
+   "arousal": 7,
+   "visual_type": "VT-01",
+   "camera": {
+    "move": "hold"
+   },
+   "transition_in": "cut",
+   "layers": [],
+   "text_blocks": [],
+   "sfx": [],
+   "map": {
+    "basemap": "satellite",
+    "from": {
+     "lng": -160.2,
+     "lat": 21.9,
+     "zoom": 7.6
+    },
+    "to": {
+     "lng": -160.15,
+     "lat": 21.88,
+     "zoom": 8.6,
+     "pitch": 20
+    },
+    "highlights": [
+     {
+      "name": "United States of America",
+      "color": "#FF3B3B",
+      "opacity": 0,
+      "outline": "#FF5A5A",
+      "isolate": 0.85,
+      "at_word": "island"
+     }
+    ],
+    "circles": [
+     {
+      "lng": -160.15,
+      "lat": 21.88,
+      "km": 22,
+      "style": "zone",
+      "label": "FORBIDDEN",
+      "at_word": "forbidden"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s002",
+   "speaker": "NARRATOR",
+   "text": "Russia lifts off the map, while France is hatched and Brazil glows neon.",
+   "chapter": "c01",
+   "world": "COSMOS",
+   "hud": false,
+   "captions": true,
+   "shot": "wide",
+   "intent": "explain",
+   "arousal": 7,
+   "visual_type": "VT-02",
+   "camera": {
+    "move": "hold"
+   },
+   "transition_in": "cut",
+   "layers": [],
+   "text_blocks": [],
+   "sfx": [],
+   "map": {
+    "basemap": "satellite",
+    "from": {
+     "lng": 20,
+     "lat": 35,
+     "zoom": 1.4
+    },
+    "to": {
+     "lng": 10,
+     "lat": 30,
+     "zoom": 1.6
+    },
+    "highlights": [
+     {
+      "iso": "RU",
+      "color": "#E8262B",
+      "lift": true,
+      "at_word": "Russia"
+     },
+     {
+      "iso": "FR",
+      "color": "#2F6BFF",
+      "opacity": 0.8,
+      "hatch": true,
+      "at_word": "France"
+     },
+     {
+      "iso": "BR",
+      "color": "#2FD566",
+      "opacity": 0.35,
+      "outline": "#7CFF9E",
+      "neon": 1.4,
+      "at_word": "Brazil"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s003",
+   "speaker": "NARRATOR",
+   "text": "The empire spread across the whole country in just ten years.",
+   "chapter": "c01",
+   "world": "COSMOS",
+   "hud": false,
+   "captions": true,
+   "shot": "wide",
+   "intent": "explain",
+   "arousal": 7,
+   "visual_type": "VT-03",
+   "camera": {
+    "move": "hold"
+   },
+   "transition_in": "cut",
+   "layers": [],
+   "text_blocks": [],
+   "sfx": [],
+   "map": {
+    "basemap": "parchment",
+    "from": {
+     "lng": -98,
+     "lat": 40,
+     "zoom": 2.6
+    },
+    "to": {
+     "lng": -98,
+     "lat": 40,
+     "zoom": 2.8
+    },
+    "highlights": [
+     {
+      "iso": "US",
+      "color": "#2F6BFF",
+      "opacity": 0.85,
+      "spread": {
+       "from": [
+        -75,
+        40
+       ],
+       "dur_s": 2.2
+      },
+      "at_word": "spread"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s004",
+   "speaker": "NARRATOR",
+   "text": "The forty ninth parallel and the prime meridian cross the map.",
+   "chapter": "c01",
+   "world": "COSMOS",
+   "hud": false,
+   "captions": true,
+   "shot": "wide",
+   "intent": "explain",
+   "arousal": 7,
+   "visual_type": "VT-04",
+   "camera": {
+    "move": "hold"
+   },
+   "transition_in": "cut",
+   "layers": [],
+   "text_blocks": [],
+   "sfx": [],
+   "map": {
+    "basemap": "satellite",
+    "from": {
+     "lng": -30,
+     "lat": 35,
+     "zoom": 1.5
+    },
+    "to": {
+     "lng": -25,
+     "lat": 38,
+     "zoom": 1.7
+    },
+    "lines": [
+     {
+      "lat": 49,
+      "label": "49th PARALLEL",
+      "color": "#3FE0FF",
+      "at_word": "forty"
+     },
+     {
+      "lng": 0,
+      "label": "0\u00b0 MERIDIAN",
+      "color": "#FFD43B",
+      "dashed": true,
+      "at_word": "prime"
+     }
+    ],
+    "routes": [
+     {
+      "points": [
+       [
+        -74,
+        40.7
+       ],
+       [
+        -0.1,
+        51.5
+       ]
+      ],
+      "curve": 0.35,
+      "color": "#FFFFFF",
+      "width": 5,
+      "arrow": true,
+      "at_word": "cross"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s005",
+   "speaker": "NARRATOR",
+   "text": "Every big city appears, and an earthquake hits right here.",
+   "chapter": "c01",
+   "world": "COSMOS",
+   "hud": false,
+   "captions": true,
+   "shot": "wide",
+   "intent": "explain",
+   "arousal": 7,
+   "visual_type": "VT-05",
+   "camera": {
+    "move": "hold"
+   },
+   "transition_in": "cut",
+   "layers": [],
+   "text_blocks": [],
+   "sfx": [],
+   "map": {
+    "basemap": "satellite_dark",
+    "from": {
+     "lng": 120,
+     "lat": 30,
+     "zoom": 2.5
+    },
+    "to": {
+     "lng": 130,
+     "lat": 33,
+     "zoom": 3.0
+    },
+    "dots": [
+     {
+      "cities_min_pop": 1000000,
+      "bbox": [
+       90,
+       0,
+       150,
+       50
+      ],
+      "color": "#FFD43B",
+      "size": 6,
+      "stagger_s": 1.2,
+      "at_word": "Every"
+     }
+    ],
+    "circles": [
+     {
+      "lng": 139.7,
+      "lat": 35.7,
+      "km": 300,
+      "style": "rings",
+      "color": "#FF3B3B",
+      "label": "M 7.8",
+      "at_word": "earthquake"
+     },
+     {
+      "lng": 127,
+      "lat": 37.5,
+      "km": 180,
+      "style": "crosshair",
+      "color": "#FFFFFF",
+      "at_word": "here"
+     },
+     {
+      "lng": 116.4,
+      "lat": 39.9,
+      "km": 400,
+      "style": "radius",
+      "label": "400 km",
+      "color": "#3FE0FF",
+      "at_word": "hits"
+     }
+    ]
+   }
+  }
+ ],
+ "qc": {}
+}

@@ -1,0 +1,341 @@
+{
+ "version": 1,
+ "meta": {
+  "title": "GeoGlobe Device Pack V2",
+  "format": "geoglobe",
+  "duration_target_min": 0.4,
+  "fps": 30,
+  "resolution": [
+   1080,
+   1920
+  ],
+  "language": "en",
+  "captions": true
+ },
+ "cast": {},
+ "pronunciations": {},
+ "chapters": [
+  {
+   "id": "c01",
+   "title": "Test",
+   "first_scene": "s001"
+  }
+ ],
+ "music_segments": [],
+ "assets": [],
+ "motifs": [],
+ "scenes": [
+  {
+   "id": "s001",
+   "speaker": "NARRATOR",
+   "text": "Back in seventeen hundred, Spain ruled half of the known world.",
+   "chapter": "c01",
+   "world": "COSMOS",
+   "hud": false,
+   "captions": true,
+   "camera": {
+    "move": "hold"
+   },
+   "transition_in": "cut",
+   "map": {
+    "projection": "mercator",
+    "basemap": "parchment",
+    "from": {
+     "lng": -20,
+     "lat": 30,
+     "zoom": 1.6,
+     "pitch": 0,
+     "bearing": 0
+    },
+    "to": {
+     "lng": -8,
+     "lat": 38,
+     "zoom": 3.0,
+     "pitch": 30,
+     "bearing": -6
+    },
+    "ease": "out",
+    "highlights": [
+     {
+      "iso": "ES",
+      "color": "#E07B1F",
+      "outline": "#7A3B0B",
+      "opacity": 0.9,
+      "at_word": "Spain"
+     }
+    ]
+   },
+   "layers": [],
+   "text_blocks": [
+    {
+     "style": "film_strip",
+     "text": "",
+     "at_word": "Back"
+    },
+    {
+     "style": "year_slam",
+     "text": "1700",
+     "sub": "THE SPANISH EMPIRE",
+     "at_word": "seventeen",
+     "x": 0.5,
+     "y": 0.22
+    }
+   ],
+   "sfx": [],
+   "shot": "wide",
+   "intent": "explain",
+   "arousal": 7,
+   "visual_type": "VT-04"
+  },
+  {
+   "id": "s002",
+   "speaker": "NARRATOR",
+   "text": "These are the largest countries on Earth, and Canada is number two.",
+   "chapter": "c01",
+   "world": "COSMOS",
+   "hud": false,
+   "captions": true,
+   "camera": {
+    "move": "hold"
+   },
+   "transition_in": "cut",
+   "layers": [],
+   "text_blocks": [
+    {
+     "style": "rank_list",
+     "text": "LARGEST COUNTRIES",
+     "at_word": "These",
+     "items": [
+      "Russia",
+      "Canada",
+      "China",
+      "USA",
+      "Brazil"
+     ],
+     "defs": [
+      "17.1M km²",
+      "9.98M km²",
+      "9.60M km²",
+      "9.52M km²",
+      "8.52M km²"
+     ],
+     "codes": [
+      "RU",
+      "CA",
+      "CN",
+      "US",
+      "BR"
+     ],
+     "focus": 1,
+     "item_words": [
+      "largest",
+      "countries",
+      "on",
+      "Earth",
+      "and"
+     ]
+    }
+   ],
+   "sfx": [],
+   "shot": "wide",
+   "intent": "explain",
+   "arousal": 7,
+   "visual_type": "VT-04"
+  },
+  {
+   "id": "s003",
+   "speaker": "NARRATOR",
+   "text": "This is Greenland, the largest island on the planet.",
+   "chapter": "c01",
+   "world": "COSMOS",
+   "hud": false,
+   "captions": true,
+   "camera": {
+    "move": "hold"
+   },
+   "transition_in": "cut",
+   "map": {
+    "projection": "mercator",
+    "basemap": "satellite",
+    "from": {
+     "lng": -42,
+     "lat": 70,
+     "zoom": 2.2,
+     "pitch": 10,
+     "bearing": 0
+    },
+    "to": {
+     "lng": -42,
+     "lat": 72,
+     "zoom": 2.9,
+     "pitch": 35,
+     "bearing": 8
+    },
+    "ease": "out",
+    "highlights": [
+     {
+      "iso": "GL",
+      "color": "#3FE0FF",
+      "outline": "#BFF6FF",
+      "opacity": 0.35,
+      "at_word": "Greenland"
+     }
+    ]
+   },
+   "layers": [],
+   "text_blocks": [
+    {
+     "style": "map_title",
+     "text": "GREENLAND",
+     "tone": "white",
+     "edge": "#3FE0FF",
+     "at_word": "Greenland",
+     "x": 0.5,
+     "y": 0.42,
+     "rot": -10
+    },
+    {
+     "style": "map_title",
+     "text": "LARGEST ISLAND",
+     "case": "spaced",
+     "size": "s",
+     "tone": "yellow",
+     "at_word": "largest",
+     "x": 0.5,
+     "y": 0.58,
+     "rot": -10
+    }
+   ],
+   "sfx": [],
+   "shot": "wide",
+   "intent": "explain",
+   "arousal": 7,
+   "visual_type": "VT-04"
+  },
+  {
+   "id": "s004",
+   "speaker": "NARRATOR",
+   "text": "Only fifty six thousand people live there.",
+   "chapter": "c01",
+   "world": "COSMOS",
+   "hud": false,
+   "captions": true,
+   "camera": {
+    "move": "hold"
+   },
+   "transition_in": "cut",
+   "map": {
+    "projection": "mercator",
+    "basemap": "satellite_dark",
+    "from": {
+     "lng": -42,
+     "lat": 72,
+     "zoom": 2.9,
+     "pitch": 35,
+     "bearing": 8
+    },
+    "to": {
+     "lng": -45,
+     "lat": 70,
+     "zoom": 3.3,
+     "pitch": 40,
+     "bearing": 0
+    },
+    "ease": "inOut",
+    "highlights": [
+     {
+      "iso": "GL",
+      "color": "#3FE0FF",
+      "outline": "#BFF6FF",
+      "opacity": 0.25,
+      "at_word": "Only"
+     }
+    ]
+   },
+   "layers": [],
+   "text_blocks": [
+    {
+     "style": "crowd",
+     "number": 56000,
+     "from": 0,
+     "values": [
+      24
+     ],
+     "text": "people live there",
+     "at_word": "fifty",
+     "x": 0.5,
+     "y": 0.42
+    }
+   ],
+   "sfx": [],
+   "shot": "wide",
+   "intent": "explain",
+   "arousal": 7,
+   "visual_type": "VT-04"
+  },
+  {
+   "id": "s005",
+   "speaker": "NARRATOR",
+   "text": "Canada and the United States share the longest border in the world.",
+   "chapter": "c01",
+   "world": "COSMOS",
+   "hud": false,
+   "captions": true,
+   "camera": {
+    "move": "hold"
+   },
+   "transition_in": "cut",
+   "map": {
+    "projection": "mercator",
+    "basemap": "satellite",
+    "from": {
+     "lng": -98,
+     "lat": 48,
+     "zoom": 2.3,
+     "pitch": 15,
+     "bearing": 0
+    },
+    "to": {
+     "lng": -98,
+     "lat": 49,
+     "zoom": 2.7,
+     "pitch": 30,
+     "bearing": -5
+    },
+    "ease": "out",
+    "highlights": [
+     {
+      "iso": "CA",
+      "flag": "ca",
+      "opacity": 0.95,
+      "at_word": "Canada",
+      "face": {
+       "mood": "look_right",
+       "bubble": "Hi neighbour!",
+       "bubble_word": "share"
+      }
+     },
+     {
+      "iso": "US",
+      "flag": "us",
+      "opacity": 0.95,
+      "at_word": "United",
+      "face": {
+       "mood": "happy",
+       "bubble": "Hey!",
+       "bubble_word": "longest"
+      }
+     }
+    ]
+   },
+   "layers": [],
+   "text_blocks": [],
+   "sfx": [],
+   "shot": "wide",
+   "intent": "explain",
+   "arousal": 7,
+   "visual_type": "VT-04"
+  }
+ ],
+ "qc": {}
+}

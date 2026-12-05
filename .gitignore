@@ -30,3 +30,7 @@ reference/New folder/
 export/muse_bundle*
 render_tool_settings.json
 library/logo.png
+# GeoGlobe: downloaded map data (app/geo_data.py fetches it again) and unused flag copy / user asset folders
+library/geo/
+library/flags/
+library/geo_assets/

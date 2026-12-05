@@ -1,0 +1,506 @@
+{
+ "version": 1,
+ "meta": {
+  "title": "GeoGlobe Device Pack V2f",
+  "format": "geoglobe",
+  "duration_target_min": 0.5,
+  "fps": 30,
+  "resolution": [
+   1080,
+   1920
+  ],
+  "language": "en",
+  "captions": true
+ },
+ "cast": {},
+ "pronunciations": {},
+ "chapters": [
+  {
+   "id": "c01",
+   "title": "Test",
+   "first_scene": "s001"
+  }
+ ],
+ "music_segments": [],
+ "assets": [],
+ "motifs": [],
+ "scenes": [
+  {
+   "id": "s001",
+   "speaker": "NARRATOR",
+   "text": "There is an island in a lake, on an island, in a lake.",
+   "chapter": "c01",
+   "world": "COSMOS",
+   "hud": false,
+   "captions": true,
+   "shot": "wide",
+   "intent": "explain",
+   "arousal": 7,
+   "visual_type": "VT-01",
+   "camera": {
+    "move": "hold"
+   },
+   "transition_in": "cut",
+   "layers": [],
+   "text_blocks": [],
+   "sfx": [],
+   "map": {
+    "basemap": "satellite",
+    "from": {
+     "lng": -108.7,
+     "lat": 69.8,
+     "zoom": 7.2
+    },
+    "to": {
+     "lng": -108.7,
+     "lat": 69.8,
+     "zoom": 7.6
+    },
+    "shapes": [
+     {
+      "points": [
+       [
+        -109.6,
+        69.5
+       ],
+       [
+        -107.8,
+        69.45
+       ],
+       [
+        -107.6,
+        70.15
+       ],
+       [
+        -109.3,
+        70.25
+       ]
+      ],
+      "color": "#FFD43B",
+      "opacity": 0.5,
+      "at_word": "island"
+     },
+     {
+      "points": [
+       [
+        -109.1,
+        69.65
+       ],
+       [
+        -108.2,
+        69.62
+       ],
+       [
+        -108.15,
+        70.0
+       ],
+       [
+        -109.0,
+        70.05
+       ]
+      ],
+      "color": "#7A5CFF",
+      "opacity": 0.6,
+      "at_word": "lake"
+     },
+     {
+      "points": [
+       [
+        -108.8,
+        69.75
+       ],
+       [
+        -108.45,
+        69.74
+       ],
+       [
+        -108.45,
+        69.9
+       ],
+       [
+        -108.8,
+        69.92
+       ]
+      ],
+      "color": "#FFD43B",
+      "opacity": 0.7,
+      "label": "?",
+      "at_word": "on"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s002",
+   "speaker": "NARRATOR",
+   "text": "Manhattan is a perfect grid of streets.",
+   "chapter": "c01",
+   "world": "COSMOS",
+   "hud": false,
+   "captions": true,
+   "shot": "wide",
+   "intent": "explain",
+   "arousal": 7,
+   "visual_type": "VT-02",
+   "camera": {
+    "move": "hold"
+   },
+   "transition_in": "cut",
+   "layers": [],
+   "text_blocks": [],
+   "sfx": [],
+   "map": {
+    "basemap": "satellite",
+    "from": {
+     "lng": -73.97,
+     "lat": 40.78,
+     "zoom": 11.3
+    },
+    "to": {
+     "lng": -73.97,
+     "lat": 40.78,
+     "zoom": 11.8
+    },
+    "grid": {
+     "bbox": [
+      -74.0,
+      40.72,
+      -73.93,
+      40.84
+     ],
+     "step": 0.006,
+     "angle": 29,
+     "at_word": "perfect",
+     "dur_s": 1.6
+    }
+   }
+  },
+  {
+   "id": "s003",
+   "speaker": "NARRATOR",
+   "text": "Point Nemo is far from every piece of land.",
+   "chapter": "c01",
+   "world": "COSMOS",
+   "hud": false,
+   "captions": true,
+   "shot": "wide",
+   "intent": "explain",
+   "arousal": 7,
+   "visual_type": "VT-03",
+   "camera": {
+    "move": "hold"
+   },
+   "transition_in": "cut",
+   "layers": [],
+   "text_blocks": [],
+   "sfx": [],
+   "map": {
+    "basemap": "satellite_dark",
+    "from": {
+     "lng": -123,
+     "lat": -40,
+     "zoom": 2.0
+    },
+    "to": {
+     "lng": -123,
+     "lat": -40,
+     "zoom": 2.2
+    },
+    "triangulate": {
+     "from": [
+      -123.4,
+      -48.9
+     ],
+     "to": [
+      [
+       -130.1,
+       -25.1,
+       "Ducie Island"
+      ],
+      [
+       -109.4,
+       -27.1,
+       "Easter Island"
+      ],
+      [
+       -121.2,
+       -72.6,
+       "Maher Island"
+      ]
+     ],
+     "unit": "km",
+     "at_word": "far"
+    }
+   }
+  },
+  {
+   "id": "s004",
+   "speaker": "NARRATOR",
+   "text": "Air masses crash into Britain from every direction.",
+   "chapter": "c01",
+   "world": "COSMOS",
+   "hud": false,
+   "captions": true,
+   "shot": "wide",
+   "intent": "explain",
+   "arousal": 7,
+   "visual_type": "VT-04",
+   "camera": {
+    "move": "hold"
+   },
+   "transition_in": "cut",
+   "layers": [],
+   "text_blocks": [],
+   "sfx": [],
+   "map": {
+    "basemap": "satellite",
+    "from": {
+     "lng": -3,
+     "lat": 54,
+     "zoom": 3.6
+    },
+    "to": {
+     "lng": -3,
+     "lat": 54,
+     "zoom": 3.8
+    },
+    "forces": [
+     {
+      "at": [
+       -3,
+       54
+      ],
+      "dirs": [
+       0,
+       90,
+       200,
+       290
+      ],
+      "labels": [
+       "Arctic",
+       "Continental",
+       "Tropical",
+       "Polar"
+      ],
+      "at_word": "crash"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s005",
+   "speaker": "NARRATOR",
+   "text": "The Ring of Fire, a checklist of dangers, and a sign that says welcome.",
+   "chapter": "c01",
+   "world": "COSMOS",
+   "hud": false,
+   "captions": true,
+   "shot": "wide",
+   "intent": "explain",
+   "arousal": 7,
+   "visual_type": "VT-05",
+   "camera": {
+    "move": "hold"
+   },
+   "transition_in": "cut",
+   "layers": [],
+   "text_blocks": [
+    {
+     "style": "curved_text",
+     "text": "RING OF FIRE",
+     "tone": "orange",
+     "x": 0.5,
+     "y": 0.12,
+     "r": 0.45,
+     "y2": 80,
+     "at_word": "Ring"
+    },
+    {
+     "style": "checklist_geo",
+     "text": "CAN YOU BUILD IT?",
+     "items": [
+      "Short distance",
+      "Shallow water",
+      "No earthquakes"
+     ],
+     "values": [
+      1,
+      0,
+      0
+     ],
+     "item_words": [
+      "checklist",
+      "of",
+      "dangers"
+     ],
+     "at_word": "checklist",
+     "x": 0.5,
+     "y": 0.45
+    },
+    {
+     "style": "signpost",
+     "shape": "wood",
+     "text": "WELCOME",
+     "sub": "pop. 1",
+     "at_word": "sign",
+     "x": 0.25,
+     "y": 0.92
+    }
+   ],
+   "sfx": [],
+   "map": {
+    "basemap": "satellite_dark",
+    "from": {
+     "lng": 0,
+     "lat": 30,
+     "zoom": 1.6
+    },
+    "to": {
+     "lng": 5,
+     "lat": 30,
+     "zoom": 1.8
+    }
+   }
+  },
+  {
+   "id": "s006",
+   "speaker": "NARRATOR",
+   "text": "Highway five leads to the town of Monowi.",
+   "chapter": "c01",
+   "world": "COSMOS",
+   "hud": false,
+   "captions": true,
+   "shot": "wide",
+   "intent": "explain",
+   "arousal": 7,
+   "visual_type": "VT-06",
+   "camera": {
+    "move": "hold"
+   },
+   "transition_in": "cut",
+   "layers": [],
+   "text_blocks": [
+    {
+     "style": "signpost",
+     "shape": "shield",
+     "text": "5",
+     "at_word": "Highway",
+     "x": 0.3,
+     "y": 0.5
+    },
+    {
+     "style": "signpost",
+     "shape": "road",
+     "text": "Monowi",
+     "sub": "1",
+     "at_word": "town",
+     "x": 0.66,
+     "y": 0.6
+    }
+   ],
+   "sfx": [],
+   "map": {
+    "basemap": "satellite_dark",
+    "from": {
+     "lng": 0,
+     "lat": 30,
+     "zoom": 1.6
+    },
+    "to": {
+     "lng": 5,
+     "lat": 30,
+     "zoom": 1.8
+    }
+   }
+  },
+  {
+   "id": "s007",
+   "speaker": "NARRATOR",
+   "text": "In two hundred million years the world may look very different.",
+   "chapter": "c01",
+   "world": "COSMOS",
+   "hud": false,
+   "captions": true,
+   "shot": "wide",
+   "intent": "explain",
+   "arousal": 7,
+   "visual_type": "VT-07",
+   "camera": {
+    "move": "hold"
+   },
+   "transition_in": "cut",
+   "layers": [],
+   "text_blocks": [
+    {
+     "style": "world_card",
+     "text": "THE WORLD",
+     "sub": "+200 Ma",
+     "at_word": "two"
+    }
+   ],
+   "sfx": [],
+   "map": {
+    "basemap": "satellite_dark",
+    "from": {
+     "lng": 0,
+     "lat": 30,
+     "zoom": 1.6
+    },
+    "to": {
+     "lng": 5,
+     "lat": 30,
+     "zoom": 1.8
+    }
+   }
+  },
+  {
+   "id": "s008",
+   "speaker": "NARRATOR",
+   "text": "Then the bomb exploded, and a page of history turned.",
+   "chapter": "c01",
+   "world": "COSMOS",
+   "hud": false,
+   "captions": true,
+   "shot": "wide",
+   "intent": "explain",
+   "arousal": 7,
+   "visual_type": "VT-08",
+   "camera": {
+    "move": "hold"
+   },
+   "transition_in": "cut",
+   "layers": [],
+   "text_blocks": [
+    {
+     "style": "explosion",
+     "x": 0.5,
+     "y": 0.4,
+     "size": "l",
+     "at_word": "exploded"
+    },
+    {
+     "style": "page_curl",
+     "text": "1945",
+     "sub": "A new era",
+     "r": 10,
+     "at_word": "page"
+    }
+   ],
+   "sfx": [],
+   "map": {
+    "basemap": "satellite_dark",
+    "from": {
+     "lng": 0,
+     "lat": 30,
+     "zoom": 1.6
+    },
+    "to": {
+     "lng": 5,
+     "lat": 30,
+     "zoom": 1.8
+    }
+   }
+  }
+ ],
+ "qc": {}
+}

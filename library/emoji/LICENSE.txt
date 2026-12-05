@@ -1,0 +1,2 @@
+Twemoji graphics (c) Twitter, Inc. and other contributors, licensed CC-BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
+Source: npm @twemoji/svg 15.0.0 (jdecked/twemoji). Attribution required in video description: "Emoji graphics: Twemoji, CC-BY 4.0".

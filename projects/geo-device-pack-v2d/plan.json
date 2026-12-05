@@ -1,0 +1,523 @@
+{
+ "version": 1,
+ "meta": {
+  "title": "GeoGlobe Device Pack V2d",
+  "format": "geoglobe",
+  "duration_target_min": 0.6,
+  "fps": 30,
+  "resolution": [
+   1080,
+   1920
+  ],
+  "language": "en",
+  "captions": true
+ },
+ "cast": {},
+ "pronunciations": {},
+ "chapters": [
+  {
+   "id": "c01",
+   "title": "Test",
+   "first_scene": "s001"
+  }
+ ],
+ "music_segments": [],
+ "assets": [],
+ "motifs": [],
+ "scenes": [
+  {
+   "id": "s001",
+   "speaker": "NARRATOR",
+   "text": "People call it the Caspian Sea, but it is actually a lake, the United Arab Emirates.",
+   "chapter": "c01",
+   "world": "COSMOS",
+   "hud": false,
+   "captions": true,
+   "shot": "wide",
+   "intent": "explain",
+   "arousal": 7,
+   "visual_type": "VT-01",
+   "camera": {
+    "move": "hold"
+   },
+   "transition_in": "cut",
+   "layers": [],
+   "text_blocks": [
+    {
+     "style": "word_swap",
+     "text": "SEA",
+     "strike_to": "LAKE",
+     "item_words": [
+      "lake"
+     ],
+     "at_word": "Sea",
+     "x": 0.5,
+     "y": 0.3
+    },
+    {
+     "style": "acronym_geo",
+     "text": "United Arab Emirates",
+     "at_word": "United",
+     "x": 0.5,
+     "y": 0.55,
+     "size": "s"
+    }
+   ],
+   "sfx": [],
+   "map": {
+    "basemap": "satellite_dark",
+    "from": {
+     "lng": 10,
+     "lat": 45,
+     "zoom": 3
+    },
+    "to": {
+     "lng": 12,
+     "lat": 45,
+     "zoom": 3.3
+    }
+   }
+  },
+  {
+   "id": "s002",
+   "speaker": "NARRATOR",
+   "text": "What is the longest road in the world? Reason one, distances.",
+   "chapter": "c01",
+   "world": "COSMOS",
+   "hud": false,
+   "captions": true,
+   "shot": "wide",
+   "intent": "explain",
+   "arousal": 7,
+   "visual_type": "VT-02",
+   "camera": {
+    "move": "hold"
+   },
+   "transition_in": "cut",
+   "layers": [],
+   "text_blocks": [
+    {
+     "style": "typewriter",
+     "text": "What is the longest road in the world?",
+     "highlight": [
+      "longest"
+     ],
+     "at_word": "What",
+     "x": 0.5,
+     "y": 0.25
+    },
+    {
+     "style": "reasons",
+     "number": 1,
+     "text": "DISTANCES",
+     "sub": "185 miles of open ocean",
+     "at_word": "Reason",
+     "x": 0.5,
+     "y": 0.55
+    }
+   ],
+   "sfx": [],
+   "map": {
+    "basemap": "satellite_dark",
+    "from": {
+     "lng": 10,
+     "lat": 45,
+     "zoom": 3
+    },
+    "to": {
+     "lng": 12,
+     "lat": 45,
+     "zoom": 3.3
+    }
+   }
+  },
+  {
+   "id": "s003",
+   "speaker": "NARRATOR",
+   "text": "Panama gets a small share while the USA takes most, and the numbers keep rising every year.",
+   "chapter": "c01",
+   "world": "COSMOS",
+   "hud": false,
+   "captions": true,
+   "shot": "wide",
+   "intent": "explain",
+   "arousal": 7,
+   "visual_type": "VT-03",
+   "camera": {
+    "move": "hold"
+   },
+   "transition_in": "cut",
+   "layers": [],
+   "text_blocks": [
+    {
+     "style": "chart",
+     "shape": "pie",
+     "values": [
+      18,
+      82
+     ],
+     "items": [
+      "Panama",
+      "USA"
+     ],
+     "traits": [
+      "red",
+      "blue"
+     ],
+     "text": "CANAL REVENUE",
+     "at_word": "Panama",
+     "x": 0.5,
+     "y": 0.3,
+     "size": "s",
+     "exit": {
+      "at_word": "numbers"
+     }
+    },
+    {
+     "style": "chart",
+     "shape": "bars",
+     "values": [
+      3,
+      5,
+      8,
+      13
+     ],
+     "items": [
+      "1990",
+      "2000",
+      "2010",
+      "2020"
+     ],
+     "defs": [
+      "3B",
+      "5B",
+      "8B",
+      "13B"
+     ],
+     "at_word": "numbers",
+     "x": 0.5,
+     "y": 0.5,
+     "size": "s"
+    }
+   ],
+   "sfx": [],
+   "map": {
+    "basemap": "satellite_dark",
+    "from": {
+     "lng": 10,
+     "lat": 45,
+     "zoom": 3
+    },
+    "to": {
+     "lng": 12,
+     "lat": 45,
+     "zoom": 3.3
+    }
+   }
+  },
+  {
+   "id": "s004",
+   "speaker": "NARRATOR",
+   "text": "In seventeen ninety, it became the District of Columbia.",
+   "chapter": "c01",
+   "world": "COSMOS",
+   "hud": false,
+   "captions": true,
+   "shot": "wide",
+   "intent": "explain",
+   "arousal": 7,
+   "visual_type": "VT-04",
+   "camera": {
+    "move": "hold"
+   },
+   "transition_in": "cut",
+   "layers": [],
+   "text_blocks": [
+    {
+     "style": "title_card",
+     "sub": "1790",
+     "text": "The Territory of Columbia and the City of Washington",
+     "at_word": "seventeen"
+    }
+   ],
+   "sfx": [],
+   "map": {
+    "basemap": "satellite_dark",
+    "from": {
+     "lng": 10,
+     "lat": 45,
+     "zoom": 3
+    },
+    "to": {
+     "lng": 12,
+     "lat": 45,
+     "zoom": 3.3
+    }
+   }
+  },
+  {
+   "id": "s005",
+   "speaker": "NARRATOR",
+   "text": "Each borough has its own president, and they all answer to the mayor.",
+   "chapter": "c01",
+   "world": "COSMOS",
+   "hud": false,
+   "captions": true,
+   "shot": "wide",
+   "intent": "explain",
+   "arousal": 7,
+   "visual_type": "VT-05",
+   "camera": {
+    "move": "hold"
+   },
+   "transition_in": "cut",
+   "layers": [],
+   "text_blocks": [
+    {
+     "style": "badge",
+     "shape": "tree",
+     "items": [
+      "Mayor",
+      "Bronx",
+      "Queens",
+      "Brooklyn"
+     ],
+     "traits": [
+      "red",
+      "green",
+      "orange",
+      "pink"
+     ],
+     "item_words": [
+      "mayor",
+      "Each",
+      "borough",
+      "president"
+     ],
+     "at_word": "Each",
+     "x": 0.5,
+     "y": 0.45
+    }
+   ],
+   "sfx": [],
+   "map": {
+    "basemap": "satellite_dark",
+    "from": {
+     "lng": 10,
+     "lat": 45,
+     "zoom": 3
+    },
+    "to": {
+     "lng": 12,
+     "lat": 45,
+     "zoom": 3.3
+    }
+   }
+  },
+  {
+   "id": "s006",
+   "speaker": "NARRATOR",
+   "text": "Canada said hello, and the British flag got angry.",
+   "chapter": "c01",
+   "world": "COSMOS",
+   "hud": false,
+   "captions": true,
+   "shot": "wide",
+   "intent": "explain",
+   "arousal": 7,
+   "visual_type": "VT-06",
+   "camera": {
+    "move": "hold"
+   },
+   "transition_in": "cut",
+   "layers": [],
+   "text_blocks": [
+    {
+     "style": "flag_char",
+     "codes": [
+      "ca"
+     ],
+     "emote": "happy",
+     "sub": "Hello!",
+     "item_words": [
+      "hello"
+     ],
+     "at_word": "Canada",
+     "x": 0.35,
+     "y": 0.32,
+     "size": "s"
+    },
+    {
+     "style": "flag_char",
+     "codes": [
+      "gb"
+     ],
+     "emote": "angry",
+     "sub": "Excuse me?!",
+     "item_words": [
+      "angry"
+     ],
+     "at_word": "British",
+     "x": 0.6,
+     "y": 0.55,
+     "size": "s"
+    }
+   ],
+   "sfx": [],
+   "map": {
+    "basemap": "satellite_dark",
+    "from": {
+     "lng": 10,
+     "lat": 45,
+     "zoom": 3
+    },
+    "to": {
+     "lng": 12,
+     "lat": 45,
+     "zoom": 3.3
+    }
+   }
+  },
+  {
+   "id": "s007",
+   "speaker": "NARRATOR",
+   "text": "Your phone gets an alert, people comment, and everyone searches for answers.",
+   "chapter": "c01",
+   "world": "COSMOS",
+   "hud": false,
+   "captions": true,
+   "shot": "wide",
+   "intent": "explain",
+   "arousal": 7,
+   "visual_type": "VT-07",
+   "camera": {
+    "move": "hold"
+   },
+   "transition_in": "cut",
+   "layers": [],
+   "text_blocks": [
+    {
+     "style": "ui",
+     "shape": "alert",
+     "text": "Hurricane warning: evacuate coastal areas now.",
+     "at_word": "alert",
+     "x": 0.5,
+     "y": 0.15
+    },
+    {
+     "style": "ui",
+     "shape": "comments",
+     "items": [
+      "Do they have Amazon Prime?",
+      "Why do people live there?"
+     ],
+     "traits": [
+      "maya_k",
+      "geo_fan"
+     ],
+     "values": [
+      4210,
+      1337
+     ],
+     "item_words": [
+      "people",
+      "comment"
+     ],
+     "at_word": "people",
+     "x": 0.5,
+     "y": 0.42
+    },
+    {
+     "style": "ui",
+     "shape": "search",
+     "text": "why is the ocean salty",
+     "at_word": "searches",
+     "x": 0.5,
+     "y": 0.65
+    }
+   ],
+   "sfx": [],
+   "map": {
+    "basemap": "satellite_dark",
+    "from": {
+     "lng": 10,
+     "lat": 45,
+     "zoom": 3
+    },
+    "to": {
+     "lng": 12,
+     "lat": 45,
+     "zoom": 3.3
+    }
+   }
+  },
+  {
+   "id": "s008",
+   "speaker": "NARRATOR",
+   "text": "Here is the island, then a flash, a wipe, a blur and the screen closes.",
+   "chapter": "c01",
+   "world": "COSMOS",
+   "hud": false,
+   "captions": true,
+   "shot": "wide",
+   "intent": "explain",
+   "arousal": 7,
+   "visual_type": "VT-08",
+   "camera": {
+    "move": "hold"
+   },
+   "transition_in": "cut",
+   "layers": [],
+   "text_blocks": [
+    {
+     "style": "fx",
+     "shape": "spotlight",
+     "text": "POINT NEMO",
+     "point": [
+      0.5,
+      0.42
+     ],
+     "at_word": "island",
+     "exit": {
+      "at_word": "flash"
+     }
+    },
+    {
+     "style": "fx",
+     "shape": "flash",
+     "at_word": "flash"
+    },
+    {
+     "style": "fx",
+     "shape": "wipe",
+     "at_word": "wipe"
+    },
+    {
+     "style": "fx",
+     "shape": "zoom_blur",
+     "at_word": "blur"
+    },
+    {
+     "style": "fx",
+     "shape": "iris",
+     "at_word": "closes"
+    }
+   ],
+   "sfx": [],
+   "map": {
+    "basemap": "satellite_dark",
+    "from": {
+     "lng": 10,
+     "lat": 45,
+     "zoom": 3
+    },
+    "to": {
+     "lng": 12,
+     "lat": 45,
+     "zoom": 3.3
+    }
+   }
+  }
+ ],
+ "qc": {}
+}

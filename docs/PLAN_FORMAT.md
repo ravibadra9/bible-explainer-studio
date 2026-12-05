@@ -171,3 +171,64 @@ After the voice is made, the app aligns every word and turns anchors into exact 
 
 Card devices (golden_thread … guess) dim the held painting with a see-through scrim and must stay on screen ≥ 4–5 s;
 `pov` ≥ 2 s, `hidden_lamp` ≥ 1.5 s (`app/layout.py`). Variety limits: see planner_rules "Our signature".
+
+## GeoGlobe device pack V2 (2026-12-05) — see GeoGlobeTales/GEOGLOBETALES_DEVICE_LOCK_V2.md
+Test plan: `projects/geo-device-pack-v2/plan.json`.
+- `map.basemap: "parchment"` — vintage paper map (L04) for any history beat.
+- highlight `flag` now waves like cloth (D04); `"wave": false` turns it off.
+- highlight `face: {mood, bubble, at_word, bubble_word, size}` — eyes on the country + speech bubble (D80). Works with or without `flag`.
+- text `year_slam` — `text` year, `sub`, `sub_tone`, `tone`, `size` s/m/l, `shape: "bold"` for sans instead of serif (D47).
+- text `film_strip` — 0.66 s old-film overlay; put it on the first word of a history jump (D103).
+- text `rank_list` — blueprint studio rank card: `text` title, `items`, `defs` (value lines), `codes` (ISO2 flags), `focus` (0-based highlight row), `item_words` (D73, L05).
+- text `map_title` — 3D tilted title on the map: `text`, `tone`, `edge` (glow colour), `rot`, `r` (tilt deg, default 38), `size`, `case: "spaced"` for the letter-spaced variant (D41/D42).
+- text `crowd` — people crowd + count-up: `number`, `from`, `values: [icons]`, `text` unit line, `tone`, `shape: "chip"` yellow chip, `trait: "compact"` for 1.2M style (D64/D46).
+
+### Device pack V2, batch 2 (2026-12-05) — test plan `projects/geo-device-pack-v2b/plan.json`
+- map route `"arrow": true` — arrowhead rides the drawing tip (D25 invasion / move arrows).
+- text `timeline` — bottom year scrubber: `defs` years in order, `item_words` where each is reached, `y` (D95).
+- text `scribble` — hand-drawn mark: `shape` circle (x, y, `r`, `y2` squash) | arrow (x, y → `point` [x2, y2]) | underline; `text` handwritten label, `tone` (D27/D28).
+- text `stamp` — rubber stamp slam: `text`, `tone` (red default, black), `rot`, `size`, `plain` = no paper (D63).
+- text `sticker` — `icons: ["emoji:shocked", "icon:plane"]` (emoji aliases in app/resolve.py, any twemoji codepoint, any lucide icon name), `shape: "badge"` round coloured badge, `item_words`, `cross_all_word` = red prohibition slash on all (D66/D68/D62).
+- text `split` — 2–3 diagonal panels: `items` titles, `codes` flags, `defs` value lines, `traits` panel colours, `item_words` (D94).
+- text `document` — newspaper (`shape` news) or treaty: `text` headline, `sub` kicker/date, `items` body lines, `highlight` phrases, `highlight_word` when the marker sweeps (D70).
+- text `particles` — `shape` snow | rain | fog | dust | fireworks | embers, `values: [amount]`, `exit` word ends it (D100).
+
+### Device pack V2, batches 3–5 (2026-12-05) — test plans `projects/geo-device-pack-v2c|d|e/plan.json`
+**Map highlight options:** `isolate` (true or 0..1 darkness — L02 dark isolation, everything outside goes dark), `neon` (glow width, pulses — D02), `hatch: true` (D03 stripes), `lift: true` (D05 slab with shadow), `spread: {from: [lng, lat], dur_s}` (D07 colour spreads from a point).
+**Map extras:**
+- `circles: [{lng, lat, km, style: radius|zone|rings|crosshair, label, color, at_word, exit}]` — D17 radius, D18 exclusion zone, D30 pulse rings, D31 crosshair.
+- `lines: [{lat | lng, label, color, dashed, glow, at_word}]` — D12 parallels / meridians / date lines.
+- `dots: [{points: [[lng, lat]…], cities_min_pop, bbox: [w, s, e, n], color, size, stagger_s, labels, at_word}]` — D10 dot swarm; `cities_min_pop` fills points from Natural Earth cities.
+- route `curve: 0.2–0.5` — D21 arc lines (works with `arrow`).
+- `layers: [{name: graticule|plates|rivers|lakes, color, at_word}]` — D13 / D14; files copied into build/geo by the resolver.
+- `choropleth: {values: {ISO: n}, lo, hi, legend, at_word}` — D09.
+- `timezones: {at_word, highlight: [-8]}` — D11 stripes + hour labels.
+**Basemaps:** `parchment`, `light` (L06 minimal vector), `political` (L07 every country its own colour), `relief` (L08 ESRI shaded relief), `satellite`, `satellite_dark`, `dark`; `projection: globe` now sits on a starfield (L03).
+**Text styles:**
+- `word_swap` (D48): `text`, `strike_to`, `item_words: [swap word]`, `tone`.
+- `acronym_geo` (D49): `text` "United Arab Emirates" — first letters light up.
+- `typewriter` (D50): `text`, `highlight` words, `r` chars/sec.
+- `reasons` (D51): `number`, `text`, `sub`.
+- `chart` (D72): `shape` pie|bars|line, `values`, `items` labels, `defs` value labels, `traits` colours, `text` title.
+- `title_card` (D96): `sub` year, `text` long official name, on the blueprint studio.
+- `badge` (D84): `items` names, `codes` flags or `icons` build-relative image paths, initials otherwise; `shape: "tree"` = first badge on top with dotted links; `traits` ring colours; `points` [[name, x, y]] manual positions.
+- `flag_char` (D81): `codes: [iso2]`, `emote` happy|angry|sad|shocked|look_right, `sub` bubble text, `item_words: [bubble word]`.
+- `ui` (D97): `shape` alert (`text`, `sub`) | comments (`items`, `traits` usernames, `values` likes) | search (`text` types out).
+- `fx` (D104–D108): `shape` flash | wipe | zoom_blur | spotlight (`point` [x, y], `r`, `text`) | iris.
+- `science` (D93, purple studio L11): `shape` tilt (`r` degrees) | angle.
+- `depth` (D90): `number` depth in m, `points` [[landmark, height_m, 0]…], `text` title.
+
+### Device pack V2, batch 6 (2026-12-05) — test plan `projects/geo-device-pack-v2f/plan.json`
+**Map:**
+- `shapes: [{points: [[lng, lat]…], color, edge, opacity, glow, fog, label, at_word, exit}]` — D16 custom zones; D06 nested = several shapes, inner ones on later words.
+- `grid: {bbox: [w, s, e, n], step, angle, color, at_word, dur_s}` — D15 street grid drawn line by line.
+- `triangulate: {from: [lng, lat], to: [[lng, lat, "label"]…], unit: km|mi|both, color, at_word}` — D24 (distances computed).
+- `forces: [{at: [lng, lat], dirs: [deg from north…], colors, labels, out, at_word}]` — D26 arrows pushing in (`out: true` pushes out).
+**Text styles:**
+- `curved_text` (D43): `text`, `r` radius (frac of W), `y2` arc degrees, `rot` turn from the top, `shape: "serif"`, `tone`.
+- `checklist_geo` (D74): `text` title, `items`, `values` 1 = ✓ / 0 = ✗, `item_words`.
+- `signpost` (D75): `shape` wood | road | shield, `text`, `sub`; x, y = foot of the post.
+- `world_card` (D98): world on an ellipse card, `text` title, `sub` era label, `shape: "paper"`. Uses today's coastlines; real paleo positions need paleo data.
+- `explosion` (D101): x, y, `size`.
+- `page_curl` (D107): paper page with `text` / `sub` peels from the bottom-right; `r` = frames to hold flat first.
+**Asset folders** for the asset-based devices: `library/geo_assets/*`; prompts are in GeoGlobeTales/ASSET_PROMPTS.md.

@@ -5,6 +5,8 @@ import type { Layer, SceneT } from "./types";
 import { TextLayer } from "./Text";
 import { ConnectorLayer } from "./Connector";
 import { Builtin, FxLayer } from "./Builtin";
+import { GeoMap } from "./GeoMap";
+import { GeoCaptions } from "./GeoTemplates";
 
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 
@@ -248,6 +250,7 @@ export const SceneBody: React.FC<{ scene: SceneT; f: number; W: number; H: numbe
     const frameOrigin = fr ? `${fr.x * 100}% ${fr.y * 100}%` : "50% 50%";
     return (
       <AbsoluteFill style={{ overflow: "hidden", background: clear ? "transparent" : "#000" }}>
+        {scene.map ? <GeoMap spec={scene.map} f={f} dur={scene.dur} fps={fps} W={W} H={H} /> : null}
         <AbsoluteFill style={{ filter: gradeFilter, transform: frameTf, transformOrigin: frameOrigin }}>
           {layers.slice(0, at)}
           {behind.map((t, i) => <TextLayer key={`b${i}`} t={t} f={f} fps={fps} W={W} H={H} scene={scene} />)}
@@ -257,10 +260,11 @@ export const SceneBody: React.FC<{ scene: SceneT; f: number; W: number; H: numbe
           {g === "fire" ? <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(255,120,30,0.55), rgba(200,40,10,0.65))", mixBlendMode: "multiply" }} /> : null}
           {g === "glow" || scene.world === "GLORY" ? <AbsoluteFill style={{ background: "radial-gradient(circle at 50% 35%, rgba(255,243,205,0.65), rgba(255,243,205,0) 55%)", mixBlendMode: "screen" }} /> : null}
           {g === "spot" ? <AbsoluteFill style={{ background: "radial-gradient(circle at 50% 55%, rgba(0,0,0,0) 22%, rgba(0,0,0,0.85) 48%)" }} /> : null}
-          <Particles id={scene.id} f={f} W={W} H={H} world={scene.world} />
+          {scene.map ? null : <Particles id={scene.id} f={f} W={W} H={H} world={scene.world} />}
         </AbsoluteFill>
         {withText ? <ConnectorLayer conns={scene.connectors} f={f} W={W} H={H} /> : null}
         {front.map((t, i) => <TextLayer key={`t${i}`} t={t} f={f} fps={fps} W={W} H={H} scene={scene} />)}
+        {withText && scene.captions ? <GeoCaptions scene={scene} f={f} W={W} H={H} /> : null}
       </AbsoluteFill>
     );
   };
