@@ -139,6 +139,17 @@ def text_box(t, W=W, H=H):
     elif st == "pov":  # the viewfinder corners sit at the edges on purpose; its caption is a real box
         y = t.get("y", 0.86)
         return (0.25, y - 0.06, 0.75, y + 0.06)
+    elif st == "shelf":  # Ref 10 J1: blocks + icons standing on them; the row drifts ±2 % of the width
+        sw, bh = (0.7 if t.get("size") == "small" else 0.9), (0.12 if t.get("size") == "small" else 0.17)
+        return (t["x"] - sw / 2 - 0.02, t["y"] - bh / 2 - bh * 0.75, t["x"] + sw / 2 + 0.02, t["y"] + bh / 2)
+    elif st == "shape":  # Ref 10 J26 polygon, radius r of the height
+        R = float(t.get("r") or 0.22) * H * 1.1
+        w = h = 2 * R
+    elif st == "subscribe":  # Ref 10 J19
+        w, h = 0.42 * W, (230 if t.get("text") else 160) * u
+    elif st == "quiet":  # Ref 10 J18/J20 thin wide-spaced line
+        S = 92 if t.get("size") == "big" else 34 if t.get("size") == "small" else 52
+        w, h = (len(txt) * S * 0.72 + 40) * u, S * 1.4 * u
     elif st in ("acronym", "evidence", "equation", "quote_badge", "word_study", "count_tiles", "branch"):
         w, h = {"acronym": (0.8 * W, 330), "evidence": (0.62 * W, 520), "equation": (0.55 * W, 110), "quote_badge": (0.5 * W, 160),
                 "word_study": (0.38 * W, 330), "count_tiles": (0.55 * W, 300), "branch": (0.45 * W, 0.34 * H)}[st]

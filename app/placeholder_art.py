@@ -94,7 +94,7 @@ def make(project: Path):
         aid, kind = a["id"], a.get("kind")
         if kind == "bg":
             p = project / "assets" / f"{aid}.png"
-            if not p.exists():
+            if not p.exists() and not any((project / "assets" / f"{aid}{e}").exists() for e in (".jpg", ".webp")):  # never shadow a real image
                 bg(p, worlds.get(aid, "PAPER"), grid=("grid" in aid or "board" in aid or worlds.get(aid) == "PAPER"))
                 made.append(p.name)
         else:

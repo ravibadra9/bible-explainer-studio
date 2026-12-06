@@ -4,6 +4,8 @@ export type Layer = {
   parent?: number | null; rot?: number; style?: string | null; talk?: number[]; builtin?: string | null;
   cross?: number | null; poses?: { src: string; aspect: number; frame: number }[]; color?: string; alpha?: number; ghost?: boolean; aura?: boolean; silhouette?: boolean; clip?: [number, number] | null;
   tintColor?: string | null; tintFrame?: number | null; fillFrame?: number | null; pixelate?: number | null; skew?: number | null;
+  /** Ref 10: J9 3D tilt [rotateY, rotateX] deg · J25 card flip to another picture · J30 echo trail */
+  tilt3d?: [number, number] | null; flipTo?: { src: string; aspect: number; frame: number } | null; echo?: boolean;
 };
 export type Tile = { src: string | null; label: string; frame: number };
 export type TextBlock = {

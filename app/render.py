@@ -41,7 +41,7 @@ def default_workers():
         ram_gb = psutil.virtual_memory().total / 2 ** 30
     except Exception:
         ram_gb = 8
-    w = [("GPU", "angle", max(2, cores // 2), False)]
+    w = [("GPU", "angle", max(2, cores // 3), False)]  # cores//2 tabs overloaded a 32-thread / 32 GB PC (Chrome start timeouts)
     if cores >= 8 and ram_gb >= 12:
         w.append(("CPU", "swangle", max(2, cores // 4), False))
     if cores >= 12 and ram_gb >= 16:  # a 2nd GPU worker that only starts a section while the GPU has room
@@ -58,7 +58,7 @@ def _kill(p):
 
 
 def run(project: Path, quality=1080, progress=None, section_s=SECTION_S, stats=None, stop: threading.Event | None = None,
-        workers=None, gpu_busy=None, monitor=None):
+        workers=None, gpu_busy=None, monitor=None, x264_preset="veryfast"):
     """progress(fraction, message); stats(dict) with fps / eta / per-worker state; stop = Event to pause (parts kept).
     monitor() -> {"gpu": %, "gpu_temp": °C, "vram_used", "vram_total", "cpu": %, "ram_used", "ram_total"} (app/sysmon.py)
     turns on the heat / load rules above; without it every worker just renders."""
@@ -66,7 +66,8 @@ def run(project: Path, quality=1080, progress=None, section_s=SECTION_S, stats=N
     tl_path = project / "build" / "timeline.json"
     tl = json.loads(tl_path.read_text(encoding="utf-8"))
     fps, total = tl["fps"], tl["durationInFrames"]
-    w, h = (1920, 1080) if int(quality) >= 1080 else (1280, 720)
+    long_side, short_side = (1920, 1080) if int(quality) >= 1080 else (1280, 720)
+    w, h = (short_side, long_side) if tl.get("width", 1920) < tl.get("height", 1080) else (long_side, short_side)
     key = hashlib.sha1(tl_path.read_bytes() + f"{w}x{h}|{section_s}".encode()).hexdigest()[:12]
     parts_dir = project / "out" / "parts"
     parts_dir.mkdir(parents=True, exist_ok=True)
@@ -75,7 +76,10 @@ def run(project: Path, quality=1080, progress=None, section_s=SECTION_S, stats=N
     if man.get("key") != key:  # different timeline or quality: old parts are no longer valid
         for p in parts_dir.glob("part_*.mp4"):
             p.unlink()
-        man = {"key": key, "done": []}
+        man = {"key": key, "done": [], "preset": x264_preset}
+    # a half-finished render keeps the encoder setting its parts were made with (old parts = x264 default "medium"),
+    # so all parts join cleanly
+    preset = man.setdefault("preset", "medium" if man["done"] else x264_preset)
     step = section_s * fps
     sections = [(a, min(total, a + step) - 1) for a in range(0, total, step)]
     todo = queue.Queue()
@@ -111,7 +115,9 @@ def run(project: Path, quality=1080, progress=None, section_s=SECTION_S, stats=N
         tmp = parts_dir / f"part_{i:03d}.{name}.tmp.mp4"
         cmd = ["npx", "remotion", "render", "src/index.ts", "Explainer", str(tmp.resolve()),
                f"--public-dir={(project / 'build').resolve()}", f"--frames={a}-{b}", f"--width={w}", f"--height={h}",
-               f"--gl={gl}", f"--concurrency={conc}", "--muted", "--log=info"]
+               f"--gl={gl}", f"--concurrency={conc}", f"--x264-preset={preset}", "--muted", "--log=info"]
+        # veryfast (2026-12-05): the CPU (86 %) was the bottleneck, not the GPU (56 %); x264 encoding is CPU work, and
+        # veryfast frees much of it for drawing frames, at a slightly bigger file and nearly the same look
         p = subprocess.Popen(cmd, cwd=ENGINE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
                              encoding="utf-8", errors="replace", shell=(sys.platform == "win32"), creationflags=NOWIN)
         procs[name] = p
@@ -192,15 +198,23 @@ def run(project: Path, quality=1080, progress=None, section_s=SECTION_S, stats=N
             if note:
                 report(f"{name}: {note}")
             try:
-                try:
-                    render_section(name, i, gl, c)
-                except RuntimeError:
-                    if gl == "swangle":
-                        raise
-                    with lock:
-                        live[name].update(frame=0, gl="swangle", retry=True)
-                    report(f"{name}: section {i + 1} failed on the GPU, trying again on the CPU")
-                    render_section(name, i, "swangle", c)
+                # a failed section is tried again (GPU -> CPU, then twice more after a pause) before the render stops:
+                # 2026-12-05 one "timed out connecting to the browser" under heavy load stopped a whole 12-min render
+                tries = [gl, "swangle", "swangle", "swangle"] if gl == "angle" else ["swangle"] * 3
+                for n_try, g_try in enumerate(tries):
+                    try:
+                        if n_try:
+                            with lock:
+                                live[name].update(frame=0, gl=g_try, retry=True)
+                            report(f"{name}: section {i + 1} failed, trying again ({n_try}/{len(tries) - 1})")
+                            stop.wait(10 if n_try > 1 else 2)
+                            if stop.is_set():
+                                raise Stopped()
+                        render_section(name, i, g_try, c)
+                        break
+                    except RuntimeError:
+                        if n_try == len(tries) - 1:
+                            raise
             except Stopped:
                 todo.put(i)
                 return
@@ -252,7 +266,7 @@ def run(project: Path, quality=1080, progress=None, section_s=SECTION_S, stats=N
     for t in tss:
         (parts_dir / t).unlink(missing_ok=True)
     title = re.sub(r"[^A-Za-z0-9 _-]+", "", tl.get("title") or project.name).strip().replace(" ", "_")[:60] or project.name
-    final = project / "out" / f"{title}_{h}p.mp4"
+    final = project / "out" / f"{title}_{min(w, h)}p.mp4"
     audio = project / "build" / "voice" / "mix.wav"
     if audio.exists():
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(silent), "-i", str(audio), "-map", "0:v:0", "-map", "1:a:0",

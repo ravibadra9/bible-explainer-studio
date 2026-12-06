@@ -160,7 +160,7 @@ After the voice is made, the app aligns every word and turns anchors into exact 
 | layer `fx-builtin-dawn` | `x`, `feet_y`, `height` | storm kit: sky warms to sunrise over 3 s (S6: storm → dark beat → dawn) |
 | `recap` | `text` (title), `items: [{asset, label, at_word}, …]` | 3 tilted picture cards summing up the video (S7) |
 | `golden_thread` | `ref` + `sub` (OT ref + words), `items[0]` + `trait` (NT ref + words), `text` (caption), `item_words[0]` = thread starts | prophecy → fulfilment: gold thread draws OT card → NT card (N1) |
-| `myth_bible` | `items: [myth, truth]`, `ref` (verse), `text` (optional header), `item_words[0]` = red X | "Movies say / The Bible says" myth buster (N2) |
+| `myth_bible` | `items: [myth, truth]`, `ref` (verse), `text` (optional header), `sub` (left label, default "MOVIES SAY" — e.g. "People say"), `item_words[0]` = red X | "Movies say / The Bible says" myth buster (N2) |
 | `compare` | `items: [then, today]` labels, `values: [a, b]` (same unit), `text` (unit), `pics: [asset, asset]` (optional), `item_words` | then vs today: two bars to scale, numbers count up (N3) |
 | `artifact` | `text` (name), `sub` ("Found 1961 · Caesarea"), `ref` (verse it confirms), `pics: [asset]` | evidence cabinet: museum case + spotlight + brass plaque (N4) |
 | `guess` | `text` (question), `trait` (answer), `item_words[0]` = reveal (default 3.5 s) | pause-and-guess 3-2-1, then the answer stamps in (N5) |
@@ -232,3 +232,19 @@ Test plan: `projects/geo-device-pack-v2/plan.json`.
 - `explosion` (D101): x, y, `size`.
 - `page_curl` (D107): paper page with `text` / `sub` peels from the bottom-right; `r` = frames to hold flat first.
 **Asset folders** for the asset-based devices: `library/geo_assets/*`; prompts are in GeoGlobeTales/ASSET_PROMPTS.md.
+
+## Ref 10 devices (2026-12-06) — "The Entire Bible Drawn and Explained", J1–J31 in reference/DEVICE_CATALOG.md
+Test plan: `projects/ref10-device-test/make_plan.py` (stills checked). Text styles:
+- `shelf` (J1): `items: [{label, asset (icon on top), at_word}]`, optional `colors: ["#E53935", …]` (default rainbow), `size: "small"`; row drifts sideways. Default y 0.6.
+- `shape` (J26): `number` = corners (3–12, default 5), `items` = corner labels (default 1…n), `text` = word in the middle, `r` = radius (0.22). Outline draws, numbers tick in.
+- `subscribe` (J19): `text` = one line above our red SUBSCRIBE pill + bell; a cursor clicks it at +0.8 s and it turns grey. Default y 0.72. Our design only.
+- `quiet` (J18 / J20): thin wide-spaced line; `tone: "dark"` on light backgrounds; `size: "small" | "big"`; `case: "mixed"` keeps case.
+Text fields:
+- `swap: "dissolve"` (J7 number ladder): when this text replaces one in the same spot, the old one fades out and this one fades in (instead of a cut).
+- `hold_scenes: N` (J23): the block stays fixed, with no entrance, over the next N shots (emblems held while dimmed pictures cut behind; give those shots `focus` grey).
+- `build: true` now also works on `stack` (J2): the black box grows word by word with the voice.
+Layer fields:
+- `tilt3d: [rotY, rotX]` (J9): 3D tilted picture card, e.g. `[22, 6]` left card, `[-22, 6]` right card; use with `style: "photo"`.
+- `flip_to: {asset, at_word}` (J25): the card turns over and shows another picture.
+- `echo: true` (J30): two dark lagging copies behind a moving prop (use with `motion: "shake" | "float"`).
+- `poses` now also work on `role: "bg"` layers (J10 / J24): the picture swaps at words — inside a `clip` split half or a fixed card.

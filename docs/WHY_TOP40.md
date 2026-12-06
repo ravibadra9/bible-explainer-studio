@@ -44,7 +44,7 @@ Made: 4 Dec 2026 from vidIQ data already collected (no new credits). Best first:
 - **Brief:** Foreknowledge vs free will, explained with a simple picture: a parent who knows the child will fall but still teaches them to walk. Love requires a real choice. Revelation 13:8: the rescue plan (the Lamb) existed before the world began. God planned the cure before the disease.
 - **Pin:** "If God knew, was it still fair?"
 
-### 7. Why Did God Forbid Tattoos?
+### 7. Why Did God Forbid Tattoos? (DONE: rendered 6 Dec 2026)
 14–22K · comp 14–25 · 🗣️🗣️🗣️ · ✅
 - **Hook:** "One verse in Leviticus, and millions of Christians have already broken it."
 - **Brief:** Leviticus 19:28 in context: cutting and marking the body for the dead in pagan mourning rituals. The other laws in the same chapter (mixed fabrics, beard cutting). Moral law vs ceremonial law, 1 Corinthians 6:19 (the body as a temple), and both sides of today's debate. Don't shame anyone.

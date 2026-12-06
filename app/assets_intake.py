@@ -108,6 +108,7 @@ def run(project: Path, source: Path | None = None, progress=None):
             if abs(w / hh - 16 / 9) > 0.08:
                 rec["issues"].append(f"not 16:9 ({w}x{hh}); it will be cropped to fill the frame")
             im.save(A / f"{aid}.jpg", quality=92)
+            (A / f"{aid}.png").unlink(missing_ok=True)  # an old stand-in (placeholder_art) must never win over the real image
             im.thumbnail((256, 256))
             im.save(review / f"{aid}.png")
             rec.update(method="background", size=[w, hh])

@@ -1,4 +1,4 @@
-# HANDOFF — read this first (Status now = 2026-12-06, voice test update)
+# HANDOFF — read this first (Status now = 2026-12-06, Ref 10 devices locked)
 
 > **MANDATORY AGENT PROTOCOL (START & END OF EVERY SESSION):**
 > 1. **START FIRST:** Always read this `HANDOFF.md` **before** doing any work.
@@ -9,6 +9,32 @@
 before every paid step and wait for a yes. Never paste API keys. **User rule: script & story come first (never force rigid time buckets onto a script); ask before any paid step or unrequested render.** New machine / other agent: `AGENT_START.md` first.
 
 ## Status now (this section wins over everything under "History")
+
+### Latest (2026-12-06 — "Why In The Bible" channel plan + Top 40 PDF)
+- vidIQ research (Paper & Grace account, ~4,870 credits left): channel name DECIDED **Why In The Bible**
+  (@WhyInTheBible, free on YouTube 4 Dec); every title starts with "Why…", search-driven + debate (pinned question).
+- Master topic list with hooks, briefs, search data, debate/safety tags: `docs/WHY_TOP40.md` → **`docs/WHY_TOP40.pdf`**
+  (7 pages). #7 Tattoos is already rendered. Older lists: `docs/WHY_TOP20_DEBATE.md`, `docs/WHY_CHANNEL_PLAN.md`,
+  `docs/VIRAL_TOPICS_50.md`.
+- Next: video #1 "Why Did Jesus Pray to God If He Is God?" — skill started, waiting for the owner's duration answer.
+
+### Latest (2026-12-06 — Ref 10 "The Entire Bible Drawn and Explained" first 3 min locked)
+- Owner asked to lock every device of https://www.youtube.com/watch?v=mTPHF1iDUwA (Bible Animations, 3:21:56), first 3 min
+  above all; then said "enough, lock what is done". Studied 0:00–3:00 from REAL frames (built-in browser: seek + canvas
+  grab every 1 s, 0.5 s in 0:00–0:20; contact sheets). Shot list: `reference/study_Ref10/FIRST_3_MIN.md`.
+- Locked devices **J1–J31** in `reference/DEVICE_CATALOG.md` (category shelf, word-by-word title, number ladder,
+  tilted picture cards, converging arrows, theme emblems, fixed overlay + montage, swapping split, card flip, meaning
+  shape, zoom into card, book trail map, echo, colour-washed chapter card …); rules in `docs/EDITING_STYLE_BIBLE.md` §9
+  and planner_rules "Ref 10 rules"; export/agent_package/rules copies appended.
+- **Engine batch built the same day** (owner: "Yes, build them"): text styles `shelf`, `shape`, `subscribe`, `quiet`
+  (new file `engine/src/Ref10.tsx`, THIN_FONT in fonts.ts); text fields `swap: "dissolve"`, `hold_scenes: N`, `build` on
+  `stack`; layer fields `tilt3d`, `flip_to`, `echo`; `poses` now work on bg layers (split halves / cards). Wired in
+  resolve.py (+ NEW_Y defaults), layout.py boxes, planfile.py TEXT_STYLES; documented in docs/PLAN_FORMAT.md "Ref 10 devices"
+  (+ export copy). Checked on stills: `projects/ref10-device-test/` (make_plan.py → plan.json, out/sheet.jpg). tsc clean.
+  Only J14 (structure diagram) has no dedicated template yet (tiles + arrows work). export/agent_package/tools/resolve.py NOT synced.
+- vidIQ video_watch was tried first (~305 vidIQ credits): its text for most ranges was INVENTED (wrong books/scenes) —
+  do not use it as evidence. 3:00–3:21:56 of the video is not studied.
+- Not pushed. Voice A/B (v2 vs v3) verdict still pending from the owner.
 
 ### Latest (2026-12-06 — v3 emotion-tag voice test, ai33pro vs ElevenLabs direct)
 - Tested `eleven_v3` audio tags ([sad] [whispers] [angry] [excited] …) in 2 rounds: round 1 = 1 short sentence × 10 tags,

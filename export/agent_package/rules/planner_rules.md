@@ -178,3 +178,9 @@ different signature devices only in videos of 10+ minutes — short videos use f
 - **The logo corner stays empty** (no prop or text inside the channel logo's box; the layout fix moves them).
 - **No dead air:** a text stays until the next one arrives; a painting never sits empty after a cut.
 - **The end can be read:** a last `recap` / `choice` needs `pause_after` ≥ 3 on the last scene.
+
+## Ref 10 rules (2026-12-06, first 3 min of "The Entire Bible Drawn and Explained") — `docs/EDITING_STYLE_BIBLE.md` §9
+- Overview / list topics: open with category shelf (J1) + word-by-word title (J2) + number ladder (J7); `meta.opening` = `number_hook`.
+- One colour + one icon per category, kept all video; chapter card washed in that colour (J31).
+- Chapter intro chain: section word (J20) → count circle (J21) → theme emblems (J22) → held emblems over a 1-s montage (J23) or swapping split (J24).
+- Use converging arrows (J12), meaning shapes (J26), zoom into a card (J27), book trail map (J28) where the topic needs them — not all at once (Taste rules still apply).

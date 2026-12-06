@@ -312,3 +312,16 @@ Observed across `reference/study_new/V1–V9`, `study_Ref3`, `study_Ref4`, `stud
 - **Tier B Hero Props:** tactile selective muted colour (gold/silver coins, fiery torches, torn parchment maps, wooden desks, Polaroid frames) with sharp cel highlights and crisp ink contours.
 - **Layers & 2.5D Figure-Ground Separation:** **lineless** atmospheric painted `bg-*` backgrounds (so inked characters pop cleanly) + separate `pr-mid-*` midground set-piece cutouts (`0.85×`) + dark blurred `ch-fg-*` / `pr-fg-*` "dirty frame" foreground cutouts (`1.45×`: over-the-shoulder observers, crowd heads, olive/palm branches, marker hand).
 - **Mandatory workflow:** Always check `docs/STYLE_PROMPT_EXAMPLES.md` and `.claude/skills/bible-explainer-studio/references/image_prompt_rules.md` **before** writing any image prompt.
+
+
+## 9. Ref 10 "The Entire Bible Drawn and Explained" — first 3 minutes locked (2026-12-06)
+Devices J1–J31 in `reference/DEVICE_CATALOG.md` (shot list: `reference/study_Ref10/FIRST_3_MIN.md`). Rules it adds:
+1. **Big overview / list topics** (every book, every king, every miracle…) open with a **category shelf** (J1) + a
+   word-by-word title (J2) + a **number ladder** of stats (J7) — not a story cold open.
+2. **Give each category a colour and an icon** (J3) and keep them for the whole video (cards, washes J31, shelf).
+3. **Before a chapter**: quiet section word (J20) → count circle (J21) → theme emblems (J22) → emblems held over a
+   1-s background montage (J23) or a split with swapping pairs (J24) → colour-washed chapter card (J31).
+4. Use **meaning shapes** (J26) and **zoom into a card** (J27) to explain a word and move into the next scene.
+5. A **1-second empty beat** (J8) is allowed between sections; a long hold (≤ 13 s) only with camera travel (J16).
+6. Never copy: their bowl-head narrator, animal mascots, logo sting, subscribe card design or music.
+7. **vidIQ text walkthroughs are not evidence**: they invented scenes for most ranges. Lock devices only from real frames.

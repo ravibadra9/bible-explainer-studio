@@ -15,7 +15,9 @@ NEW_Y = {"acronym": 0.45, "evidence": 0.5, "sticky": 0.5, "ruler": 0.76, "orbit"
          # signature devices (our own): date stamp top-left, map / clock in a corner, morph centre, mascot bottom-right
          "date_stamp": 0.1, "map_inset": 0.3, "clock": 0.24, "morph": 0.45, "choice": 0.5, "mascot": 0.82, "recap": 0.5,
          # signature batch 2: cards sit on the held painting behind a see-through scrim; pov / hidden_lamp are overlays
-         "golden_thread": 0.56, "myth_bible": 0.55, "compare": 0.52, "artifact": 0.45, "guess": 0.5, "pov": 0.8, "hidden_lamp": 0.85}
+         "golden_thread": 0.56, "myth_bible": 0.55, "compare": 0.52, "artifact": 0.45, "guess": 0.5, "pov": 0.8, "hidden_lamp": 0.85,
+         # Ref 10 (2026-12-06): category shelf, meaning shape, subscribe card, quiet thin line
+         "shelf": 0.6, "shape": 0.5, "subscribe": 0.72, "quiet": 0.5}
 NEW_X = {"date_stamp": 0.17, "map_inset": 0.8, "clock": 0.88, "mascot": 0.9, "hidden_lamp": 0.08}
 SHOT_ADULT = {"wide": 0.25, "medium": 0.68, "close": 1.2, "card": 0.68}
 WPM = 176
@@ -53,12 +55,38 @@ def find_word(at, ws):
 
 
 def image_info(project, aid):
-    for p in [project / "assets" / "cut" / f"{aid}.png", project / "assets" / f"{aid}.png",
-              project / "assets" / f"{aid}.jpg", project / "assets" / f"{aid}.webp"]:
-        if p.exists():
-            with Image.open(p) as im:
-                return p, im.size
-    return None, None
+    cands = [p for p in [project / "assets" / "cut" / f"{aid}.png", project / "assets" / f"{aid}.png",
+                         project / "assets" / f"{aid}.jpg", project / "assets" / f"{aid}.webp"] if p.exists()]
+    if not cands:
+        return None, None
+    # cutouts first; among backgrounds the NEWEST file wins (2026-12-05: an old stand-in .png beat the real .jpg and the
+    # whole video rendered with placeholder backgrounds)
+    cut = [p for p in cands if p.parent.name == "cut"]
+    p = cut[0] if cut else max(cands, key=lambda q: q.stat().st_mtime)
+    with Image.open(p) as im:
+        return p, im.size
+
+
+_CITY_CACHE = None
+
+
+def _cities(min_pop, bbox=None):
+    """[[lng, lat], ...] of Natural Earth populated places with population >= min_pop (optional bbox [w, s, e, n])."""
+    global _CITY_CACHE
+    if _CITY_CACHE is None:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import geo_data
+        src = geo_data.ensure_extra("ne_10m_populated_places_simple.geojson")
+        _CITY_CACHE = []
+        if src and src.exists():
+            for ft in json.loads(src.read_text(encoding="utf-8"))["features"]:
+                pr = ft["properties"]
+                _CITY_CACHE.append((float(pr.get("pop_max") or 0), ft["geometry"]["coordinates"]))
+    pts = [c for p_, c in _CITY_CACHE if p_ >= float(min_pop)]
+    if bbox:
+        w, s_, e, n = bbox
+        pts = [c for c in pts if w <= c[0] <= e and s_ <= c[1] <= n]
+    return [[round(c[0], 3), round(c[1], 3)] for c in pts]
 
 
 def resolve(project: Path, settings: dict | None = None, fix: bool = True):
@@ -143,7 +171,11 @@ def resolve(project: Path, settings: dict | None = None, fix: bool = True):
                 "tintFrame": fr(L["tint"].get("at_word", 0)) if isinstance(L.get("tint"), dict) else None,
                 # silhouette fills in with the real drawing at a word (flash -> silhouette -> colour)
                 "fillFrame": fr(L["fill_at"]) if L.get("fill_at") is not None else None,
-                "pixelate": L.get("pixelate"), "skew": L.get("skew")})
+                "pixelate": L.get("pixelate"), "skew": L.get("skew"),
+                # Ref 10 (2026-12-06): J9 3D tilt [rotY, rotX] · J25 flip to another asset at a word · J30 echo trail
+                "tilt3d": L.get("tilt3d"), "echo": bool(L.get("echo")),
+                "flipTo": (lambda fi: {"src": fi["src"], "aspect": fi["aspect"], "frame": fr(L["flip_to"].get("at_word", 0))} if fi else None)(
+                    img(L["flip_to"]["asset"])) if isinstance(L.get("flip_to"), dict) and L["flip_to"].get("asset") else None})
         texts, stack_i = [], 0
         for tb in s.get("text_blocks", []):
             st = tb.get("style", "keyword")
@@ -204,7 +236,7 @@ def resolve(project: Path, settings: dict | None = None, fix: bool = True):
                 for aid in tb.get("pics", []):
                     inf = img(aid) if aid else None
                     tiles.append({"src": inf["src"] if inf else None, "label": "", "frame": t0})
-            elif st in ("tiles", "stops", "roadmap", "recap", "choice"):
+            elif st in ("tiles", "stops", "roadmap", "recap", "choice", "shelf"):
                 tiles = []
                 for it in tb.get("items", []):
                     inf = img(it["asset"]) if it.get("asset") else None
@@ -225,6 +257,8 @@ def resolve(project: Path, settings: dict | None = None, fix: bool = True):
                           **({"focus": fr(tb["highlight_word"])} if st == "document" and tb.get("highlight_word") is not None else {}),
                           "crossAllFrame": fr(tb["cross_all_word"]) if tb.get("cross_all_word") is not None else None,
                           "eqText": tb.get("eq_text"),
+                          **({"codes": tb["colors"]} if st == "shelf" and tb.get("colors") else {}),
+                          "swap": tb.get("swap"), "holdScenes": int(tb.get("hold_scenes", 0) or 0),
                           "exit": ex.get("type", "cut") if isinstance(ex, dict) else None,
                           "exitFrame": fr(ex["at_word"]) if isinstance(ex, dict) and "at_word" in ex else None})
         # word swaps (B3/B5/B13/B21): a new title/label in the same spot replaces the old one; a verse card replaces titles
@@ -236,7 +270,9 @@ def resolve(project: Path, settings: dict | None = None, fix: bool = True):
                 same_spot = o["style"] == t["style"] and abs(o["x"] - t["x"]) < 0.08 and abs(o["y"] - t["y"]) < 0.05
                 card = t["style"] == "verse_card" and o["style"] in ("keyword", "stack", "number", "big_word")
                 if (same_spot and t["style"] in ("keyword", "stack", "number", "label", "big_word")) or card:
-                    o["exitFrame"], o["exit"] = t["frame"], o.get("exit") or ("fade" if card else "cut")
+                    o["exitFrame"], o["exit"] = t["frame"], o.get("exit") or ("fade" if card else "dissolve" if t.get("swap") == "dissolve" else "cut")
+                    if t.get("swap") == "dissolve" and not card:
+                        t["anim"] = "dissolve"
 
         def point(ref):
             if isinstance(ref, list):
@@ -548,9 +584,24 @@ def resolve(project: Path, settings: dict | None = None, fix: bool = True):
                 same = o["style"] == t["style"] and abs(o["x"] - t["x"]) < 0.08 and abs(o["y"] - t["y"]) < 0.05
                 card = t["style"] == "verse_card" and o["style"] in ("keyword", "stack", "number", "big_word")
                 if (same and t["style"] in ("keyword", "number", "big_word", "caption_bar", "label")) or card:
-                    o["exitFrame"], o["exit"] = t["frame"], o.get("exit") or ("fade" if card else "cut")
+                    o["exitFrame"], o["exit"] = t["frame"], o.get("exit") or ("fade" if card else "dissolve" if t.get("swap") == "dissolve" else "cut")
+                    if t.get("swap") == "dissolve" and not card:
+                        t["anim"] = "dissolve"
         P["texts"] = tx
     out_scenes = merged
+
+    # J23 (Ref 10): a text block with "hold_scenes": N stays on screen, fixed, over the next N shots (emblems held while
+    # the dimmed pictures behind them cut every ~1 s). Copies show from frame 0 with no entrance.
+    for i_, P in enumerate(out_scenes):
+        for t in [t for t in P["texts"] if t.get("holdScenes")]:
+            for Q in out_scenes[i_ + 1:i_ + 1 + t["holdScenes"]]:
+                c = json.loads(json.dumps(t))
+                c.update(frame=0, anim="cut", exitFrame=None, exit=None, build=None, holdScenes=0)
+                if c.get("itemFrames"):
+                    c["itemFrames"] = [0 for _ in c["itemFrames"]]
+                for tl_ in (c.get("tiles") or []):
+                    tl_["frame"] = 0
+                Q["texts"].append(c)
 
     # the scene before a defocus / dip-to-black scene blurs out / fades to black at its end
     for a_, b_ in zip(out_scenes, out_scenes[1:]):

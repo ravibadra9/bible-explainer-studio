@@ -609,12 +609,12 @@ export const MythBible: React.FC<P> = ({ t, f, fps, W, H }) => {
   const k1 = spring({ frame: f - t.frame, fps, config: { damping: 13, stiffness: 150 } });
   const xs = interpolate(f - hit, [0, 3, 6], [2.2, 0.9, 1], clamp), xo = interpolate(f - hit, [0, 2], [0, 1], clamp);
   const k2 = spring({ frame: f - hit - 10, fps, config: { damping: 13, stiffness: 140 } });
-  const card = (head: string, body: string, bg: string, hd: string) => (
+  const card = (head: string, body: string, bg: string, hd: string, bible = false) => (
     <div style={{ width: cw, height: chh, background: bg, border: `${6 * u}px solid ${INK}`, borderRadius: 18 * u, boxSizing: "border-box",
       boxShadow: `0 ${12 * u}px 0 rgba(0,0,0,0.3)`, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", padding: 28 * u, gap: 22 * u }}>
       <Tag text={head} u={u} size={34} bg={hd} />
       <div style={{ fontFamily: TITLE_FONT, fontWeight: 900, fontSize: 50 * u, color: INK, textAlign: "center", lineHeight: 1.15, whiteSpace: "normal" }}>{body}</div>
-      {head !== "MOVIES SAY" && t.ref ? <div style={{ fontFamily: TITLE_FONT, fontWeight: 900, fontSize: 32 * u, color: "#E8920F" }}>{t.ref.toUpperCase()}</div> : null}
+      {bible && t.ref ? <div style={{ fontFamily: TITLE_FONT, fontWeight: 900, fontSize: 32 * u, color: "#E8920F" }}>{t.ref.toUpperCase()}</div> : null}
     </div>
   );
   return (
@@ -625,14 +625,14 @@ export const MythBible: React.FC<P> = ({ t, f, fps, W, H }) => {
       <div style={{ position: "absolute", left: 0.27 * W - cw / 2, top: y - chh / 2, transform: `scale(${k1}) rotate(${-3 + (1 - k1) * -10}deg)` }}>
         {/* 2026-12-04 fix: grey only the card, not the X (it turned brown); the X is thinner and multiplied, so the
             "MOVIES SAY" tag and the myth stay readable under it */}
-        <div style={{ filter: f >= hit + 4 ? "grayscale(0.85)" : "none" }}>{card("MOVIES SAY", its[0], "#F1ECE4", "#555")}</div>
+        <div style={{ filter: f >= hit + 4 ? "grayscale(0.85)" : "none" }}>{card((t.sub || "MOVIES SAY").toUpperCase(), its[0], "#F1ECE4", "#555")}</div>
         <svg width={cw} height={chh} style={{ position: "absolute", left: 0, top: 0, opacity: xo * 0.9, transform: `scale(${xs})`, mixBlendMode: "multiply" }}>
           {[[0.1, 0.12, 0.9, 0.88], [0.9, 0.12, 0.1, 0.88]].map(([a, b, c, d], i) => (
             <line key={i} x1={a * cw} y1={b * chh} x2={c * cw} y2={d * chh} stroke="#D9261C" strokeWidth={18 * u} strokeLinecap="round" />))}
         </svg>
       </div>
       <div style={{ position: "absolute", left: 0.73 * W - cw / 2, top: y - chh / 2, opacity: f < hit + 10 ? 0 : 1,
-        transform: `translateX(${(1 - k2) * 0.3 * W}px) rotate(${2 * k2}deg)` }}>{card("THE BIBLE SAYS", its[1] || "", "#FFF7DF", "#1F3D7A")}</div>
+        transform: `translateX(${(1 - k2) * 0.3 * W}px) rotate(${2 * k2}deg)` }}>{card("THE BIBLE SAYS", its[1] || "", "#FFF7DF", "#1F3D7A", true)}</div>
     </Abs>
   );
 };
@@ -718,7 +718,8 @@ export const Guess: React.FC<P> = ({ t, f, fps, W, H }) => {
     <Abs W={W} H={H}>
       <Scrim k={kIn(f, t.frame, 8)} W={W} H={H} a={0.55} />
       <div style={{ position: "absolute", left: W / 2, top: 0.2 * H, transform: "translate(-50%, -50%)", opacity: kIn(f, t.frame) }}>
-        <Title text={t.text} size={66} u={u} mixed={t.case === "mixed"} /></div>
+        {/* shrinks to fit the frame (2026-12-05: a long question ran off both edges) */}
+        <Title text={t.text} size={Math.min(66, (0.86 * W / u) / Math.max(1, (t.text || "").length * 0.72))} u={u} mixed={t.case === "mixed"} /></div>
       {f >= c0 && f < rv ? (
         <div style={{ position: "absolute", left: W / 2, top: 0.55 * H, transform: `translate(-50%, -50%) scale(${pop})`, width: 260 * u, height: 260 * u,
           borderRadius: "50%", background: "#141414", border: `${10 * u}px solid #FFB52E`, display: "flex", alignItems: "center", justifyContent: "center" }}>

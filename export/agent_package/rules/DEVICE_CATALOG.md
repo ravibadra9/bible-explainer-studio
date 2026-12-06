@@ -129,3 +129,48 @@ with vertical bob; sky clouds ~12 px/s sideways (~1 % width/s); walker +44 px/s 
 | H4 | Rain, lightning | 🆕 `fx-builtin-rain`, `fx-builtin-lightning` |
 | H5 | Ripple rings on water | 🆕 `fx-builtin-ripples` |
 | H6 | Walking across with step bounce | 🆕 motion `walk_r` / `walk_l` |
+
+
+# Ref 10 — "The Entire Bible Drawn and Explained (Every Book)" (Bible Animations, 3:21:56) — LOCKED 2026-12-06
+https://www.youtube.com/watch?v=mTPHF1iDUwA · first 3:00 studied from REAL frames (every 1 s, every 0.5 s in 0:00–0:20),
+shot list in `reference/study_Ref10/FIRST_3_MIN.md`. Rest of the video NOT studied (owner said enough). vidIQ text
+walkthroughs were checked against the frames and were invented → never lock devices from vidIQ text alone.
+Status: ✅ plan field exists · ⏳ engine to-do. Engine batch built + checked on stills 2026-12-06 (fields in docs/PLAN_FORMAT.md "Ref 10 devices"). Never copy their bowl-head narrator, animal mascots, logo sting or music —
+we use our presenter, our oil-lamp mascot and our own icons.
+
+| # | Device | Seen at | Plan field / status |
+|---|---|---|---|
+| J1 | **Colour-block shelf**: a row of rounded coloured blocks (one colour per category) on graph paper; camera swoops close and travels along it | 0:00, 0:51–1:04 | ✅ `shelf` text style |
+| J2 | **Word-by-word stacked title** in the first 3 s, each word its own size/colour ("THIS / IS THE / ENTIRE / BIBLE") | 0:00–0:02.5 | ✅ `build: true` on `stack` / `keyword` |
+| J3 | **Icon on top of each category** (their animals; ours = own icons/lamp) — colour + icon identity per section | 0:03, 2:00 | ✅ props on blocks |
+| J4 | **One big word per beat at the bottom while the camera travels** (DRAWN → ANIMATED → EXPLAINED, ~1 s each) | 0:03–0:05.5 | ✅ B3 word swaps + camera pan |
+| J5 | **Two words sandwich the subject** (ONE above, VIDEO below) | 0:06–0:08.5 | ✅ two `keyword` with y |
+| J6 | **Zoom-through into white** to change section | 0:09, 0:21 | ✅ `whip`/`flash` white |
+| J7 | **Number ladder**: stats replace each other in one spot with a cross-dissolve (6 MONTHS → 66 BOOKS → 1,189 CHAPTERS → 31,102 VERSES), ~2.5 s each, last one pushes in | 0:09.5–0:21 | ✅ `swap: "dissolve"` on `number` / `keyword` |
+| J8 | **1-second empty beat** (plain grey) before a new section | 0:22 | ✅ empty shot, `pause_after` |
+| J9 | **Tilted 3D picture cards** floating on grey, black tag above + small caption on the card | 0:23–0:30 | ✅ layer `tilt3d` + `style: photo` |
+| J10 | **Pictures swap inside a fixed card** every 1–2 s (montage in a frame) | 0:24–0:30 | ✅ `poses` (also on bg layers) |
+| J11 | **Figure rises in front, background blurs/greys** (depth focus) | 0:31, 1:34, 2:40 | ✅ `enter: rise` + `focus` |
+| J12 | **Converging arrows**: white arrows fly in from all sides pointing at the hero ("everything points to Him") | 0:33 | ✅ several `arrow` + `draw` |
+| J13 | **Book-stack stage**: open book bridging two big stacks of books | 0:35 | ✅ props (library stage like F2) |
+| J14 | **Structure diagram**: title + chapter boxes linked by red arrows (shows a book's shape, e.g. chiasm) | 0:40 | ✅ tiles + arrows (dedicated template ⏳) |
+| J15 | **Map card with curved route arrows** from one city to many | 0:44 | ✅ map + route connector |
+| J16 | **Long travelling pan along a row** (13 s hold kept alive only by camera travel) | 0:51–1:04 | ✅ pan_lr (≤ 13 s) |
+| J17 | **Crowd on a floating disc** (thousands of tiny people) for "every person" | 1:05 | ✅ prop |
+| J18 | **Quiet thin question**: small thin white centred text on a blurred background, no figure ("IS THAT GOING TO BE YOU?") | 1:17 | ✅ `quiet` style |
+| J19 | **Subscribe ask as a UI mock** (button + poll card) over a blurred scene, ~3 s | 1:20 | ✅ `subscribe` style (our design) |
+| J20 | **Quiet section word**: one thin word on a soft gradient before the big chapter card | 1:25 | ✅ `quiet` style (`tone: dark`) |
+| J21 | **Count circle**: big number in a ringed circle ("3" themes coming) | 1:27 | ✅ `numbered` / tiles circle |
+| J22 | **Theme emblems**: white icon + heavy word (crown GOD HIMSELF · crowd GODS PEOPLE · mountain GODS LAND) rise one by one | 1:30 | ✅ props + `label` (emblem style prompt) |
+| J23 | **Fixed overlay + background montage**: emblems stay put while the dimmed picture behind cuts every ~1 s | 1:40–1:48 | ✅ text `hold_scenes` + `focus.bg_grey` |
+| J24 | **Theme split-screen with swapping pairs**: 50/50 split, each half re-cuts every ~2 s, emblem at the bottom of each half | 1:49–1:57 | ✅ `clip` split + bg `poses` |
+| J25 | **Category card that flips** to show its name; mini map on the card face | 2:00–2:03 | ✅ layer `flip_to` |
+| J26 | **Meaning shape**: the word's meaning as geometry (pentagon with 1–5 for PENTA-teuch) pops over the card | 2:04 | ✅ `shape` style |
+| J27 | **Zoom into the card face** to make it the next scene | 2:09 | ✅ `whip` into card / camera frame |
+| J28 | **Book trail map**: book names + chapter counts linked by a dashed path; camera follows the path | 2:09–2:15 | ✅ `roadmap` |
+| J29 | **Presenter holds up a card** (flag/picture) as a personal aside; background greys | 2:22 | ✅ presenter pose + prop + `focus` |
+| J30 | **Echo / afterimage** behind a moving prop (dark duplicate trail) | 2:37, 2:41 | ✅ layer `echo` |
+| J31 | **Colour-washed chapter card**: chapter name over the painting tinted in the section's colour | 2:57 | ✅ `chapter_title` + fx `color` |
+
+Pace (0–3:00): new element every 0.5–1 s for the first 9 s, stat swap every 2.5 s, then every 1–3 s; longest hold 13 s
+(moving camera). Opening recipe = J2 → J4 → J5 → J6 → J7 → J8 → J9/J10 → J11+J12 (8 devices in 34 s).

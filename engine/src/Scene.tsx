@@ -137,11 +137,13 @@ const LayerView: React.FC<{ L: Layer; f: number; fps: number; W: number; H: numb
       return <AbsoluteFill style={{ opacity: op, clipPath: clip }}><FxLayer kind={L.builtin} f={f} W={W} H={H} x={L.x} y={L.feetY} h={L.h} color={L.color} /></AbsoluteFill>;
     }
     if (isBg) {
+      let bsrc = L.src;
+      for (const p of L.poses || []) if (f >= p.frame) bsrc = p.src;
       return (
         <>
         <AbsoluteFill style={{ transform: cam, filter, clipPath: clip, opacity: op }}>
           {L.builtin ? <Builtin kind={L.builtin} f={f} W={W} H={H} /> :
-            L.src ? <Img src={staticFile(L.src)} style={{ width: "104%", height: "104%", marginLeft: "-2%", marginTop: "-2%", objectFit: "cover" }} />
+            bsrc ? <Img src={staticFile(bsrc)} style={{ width: "104%", height: "104%", marginLeft: "-2%", marginTop: "-2%", objectFit: "cover" }} />
               : <Missing label={L.label} />}
         </AbsoluteFill>
         {L.clip && sk ? ( // white divider lines along the slanted edges
@@ -157,6 +159,14 @@ const LayerView: React.FC<{ L: Layer; f: number; fps: number; W: number; H: numb
     if (L.poses?.length) {
       for (const p of L.poses) if (f >= p.frame) { src = p.src; aspect = p.aspect; hop = f - p.frame; }
     }
+    // J25 card flip: turns edge-on, the other side shows a new picture
+    let flipTf = "";
+    if (L.flipTo && f >= L.flipTo.frame) {
+      const ang = interpolate(f - L.flipTo.frame, [0, 14], [0, 180], { ...clamp, easing: Easing.inOut(Easing.cubic) });
+      if (ang >= 90) { src = L.flipTo.src; aspect = L.flipTo.aspect; }
+      flipTf = `perspective(${1400}px) rotateY(${ang >= 90 ? ang - 180 : ang}deg)`;
+    }
+    const tiltTf = L.tilt3d ? `perspective(${1800}px) rotateY(${L.tilt3d[0] + Math.sin(f / 80) * 1.5}deg) rotateX(${L.tilt3d[1]}deg)` : "";
     const hopTf = L.poses?.length && hop < 4 ? `translateY(${-(4 - hop) * 0.4}%) scale(${1 + (4 - hop) * 0.006})` : "";
     const h = L.h * H, w = h * aspect;
     const grounded = (L.kind === "ch" || L.role === "hero" || L.role === "mid") && L.feetY > 0.7 && L.feetY < 1.05 && L.style !== "photo" && !L.ghost && !L.silhouette;
@@ -166,7 +176,7 @@ const LayerView: React.FC<{ L: Layer; f: number; fps: number; W: number; H: numb
     return (
       <AbsoluteFill style={{ transform: cam, pointerEvents: "none", clipPath: clip }}>
         <div style={{ position: "absolute", left: L.x * W - w / 2, top: L.feetY * H - h, width: w, height: h,
-          transform: `${en.tf} ${hopTf} rotate(${L.rot || 0}deg)`, opacity: op, transformOrigin: L.motion === "spin" || L.motion === "spin_away" ? "50% 50%" : "50% 100%",
+          transform: `${en.tf} ${hopTf} ${tiltTf} ${flipTf} rotate(${L.rot || 0}deg)`, opacity: op, transformOrigin: L.motion === "spin" || L.motion === "spin_away" ? "50% 50%" : "50% 100%",
           clipPath: en.clip }}>
           {L.cross != null && f >= L.cross ? (
             <div style={{ position: "absolute", left: "-6%", top: "46%", width: `${112 * interpolate(f - L.cross, [0, 6], [0, 1], clamp)}%`, height: h * 0.05,
@@ -174,6 +184,11 @@ const LayerView: React.FC<{ L: Layer; f: number; fps: number; W: number; H: numb
           ) : null}
           {grounded ? <div style={{ position: "absolute", left: "12%", right: "12%", bottom: -h * 0.018, height: h * 0.05,
             borderRadius: "50%", background: "radial-gradient(ellipse at center, rgba(0,0,0,0.38), rgba(0,0,0,0) 70%)" }} /> : null}
+          {L.echo && src ? [10, 5].map((lag, i) => ( // J30 echo / afterimage
+            <div key={`e${i}`} style={{ position: "absolute", inset: 0, transform: `translate(${-(i ? 8 : 16) * (1 + Math.sin(f / 9) * 0.35)}%, ${(i ? -1 : -2)}%) scale(${i ? 1.04 : 1.08}) ${life(L, f - lag, scene.dur)} ${L.flip ? "scaleX(-1)" : ""}`,
+              transformOrigin: "50% 100%", opacity: i ? 0.7 : 0.45, filter: "brightness(0.42) saturate(1.5)" }}>
+              <Img src={staticFile(src)} style={{ width: "100%", height: "100%", objectFit: "contain" }} />
+            </div>)) : null}
           <div style={{ width: "100%", height: "100%", transform: `${life(L, f, scene.dur)} ${L.flip ? "scaleX(-1)" : ""}`,
             transformOrigin: L.motion === "spin" || L.motion === "spin_away" ? "50% 50%" : "50% 100%", filter }}>
             {src ? <Img src={staticFile(src)} style={{ width: "100%", height: "100%", objectFit: "contain",

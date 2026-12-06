@@ -4,6 +4,7 @@ import { interpolate } from "./safe";
 import type { SceneT, TextBlock } from "./types";
 import { BODY_FONT, HAND_FONT, TITLE_FONT } from "./fonts";
 import * as Tp from "./Templates";
+import * as R10 from "./Ref10";
 import * as GeoTp from "./GeoTemplates";
 import * as GeoDv from "./GeoDevices";
 import * as GeoDv2 from "./GeoDevices2";
@@ -39,6 +40,8 @@ function entrance(anim: string, g: number, fps: number): { o: number; s: number;
       return { o: 1, s: 1, clip: 100, dy: 0, dx: d * (1 - sp) * 1100, rot: d * (1 - sp) * 14,
         blur: Math.min(16, Math.abs(spring({ frame: g + 1, fps, config: { damping: 16, stiffness: 170 } }) - sp) * 200) };
     }
+    case "dissolve": // J7 number ladder: the new value cross-fades in where the old one fades out
+      return { o: interpolate(g, [0, 10], [0, 1], clamp), s: interpolate(g, [0, 10], [1.05, 1], clamp), clip: 100, dy: 0, blur: interpolate(g, [0, 10], [5, 0], clamp) };
     case "wipe": return { o: 1, s: 1, clip: interpolate(g, [0, 10], [0, 100], { ...clamp, easing: (x) => 1 - Math.pow(1 - x, 2) }), dy: 0, blur: 0 };
     case "slide_up": return { o: interpolate(g, [0, 8], [0, 1], clamp), s: 1, clip: 100, dy: interpolate(g, [0, 10], [40, 0], { ...clamp, easing: (x) => 1 - Math.pow(1 - x, 3) }), blur: 0 };
     default: { // fade_settle
@@ -141,6 +144,7 @@ export const TextLayer: React.FC<{ t: TextBlock; f: number; fps: number; W: numb
         </div>;
       }
       if (t.exit === "fade") fadeOut = interpolate(f - t.exitFrame, [0, 6], [1, 0], clamp);
+      else if (t.exit === "dissolve") fadeOut = interpolate(f - t.exitFrame, [0, 10], [1, 0], clamp);
       else return null; // replaced in place (word swaps)
       if (fadeOut <= 0) return null;
     }
@@ -185,7 +189,10 @@ export const TextLayer: React.FC<{ t: TextBlock; f: number; fps: number; W: numb
           <div style={{ ...pos, transform: `translate(-50%, -50%) translateX(${(1 - k) * -18 * u}px) scale(${e.s})` }}>
             <div style={{ background: "#101010", padding: `${5 * u}px ${18 * u}px ${7 * u}px`, borderRadius: 7 * u,
               boxShadow: `0 ${5 * u}px 0 rgba(0,0,0,0.35)` }}>
-              <span style={{ fontFamily: TITLE_FONT, fontWeight: 800, fontSize: 54 * u, color: t.tone === "red" ? "#FF5A48" : "white", letterSpacing: 0.5 * u }}>{t.text}</span>
+              <span style={{ fontFamily: TITLE_FONT, fontWeight: 800, fontSize: 54 * u, color: t.tone === "red" ? "#FF5A48" : "white", letterSpacing: 0.5 * u }}>
+                {reveal ? t.text.split(/\s+/).map((w, i, all) => ( // J2: words appear one by one with the voice
+                  <span key={i} style={{ display: (reveal[i] ?? 1) > 0 ? "inline-block" : "none", opacity: reveal[i] ?? 1, transform: `scale(${1.25 - 0.25 * (reveal[i] ?? 1)})`,
+                    marginRight: i < all.length - 1 ? 14 * u : 0 }}>{w}</span>)) : t.text}</span>
             </div>
           </div>
         );
@@ -359,6 +366,10 @@ export const TextLayer: React.FC<{ t: TextBlock; f: number; fps: number; W: numb
       case "compare": return <Tp.Compare t={t} f={f} fps={fps} W={W} H={H} />;
       case "artifact": return <Tp.Artifact t={t} f={f} fps={fps} W={W} H={H} />;
       case "guess": return <Tp.Guess t={t} f={f} fps={fps} W={W} H={H} />;
+      case "shelf": return <R10.Shelf t={t} f={f} fps={fps} W={W} H={H} />;
+      case "shape": return <R10.Shape t={t} f={f} fps={fps} W={W} H={H} />;
+      case "subscribe": return <R10.Subscribe t={t} f={f} fps={fps} W={W} H={H} />;
+      case "quiet": return <R10.Quiet t={t} f={f} fps={fps} W={W} H={H} />;
       case "pov": return <Tp.Pov t={t} f={f} fps={fps} W={W} H={H} />;
       case "hidden_lamp": return <Tp.HiddenLamp t={t} f={f} fps={fps} W={W} H={H} />;
       case "size_compare": return <GeoTp.SizeCompare t={t} f={f} fps={fps} W={W} H={H} />;

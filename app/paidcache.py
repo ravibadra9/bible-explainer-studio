@@ -74,7 +74,16 @@ class PaidCache:
             if e.get("status") == "sending":
                 raise UnsureSend(label or k)
             self._set(k, kind=kind, label=label[:80], status="sending")
-            tid = submit()
+            try:
+                tid = submit()
+            except Exception as e:  # noqa: BLE001
+                # an HTTP 4xx answer (e.g. 429 "too many tasks in queue") means the server refused it: nothing was
+                # created or charged, so the request is not "unsure" (2026-12-05: a full queue blocked the voice)
+                if "HTTP 4" in str(e):
+                    with self.lock:
+                        self.ledger.pop(k, None)
+                        self._save()
+                raise
             self._set(k, task_id=tid, status="sent")
         task = api.wait(tid, on_progress=on_progress)
         url = result_url(task)

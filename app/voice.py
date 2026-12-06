@@ -134,9 +134,18 @@ def prefetch(project: Path, st, api, cache, workers=4, progress=None):
     chunks = make_chunks(plan, st)
 
     def one(ch):
+        import time
         p = chunk_params(ch, st, dict_id)
-        return cache.run(api, "tts", p, lambda: api.submit_tts(ch["text"], p["voice_id"], p["model_id"], p["speed"], dict_id),
-                         label=ch["text"][:60])
+        for attempt in range(40):  # ai33pro allows 10 queued tasks per account: wait and retry when it is full (HTTP 429)
+            try:
+                return cache.run(api, "tts", p, lambda: api.submit_tts(ch["text"], p["voice_id"], p["model_id"], p["speed"], dict_id),
+                                 label=ch["text"][:60])
+            except Exception as e:  # noqa: BLE001
+                if "HTTP 429" not in str(e) or attempt == 39:
+                    raise
+                if progress:
+                    progress(done, len(chunks), "ai33pro queue is full, waiting 20 s")
+                time.sleep(20)
     done = 0
     with ThreadPoolExecutor(max_workers=max(1, workers)) as ex:
         futs = [ex.submit(one, ch) for ch in chunks]
