@@ -34,7 +34,9 @@ before every paid step and wait for a yes. Never paste API keys. **User rule: sc
   Only J14 (structure diagram) has no dedicated template yet (tiles + arrows work). export/agent_package/tools/resolve.py NOT synced.
 - vidIQ video_watch was tried first (~305 vidIQ credits): its text for most ranges was INVENTED (wrong books/scenes) —
   do not use it as evidence. 3:00–3:21:56 of the video is not studied.
-- Not pushed. Voice A/B (v2 vs v3) verdict still pending from the owner.
+- **Pushed 2026-12-06** (commit 85e6c16: Ref 10 + engine batch + render/voice pipeline fixes). Left out on purpose:
+  GeoGlobe session files (GeoGlobeTales/, geo projects, export/agent_package/tools/resolve.py), project assets/outputs.
+  Voice A/B (v2 vs v3) verdict still pending from the owner.
 
 ### Latest (2026-12-06 — v3 emotion-tag voice test, ai33pro vs ElevenLabs direct)
 - Tested `eleven_v3` audio tags ([sad] [whispers] [angry] [excited] …) in 2 rounds: round 1 = 1 short sentence × 10 tags,
