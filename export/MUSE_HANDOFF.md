@@ -23,14 +23,23 @@
 
 ## 2. Exact Files to Read (In This Order)
 
+**In the full repo (`bible-explainer-studio`):**
 1. `HANDOFF.md` — latest project state and decisions.
 2. `docs/STYLE_PROMPT_EXAMPLES.md` — **MANDATORY BEFORE WRITING ANY IMAGE PROMPT** (locked competitor-grade Character, Prop, and Layer style blocks + worked examples).
 3. `.claude/skills/bible-explainer-studio/references/image_prompt_rules.md` — character sheet rules, chroma-key screens, asset naming regex.
 4. `.claude/skills/bible-explainer-studio/references/script_rules.md` — word budget (`minutes × 165`), `journey` vs `argument` formats, cues, WEB verses.
 5. `.claude/skills/bible-explainer-studio/references/planner_rules.md` — sentence → device mapping, **Opening menu**, **Taste rules**, **16 Signature devices**, **Pace comes first**, **Layout safety**.
-6. `docs/PLAN_FORMAT.md` — exact JSON schema for `plan.json` (layers, text_blocks, camera, transitions, batch 1 & 2 templates, signature devices).
+6. `docs/PLAN_FORMAT.md` — exact JSON schema for `plan.json` (layers, text_blocks, camera, transitions, batch 1 & 2 templates, signature devices, Ref 10 devices).
 7. `docs/EDITING_STYLE_BIBLE.md` — the locked mixed editing style (§1–§8).
-8. **Newest worked example (copy structure/layering method only, never its lines/opening):** `projects/why-didnt-people-help-jesus/build_plan.py` + `script.md` + `plan.json` (1-min 4-layer video completed 2026-12-06).
+8. `reference/DEVICE_CATALOG.md` + `reference/NEW_REFS_FRAME_STUDY.md` + `reference/study_Ref10/FIRST_3_MIN.md` — **ALL ~253 locked competitor devices** (`A–H`, `E1–E25`, `T1–T59`, `C1–C38`, `S1–S14`, `J1–J31`) measured across **all 13+ studied reference videos** (never limit yourself to just 3 references!).
+9. **Newest worked example (copy structure/layering method only, never its lines/opening):** `projects/why-didnt-people-help-jesus/build_plan.py` + `script.md` + `plan.json` (1-min 4-layer video completed 2026-12-06).
+
+**Inside `export/muse_bundle.zip` (all files included for Muse):**
+- `1_style_rules/` — ALL 11 rule & catalog docs above (`STYLE_PROMPT_EXAMPLES.md`, `image_prompt_rules.md`, `planner_rules.md`, `script_rules.md`, `EDITING_STYLE_BIBLE.md`, `DEVICE_CATALOG.md`, `NEW_REFS_FRAME_STUDY.md`, `STYLE_PROFILE.md`, `PLAN_FORMAT.md`, `REF5_OPENING_BREAKDOWN.md`, `study_Ref10_FIRST_3_MIN.md`).
+- `2_frame_sheets/` — **14 visual frame-sheet & motion-strip folders covering ALL 13+ studied videos** (NOT just 3!):
+  - `study_Ref1` (Trees, 32 min, 11 sheets) · `study_Ref2` (Ocean, 36 min, 10 sheets) · `study_Ref3` (Genocide, 29 min, 15 sheets) · `study_Ref4` (Full Movie / Women, 87 min, 44 sheets) · `study_Ref5_60fps` (60 fps motion strips, 3 strips) · `study_RefA` (Slavery, 25 min, 13 sheets)
+  - `study_V1_Solomon` (41 min, 13 sheets/strips) · `study_V2_Compilation1` (140 min, 11) · `study_V3_Compilation2` (202 min, 16) · `study_V5_Jonah` (48 min, 8) · `study_V6_David_Saul` (50 min, 11) · `study_V7_Jacob` (36 min, 9) · `study_V8_Suffering` (16 min, 9) · `study_V9_Noah` (36 min, 10).
+- **Use the full device library across ALL 14 folders** when designing edits — never repeat only 2–3 templates!
 
 ---
 
