@@ -102,7 +102,7 @@ Ask these five questions for every sentence, in this order:
 
 | Sentence type | Best edit (mix of refs) |
 |---|---|
-| Hook / first line | Ref 1 keyhole iris **plus** a 3–5 shot cold-open montage (1.5 s each) of the chapters; first text by 0.5 s; never a long dark hold |
+| Hook / first line | a different opening every video from the **Opening menu** (planner_rules; `meta.opening`) — the keyhole iris only now and then, never `mask: circle`; first text by 0.5 s; never a black first frame |
 | Hard question / accusation | Ref 4 checklist or numbered questions; presenter think pose; Richard bubble + "?" emote |
 | Introducing a person | slide in on their name; Ref 4 big label + trait (traits stack for main characters) |
 | Place / time | wide painting + small place title; time jump → Ref 1 speed lines + counter "700 YEARS" |
@@ -139,8 +139,9 @@ Ask these five questions for every sentence, in this order:
    explanations (≤ ⅓ of shots).
 6. **Mix all references** (section 2) and write the mix line in `qc.warnings`.
 7. **Props: maximum** (user) — a prop pops on almost every concrete noun (tools, coins, star, scroll, torch…).
-8. Check before images: `app/planfile.py`, `app/plan_stats.py`, and the layout check (to be built: frame edges,
-   overlaps, still camera). Render only after all pass.
+8. Check before images: `app/planfile.py`, `app/plan_stats.py`, and the layout check `app/layout.py` (built
+   2026-12-04: frame edges, overlaps, faces, speed, empty boards; it also fixes them automatically inside resolve.py).
+   After the render: `scripts/render_qa.py`. See planner_rules "Layout safety rules".
 
 ---
 
@@ -268,3 +269,46 @@ women of the NT (Phoebe, Junia, Priscilla) each with a name + role caption → e
 - Corner channel watermark + topic bug always on (ours: own small bug only).
 **Pace:** intro ≈ 15 cuts/min (one new word or medallion every 2–4 s); the Women episode ≈ 8 cuts/min with a caption change
 every 4–6 s; verse pages hold 8–12 s; Richard's office bubbles hold 8–12 s with a bubble change in the middle.
+
+
+---
+
+## 6. Frame-by-frame study of 8 new references (2026-12-03) — every frame, not sampled
+Full results: `reference/NEW_REFS_FRAME_STUDY.md` (numbers per video, devices I1–I33, opening recipes).
+Rules it adds to every plan:
+1. **Keyword text on the keyword word** (`at_word` = that word): the channel is at 0.00 s median, ±0.2 s.
+2. **SFX on the cut frame** (0–2 frames after); leave a short breath (~0.3 s) before big hits.
+3. **Cut mid-sentence on keywords**, not only at sentence ends (~0.7 cuts per sentence in the channel; we go faster).
+4. **First 20 s: ≥4 different devices** (title slam / list or tiles / two-line lower title / a different transition),
+   text on screen by 0.5 s, a new element every 0.2–2 s.
+5. **Main entrance = rise from the bottom** (4–5 frames); labels fly in tilted; pose changes = 4-frame ghost dissolve.
+6. **Long holds only as split-screen comparisons** (≤ 15 s) and only with drift + rack focus (`focus`) + a label build.
+7. **Use the new ✅ devices** every chapter: word-cloud tags (I14), list build (I15), tiles (I16), arrow draw (I21),
+   name tags (I22), split compare (I23), board + picture cards (I25), roadmap (I26), frame-in-frame (I27),
+   flash → silhouette (I28), fg parallax (I30). ⏳ devices (motion blur, defocus transition, word/letter reveal,
+   text behind figure, caption bar, slanted panels, dip to black) are the engine to-do list.
+8. Never copy: their characters, logo sting, sponsor ad, stock photos of real people, music.
+
+
+## 7. Our signature (2026-12-04)
+Seven devices the reference channel lacks — place/time stamp + map route, Bible clock, original-language morph, viewer choice, oil-lamp mascot, storm → dawn kit, recap cards. Fields: `docs/PLAN_FORMAT.md` "Signature devices"; rules: planner_rules "Our signature". Use all 7 in every video where the script allows.
+
+Batch 2 (2026-12-04), nine more: golden thread (prophecy → fulfilment), movie vs Bible, then vs today, evidence cabinet, guess-then-reveal, POV "you are here", hidden lamp easter egg, original-language pronunciation on `morph`, shofar audio logo per chapter. All sit on held shots (pace first). `app/planfile.py` now fails plans that lean on `keyword` (> 25 %), repeat a device 3 times in a row, use < 5 devices in a chapter or < 6 signature devices.
+
+**User rule (2026-12-04): no shofar / audio logo.** The user called it useless ("bekar hai"); `audio_logo` is off by default and must not be added back.
+
+**Owner review (2026-12-05) of an agent's 1-minute video — "bekar", and every video starts the same.** Found: black
+first frame + keyhole circle on every opening (a forced rule), clouds drawn as white ovals on the ground, 13 signature
+devices in 64 s (a checklist, not a story), 6 texts on screen at once, prophecy/choice cards over the presenter's face,
+soldiers over Jesus' face, a prop on the channel logo, a 2.5 s blank Bible page, push_in on every shot, a copied device
+order ("Good question!" mascot again), a recap cut off by the end. All are now rules (planner_rules "Opening menu" +
+"Taste rules") and checks (`planfile.py` originality/camera/density/end, `layout.py` clutter/cards/faces/logo/gaps).
+
+---
+
+## 8. Art, Prop, Character & Layer Style Upgrade (2026-12-06)
+Observed across `reference/study_new/V1–V9`, `study_Ref3`, `study_Ref4`, `study_RefA` vs. our earlier warm storybook renders:
+- **Characters & Tier A Props:** crisp pure white + cool-grey 2-tone cel-shaded monochrome editorial ink cutouts with bold black vector-ink outlines and expressive semi-realistic comic faces (jawlines, noses, expressive eyes/brows/mouths). Never copy their faceless bowl-head mascot; our presenter keeps **deep teal robe + mustard-yellow sash + brown satchel** in matching editorial ink quality.
+- **Tier B Hero Props:** tactile selective muted colour (gold/silver coins, fiery torches, torn parchment maps, wooden desks, Polaroid frames) with sharp cel highlights and crisp ink contours.
+- **Layers & 2.5D Figure-Ground Separation:** **lineless** atmospheric painted `bg-*` backgrounds (so inked characters pop cleanly) + separate `pr-mid-*` midground set-piece cutouts (`0.85×`) + dark blurred `ch-fg-*` / `pr-fg-*` "dirty frame" foreground cutouts (`1.45×`: over-the-shoulder observers, crowd heads, olive/palm branches, marker hand).
+- **Mandatory workflow:** Always check `docs/STYLE_PROMPT_EXAMPLES.md` and `.claude/skills/bible-explainer-studio/references/image_prompt_rules.md` **before** writing any image prompt.

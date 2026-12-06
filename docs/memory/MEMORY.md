@@ -11,3 +11,4 @@
 - [Signature devices](signature-devices.md) — our 16 unique devices (batch 1: date/map, clock, morph, choice, mascot, storm→dawn, recap; batch 2: golden thread, myth vs Bible, compare, artifact, guess, pov, hidden lamp, pronunciation, shofar); variety enforced by planfile.py; ask before anything, never render unasked
 - [muse.ai bundle](muse-ai-bundle.md) — export/muse_bundle.zip + prompt for frame-by-frame studies by muse.ai; paste results into bible §5
 - [Ask before acting](ask-before-acting.md) — do nothing without asking, never render unasked, cost before paid steps
+- [Art style competitor upgrade](art-style-competitor-upgrade.md) — check `docs/STYLE_PROMPT_EXAMPLES.md` before writing any character, prop, or layer prompt

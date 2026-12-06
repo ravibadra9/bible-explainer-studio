@@ -12,6 +12,7 @@ the work goes into files.
 Everything is grounded in measurements of the reference channel. Read these **once per run** (they are the rules):
 - `references/planner_rules.md` — how to turn sentences into scenes (devices, timing, density, chapters, sound)
 - `references/image_prompt_rules.md` — style blocks, green screen, character sheet, naming
+- `docs/STYLE_PROMPT_EXAMPLES.md` — **MUST READ before writing any image prompt**: detailed competitor-grade Character, Prop, and Layer (`bg`/`mid`/`fg`) example prompts
 - `references/script_rules.md` — how to use the master script prompt here
 - Only if something is unclear: `docs/PLAN_FORMAT.md` (exact JSON fields), `reference/DEVICE_CATALOG.md`,
   `reference/STYLE_PROFILE.md`.
@@ -45,8 +46,7 @@ Also run the density check and fix what it reports:
 
 ## Step 3 — image prompts
 Ask once: **"How many batches (PDFs) do you want the prompts in?"** (1 = one PDF, 2 = split in two, …).
-Then fill every asset's `prompt` per `references/image_prompt_rules.md` (style block, green/magenta screen,
-character sheet descriptions repeated word for word), set `batch`, save plan.json, and make the PDFs:
+Then check `docs/STYLE_PROMPT_EXAMPLES.md` first, fill every asset's `prompt` per `references/image_prompt_rules.md` (competitor-grade editorial ink style blocks, green/magenta screen, character sheet descriptions repeated word for word, dedicated `mid`/`fg` layer prompts), set `batch`, save plan.json, and make the PDFs:
 ```
 .venv/Scripts/python -I app/prompt_pdf.py projects/<slug> <batches>
 ```

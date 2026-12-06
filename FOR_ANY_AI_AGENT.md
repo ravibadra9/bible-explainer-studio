@@ -44,7 +44,7 @@ cp app_settings.example.json app_settings.json
 **2. Read the rules (in this order, all of them):**
 `CLAUDE.md` → `.claude/skills/bible-explainer-studio/SKILL.md` → `references/script_rules.md` →
 `references/planner_rules.md` (**"Our signature"** + **"Pace comes first"** are mandatory) →
-`references/image_prompt_rules.md` → `docs/PLAN_FORMAT.md` (every field) → `docs/EDITING_STYLE_BIBLE.md`.
+`references/image_prompt_rules.md` → `docs/STYLE_PROMPT_EXAMPLES.md` (read BEFORE writing any prompt) → `docs/PLAN_FORMAT.md` (every field) → `docs/EDITING_STYLE_BIBLE.md`.
 Copy only the **method** of `projects/why-jesus-killed-v3/build_plan.py` (Python helpers that write plan.json) — **never its
 devices, their order, its opening or its on-screen lines.** `planfile.py` fails a plan that is ≥ 60 % like another project
 or opens the same way. Read the **Opening menu** and **Taste rules** in `planner_rules.md` before planning.
@@ -72,7 +72,7 @@ Card devices (golden_thread, myth_bible, compare, artifact, guess) must sit on a
 them on a sentence pair that is held (`"cont": true`), not on a 2-second line. Optional: a few preview stills
 (`AGENT_START.md` smoke test) — look at them.
 
-**7. Image prompts** (free):
+**7. Image prompts** (free — **check `docs/STYLE_PROMPT_EXAMPLES.md` first** for Character, Prop & Layer style blocks before writing any prompt):
 ```bash
 PY app/prompt_pdf.py projects/<slug> <batches>      # -> prompts_batch_*.pdf + prompts.csv
 ```

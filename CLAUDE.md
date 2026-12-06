@@ -1,5 +1,9 @@
 # Bible Explainer Studio — read first (every chat)
 
+> **MANDATORY HANDOFF RULE:**
+> 1. **START FIRST:** Always read `HANDOFF.md` (and `C:\Users\admin\Documents\GeoGlobeTales\HANDOFF.md` for GeoGlobe Shorts) **before** doing anything.
+> 2. **END ALWAYS:** Update `HANDOFF.md` (`Status now` + `GeoGlobeTales\HANDOFF.md`) and run `C:\Users\admin\Documents\GeoGlobeTales\make_handoff_pdf.py` at the end of every session so `HANDOFF.pdf` is always current.
+
 **User:** beginner, writes Hinglish. Reply in simple English, short steps, short messages. Show the ai33pro cost
 before every paid step and wait for a yes. Never paste API keys. Keep command output short (print summaries only).
 
@@ -9,7 +13,7 @@ before every paid step and wait for a yes. Never paste API keys. Keep command ou
 style of all 5 references, technique names, editor decision guide, mistakes never to repeat).
 
 **Making a video:** use the skill `bible-explainer-studio` (script → plan.json → prompt PDFs). Rules live in
-`.claude/skills/bible-explainer-studio/references/*.md`, `docs/PLAN_FORMAT.md`, `reference/DEVICE_CATALOG.md`,
+`.claude/skills/bible-explainer-studio/references/*.md`, `docs/STYLE_PROMPT_EXAMPLES.md` (**read before writing any image prompt**), `docs/PLAN_FORMAT.md`, `reference/DEVICE_CATALOG.md`,
 `reference/STYLE_PROFILE.md`. Do not re-study the reference videos unless asked; findings are in those files.
 
 **Locked rules for every edit plan**

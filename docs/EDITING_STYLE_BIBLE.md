@@ -303,3 +303,12 @@ devices in 64 s (a checklist, not a story), 6 texts on screen at once, prophecy/
 soldiers over Jesus' face, a prop on the channel logo, a 2.5 s blank Bible page, push_in on every shot, a copied device
 order ("Good question!" mascot again), a recap cut off by the end. All are now rules (planner_rules "Opening menu" +
 "Taste rules") and checks (`planfile.py` originality/camera/density/end, `layout.py` clutter/cards/faces/logo/gaps).
+
+---
+
+## 8. Art, Prop, Character & Layer Style Upgrade (2026-12-06)
+Observed across `reference/study_new/V1–V9`, `study_Ref3`, `study_Ref4`, `study_RefA` vs. our earlier warm storybook renders:
+- **Characters & Tier A Props:** crisp pure white + cool-grey 2-tone cel-shaded monochrome editorial ink cutouts with bold black vector-ink outlines and expressive semi-realistic comic faces (jawlines, noses, expressive eyes/brows/mouths). Never copy their faceless bowl-head mascot; our presenter keeps **deep teal robe + mustard-yellow sash + brown satchel** in matching editorial ink quality.
+- **Tier B Hero Props:** tactile selective muted colour (gold/silver coins, fiery torches, torn parchment maps, wooden desks, Polaroid frames) with sharp cel highlights and crisp ink contours.
+- **Layers & 2.5D Figure-Ground Separation:** **lineless** atmospheric painted `bg-*` backgrounds (so inked characters pop cleanly) + separate `pr-mid-*` midground set-piece cutouts (`0.85×`) + dark blurred `ch-fg-*` / `pr-fg-*` "dirty frame" foreground cutouts (`1.45×`: over-the-shoulder observers, crowd heads, olive/palm branches, marker hand).
+- **Mandatory workflow:** Always check `docs/STYLE_PROMPT_EXAMPLES.md` and `.claude/skills/bible-explainer-studio/references/image_prompt_rules.md` **before** writing any image prompt.

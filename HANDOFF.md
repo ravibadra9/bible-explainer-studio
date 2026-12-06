@@ -1,12 +1,63 @@
-# HANDOFF — read this first (Status now = 2026-12-04, ~9 PM IST)
+# HANDOFF — read this first (Status now = 2026-12-06, voice test update)
 
-**Talking to the user:** beginner, writes Hinglish → simple English, short steps, short messages. Show the ai33pro cost
-before every paid step and wait for a yes. Never paste API keys. **User rule (2026-12-04): do nothing without asking;
-never render until the user says so.** New machine / other agent: `AGENT_START.md` first.
+> **MANDATORY AGENT PROTOCOL (START & END OF EVERY SESSION):**
+> 1. **START FIRST:** Always read this `HANDOFF.md` **before** doing any work.
+> 2. **IMAGE PROMPTS RULE (MANDATORY):** Before writing ANY image prompt (`plan.json`, `prompts.csv`, `prompts_batch_*.pdf`), **check `docs/STYLE_PROMPT_EXAMPLES.md` and `.claude/skills/bible-explainer-studio/references/image_prompt_rules.md` FIRST** so every Character, Prop, and Layer (`bg`/`mid`/`fg`) prompt follows the upgraded competitor-grade style examples and produces high-contrast, impressive output.
+> 3. **END ALWAYS:** At the end of every task, update **"Status now"** below and rebuild **`HANDOFF.pdf`** so `HANDOFF.pdf` is always up to date.
+
+**Talking to the user:** beginner, writes Hinglish → simple English / Hinglish, short steps, short messages. Show the ai33pro cost
+before every paid step and wait for a yes. Never paste API keys. **User rule: script & story come first (never force rigid time buckets onto a script); ask before any paid step or unrequested render.** New machine / other agent: `AGENT_START.md` first.
 
 ## Status now (this section wins over everything under "History")
 
-### Done
+### Latest (2026-12-06 — v3 emotion-tag voice test, ai33pro vs ElevenLabs direct)
+- Tested `eleven_v3` audio tags ([sad] [whispers] [angry] [excited] …) in 2 rounds: round 1 = 1 short sentence × 10 tags,
+  round 2 = 5 passages (~300 chars) tagged vs untagged. Paths: ai33pro (David) and ElevenLabs direct (Brian, user's FREE key).
+  Clips: `library/voice_tests/emotions/`, `emotions2/` (+ zips). Spent ~4,400 ai33pro credits + ~1,950 ElevenLabs chars in total.
+- Findings: both paths understand the tags (never read aloud); the effect is small and inconsistent; tagged ≈ untagged —
+  the **wording** drives the emotion; no measurable win for ElevenLabs direct; [whispers] not clearly realised by either.
+  The user's free ElevenLabs key cannot use library voices (David) — ai33pro stays the voice path.
+- Our videos still use `eleven_multilingual_v2` + mix LRA 3 dB (flattens dynamics). Open decision for the user: try v3 for a
+  whole chapter by ear, loosen mix LRA to ~7 dB. Per-scene emotion tags NOT built (low value per the tests).
+- ElevenLabs key is in git-ignored `.env` (ELEVENLABS_API_KEY); the user will reset it (it was pasted in chat).
+- Also today (not yet pushed): render.py retries failed sections, lighter GPU worker (cores//3 tabs), x264 preset kept
+  per video (new = veryfast); resolve.py newest image wins + intake deletes stale stand-ins; placeholder_art never shadows
+  real images; paidcache clears HTTP-4xx refusals; voice.prefetch waits on ai33pro 429 queue-full. Tattoo video rendered:
+  `projects/why-did-god-forbid-tattoos/out/Why_Did_God_Forbid_Tattoos_1080p.mp4` (12:15, QA 0 issues).
+- Chapter-1 A/B (2026-12-06): `library/voice_tests/ch1_compare/` A = v2 (current) vs B = eleven_v3 (test project
+  `projects/tattoos-ch1-v3-test`, 1,729 credits). v3: word match 99.3 % (v2 98.2 %), pitch movement 53.6 vs 52.5 Hz,
+  final loudness range 2.1 vs 2.0 LU — measurably the same. CORRECTION: the mix does NOT flatten the voice (loudnorm
+  linear=true; mix_lra is only a ceiling, already 7); narration is naturally ~2 LU. Waiting for the user's ear verdict
+  on A vs B before switching the default model.
+
+### Latest (2026-12-06 — Bible Explainer Studio: Competitor Character / Prop / Layer Style Upgrade)
+- **Competitor Style Observation & Prompt Examples Added (`docs/STYLE_PROMPT_EXAMPLES.md`):**
+  - Studied competitor frame sheets (`reference/study_new/V1–V9`, `study_Ref3`, `study_Ref4`, `study_RefA`) vs. our earlier renders (`projects/why-jesus-killed-v3/assets/`).
+  - **Characters:** Upgraded from faceless pastel storybook cartoons to **crisp pure white + cool-grey 2-tone cel-shaded monochrome editorial ink cutouts** with bold black vector-ink outlines and expressive semi-realistic comic faces (eyes, brows, mouths, drapery folds). Our presenter keeps our unique **deep teal robe + mustard sash + brown satchel** in matching crisp editorial ink quality (never copy their bowl-head).
+  - **Props (3 Tiers):** Tier A inked monochrome story/architecture props; Tier B tactile selective-colour hero props (coins, torches, torn parchment maps, wooden desks); Tier C graphic emblems & interactive inked hands.
+  - **Layers (`bg` + `mid` + `hero` + `fg`):** Added detailed example prompts for **lineless** atmospheric painted `bg-*` backgrounds (instant figure-ground pop), `pr-mid-*` midground cutouts (`0.85×`), and blurred dark `ch-fg-*` / `pr-fg-*` dirty-frame foreground cutouts (`1.45×`: over-the-shoulder watcher, crowd heads row, olive branches, artist hand with marker) + a 4-layer JSON composition recipe.
+  - **Updated Rules & Docs:** `.claude/skills/bible-explainer-studio/references/image_prompt_rules.md`, `SKILL.md`, `docs/EDITING_STYLE_BIBLE.md` (§8), `CLAUDE.md`, `AGENT_START.md`, `FOR_ANY_AI_AGENT.md`, and `docs/memory/art-style-competitor-upgrade.md`.
+  - **Mandatory Rule:** Always check `docs/STYLE_PROMPT_EXAMPLES.md` **before** writing any image prompts so output quality stays high.
+- **New 1-Min Video Completed (`projects/why-didnt-people-help-jesus/`):**
+  - Final MP4: `projects/why-didnt-people-help-jesus/out/Why_Didnt_People_Help_Jesus_During_the_Crucifixion_1080p.mp4` (`1920x1080`, `30 fps`, **72.68 s**, `13 scenes / 169 words`, `8 held shots`, `4-layer depth`).
+  - All 19 real competitor-style images imported (`17 ok, 2 minor edge-margin warnings, 0 failed, 0 missing`); voice + mix generated (`1,120 credits`, cached).
+  - Checks passed: `planfile.py` ("Everything checks out."), `plan_stats.py` ("looks dense enough"), `layout.py` (**0 errors**, 1 warning), `render_qa.py` (`0 black`, `1 blank` `0.5 s` at `50.8 s` verified as the `defocus` transition into `s010`). Remind user to rotate the ai33pro key pasted in chat.
+
+### Earlier (2026-12-06 — GeoGlobeTales V2 & Snake Island Short)
+- **GeoGlobeTales Device Pack V2 (2026-12-05/06):** 79 of 88 devices + 9 of 15 looks built in `engine/src/Geo*.tsx` (`GeoDevices.tsx`, `GeoDevices2.tsx`, `GeoDevices3.tsx`, `GeoDevices4.tsx`, `GeoMapExtras.tsx`, `GeoMap.tsx`). Test reels: `projects/geo-device-pack-v2..v2f`.
+- **Snake Island V2 Short Completed (`projects/snake-island-v2/`):**
+  - Final MP4: `projects/snake-island-v2/out/Why_the_Navy_Guards_Snake_Island_1080p.mp4` (`1080×1920`, `30 fps`, **102.13 s**, 19 scenes / 271 words).
+  - Custom ElevenLabs VO uploaded by user, tightened & word-aligned locally via `align_uploaded_voice.py` (`0.26 s` median pause, `0.967` word match) — 0 paid credits spent.
+  - All checks passed: `planfile.py` clean · `layout.py` **0 errors, 0 warnings** · `render_qa.py` **0 blank, 0 black, 0 issues**.
+- **Master GeoGlobe Handoff & Specs:** `C:\Users\admin\Documents\GeoGlobeTales\HANDOFF.md` (and `HANDOFF.pdf`), `GEOGLOBETALES_DEVICE_LOCK_V2.md`, `ASSET_PROMPTS.md`.
+- **Solved GeoGlobe Gotchas:**
+  - `words_of()` splits `4,000` at the comma (`4,` + `000`) — write `4000`/`430000` in spoken `scene["text"]` (keep `4,000` in visual blocks) and anchor `at_word` to non-comma words.
+  - `cont: true` merges `highlights`, `routes`, `pins`, `brackets` only — put `circles`/`shapes` on the opening scene of a shot.
+  - Zoomed-in ocean on `light`/`parchment`/`relief`/`satellite_dark` can trigger `render_qa` blank/black — frame nearby coastline (`zoom ~8.4–9.6`) or use `satellite` + frame-0 elements.
+  - Always re-run `resolve.py` after `mix.py` so `timeline.json` links `"audio": "voice/mix.wav"`.
+  - Use `npx.cmd` in Windows PowerShell for `remotion still`.
+
+### Done (Earlier Bible Explainer Studio Milestones — 2026-12-04)
 - **Style is locked and studied:** `docs/EDITING_STYLE_BIBLE.md` = mixed style of all references (§1 technique names,
   §3 decision table, §4 hard rules, §5 frame studies of Ref 3 / Ref A / Ref 4, §6 eight new refs, §7 signature devices).
   8 new reference videos studied every frame → `reference/NEW_REFS_FRAME_STUDY.md` (136 devices). ≈ 222 devices total.

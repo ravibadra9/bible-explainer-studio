@@ -77,7 +77,7 @@ If `still.png` shows the stand-in pictures with text, the install works.
 3. `.claude/skills/bible-explainer-studio/references/planner_rules.md` — **"Our signature" (16 devices) and
    "Pace comes first"** are mandatory.
 4. `docs/PLAN_FORMAT.md` — exact JSON fields (the tables "Signature devices" list every field).
-5. `docs/EDITING_STYLE_BIBLE.md` — the locked editing style. `HANDOFF.md` — latest state and decisions.
+5. `docs/EDITING_STYLE_BIBLE.md` — the locked editing style. `docs/STYLE_PROMPT_EXAMPLES.md` — mandatory style guide + example prompts for Characters, Props, and Layers (`bg`/`mid`/`fg`). `HANDOFF.md` — latest state and decisions.
 Example plans to copy the **structure** from (not their pace): `projects/why-jesus-killed-v3/build_plan.py` +
 `plan.json` (the newest, held shots). Note: older plans fail today's variety check — don't copy their device mix.
 
@@ -91,7 +91,7 @@ Example plans to copy the **structure** from (not their pace): `projects/why-jes
 | 2 | Script, words = minutes × **165** ±5 % | `projects/<slug>/script.md` (SKILL.md step 1) | free |
 | 3 | Edit plan (write it with a small Python helper, like `build_plan.py`) | `projects/<slug>/plan.json` | free |
 | 4 | **Gate A** — plan checks, fix until clean | `PY -I app/planfile.py projects/<slug>/plan.json` → no "PROBLEMS"<br>`PY app/plan_stats.py projects/<slug>/plan.json` | free |
-| 5 | Image prompts + PDFs (batches the owner wants) | `prompts.csv`, `PY app/prompt_pdf.py projects/<slug> <batches>` | free |
+| 5 | Image prompts + PDFs (check `docs/STYLE_PROMPT_EXAMPLES.md` first) | `prompts.csv`, `PY app/prompt_pdf.py projects/<slug> <batches>` | free |
 | 6 | **Owner makes the images** (Google Flow) from the PDFs and gives you a folder/zip | — (you cannot make them) | owner |
 | 7 | Bring images in (matches names, makes cutouts) | `PY app/assets_intake.py projects/<slug> <folder-or-zip>` → all "ok" | free |
 | 8 | Timing + **Gate B** layout/pace | `PY app/resolve.py projects/<slug> --settings app_settings.json`<br>`PY app/layout.py projects/<slug>` → **0 errors** | free |
