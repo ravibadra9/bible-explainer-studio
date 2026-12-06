@@ -1,4 +1,4 @@
-# HANDOFF — read this first (Status now = 2026-12-06, Ref 10 devices locked)
+# HANDOFF — read this first (Status now = 2026-12-07, Muse handoff + competitor style locked)
 
 > **MANDATORY AGENT PROTOCOL (START & END OF EVERY SESSION):**
 > 1. **START FIRST:** Always read this `HANDOFF.md` **before** doing any work.
@@ -86,6 +86,7 @@ before every paid step and wait for a yes. Never paste API keys. **User rule: sc
   - **Layers (`bg` + `mid` + `hero` + `fg`):** Added detailed example prompts for **lineless** atmospheric painted `bg-*` backgrounds (instant figure-ground pop), `pr-mid-*` midground cutouts (`0.85×`), and blurred dark `ch-fg-*` / `pr-fg-*` dirty-frame foreground cutouts (`1.45×`: over-the-shoulder watcher, crowd heads row, olive branches, artist hand with marker) + a 4-layer JSON composition recipe.
   - **Updated Rules & Docs:** `.claude/skills/bible-explainer-studio/references/image_prompt_rules.md`, `SKILL.md`, `docs/EDITING_STYLE_BIBLE.md` (§8), `CLAUDE.md`, `AGENT_START.md`, `FOR_ANY_AI_AGENT.md`, and `docs/memory/art-style-competitor-upgrade.md`.
   - **Mandatory Rule:** Always check `docs/STYLE_PROMPT_EXAMPLES.md` **before** writing any image prompts so output quality stays high.
+- **Muse Handoff Created (`export/MUSE_HANDOFF.md` + `export/MUSE_HANDOFF.pdf`):** Complete read-first guide for `muse.ai` covering ground rules, reading order, mandatory `#231F20` Character/Prop/4-Layer art style (`docs/STYLE_PROMPT_EXAMPLES.md`), Gate A/B/C commands, Mode A (video package creation), and Mode B (frame-by-frame reference study); synced into `export/muse_bundle.zip`.
 - **New 1-Min Video Completed (`projects/why-didnt-people-help-jesus/`):**
   - Final MP4: `projects/why-didnt-people-help-jesus/out/Why_Didnt_People_Help_Jesus_During_the_Crucifixion_1080p.mp4` (`1920x1080`, `30 fps`, **72.68 s**, `13 scenes / 169 words`, `8 held shots`, `4-layer depth`).
   - All 19 real competitor-style images imported (`17 ok, 2 minor edge-margin warnings, 0 failed, 0 missing`); voice + mix generated (`1,120 credits`, cached).
