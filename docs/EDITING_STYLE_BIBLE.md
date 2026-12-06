@@ -327,3 +327,21 @@ Devices J1–J31 in `reference/DEVICE_CATALOG.md` (shot list: `reference/study_R
 6. Never copy: their bowl-head narrator, animal mascots, logo sting, subscribe card design or music.
 7. **vidIQ text walkthroughs are not evidence**: they invented scenes for most ranges. Lock devices only from real frames.
 8. Engine fields for these devices: `docs/PLAN_FORMAT.md` "Ref 10 devices" (shelf, shape, subscribe, quiet, swap dissolve, hold_scenes, tilt3d, flip_to, echo, bg poses).
+
+## 10. Engagement moments + channel logo (owner, 2026-12-06 — "Why In The Bible")
+Every video keeps adding viewer engagement, spaced about one every 1.5–2 min (never cramming; only the hook + an open loop
+in the first 30 s). The first 3 minutes (script + edit) must be gripping enough that the viewer can't stop.
+| Moment | Device in the plan |
+|---|---|
+| Open loop ("stay to the end, one prayer has your name in it") | `caption_bar` edge top + silhouette that fills in; paid off later |
+| Cross question ("Is Richard right? Comment YES or NO") + pinned question | `ui` shape `alert` (phone notification, x 0.5, y ≈ 0.85; `sub` = small header) + `stamp` "QUESTION PINNED"; text in `meta.pinned_comment` |
+| City / country ("Where are you watching from?") | `world_card` shape `paper` (full screen) + `subscribe` line |
+| Quiz pause (A/B/C, answer later) | `pause` sign → `caption_bar` question → `numbered` options on their words → `guess` (3-2-1, answer stamps) |
+| Myth check ("Did you believe it too?") | `myth_bible` (red X on the asking word, truth card) |
+| Number vote ("Type 1 or 2") | `choice` (two picture cards + countdown) + `ui` alert |
+| Amen moment | `big_word` AMEN at sunrise + `ui` alert |
+| Hidden lamp hunt | `hidden_lamp` early + lamp `mascot` + `ui` alert near the end |
+| Next-video vote | last `choice` with two topics, `pause_after` ≥ 5 |
+Logo: new "Why In The Bible" logo (`library/logo.png`), top-right only, 16 % wide, 65 % opacity (approved on preview frames).
+Layout gotcha: a `bubble` with `edge` always fails layout.py (its box starts at x −0.04) — use a normal bubble.
+First full plan with all of these: `projects/why-jesus-prayed/` (build_plan.py).

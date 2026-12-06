@@ -1,8 +1,10 @@
 """Render a project to MP4 in sections, so a crash only loses the section in progress.
 
 - The timeline is split into sections (default 30 s). Each section renders silent to out/parts/part_NNN.mp4.
-- A section that already finished for the same timeline is skipped (resume). Changing the plan, voice or quality
-  changes the timeline hash and starts fresh.
+- Every piece has its own fingerprint (scenes it shows + their image files + engine code + size, see
+  section_fingerprints). Before rendering, each piece is checked: kept if the fingerprint is the same and the file
+  opens with the right frame count; missing, changed or broken pieces are rendered again — only those. So a crash, a
+  stop or a small plan fix never re-renders the whole video. Then the fast ffmpeg join (no re-encode).
 - Sections are shared out to workers that run at the same time: a GPU worker (Chrome draws with the graphics card,
   --gl=angle) and a CPU worker (--gl=swangle). The faster worker simply takes more sections. When the graphics card is
   already full (gpu_busy() says so) the GPU worker draws its next section on the CPU instead. Measured 2026-12-04:
@@ -49,6 +51,82 @@ def default_workers():
     return w
 
 
+_ENGINE_FP = None
+_FILE_FP = {}
+
+
+def _engine_fp():
+    """Hash of the engine code: a fixed template must redraw every piece that uses it (simplest: all pieces)."""
+    global _ENGINE_FP
+    if _ENGINE_FP is None:
+        hsh = hashlib.sha1()
+        for f in sorted((ENGINE / "src").rglob("*")):
+            if f.is_file() and f.suffix in (".ts", ".tsx", ".css", ".json"):
+                hsh.update(f.relative_to(ENGINE).as_posix().encode() + f.read_bytes())
+        _ENGINE_FP = hsh.hexdigest()[:12]
+    return _ENGINE_FP
+
+
+def _file_fp(f: Path):
+    """Content hash of a build file (images are copied again on every resolve, so mtimes are useless)."""
+    st = f.stat()
+    k = (str(f), st.st_size, st.st_mtime_ns)
+    if k not in _FILE_FP:
+        _FILE_FP[k] = hashlib.sha1(f.read_bytes()).hexdigest()[:12]
+    return _FILE_FP[k]
+
+
+def _files_in(obj, build: Path, out: set):
+    if isinstance(obj, dict):
+        for v in obj.values():
+            _files_in(v, build, out)
+    elif isinstance(obj, list):
+        for v in obj:
+            _files_in(v, build, out)
+    elif isinstance(obj, str) and len(obj) < 300 and "." in obj and ("/" in obj or obj.endswith((".png", ".jpg", ".svg", ".webp"))):
+        try:
+            if (build / obj).is_file():
+                out.add(obj)
+        except (OSError, ValueError):
+            pass
+
+
+def section_fingerprints(project: Path, tl: dict, sections, size: str):
+    """One fingerprint per piece: everything that can change its pixels. That is the scenes overlapping the piece (plus
+    the scene before, which freeze_prev / dissolve / iris draw from), the chapters and logo seen in it, the image files
+    those use (by content), global look switches, the piece's frame range, the output size and the engine code. Audio,
+    layout notes and words elsewhere in the video are left out, so a fix in one place leaves the other pieces valid."""
+    build = project / "build"
+    glob_ = {k: tl.get(k) for k in ("fps", "width", "height", "format", "letterbox", "title")}
+    scenes = tl["scenes"]
+    out = []
+    for a, b in sections:
+        idx = [n for n, s in enumerate(scenes) if s["from"] <= b and s["from"] + s["dur"] > a]
+        if idx and idx[0] > 0:
+            idx = [idx[0] - 1] + idx
+        sc = [scenes[n] for n in idx]
+        ch = [c for c in tl.get("chapters", []) if c["from"] <= b and c["to"] > a]
+        files = set()
+        _files_in([sc, ch, tl.get("logo")], build, files)
+        blob = json.dumps({"range": [a, b], "size": size, "glob": glob_, "scenes": sc, "chapters": ch, "logo": tl.get("logo"),
+                           "files": {f: _file_fp(build / f) for f in sorted(files)}, "engine": _engine_fp()},
+                          sort_keys=True, ensure_ascii=False)
+        out.append(hashlib.sha1(blob.encode("utf-8")).hexdigest()[:16])
+    return out
+
+
+def part_ok(f: Path, frames: int):
+    """The piece file opens and has the frames it should (a crash mid-write leaves a short or broken file)."""
+    try:
+        r = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-count_packets", "-show_entries",
+                            "stream=nb_read_packets", "-of", "csv=p=0", str(f)], capture_output=True, text=True,
+                           timeout=60, creationflags=NOWIN)
+        n = int((r.stdout or "0").strip().split(",")[0] or 0)
+        return r.returncode == 0 and abs(n - frames) <= 1
+    except Exception:  # noqa: BLE001
+        return False
+
+
 def _kill(p):
     if p and p.poll() is None:
         if sys.platform == "win32":
@@ -68,26 +146,53 @@ def run(project: Path, quality=1080, progress=None, section_s=SECTION_S, stats=N
     fps, total = tl["fps"], tl["durationInFrames"]
     long_side, short_side = (1920, 1080) if int(quality) >= 1080 else (1280, 720)
     w, h = (short_side, long_side) if tl.get("width", 1920) < tl.get("height", 1080) else (long_side, short_side)
-    key = hashlib.sha1(tl_path.read_bytes() + f"{w}x{h}|{section_s}".encode()).hexdigest()[:12]
     parts_dir = project / "out" / "parts"
     parts_dir.mkdir(parents=True, exist_ok=True)
     man_p = parts_dir / "manifest.json"
     man = json.loads(man_p.read_text(encoding="utf-8")) if man_p.exists() else {}
-    if man.get("key") != key:  # different timeline or quality: old parts are no longer valid
-        for p in parts_dir.glob("part_*.mp4"):
-            p.unlink()
-        man = {"key": key, "done": [], "preset": x264_preset}
-    # a half-finished render keeps the encoder setting its parts were made with (old parts = x264 default "medium"),
-    # so all parts join cleanly
-    preset = man.setdefault("preset", "medium" if man["done"] else x264_preset)
     step = section_s * fps
     sections = [(a, min(total, a + step) - 1) for a in range(0, total, step)]
+    # per-piece fingerprints (2026-12-06, owner: "only the piece with an issue is rendered again, then a quick ffmpeg
+    # join"): a piece is kept when its fingerprint (the scenes it shows + their image files + engine code + size) is
+    # unchanged AND its file passes the check (opens, right frame count). A small plan fix re-renders 1–2 pieces only.
+    fps_now = section_fingerprints(project, tl, sections, f"{w}x{h}")
+    size = f"{w}x{h}"
+    if man.get("version") != 2:  # old manifest (one hash for the whole timeline): adopt its parts only if it still matches
+        old_key = hashlib.sha1(tl_path.read_bytes() + f"{w}x{h}|{section_s}".encode()).hexdigest()[:12]
+        kept = man.get("done", []) if man.get("key") == old_key else []
+        man = {"version": 2, "size": size, "section_s": section_s, "preset": man.get("preset", "medium" if kept else x264_preset),
+               "parts": {str(i): {"fp": fps_now[i], "frames": sections[i][1] - sections[i][0] + 1} for i in kept if i < len(sections)}}
+    if man.get("size") != size or man.get("section_s") != section_s:  # other quality or piece length: nothing fits
+        man = {"version": 2, "size": size, "section_s": section_s, "preset": x264_preset, "parts": {}}
+    # pieces keep the encoder setting they were made with (old parts = x264 default "medium"), so all join cleanly
+    preset = man.setdefault("preset", x264_preset)
+    for p in parts_dir.glob("part_*.mp4"):  # pieces past the end (the video got shorter)
+        m_ = re.match(r"part_(\d+)\.mp4$", p.name)
+        if m_ and int(m_.group(1)) >= len(sections):
+            p.unlink()
     todo = queue.Queue()
-    for i in range(len(sections)):
-        if not (i in man["done"] and (parts_dir / f"part_{i:03d}.mp4").exists()):
-            todo.put(i)
+    why = {"new": 0, "changed": 0, "broken": 0}
+    good = set()
+    for i, (a, b) in enumerate(sections):
+        rec = man["parts"].get(str(i))
+        f = parts_dir / f"part_{i:03d}.mp4"
+        if not rec or not f.exists():
+            why["new"] += 1
+        elif rec.get("fp") != fps_now[i]:
+            why["changed"] += 1
+        elif not part_ok(f, b - a + 1):
+            why["broken"] += 1
+        else:
+            good.add(i)
+            continue
+        man["parts"].pop(str(i), None)
+        todo.put(i)
+    man_p.write_text(json.dumps(man), encoding="utf-8")
+    if progress:
+        progress(len(good) / max(1, len(sections)), f"{len(good)} of {len(sections)} pieces already good; to render: "
+                 f"{why['new']} new, {why['changed']} changed, {why['broken']} broken")
     lock = threading.Lock()
-    done_frames = sum(b - a + 1 for i, (a, b) in enumerate(sections) if i in man["done"])
+    done_frames = sum(b - a + 1 for i, (a, b) in enumerate(sections) if i in good)
     resumed = done_frames
     live = {}          # worker -> {"section", "frame", "of", "gl"}
     procs = {}
@@ -103,7 +208,7 @@ def run(project: Path, quality=1080, progress=None, section_s=SECTION_S, stats=N
             speed = (now - resumed) / el
             eta = (total - now) / speed if speed > 0.05 else None
             snap = {"done_frames": now, "total": total, "fps_render": round(speed, 1), "eta_s": eta, "elapsed_s": el,
-                    "sections_done": len(man["done"]), "sections": len(sections),
+                    "sections_done": len(man["parts"]), "sections": len(sections),
                     "workers": {k: dict(v) for k, v in live.items()}}
         if progress:
             progress(now / max(1, total), msg)
@@ -229,7 +334,7 @@ def run(project: Path, quality=1080, progress=None, section_s=SECTION_S, stats=N
                 stop.set()
                 return
             with lock:
-                man["done"].append(i)
+                man["parts"][str(i)] = {"fp": fps_now[i], "frames": sections[i][1] - sections[i][0] + 1}
                 man_p.write_text(json.dumps(man), encoding="utf-8")
                 done_frames += sections[i][1] - sections[i][0] + 1
                 live.pop(name, None)
@@ -249,7 +354,7 @@ def run(project: Path, quality=1080, progress=None, section_s=SECTION_S, stats=N
             _kill(p)
     if errors:
         raise RuntimeError(errors[0])
-    if stop.is_set() or len(man["done"]) < len(sections):
+    if stop.is_set() or len(man["parts"]) < len(sections):
         raise Stopped()
 
     report("Joining sections and adding the sound")

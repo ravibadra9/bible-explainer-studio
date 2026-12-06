@@ -10,6 +10,26 @@ before every paid step and wait for a yes. Never paste API keys. **User rule: sc
 
 ## Status now (this section wins over everything under "History")
 
+### Latest (2026-12-06 — video #1 "Why Did Jesus Pray to God If He Is God?" planned, 11 min)
+- New logo `library/logo.png` ("Why In The Bible", old one = `library/logo_old_square.png`), top-right only, 16 % wide,
+  65 % opacity — approved on `export/logo_preview/*.jpg`. Saved in app_settings.json.
+- Project `projects/why-jesus-prayed/`: `script.md` (1,792 words, all 21 quotes checked word for word on ebible.org WEB),
+  `assets_prayed.py` (70 assets: 57 new in the 2026-12-06 editorial-ink style + 13 reused from why-didnt-people-help-jesus,
+  copied to assets/inbox and taken in), `build_plan.py` → `plan.json` (137 scenes, 64 shots, opening `pov_drop`).
+- All 9 engagement moments the owner asked for are in (bible §10). Checks: planfile 0 ✗ · plan_stats 20.2 events/min ·
+  layout.py 0 errors (with stand-ins for the 57 missing images — re-run after the real images).
+- Prompts: `projects/why-jesus-prayed/prompts_batch_1.pdf` (1 PDF, 57 images, owner chose 1). Next: owner makes images →
+- Images in (2026-12-06, `Downloads/prayer_batch1_images.zip`, 57/57): intake 66 ok, 4 warn. Fixed by hand in assets/cut
+  (a re-intake would undo it): green sliver between `pr-god-hands-01`, pink spill on `pr-fg-reeds-01`. layout.py 0 errors
+  with real images. Stills: `out/stills/sheet.jpg`. Removed code clouds (blobs) and code storm waves (brown bands).
+  Engine bug: text `timeline` with word labels in `defs` shows "NaN" — replaced by a ruler here; fix the template later.
+- Voice made (owner said yes; 10,515 credits), mix −16.0 LUFS. **Final rendered:**
+  `projects/why-jesus-prayed/out/Why_Did_Jesus_Pray_to_God_If_He_Is_God_1080p.mp4` (11:04, 1080p30, render_qa 0 issues).
+  The "ONE GOD 1" chapter card (5 s plain, flagged blank) was replaced by the glory crown + chapter title.
+- `app/render.py` now renders per piece (owner's request): fingerprint per 30-s piece + ffprobe check; only missing,
+  changed or broken pieces re-render, then the fast TS join. Tested (0 / 2 / 1 pieces). Manifest version 2.
+  intake → voice/music/SFX (cost first; music moods all exist, SFX all exist) → 720p preview → render_qa → 1080p.
+
 ### Latest (2026-12-06 — "Why In The Bible" channel plan + Top 40 PDF)
 - vidIQ research (Paper & Grace account, ~4,870 credits left): channel name DECIDED **Why In The Bible**
   (@WhyInTheBible, free on YouTube 4 Dec); every title starts with "Why…", search-driven + debate (pinned question).
