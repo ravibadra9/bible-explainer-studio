@@ -1,0 +1,140 @@
+# ID|types|hero|props|n|pos|text|cam|add
+R3-001|VERSE+HOOK|-|-|0/0/0|-|verse|push|cold open: full-page verse LUKE 18:16 on parchment
+R3-002|VERSE+EMO|presenter:shock|-|0/0/1|H:C|verse|push|second verse page; presenter pops up in front on 'Wait, what?'
+R3-003|CLAIM|presenter:shrug|-|1/1/1|H:C|verse|push|presenter big centre over dimmed verse
+R3-004|ACT+GOD|warriors:attack|map card,map pin,warriors group|1/2/3|P:L,R|kw,sub,map|push|map card with pin, WIPE OUT / whole nations, warriors group slides in left
+R3-005|CTA+OBJ|-|open bible,pointing hand|1/1/2|P:C|kw|push|CHAPTERS on bible, then hand points at viewer (YOU)
+R3-006|CTA+ARG|critic:stand|bible,pointing hand|2/2/2|H:L P:R|kw|push|critic figure replaces the hand
+R3-007|CLAIM|critic:stand|bible|2/2/2|H:L P:R|kw|push|held
+R3-008|LIST+NUM|critic:stand|bible|2/1/0|P:row|kw,list|push,cut|3 tags MIDIAN/AMALEK/CANAAN pop in a row; cut to verse page
+R3-009|VERSE|-|-|0/0/0|-|verse|push|full-page verse Deuteronomy 20:16
+R3-010|EMO+LINK|presenter:turn away|-|1/1/1|H:C|verse|push|presenter turns, stomach-turn
+R3-011|Q+CLAIM|crowd:back|question mark|0/1/2|P:B,C|emote|cut,push|crowd heads rise from bottom then ? pops
+R3-012|GOD+CLAIM|crowd:back|God crown|2/2/2|P:C,B|-|push|God crown rises behind crowd
+R3-013|ACT+OBJ|-|dog,rhino,elephant|2/3/3|P:C|-|cut,push|cute animals marching (light tone)
+R3-014|CON|-|dog,rhino,elephant|3/3/3|P:C|-|push|held, rain starts
+R3-015|ACT+GOD|-|ark,flood|3/1/1|P:C|label,date|cut,push|ark on flood + tilted tag Noah's ark; verse chip
+R3-016|Q+PLACE|-|map card,map pin,crossed swords|2/3/3|P:C|label,map|cut,push|map card held; CANAAN REGION label; swords icon pops on region
+R3-017|GOD+CAUSE|-|map card,God crown,couple,sword|2/4/5|P:L,C,R|-|push|held shot builds: crown, then couple, then sword slide in one by one
+R3-018|Q+GOD|-|map,God crown,couple,sword,question marks x3|5/6/6|P:L,C,R|emote|push|three ? pop around God crown
+R3-019|CON+PER|non-believer:stand|believer|2/2/2|H:L P:R|label|cut,push|grid board two figures left/right, tag non-believer pops
+R3-020|CON+LINK|non-believer:stand|believer|2/2/2|H:L P:R|label|push|second tag believer
+R3-021|TIME+PLACE|Jesus:walk|city gate|1/1/1|H:C|kw,label|cut,push|1000 YEARS + place labels Sidon/Tyre either side
+R3-022|ACT+PER|Jesus:stand|woman running|1/2/2|H:C P:R|kw,label|push|woman runs in from right edge
+R3-023|PER|Jesus:stand|woman|2/2/2|H:L P:R|-|push|held
+R3-024|PER+VERSE|Jesus:stand|woman|2/2/2|H:L P:R|date|push|verse chip
+R3-025|DIAL+VERSE|woman:cry out|Jesus|2/2/2|H:R P:L|bubble,date|push|speech bubble with quote from the woman
+R3-026|DIAL+PER|woman:cry|Jesus,soldiers fg,crowd|2/3/3|P:L,R,C|bubble,kw|cut,push|cut to soldiers framing crowd + Canaanite keyword
+R3-027|CLAIM+EMO|-|soldiers fg,crowd|3/3/3|P:L,R,C|kw|push|held, embers
+R3-028|WORD+VERSE|presenter:point|soldiers,crowd|3/4/4|H:C P:L,R|kw,dict,date|freeze,push|presenter interrupts; definition card SYROPHOENICIAN + 3-line meaning
+R3-029|WORD+CLAIM|presenter:explain|soldiers,crowd|4/4/4|H:L|dict|push|held, poses swap
+R3-030|CLAIM+GOD|presenter:explain|Jesus|3/4/4|H:R P:L|-|push|Jesus cutout drops in from top beside presenter
+R3-031|CLAIM|presenter:think|Jesus|4/4/4|H:R P:L|-|push|pose swap
+R3-032|LINK|presenter:explain|-|3/3/3|H:C|-|push|held
+R3-033|LIST+NUM|-|-|0/1/3|P:row|list,label|cut,push|3 name tags pop one by one in a row on grid
+R3-034|PER+LIST|critic:stand|Lisa,Joe|3/3/3|P:L,C,R|-|push|3 people slide in, one per thirds
+R3-035|PER+CLAIM|critic:stand|-|3/1/1|H:C|label|cut,push|focus on one person; name tag Richard pops
+R3-036|PER+CLAIM|Lisa:read|-|1/1/1|H:C|label|cut,push|name tag Lisa
+R3-037|PER+CLAIM|Joe:read|-|1/1/1|H:C|label|cut,push|name tag Joe
+R3-038|CLAIM|Joe:read|book stack|2/2/2|H:L P:R|label|push|stack of books enters from right edge
+R3-039|CTA+HOOK|presenter:cheer|picture card of Jesus scene|0/1/2|H:L P:R|-|cut,push|presenter blurs in, then framed picture card pops right (tease the ending)
+R3-040|DIAL+CTA|presenter:stand|bystander back,apple|2/2/3|H:L P:R|-|cut,push|joke: presenter talks to a person in fg, apple pops
+R3-041|WORD+LINK|presenter:back|open bible|2/2/2|H:C P:C|-|cut,push|over-shoulder: presenter from behind looks at big bible
+R3-042|WORD|presenter:back|open bible,woman joke|2/2/3|H:C P:R|kw|push|word "herem" appears above bible; joke figure slides in at edge
+R3-043|DIAL|presenter:back|bible,woman|3/3/2|H:C|kw|push|joke figure leaves
+R3-044|WORD|presenter:back|bible|2/2/2|H:C|kw,stack|push|word equation "totally destroyed" = "herem" builds above
+R3-045|PER+CLAIM|Richard:stand|bible,tags x5|7/1/1|H:C|label,tag|cut,push|name + 5 trait tags around the person, then cleared
+R3-046|PER|Richard:stand|-|1/1/1|H:C|-|push|held
+R3-047|ARG+LIST+NUM|Richard:stand|number tiles 1-3|2/4/5|H:C P:L|num,kw,sub|push|numbered circles 1,2,3 pop on left; GOD / moral monster tag right
+R3-048|ARG+OBJ|Richard:stand|number tiles,money bag,sword with God label|5/6/7|H:C P:L|kw,sub|push|held shot: money bag pops on 'plunder', sword on 'swords'
+R3-049|Q+PER|Richard:stand|money bag,sword,question marks x2|7/4/3|H:C P:L,R|emote|push|props fade, two ? pop either side of head
+R3-050|Q+ARG|Richard:stand|question marks,flood picture card|4/4/4|H:C P:L|date|push|picture card of flood pops left on 'flooded'
+R3-051|Q+ARG|Richard:stand|question marks,flood card,fire card|4/5/5|H:C P:L,R|date|push|second picture card (fire on Sodom) pops right on 'fire'
+R3-052|Q+ARG|Richard:stand|cards,sword,question marks|6/6/6|H:C P:C|-|push,rack|big sword pops in front; background greys/blurs behind
+R3-053|LINK|Richard:stand|cards,sword|6/6/6|H:C|-|push|held
+R3-054|ACT+PER|bully:angry|hallway|1/1/1|H:L|-|cut,push|analogy scene: bully face left in hallway
+R3-055|ACT+PER|bully:angry|teacher|2/2/2|H:L P:R|-|push|teacher slides in at right
+R3-056|ACT+DIAL|teacher:hand stick|bully,kid,presenter|3/2/3|H:R P:L|bubble|push|kid appears; presenter steps in front; bubble Go on...
+R3-057|CLAIM+LINK|presenter:explain|bully,kid|3/3/3|H:C|bubble|push|held
+R3-058|ACT+TIME|crusader:back|burning city,bodies,sword|2/2/2|H:C|-|cut,push|knight from behind, fire grade
+R3-059|TIME+PLACE|crusader:back|burning city|2/2/2|H:C|kw|push|place title Jerusalem
+R3-060|LINK+EMO|presenter:think|burning city|2/2/2|H:C|kw|freeze,push|presenter interrupt on held scene
+R3-061|CLAIM|-|open bible,figure|2/2/2|P:C|-|cut,push|bible in fg, figure behind, warm blur
+R3-062|PER+TIME|Saul:hands on head|-|1/1/1|H:C|-|cut,push|callback figure, warm desert grade
+R3-063|PER+PLACE|David:stand|Ahimelek,town|1/2/2|H:L P:R|label,date|cut,push|name tag David, then second figure slides in + tag Ahimelek
+R3-064|ACT+OBJ|David:stand|Ahimelek,bread,sword|2/3/4|H:L P:L,R|label|push|bread pops on 'spread', sword pops on 'sword' (props named exactly)
+R3-065|EMO+PER|Saul:hands on head|-|1/1/1|H:C|-|cut,push|callback
+R3-066|ACT+PER|Saul:throne|guards x2 fg|1/3/3|H:C P:L,R|-|cut,push|king on throne framed by 2 big guards in fg
+R3-067|ACT+DIAL|Saul:throne|guards|3/3/3|H:C P:L,R|bubble|push|NO! tags on each guard
+R3-068|PER+ACT|Doeg:stand|guards,throne|3/4/4|H:C P:L,R|bubble,label|push,rack|warrior rises in front, background blurs; name tag Doeg
+R3-069|NUM+ACT|Doeg:stand|-|1/1/1|H:L|num,date|cut,push|grid board: figure + big number 85
+R3-070|LINK|Doeg:stand|-|1/1/0|H:L|num|whip|slide-wipe transition into verse page
+R3-071|VERSE|-|-|0/0/0|-|verse|push|full-page verse 1 Samuel 22:19
+R3-072|VERSE+EMO|presenter:rise|-|0/1/1|H:C|verse|push|presenter rises from bottom over the verse
+R3-073|CLAIM+CON|presenter:explain|-|1/1/1|H:C|verse|push|held
+R3-074|PER+CLAIM|Saul:stand|-|1/1/1|H:C|verse|cut,push|presenter on verse, then king alone in palace
+R3-075|CLAIM+CON|Saul:stand|-|1/1/1|H:C|kw,sub|push|NO COMMAND / GOD tag right of figure
+R3-076|ARG+PER|Richard:stand|-|1/1/1|H:C|kw,sub|diss,push|figure dissolves into Richard in the same spot, text kept
+R3-077|CLAIM|Richard:stand|-|1/1/1|H:C|kw,date|push|held
+R3-078|ACT+EMO|Saul:stand|red cut line|1/2/2|H:C|date|push|red slash line across neck (implied death, no gore)
+R3-079|CLAIM+PER|Richard:close-up|-|1/1/1|H:L|-|cut,push|close-up left on grid
+R3-080|CLAIM+ARG|Richard:close-up|big hand|1/2/2|H:L P:R|kw|push|big hand enters from right edge; GODS NAME keyword
+R3-081|CLAIM|Richard:close-up|hand|2/2/2|H:L P:R|kw|push|held
+R3-082|CON+PER|Richard:close-up|-|1/1/1|H:C|-|cut,push|centre close-up
+R3-083|ARG+LIST|Richard:close-up|-|1/1/1|H:C|label|push|word tags pop around head one per spoken word (unpleasant)
+R3-084|ARG+LIST|Richard:close-up|-|1/1/1|H:C|label,swap|push|tags swap: unfortunate/unpleasant -> evil, morally wrong
+R3-085|CLAIM+EMO|presenter:explain|Richard,tags|2/2/2|H:C|label|freeze,push|presenter in front of blurred Richard + tags
+R3-086|ARG+GOD|presenter:explain|tags|1/1/1|H:C|label|push|held
+R3-087|CON+LINK|presenter:explain|tags|1/1/1|H:C|label|push|held
+R3-088|ARG+CAUSE|-|star burst emblem|1/1/1|P:C|vs,label|cut,push|two column heads Morality: | Culture: over an emblem; answer tag 'just preference...' pops under left
+R3-089|ARG|-|emblem|1/1/1|P:C|vs,label|push|answer tag pops under right column
+R3-090|TIME+ACT|king:fist up|army rows|2/2/2|H:C|-|cut,push|king from behind before army
+R3-091|ARG+CAUSE|Richard:close-up|-|1/1/1|H:L|kw,label|cut,push|text right of hero: Culture: + 3-line tag
+R3-092|CON|Richard:close-up|-|1/1/1|H:L|kw,label|push|held
+R3-093|TIME+PER|Moses:stand staff|God crown|2/2/2|H:L P:R|-|cut,push|callback; God crown big in background right
+R3-094|DIAL+GOD|Moses:stand|God crown|2/2/2|H:L P:R|quote|push|quote tag "take vengeance" pops by God
+R3-095|ACT+VERSE|Moses:stand|God crown|2/2/2|H:L P:R|quote,date|push|held + verse chip
+R3-096|ACT|Moses:stand|God crown,women group|2/3/3|H:L P:R|quote|push|group of women slides in right
+R3-097|ACT+CON|Moses:stand|women group|3/3/3|H:L P:R|-|push|held
+R3-098|DIAL+VERSE|Moses:stand|God crown,women group|3/3/3|H:L P:R|quote|push|second quote tag "save for yourselves"
+R3-099|ARG+EMO|Richard:stand|-|1/1/1|H:C|kw|cut,push|WORST keyword right of head, bright bg
+R3-100|ARG+Q|Richard:stand|-|1/1/1|H:C|kw|push|held
+R3-101|CLAIM+PER|captive woman:stand|-|1/1/1|H:C|-|cut,push|woman alone in courtyard
+R3-102|CLAIM+TIME|captive woman:stand|-|1/1/1|H:C|label|push|fact tag 1 pops right of her (full month)
+R3-103|CLAIM+LIST|captive woman:stand|-|1/1/1|H:C|label|push|fact tag 2 pops left (became a wife)
+R3-104|CLAIM+LIST|captive woman:stand|-|1/1/1|H:C|label|push|fact tag 3 pops above (she went free) = tag stack around figure
+R3-105|CLAIM|captive woman:stand|-|1/1/1|H:C|label,date|push|held + verse chip
+R3-106|GOD+CLAIM|-|God crown|1/2/2|P:C|label|push,rack|God crown rises in front, scene blurs behind
+R3-107|CON+GOD|Moses:stand|-|1/1/1|H:L|label,date|cut,push|text block right of hero builds line by line
+R3-108|GOD+ACT|Moses:stand|-|1/1/1|H:L|stack,build|push|second paragraph builds word by word
+R3-109|CON+CLAIM|Moses:stand|-|1/1/1|H:L|stack|push|held
+R3-110|VERSE+CAUSE|Moses:stand|-|1/1/1|H:L|stack,date|push|third line added to the text block
+R3-111|CLAIM|person:back|earth,law tablets|3/3/3|H:L P:C|kw|cut,push|over-shoulder person fg left, globe + tablets; LIMITS
+R3-112|CON|person:back|earth,tablets|3/3/3|H:L P:C|kw|push|held
+R3-113|LINK|person:back|earth,tablets|3/3/3|H:L P:C|kw|push|held
+R3-114|VERSE+LINK|presenter:stand|open bible|2/2/2|H:L P:R|label|cut,push|book prop right + label Romans 9
+R3-115|PER+CLAIM|presenter:think|bible|2/2/2|H:L P:R|label|push|pose swap
+R3-116|CON+Q|presenter:stand|bible,crowd|2/2/3|H:L P:R,B|label|push|crowd heads rise from bottom
+R3-117|LINK|presenter:point|bible,crowd|3/3/3|H:L P:R,B|label|push|held
+R3-118|VERSE|-|-|0/0/0|-|verse|cut,push|full-page verse Romans 9:13
+R3-119|PER+VERSE|Paul:stand|hill|1/1/1|H:C|label|cut,push|small figure on hill; name tag PAUL
+R3-120|WORD+CON|Paul:stand|hill|1/1/1|H:C|kw,sub|push|LOVED AND / HATED + tag choosing (meaning)
+R3-121|CLAIM|Paul:stand|hill|1/1/1|H:C|kw|push|held
+R3-122|EMO+GOD|Paul:stand|hill|1/1/1|H:C|kw,sub|push|held
+R3-123|ARG+PER|Paul:stand|hill|1/1/1|H:C|label|cut,push|tag objection pops by the figure
+R3-124|VERSE+Q|Paul:stand|-|1/0/0|-|verse|cut,push|full-page verse Romans 9:14-15
+R3-125|VERSE+GOD|-|-|0/0/0|-|verse|push|held long verse
+R3-126|CLAIM+GOD|presenter:rise|-|0/1/1|H:C|verse|push|presenter rises over verse
+R3-127|EMO+LINK|presenter:explain|-|1/1/1|H:C|verse|push|pose swaps
+R3-128|VERSE|-|-|0/0/0|-|verse|cut,push|full page Romans 9:17
+R3-129|LINK+EMO|-|-|0/0/0|-|verse|diss|page fades out
+R3-130|VERSE+Q|-|-|0/0/0|-|verse|push|full page Romans 9:20-21
+R3-131|VERSE|-|-|0/0/0|-|verse|push|held
+R3-132|VERSE+Q|-|-|0/0/0|-|verse|push|held
+R3-133|VERSE|-|-|0/0/0|-|verse|push|text swaps to next part of the verse
+R3-134|LINK|presenter:explain|-|1/1/1|H:C|verse|push|presenter over verse
+R3-135|EMO|presenter:explain|-|1/1/1|H:C|verse|push|held
+R3-136|CTA+LINK|presenter:explain|-|1/1/1|H:C|-|push|verse fades, presenter alone
+R3-137|VERSE+Q|-|-|0/0/0|-|verse|cut,push|full page Romans 9:22-23
+R3-138|VERSE+LINK|Paul:stand|hill|0/1/1|H:R|verse|cut,push|back to Paul on hill
+R3-139|Q+ARG|Paul:stand|hill|1/1/1|H:R|stack,build|push|3-line phrase builds word by word top-left, then 'shown great patience' tag

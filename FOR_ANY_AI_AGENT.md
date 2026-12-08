@@ -23,6 +23,21 @@ API key, voice, model, logo and output folder are chosen by the owner in the too
 
 ---
 
+## Visual Director (2026-12-08) — the edit plan is made by code, not by your taste
+
+After the script is written, **do not hand-write the edit plan.** Run the director; it reads the rule book
+(`data/visual_grammar.json`, made from 1,182 sentences of 10 reference videos) and the word → picture dictionary
+(`data/vg/lexicon.json`) and writes `plan.json`, `prompts.csv`, `director/decisions.md`:
+```bash
+.venv/Scripts/python -I -X utf8 app/director.py projects/<slug> --copy-assets   # free; reuses existing images
+.venv/Scripts/python -I -X utf8 app/planfile.py projects/<slug>/plan.json        # 0 errors
+.venv/Scripts/python -I -X utf8 app/density.py projects/<slug>/plan.json         # density gate must PASS
+.venv/Scripts/python -I -X utf8 app/resolve.py projects/<slug> --settings app_settings.json   # then layout: 0 errors
+```
+If the density gate fails, the director prints the script's words that have no picture yet: add drawable ones to
+`data/vg/make_lexicon.py` (OBJECTS), run it, run the director again. Never pad with unrelated props. Same script =
+same plan (deterministic), so every agent delivers the same thing.
+
 ## Step by step
 
 **0. Fetch**

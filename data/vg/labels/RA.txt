@@ -1,0 +1,118 @@
+# ID|types|hero|props|n|pos|text|cam|add
+RA-001|HOOK+TIME+ACT|ship:sail|ship,curved arrow,chained slaves|1/2/2|P:C,R|kw,label,red|cut,push|500 YEARS + ship with arrow tag Ship; then chained man, red SLAVES behind
+RA-002|LIST+EMO|slaves:chained|paper note,map card,ship icon|2/2/2|P:R,C|label,map|cut,push|torn note slides in with 2 bullets; map card with route line + ship icon
+RA-003|WORD+TIME|presenter:explain|map card|2/2/2|H:R P:L|map|freeze,push|presenter rises at right in front of map
+RA-004|VERSE+GOD|-|God crown,hands,slave,verse card|2/3/3|P:L,R|verse|cut,push|God crown + hands holding a slave figure; verse card slides in right
+RA-005|VERSE+EMO|-|God crown,slave,verse card|3/3/3|P:L,R|verse|push|yellow highlight sweep on 'slaves for life'
+RA-006|NUM+OBJ|slave:chained|coin stack with 30|1/1/2|H:L P:R|num,kw,date|cut,push|coin stack + number 30 first, SILVER word; slave slides in left
+RA-007|NUM+LIST|slave:chained|coin stack|2/2/2|H:L P:R|label,list|push|tags Injured, then Dead pop in a column right
+RA-008|PER+ACT+VERSE|Judas:stand|Jesus kneeling,coins,fg figure|3/3/4|H:C P:L|date|cut,push|over-shoulder fg figure; coins pop by Judas on 'thirty pieces'
+RA-009|LINK+HOOK|presenter:explain|framed scene,crowd fg|3/2/2|H:C P:B|-|freeze,push|presenter steps in; shot shrinks into a framed picture watched by a crowd from behind (frame-in-frame)
+RA-010|CLAIM+TIME|-|earth,curved arrow|1/1/2|P:L|kw,sub|cut,push|earth in space left; SLAVERY / is / abolished + arrow
+RA-011|VERSE+PER|presenter:back|-|0/1/1|H:C|verse|cut,push|verse page title LEVITICUS 25; presenter rises from below seen from behind
+RA-012|PER+ACT|Joe:read|bookshelf fg,office|1/1/1|H:R|-|cut,pan|pan from fg bookshelf to Joe reading
+RA-013|PER+ARG|Richard:stand|Joe,office|2/2/2|H:L P:R|-|cut,push|Richard left, Joe right
+RA-014|DIAL+ARG|Richard:speak|Joe|2/2/2|H:L P:R|bubble|push|quote bubble types in
+RA-015|Q+ARG|Joe:read|Richard,question mark|2/3/3|H:R P:L|bubble,emote|push|? pops over Joe
+RA-016|CON+EMO|Joe:read|Richard,NO! burst|3/3/2|H:R P:L|emote|push|NO! burst pops then fades
+RA-017|LINK+CLAIM|presenter:explain|scene|2/2/2|H:C|-|freeze,push|presenter rises in front of blurred scene
+RA-018|HOOK+CLAIM|-|paper card,bible,question marks|3/3/3|P:C|kw,label|cut,push|SECRET MEANING over a paper card sketch of bible + ? marks + tag What is truth?
+RA-019|HOOK|Joe:stand|library|3/1/1|H:C|-|cut,push|figure in library, pixel/glitch reveal
+RA-020|ARG+PER|Richard:stand|crowd,question mark|1/2/3|H:C P:B,T|emote|cut,push|crowd fills behind on 'other people'; big ? pops above head
+RA-021|ARG|Richard:stand|crowd,question mark|3/3/3|H:C|emote|push|held
+RA-022|WORD+LINK|-|ray burst,open bible|3/0/1|P:C|-|cut,push|ray-burst background then bible rises
+RA-023|WORD|-|bible|1/1/1|P:C|label|push|word label EBED on the book
+RA-024|WORD+CON|-|bible|1/1/1|P:C|label,red|push|struck-out word Slaves pops above (red strike)
+RA-025|WORD+LIST|-|bible|1/1/1|P:C|label,build|push|meanings pop around the word one per spoken word: Servant, Official, Subject (sunburst word study)
+RA-026|WORD+CLAIM|-|bible|1/1/1|P:C|label|push|held
+RA-027|VERSE|-|-|0/0/0|-|verse|cut,push|full-page verse EXODUS 9:20
+RA-028|VERSE+WORD|-|-|0/0/0|-|verse|push|yellow highlight on 'officials', then 'slaves'
+RA-029|WORD|-|-|0/0/0|-|verse,kw|push|page blurs; EBED keyword slams in centre
+RA-030|CLAIM|presenter:point|oasis|1/1/1|H:L|-|cut,push|presenter big left, landscape behind
+RA-031|WORD|presenter:think|oasis|1/1/1|H:L|kw,stack,build|push|word equation SERVE = WORSHIP builds per word on the right
+RA-032|WORD+LIST|presenter:point|oasis|1/1/1|H:L|kw,stack|push|held
+RA-033|ACT+GOD|Israelites:group|God crown faint,pyramid|2/2/2|H:C P:T|-|cut,push|faint ghost God crown in sky
+RA-034|VERSE+GOD+DIAL|Israelites:group|God crown,verse card|2/3/3|H:C P:T|verse|push|verse card drops in above the group
+RA-035|CLAIM+PER|slave:chained|arches|1/1/1|H:C|kw|cut,push|keyword RACE right of figure (Whisper misheard 'grace' theme)
+RA-036|CLAIM+VERSE|pharaoh:stand|arches|1/1/1|H:C|kw,sub,date|cut,push|FREEDOM / from / slavery
+RA-037|CON+EMO|pharaoh:stand|-|1/1/1|H:C|kw,sub|push|held
+RA-038|NUM+ARG|slave:crouch|cell|1/1/1|H:C|kw,num|cut,push|chapter tag HOLE + circled 2, then BRUTAL over walking figure
+RA-039|VERSE+ACT|-|skull|1/2/2|P:C|kw,date|push|skull pops; tag Death
+RA-040|VERSE+PER|Paul:stand|landscape|1/1/1|H:C|kw,sub,date|cut,push|Slave traders / Lawless right of figure
+RA-041|VERSE|Paul:stand|-|1/1/1|H:C|kw,sub,date|push|held
+RA-042|NUM+ARG|presenter:explain|rock island,clouds|1/1/1|H:C|date|cut,push|presenter on floating rock in sky
+RA-043|ARG+CLAIM|presenter:think|rock island|1/1/1|H:C|kw,sub|push|Argument / Unravel right of figure
+RA-044|ARG+LIST|Richard:stand|office,hand icon|1/2/1|H:L|kw,sub,swap|cut,push|Stealing and selling + hand icon, then swaps to EVIL
+RA-045|CON+ARG|presenter:explain|Richard|2/2/1|H:C|kw|freeze,push|presenter rises in front of blurred Richard
+RA-046|ARG|presenter:explain|Richard|2/2/2|H:C|-|push|pose swap
+RA-047|ARG+CLAIM|slave:chained|ship deck|1/1/1|H:C|label|cut,push|tag Opinion pops beside figure
+RA-048|VERSE|-|-|0/0/0|-|verse|cut,push|full page GENESIS 1:27
+RA-049|VERSE+CLAIM|-|-|0/0/0|-|verse|push|held
+RA-050|ARG|Richard:stand|office|1/1/1|H:C|-|cut,push|held figure
+RA-051|ARG|Richard:stand|office|1/1/1|H:C|-|push|held
+RA-052|ARG+CLAIM|presenter:explain|Richard|2/2/2|H:C|-|freeze,push|presenter interrupt
+RA-053|PER+EMO|Joe:stand|office|1/1/1|H:C|-|cut,push|Joe alone
+RA-054|PER+CON|Joe:read|Richard,office|2/2/2|H:R P:L|-|cut,push|two figures, held
+RA-055|PER|Joe:read|Richard,Lisa|2/3/3|H:C P:L,R|label|push|third figure slides in from right + name tag Lisa
+RA-056|PER+CLAIM|Lisa:read|office|1/1/1|H:L|date|cut,push|Lisa left, empty right
+RA-057|ARG+VERSE|Lisa:read|open bible with scene|1/2/2|H:L P:R|label,kw,sub|push|bible prop rises right with label OLD TESTAMENT; ISRAEL / conjured themselves
+RA-058|CLAIM+PER|Jesus:stand|crowd fg,city|2/2/3|H:C P:B|-|cut,push|curved arrow draws from Jesus to the left
+RA-059|CLAIM+ARG|Jesus:stand|God crown icon,arrow,crowd|3/4/4|H:C P:L|kw|push|small God crown pops at arrow end; CHRIST keyword
+RA-060|CLAIM+GOD|-|God crown,clouds|1/1/1|P:C|-|cut,push|God crown in heaven
+RA-061|PER+GOD|Jesus:stand|God crown|1/2/2|P:C|-|push|Jesus figure appears inside God emblem
+RA-062|VERSE+PER|Lisa:read|office|2/1/1|H:C|-|cut,push|back to Lisa
+RA-063|ARG+CLAIM|Lisa:read|office|1/1/1|H:L|kw,sub|cut,push|Israels heart / not gods text right of hero
+RA-064|CLAIM+GOD|Jesus:back|God crown,crowd|2/2/2|H:R P:C|-|cut,push|3 quick shots: crown + Jesus from behind, crown over crowd
+RA-065|Q|presenter:think|God crown,crowd|2/2/2|H:C|-|freeze,push|presenter in front of crown
+RA-066|LINK+CTA|presenter:point|God crown,crowd|2/2/2|H:C|-|push|held
+RA-067|WORD+CON|Lisa:read|-|1/1/1|H:C|vs,label|cut,push|grid board; two category tags STATIC (left top) and SIGNAL (right top) pop per word
+RA-068|CLAIM+CON|Lisa:read|-|1/1/1|H:C|vs,label|push|tag 'Hard verse' pops at figure then slides under STATIC (sorting into columns)
+RA-069|Q+ARG|presenter:think|rock island|1/1/1|H:C|vs,label|cut,push|STATIC/SIGNAL tags kept over new shot
+RA-070|Q|presenter:explain|rock island|1/1/1|H:C|vs,label|push|held
+RA-071|CLAIM+GOD|-|God crown,fire landscape|1/1/1|P:C|kw|cut,push|God crown over burning land + STATIC
+RA-072|EMO+PER|Joe:read|desk,library,Richard ghost small|2/2/2|H:C P:R|-|cut,push|small Richard figure on the shelf = voice in his mind
+RA-073|VERSE|-|-|0/0/0|-|verse|cut,push|full page LEVITICUS 25:44-46
+RA-074|Q|-|-|0/0/0|-|verse|push|held
+RA-075|ACT+PER|Joe:read|desk,computer monitor|2/2/2|H:R P:L|-|cut,push|monitor prop on desk
+RA-076|ACT+LIST|-|monitor,video frames,tags|2/3/3|P:C|label,list|push|zoom into monitor: video-in-video with progress bar, tags No Bank / No Welfare / No 7 Year freedom
+RA-077|ACT+LIST+Q|-|monitor,numbered questions 1-3,bible,? marks|4/4/1|P:C|num,list|push|inside the monitor: 3 numbered question cards, then bible + ?, then verse (callback monitor)
+RA-078|VERSE+LINK|-|monitor|1/1/1|P:C|verse|push|verse playing inside monitor with progress bar
+RA-079|CLAIM|presenter:explain|monitor|1/2/2|H:C P:C|verse|push|presenter appears inside the monitor video
+RA-080|CON+PER|Israelites:group|empty right panel|1/1/1|P:L|label|split|split screen: left group + tag Can't be owned; right panel empty
+RA-081|CON+PER|Israelites:group|foreign slaves|1/2/2|P:L,R|label,vs|split|right panel fills: chained foreigners + tag Can be owned
+RA-082|LINK|presenter:think|split screen|2/3/3|H:C|label|freeze,push|presenter in front of greyed split
+RA-083|CLAIM+CON|-|bible,crowd|2/2/2|P:C,B|kw|cut,push|bible floats above crowd; OUT tag
+RA-084|CON+CLAIM|-|bible,crowd|2/2/2|P:C,B|kw,swap|push|OUT swaps to IN
+RA-085|VERSE|-|-|0/0/0|-|verse|cut,push|full page EPHESIANS 2:19
+RA-086|VERSE|-|-|0/0/0|-|verse|push|held
+RA-087|VERSE+PER|Abraham:stand|verse card|1/2/2|H:R P:L|verse|cut,push|verse card left, old man right, red desert
+RA-088|CLAIM+PER|Abraham:stand|verse card|2/2/2|H:R P:L|verse|push|held
+RA-089|CLAIM|presenter:explain|rock island|1/1/1|H:C|-|cut,push|presenter on rock in sky
+RA-090|LINK|presenter:explain|rock island|1/1/1|H:C|-|push|held
+RA-091|Q+LINK|presenter:back|-|1/1/1|H:C|verse|cut,push|presenter from behind before verse title
+RA-092|CLAIM+GOD|presenter:back|-|1/1/1|H:C|verse|push|held
+RA-093|CON+CLAIM|-|-|0/0/0|-|kw,red,label|cut,push|grid: NEW LAW struck through in red, tag new family pops under (correction strike)
+RA-094|CTA+CLAIM|viewer figure:stand|bible|0/1/2|H:L P:R|label|push|YOU figure pops left, bible right
+RA-095|CLAIM|viewer figure:stand|bible|2/2/2|H:L P:R|label|push|held
+RA-096|CLAIM+PER|apostles group|landscape|3/1/1|P:C|label|cut,push|small group + tag Apostol
+RA-097|PER+VERSE|Peter:stand|landscape|1/1/1|H:C|-|cut,push|figure centre, blurred bg
+RA-098|PER|Peter:stand|-|1/1/1|H:C|-|push|held
+RA-099|VERSE|-|-|0/0/0|-|verse|cut,push|full page 1 PETER 2:21
+RA-100|CLAIM+PER|Peter:stand|-|0/1/1|H:C|verse|push|figure rises over blurred verse
+RA-101|CLAIM+ACT|apostles group|church hall,pews|1/1/1|P:C|-|cut,push|small group far in symmetric hall
+RA-102|CLAIM|apostles group|church hall|1/1/1|P:C|kw,sub|push|PLANTED / slavery couldn't survive
+RA-103|LINK+NUM|apostles group|hall|1/1/1|P:C|kw,sub|push|held
+RA-104|Q+NUM|-|-|0/0/0|-|num,q|cut,push|parchment card: circled 2 + question in black tags (chapter question card)
+RA-105|VERSE+WORD|-|-|0/0/0|-|verse|cut,push|full page EXODUS 21:20-21; highlight on 'property'
+RA-106|VERSE|-|-|0/0/0|-|verse|push|held
+RA-107|LIST+GOD|-|God crown|1/1/1|P:L|stack,build|cut,push|list builds right: Sabbath/rest, Freedom/tooth, Punished/killer, one pair per phrase
+RA-108|ACT+NUM|Jesus:crucified|God crown,list|2/2/2|H:C|label,date|push|cross rises in front; tag SOLD pops
+RA-109|Q+ARG|presenter:think|cross,crown|2/3/3|H:R P:C|label|freeze,push|presenter rises right
+RA-110|CLAIM+GOD|presenter:explain|cross|3/3/3|H:R P:C|label|push|held
+RA-111|VERSE+ACT|crowd:fists|-|1/1/1|P:B|verse|cut,push|verse card above an angry crowd from behind (verse + crowd combo)
+RA-112|EMO|crowd|-|1/1/1|P:B|verse|push|held
+RA-113|VERSE+EMO|crowd|-|1/1/1|P:B|verse|push|held
+RA-114|VERSE+DIAL|crowd|-|1/1/1|P:B|verse|push|held
+RA-115|CON+EMO|Israelites:group|protest signs Leave EGYPT x2|3/3/4|P:C|label|cut,push|joke: crowd holding signs; presenter pops in at right
+RA-116|VERSE+LINK|-|-|0/0/0|-|verse|cut,push|full page JOHN 8:34-36
+RA-117|VERSE|-|-|0/0/0|-|verse|push|held

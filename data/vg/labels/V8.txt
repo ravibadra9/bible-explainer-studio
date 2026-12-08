@@ -1,0 +1,93 @@
+# ID|types|hero|props|n|pos|text|cam|add
+V8-001|HOOK+NUM+LIST|presenter far|4 statement plaques on wooden board,icons,#1-#4 tiles,crowd|5/5/5|P:L,R|kw,num,label|push,cut|board with 4 coloured blurred statements; AT THE SAME TIME slam; #1-#4 black tiles pop around figure; BECOME ATHEISTS / Turning away from God!
+V8-002|HOOK+DIAL+ARG|-|God crown,crowd,bubble,devil figures,cross|3/3/3|P:C|bubble|cut,push|God crown + crowd + bubble They're all true!; red devil + kneeling man; crucifixion before crowd
+V8-003|HOOK+Q|-|cross,crowd|2/0/0|-|q,kw,build|cut,push|two-tone question builds on soft bg: Why does GOD / ALLOW suffering? (bg darkens, I33)
+V8-004|HOOK+CLAIM|-|tangled ball,fist|0/1/1|P:C|q|cut,push|tangled knot prop over the question; fist grabs it (solution promise)
+V8-005|LIST+NUM|-|statement plaque #1 with icon,4 plaques linked|1/0/4|P:L,R|label,list|cut,push|plaque: small 'Statement #1' + black SUFFERING EXISTS + black icon above; then 4 plaques linked by lines
+V8-006|LIST+GOD|-|plaque #2 red icon,God crown,people,old man|1/2/4|P:L,C,R|label,kw|cut,push|red plaque GOD IS ALL POWERFUL; God crown with tiny crowd; Eliminate suffering caption
+V8-007|LIST+GOD|-|plaque #3 yellow,idol,altar,knife,child|1/2/2|P:C|label|cut,push|yellow plaque GOD IS ALL KNOWING; 3 quick shots of evil acts watched by God crown edge (right)
+V8-008|LIST+EMO|-|God crown edge,victim,warrior,parasite worm,volcano|2/2/2|P:C,R|-|cut,push|list = 3 quick shots each with God crown peeking at right edge
+V8-009|CLAIM+GOD|presenter:explain|God crown edge,tag|2/3/3|H:L P:R|label|freeze,push|presenter; tag He knows it all
+V8-010|LIST+GOD|Jesus:back|plaque #4 blue,crowd|1/1/2|H:C P:B|label|cut,push|blue plaque GOD IS ALL LOVING; figure from behind before crowd
+V8-011|EMO+GOD|Jesus:back|crowd red tint|2/2/2|H:C P:B|-|push|crowd tints red, flames
+V8-012|LINK|Jesus:back|crowd,flames|2/2/2|H:C|-|push|held
+V8-013|NUM+SUM|-|4 plaques board|0/4/4|P:C|label|cut,push|black tag 4 STATEMENTS; board of 4 coloured plaques
+V8-014|ARG+CAUSE|-|ring diagram of 4 plaques,God crown,crowd,tag|4/4/2|P:C|label,red|cut,push|plaques on a ring; red one struck/removed; God crown over crowd + tag God loves his creation
+V8-015|ARG|-|God crown,crowd,tags|2/3/3|P:C|label,title|push|second tag Knows their struggles; bottom bar Doesn't have the power to intervene
+V8-016|ARG+Q+CAUSE|-|-|0/0/0|-|q,quote|cut,push|grid: small question tag on top; quoted answer in orange quotes pops below (Q -> A card)
+V8-017|ARG+Q|-|ring of 4 plaques|4/4/4|P:C|label,red|cut,push|ring diagram again; yellow plaque gets struck through
+V8-018|ARG|-|God crown,crowd,tags,bottom bar|1/3/4|P:C|label,title|cut,push|God crown rises; tags pop either side per clause; orange bottom caption bar
+V8-019|ARG+CAUSE|-|-|0/0/0|-|q,quote|cut,push|Q -> A card "Perhaps he isn't aware"
+V8-020|ARG+Q|-|ring of plaques|4/4/4|P:C|label,red|cut,push|blue plaque struck
+V8-021|EMO+LINK|presenter:explain|ring board|4/5/5|H:C|label|freeze,push|presenter rises; board darkens
+V8-022|ARG+GOD|-|God crown,crowd,tag|1/3/3|P:C|label|cut,push|tag God has absolute power
+V8-023|ARG|-|God crown,crowd,tags,bar|3/4/4|P:C|label,title|push|second tag + bottom bar He doesn't intervene because he simply doesn't care
+V8-024|ARG+CAUSE|-|God crown,crowd,tags,bar|4/4/4|P:C|label,title|push|held
+V8-025|CLAIM+SUM|presenter:cheer|4 plaques board|4/4/4|H:C|label|freeze,cut,push|presenter; board recall with 4 STATEMENTS
+V8-026|PER+ARG|John Calvin:stand|bubble,fire,bound man,crowd heads|2/2/3|H:L P:R|kw,bubble|cut,push|name title JOHN CALVIN on the figure + empty bubble; then man on fire pyre with crowd heads fg
+V8-027|ARG+EMO|-|pyre,bound man,crowd heads|3/3/3|P:C,B|-|push|held (dark history, orange grade)
+V8-028|WORD+GOD|-|God crown,crowd,tags x2|2/2/4|P:C|kw,label|rack,push|crowd sharpens; Double Predestination bottom; tags SALVATION / DAMNATION either side
+V8-029|EMO|-|God crown,crowd,tags|4/4/4|P:C|kw,label|push|held
+V8-030|CLAIM+ARG|-|God crown,crowd|4/4/4|P:C|kw,label|push|held (10 s)
+V8-031|PER+ARG|Martin Luther:hold book|-|0/1/1|H:C|kw|cut,push|figure rises on grid; name title printed on his chest MARTIN LUTHER
+V8-032|PER+OBJ|Martin Luther|cross icon|1/2/2|H:C P:R|kw|push|black cross icon pops by shoulder
+V8-033|CON+LIST|-|2 panels,cross|2/2/2|P:L,R|vs|split|split: two pictures (glory throne vs cross), pixelated until named
+V8-034|CON+LIST|king and queen|sufferers,cross|2/4/4|P:L,R|vs,label,build|split|left Theology of Glory title + tags Power Success Beauty Reason Triumph pop per word
+V8-035|CON+LIST|-|sufferers,cross|4/5/6|P:L,R|vs,label,build|split|right tags Weakness Suffering Failure Shame Death per word
+V8-036|CLAIM+PER|Martin Luther|split panels,cross|5/1/1|H:C|label|freeze,cut,push|Luther rises in front of split; cut to crucifix alone
+V8-037|CLAIM|Jesus:crucified|-|1/1/1|H:C|-|push|held
+V8-038|GOD|Jesus:crucified|-|1/1/1|H:C|-|push|held
+V8-039|EMO+CLAIM|sufferers kneel x2|-|2/2/2|P:L,R|-|cut,push|two crouched figures on soft bg
+V8-040|PER+LIST+SUM|John Calvin:arms crossed|Augustine,Martin Luther|3/3/3|P:L,C,R|kw|cut,push|line-up of 3 thinkers, name printed on each chest
+V8-041|Q|thinkers|-|3/0/0|-|q|cut,push|grid with thin question text
+V8-042|Q|-|-|0/0/0|-|q|push|held
+V8-043|CLAIM+CTA|thinkers|-|3/3/3|P:L,C,R|kw|cut,push|line-up callback
+V8-044|WORD+NUM+LIST|-|4 letter tiles S A F E|2/4/4|P:C|kw,title|cut,push|acronym letters drop in one by one as black tiles; question tag above
+V8-045|CLAIM|-|letter tiles|4/4/4|P:C|kw|push|held
+V8-046|CTA|presenter:cheer|tiles|4/5/5|H:C|kw|freeze,push|presenter rises over greyed acronym
+V8-047|WORD+PER|-|letter tile S|5/1/1|P:C|kw,plabel|cut,push|single tile S + label SWITCH under it (acronym step card)
+V8-048|PER+EMO|Todd:arms crossed|God crown,victims scene in round frame|2/3/3|H:R P:C|-|cut,push|Todd fg right; circle frame scene of suffering behind + God crown
+V8-049|ACT+Q|Todd|scene|3/3/3|H:R|-|push|held
+V8-050|Q+DIAL|-|scene blurred|3/3/3|-|quote,q|rack|bg blurs; orange question quote centred
+V8-051|ARG+LIST|-|3 coloured plaques row|0/2/3|P:row|label|push|coloured plaques slide in one per word along bottom
+V8-052|Q|-|plaques row|3/3/3|P:row|label|push|held
+V8-053|LIST+ACT|sick person:lie|round porthole frame,bed|2/2/2|P:C|kw|cut,push|round porthole frame scene + REMOVING CANCER (one list item = one framed vignette)
+V8-054|LIST+ACT|criminal|executioner,porthole|2/2/2|P:C|kw|cut,push|next vignette ELIMINATES CRIMINALS
+V8-055|LIST|criminal|executioner|2/2/2|P:C|kw|push|held
+V8-056|LIST|addict,politician,money stack|portholes|2/2/2|P:C|kw|cut,push|4 vignettes, 1 per word (DRUGS, POLITICIANS, MONEY)
+V8-057|CLAIM+GOD|-|picture card earth + God hand|2/2/2|P:C|kw|cut,push|card with God's plan written across it
+V8-058|LIST+WORD|-|letter tile F|1/1/1|P:C|kw,plabel|cut,push|acronym step tile F / FLESH
+V8-059|GOD+ACT|-|earth,God hand,arrow|1/2/2|P:L,R|kw,sub|cut,push|God's hand reaching at earth + arrow; DESTROY / EVERYTHING
+V8-060|CLAIM|-|earth,hand|2/2/2|P:L,R|kw|push|held
+V8-061|CLAIM|-|earth,hand|2/2/2|P:L,R|kw|push|held
+V8-062|CLAIM+OBJ|-|earth,hand|2/2/2|P:L,R|kw|push|held (12 s on one image, text kept)
+V8-063|Q+CTA|-|earth,hand|2/2/2|P:L,R|kw|push|held
+V8-064|CON+LINK|presenter:explain|earth,hand|2/3/3|H:C|kw|freeze,push|presenter rises
+V8-065|GOD+LINK|presenter:explain|earth,hand|3/3/3|H:C|kw|push|held
+V8-066|GOD+ACT|-|heaven gate open,crowd walking through|1/1/1|P:C|-|cut,push|open gate with crowd path (path through)
+V8-067|PER+GOD|Jesus:stand grey|gate|1/2/2|H:L P:R|kw,sub|push|slanted panel slides in left: Jesus + Became Human
+V8-068|LIST+GOD|Jesus|panels x3: Limited by (space,time,matter tags),Embraced Pain|2/3/4|P:L,C,R|kw,label,build|push|3 slanted panels build left->right one per phrase (I24)
+V8-069|CLAIM|-|3 panels|4/4/4|P:L,C,R|kw|push|held
+V8-070|CLAIM|-|3 panels|4/4/4|P:L,C,R|kw|push|held
+V8-071|LIST+PER|Jesus:stand|wounded man|1/2/5|H:L P:R|label,list,build|cut,push|two figures; black tags HUNGER / THIRST / TIREDNESS stack between them per word
+V8-072|CON|Jesus|wounded man,tags|5/5/5|H:L P:R|label|push|held
+V8-073|LIST+ACT|Jesus:wounded|tags x6|1/4/7|H:C|label,list,build|cut,push|word cloud of black tags around wounded Jesus, one per word (FALSELY TRIED, BEATEN, MOCKED, WHIPPED, HUMILIATED, NAILED) (I14)
+V8-074|ACT+VERSE|-|3 crosses silhouette,sun|1/1/1|P:C|date|cut,push|silhouette crosses before big sun, blurred
+V8-075|CON|-|crosses|1/1/1|P:C|date|push|held
+V8-076|ACT+GOD|Jesus:rise|angel wings|1/1/1|H:R|-|cut,push|resurrection figure with wings (glow, heaven bg)
+V8-077|ACT+GOD|Jesus|wings|1/1/1|H:R|-|push|held (~10 s single image)
+V8-078|LINK|Jesus|-|1/1/1|H:R|-|push|held
+V8-079|Q|Jesus|-|1/1/1|H:R|-|push|held
+V8-080|Q+SUM|Jesus|-|1/1/1|H:R|q|rack|bg greys; title question returns (callback of the hook question)
+V8-081|WORD+GOD|-|tile E ESCAPE,giant tangled yarn,castle wall,tiny figure|1/3/3|P:C|kw,plabel|cut,push|acronym tile E / ESCAPE; then tangled yarn mass hitting a castle wall (metaphor prop)
+V8-082|ACT+CLAIM|-|yarn,wall,tiny figure|3/3/3|P:C|-|push|held
+V8-083|CTA+CLAIM|-|yarn,earth,God hand,arrows|3/2/3|P:C|-|cut,push|earth + God hand with arrows (callback)
+V8-084|Q+SUM|-|3 plaques stacked,God crown edge|1/3/4|P:L,R|label,list|cut,push|plaques stack in one per word on wood bg; God crown edge right
+V8-085|CLAIM+GOD|-|plaques,earth,arrows|4/2/3|P:C|label|cut,push|callback earth shot
+V8-086|CLAIM+ACT|Adam:stand|Eve eating fruit,God crown edge|3/3/3|H:L P:C,R|-|cut,push|close-up Adam & Eve with fruit; God crown edge right
+V8-087|Q|Adam|Eve,God crown|3/3/3|H:L|-|push|held
+V8-088|Q+SUM|Jesus:arms open|wings,crowd|1/1/1|H:C|-|cut,push|callback then Jesus before a great crowd
+V8-089|GOD+TIME|Jesus|crowd|1/1/1|H:C|-|push|held
+V8-090|CON+SUM|Jesus|crowd,3 slanted panels|1/1/2|H:C|kw|cut,push|callback of the 3-panel build
+V8-091|SUM+EMO|-|3 panels|4/4/4|P:L,C,R|kw|push|held
+V8-092|WORD+GOD|-|earth,arrows,God hand|3/3/3|P:C|kw|cut,push|PATIENCE keyword over callback image

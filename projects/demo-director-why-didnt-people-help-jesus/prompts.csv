@@ -1,0 +1,23 @@
+id,kind,batch,reused,prompt
+pr-curved-arrow-01,pr,1,,"Editorial 2D graphic-novel explainer prop illustration, bold dark charcoal-sepia vector-ink outlines (#231F20) with thick outer contour and crisp inner detail lines, pure white base fill (#FFFFFF) with clean warm taupe-grey two-tone cel shading (#D6CECC), sharp angular shadow planes, high-contrast cut-out look. Single a bold curved white arrow, simple readable silhouette, three-quarter view. Isolated single subject, centred, full subject visible with a clean margin from left, top and right edges, on a perfectly flat solid pure green background (#00FF00, chroma-key green screen), no shadow on the background, no ground, no floor, no gradient, no other objects, even lighting. No text."
+pr-open-hand-01,pr,1,,"Editorial 2D graphic-novel explainer prop illustration, bold dark charcoal-sepia vector-ink outlines (#231F20) with thick outer contour and crisp inner detail lines, pure white base fill (#FFFFFF) with clean warm taupe-grey two-tone cel shading (#D6CECC), sharp angular shadow planes, high-contrast cut-out look. Single an open human hand, palm up, simple readable silhouette, three-quarter view. Isolated single subject, centred, full subject visible with a clean margin from left, top and right edges, on a perfectly flat solid pure green background (#00FF00, chroma-key green screen), no shadow on the background, no ground, no floor, no gradient, no other objects, even lighting. No text."
+pr-red-x-01,pr,1,,"Editorial 2D graphic-novel explainer prop illustration, bold dark charcoal-sepia vector-ink outlines (#231F20) with thick outer contour and crisp inner detail lines, pure white base fill (#FFFFFF) with clean warm taupe-grey two-tone cel shading (#D6CECC), sharp angular shadow planes, high-contrast cut-out look, ONE accent colour: red. Single a bold red X icon, simple readable silhouette, three-quarter view. Isolated single subject, centred, full subject visible with a clean margin from left, top and right edges, on a perfectly flat solid pure green background (#00FF00, chroma-key green screen), no shadow on the background, no ground, no floor, no gradient, no other objects, even lighting. No text."
+ch-crowd-01,ch,1,yes,(reused image: projects/demo-director-why-did-god-forbid-tattoos/assets/cut/ch-crowd-01.png)
+ch-disciples-01,ch,1,yes,(reused image: projects/demo-director-why-didnt-people-help-jesus/assets/cut/ch-disciples-01.png)
+ch-jesus-cross-01,ch,1,yes,(reused image: projects/demo-director-why-didnt-people-help-jesus/assets/cut/ch-jesus-cross-01.png)
+ch-jesus-teaching-01,ch,1,yes,(reused image: projects/demo-director-why-did-god-forbid-tattoos/assets/cut/ch-jesus-teaching-01.png)
+ch-pilate-01,ch,1,yes,(reused image: projects/demo-director-why-didnt-people-help-jesus/assets/cut/ch-pilate-01.png)
+ch-presenter-explain-01,ch,1,yes,(reused image: projects/demo-director-why-did-god-forbid-tattoos/assets/cut/ch-presenter-explain-01.png)
+ch-presenter-point-01,ch,1,yes,(reused image: projects/demo-director-why-did-god-forbid-tattoos/assets/cut/ch-presenter-point-01.png)
+ch-presenter-think-01,ch,1,yes,(reused image: projects/demo-director-why-did-god-forbid-tattoos/assets/cut/ch-presenter-think-01.png)
+ch-religious-leaders-01,ch,1,yes,(reused image: projects/demo-director-why-didnt-people-help-jesus/assets/cut/ch-religious-leaders-01.png)
+ch-richard-arms-crossed-01,ch,1,yes,(reused image: projects/demo-director-why-did-god-forbid-tattoos/assets/cut/ch-richard-arms-crossed-01.png)
+ch-roman-soldiers-01,ch,1,yes,(reused image: projects/demo-director-why-did-god-forbid-tattoos/assets/cut/ch-roman-soldiers-01.png)
+pr-ashes-bowl-01,pr,1,yes,(reused image: projects/demo-director-why-did-god-forbid-tattoos/assets/cut/pr-ashes-bowl-01.png)
+pr-fg-crowd-heads-01,pr,1,yes,(reused image: projects/demo-director-why-didnt-people-help-jesus/assets/cut/pr-fg-crowd-heads-01.png)
+pr-fg-rock-mounds-01,pr,1,yes,(reused image: projects/demo-director-why-did-god-forbid-tattoos/assets/cut/pr-fg-rock-mounds-01.png)
+pr-roman-cross-01,pr,1,yes,(reused image: projects/demo-director-why-didnt-people-help-jesus/assets/cut/pr-roman-cross-01.png)
+pr-wooden-beam-01,pr,1,yes,(reused image: projects/demo-director-why-didnt-people-help-jesus/assets/cut/pr-wooden-beam-01.png)
+bg-golgotha-dusk-01,bg,1,yes,(reused image: projects/demo-director-why-didnt-people-help-jesus/assets/bg-golgotha-dusk-01.jpg)
+bg-jerusalem-street-01,bg,1,yes,(reused image: projects/demo-director-why-didnt-people-help-jesus/assets/bg-jerusalem-street-01.jpg)
+bg-pilate-court-01,bg,1,yes,(reused image: projects/demo-director-why-didnt-people-help-jesus/assets/bg-pilate-court-01.jpg)

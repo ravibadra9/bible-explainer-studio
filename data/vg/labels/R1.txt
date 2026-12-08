@@ -1,0 +1,96 @@
+# ID|types|hero|props|n|pos|text|cam|add
+R1-001|HOOK|-|tree|1/1/1|P:C|kw,sub|push,pull|tree seen through broken wall hole, pull out to mountain, title TREES/perspective pops
+R1-002|HOOK+CLAIM|presenter:shrug|tree,burning bush,tree,robed figure|1/4/4|H:L P:L,C|kw,stack|cut,push|presenter aside, then trees montage in a round frame + 'Every single TREE' stack
+R1-003|HOOK+CLAIM|-|tree x8,number medallions,cross,burning bush,Moses|9/2/2|P:row|kw,sub,list|cut,push|roadmap of 8 numbered trees on a route; then bush+Moses, 'ANALYSING trees'
+R1-004|LIST+NUM|-|8 trees,island,Abraham hand,knife,stone,thicket,ram|9/3/2|P:row|kw,num|cut,push|'EIGHT TREES' over numbered island; hand+knife+stone; thicket + ram
+R1-005|LIST|priest:stand|thicket,ram,almond branch,fig tree,Jesus|2/2/2|H:L P:R|kw|cut,push|each list item its own shot + keyword (BUDDING ALMONDS, FIG TREE)
+R1-006|LIST|Jesus:pray|olive tree,cross,two trees,Adam,Eve|2/1/4|P:C|kw,label|cut,push|each item own shot; arrows on cross; labels over two Eden trees
+R1-007|CLAIM+PER|Henry:stand|two trees,Adam,Eve|4/1/1|H:C P:L,R|label|cut,push|garden then presenter, then Henry with name label
+R1-008|PER+PLACE|Henry:stand|-|1/1/1|H:C|label|cut,push|name label swaps to place label NEW YORK
+R1-009|CLAIM|Henry:sad|hot dog|1/2/1|H:C P:C|label|push,rack|hot dog joke prop slides over blurred Henry
+R1-010|EMO+OBJ|Henry:sad|tree of life,island|1/2/2|H:C P:C|kw|cut,push|close-up sad Henry, then island trees + IMMORTALITY
+R1-011|ACT|-|tree,tree of life,island|2/1/1|P:C|kw|cut,push|island; olive tree at night; tree of life
+R1-012|CLAIM|devil:stand|fire,two trees,Adam,Eve|1/1/4|H:C|-|cut,push,diss|figure in hellfire (red), devil horns; back to Eden trees
+R1-013|PLACE+ACT|Henry:walk|two trees,Adam,Eve,mountain|4/1/1|P:L,R|kw,num|cut,push|chapter medallion 1 top-left + place title GARDEN OF EDEN on wide mountain
+R1-014|PLACE+OBJ|Eve:eat|fruit,mountain|1/1/1|H:R|kw,sub|cut,push|FRUIT/everywhere stack left of eating woman
+R1-015|ACT+PER|Henry:walk|two trees,Eve|3/3/3|H:L P:C,R|label|push|woman label pops when voice says 'woman'
+R1-016|OBJ+CON|Henry:look|tree x2|2/2/2|H:L P:C|-|cut,push|ordinary tree then the strange tree, punch-in
+R1-017|OBJ|Henry:look|warped tree|2/2/2|H:L P:C|kw|push|MANGLED keyword on tree on 'mangled'
+R1-018|ACT+PER|Eve:stand|tree,serpent|2/3/3|H:L P:R|label,date|push|serpent rises from behind branches; label SERPENT; verse ref chip top-left
+R1-019|DIAL|Eve:listen|tree,serpent|2/2/2|H:L P:R|bubble|push|speech bubble 'COME CLOSER...'
+R1-020|ACT|Henry:walk|tree|2/2/2|H:L P:C|kw,sub|push|MESMERISED/by the fruit stack lands
+R1-021|DIAL+EMO|Henry:look|tree|2/2/2|H:L P:C|kw,bubble|push|bubble 'HENRY... HENRY...' added
+R1-022|Q+OBJ|-|fruit,glow|2/1/1|P:C|kw|cut,push|apple alone in glowing burst + IMMORTALITY
+R1-023|ACT|Henry:hold|fruit|2/2/2|H:L P:C|-|push|fruit near hand, close-up
+R1-024|EMO+CAUSE|Henry:sad|tree|2/2/2|H:L|-|push|red-orange fire grade on same shot = mood turn
+R1-025|ACT+PER|cherub:guard|Adam,Eve,Henry,cherub,rock ledge|4/3/3|H:R P:L|kw,sub,date|cut,push|FORCED keyword; desert ledge with 3 figures + STRANDED/in the wilderness
+R1-026|OBJ+CLAIM|Henry:look|tree|2/2/2|H:L P:C|label,stack|push|label on tree grows: TREE OF KNOWLEDGE -> + of GOOD and EVIL
+R1-027|CLAIM+VERSE|Eve:stand|tree,Adam,Eve,serpent,cherub|3/2/4|H:L P:R|verse,kw,sub|cut,push|verse card from right edge; SERPENT/tricked humanity; cherub scene callback
+R1-028|LINK|presenter:explain|-|1/1/1|H:C|-|push|presenter room, pose swaps every ~1.5 s
+R1-029|WORD|presenter:explain|-|1/1/1|H:L|kw|push|grid board, presenter left, Hebrew word pops right
+R1-030|WORD+CON|presenter:think|-|1/1/1|H:L|kw,stack|push|second word stacks under first (SHAQED/SHOQED) for comparison
+R1-031|GOD+WORD|Jeremiah:look|almond tree,God crown,river|3/3/3|H:C P:C,T|kw|push|God crown symbol rising behind the tree, word stays
+R1-032|GOD+OBJ|-|almond tree,God crown,figure|3/3/3|P:C,T|kw|push|crown + tree, keyword on God-word
+R1-033|LINK+EMO|presenter:point|-|1/1/1|H:C|-|push|presenter aside, pose swaps
+R1-034|CLAIM|-|almond tree|1/1/1|P:C|stack|push|FIRST TREE/to BLOSSOM stack on 'first tree'
+R1-035|CON|-|almond tree|1/1/1|P:C|stack|push|same shot held, text kept
+R1-036|CLAIM+OBJ|-|almond branch|1/1/1|P:C|kw,sub|cut,push|ALMOND TREE then subline 'has LITTLE FLOWERS' added
+R1-037|WORD+CAUSE|-|almond tree|1/1/1|P:C|kw|cut,push|'WATCHERS' word in quotes on the tree
+R1-038|PER+LINK|Jacob:stand|almond tree|2/2/2|H:L P:R|label|push|name label JACOB pops over head
+R1-039|PER+PLACE+ACT|Jacob:walk|town,stairway|1/1/2|H:C P:C|label,date|push|place label LUZ, then stairway to heaven appears in sky
+R1-040|WORD+GOD|presenter:explain|-|1/1/1|H:L|dict|cut,push|grid dictionary card 'LUZ' + Hebrew + 2 numbered meanings
+R1-041|PLACE+PER+CON|Jacob:stand|town|1/1/1|H:C|label,swap|cut,push|label renames LUZ->BETHEL and JACOB->ISRAEL
+R1-042|CLAIM|Jacob:stand|town|1/1/1|H:C|label|push|two labels held
+R1-043|GOD|Jacob:stand|town,God crown|2/2/2|H:C P:T|label|push|God crown rises behind on 'The Lord'
+R1-044|ACT+TIME|Jacob:magic|altar,fire,figures|4/3/1|H:C P:L,R|kw|cut,freeze|VOODOO MAGIC keyword; scene freezes+blurs and presenter interrupts
+R1-045|ACT+OBJ|Jacob:hold lamb|sheep x3,almond rods|5/5/5|H:L P:R|kw,sub,date|push|ALMOND RODS + sub 'GOD IS WATCHING' stack grows
+R1-046|GOD+DIAL|Jacob:look up|God crown|2/2/2|H:C P:T|bubble|cut,push|God crown in sky with speech bubble (no face)
+R1-047|CLAIM+CON|Jacob:hold lamb|sheep,rods|5/5/5|H:L P:R|kw,sub|push|JACOB'S TRICK then sub 'GOD's doing'
+R1-048|PER+CAUSE|Laban:arms crossed|-|2/2/2|H:L P:R|-|cut,push|two figures face-off, blurred bg
+R1-049|TIME+PER|Jacob:old stand|clock,well,tree|1/3/3|H:R P:L|label|cut,push|time-jump clock with speed rays, then old Jacob + label
+R1-050|ACT+PER+OBJ|Joseph:arms crossed|tree,well,pharaoh|3/1/2|H:R P:L|label|cut,push|name label JOSEPH; pharaoh added beside
+R1-051|GOD+CLAIM|Joseph:stand|palace,God crown|2/3/3|H:C P:R|kw|cut,push|God crown peeks from right edge + SHOQED
+R1-052|EMO+GOD|Jacob:stand|kneeling woman,dead lion,crown|3/4/4|H:R P:L,C|kw,sub,date|cut,push|STARVE to DEATH stack + FAMINE added
+R1-053|ACT|Jacob:stand|kneeling woman,dead animal|3/3/3|H:R P:L|stack|push|held shot, text kept
+R1-054|EMO+ACT|tribe:fear|thorns,Henry|7/7/7|H:L P:R|-|cut,push|crowd group + thorns in fg
+R1-055|CON+EMO|Henry:look|almond rod blossoming,rod|3/3/3|H:L P:C|kw|cut,push|MIRACLE keyword fades in
+R1-056|GOD+CLAIM|Henry:look|almond rod,rod|3/3/3|H:L P:C|kw,sub|push|sub 'LIFE from DEATH' added
+R1-057|Q+OBJ|-|tree of life|1/1/1|P:C|-|cut,push|single tree hero
+R1-058|ACT|Henry:walk|tree of life|2/2/2|H:L P:C|-|push|small Henry + big tree
+R1-059|GOD|Henry:walk|almond tree,God crown|3/3/3|H:L P:C,T|-|cut,push|crown glow behind tree
+R1-060|TIME+PER|Henry:watch|burning bush,Moses,olive tree,medallion 5,man|3/2/3|H:L P:C|num|cut,push|fast montage of earlier chapters seen over Henry's shoulder; chapter medallion 5
+R1-061|PER+CLAIM|Jesus:stand|crowd fg,town|2/2/2|H:C P:B|kw|push|crowd from behind in fg; UNIQUE MAN keyword
+R1-062|VERSE+DIAL|Jesus:speak|crowd fg|2/2/2|H:C P:B|bubble,date|push|quote in speech bubble + verse ref chip
+R1-063|VERSE+DIAL|Jesus:arms open|crowd|2/2/2|H:C|bubble|cut,push|wide crowd, new bubble
+R1-064|OBJ+CLAIM|-|almond rod,rods|3/3/3|P:C|-|cut,push|callback prop shot
+R1-065|PER+CLAIM|Jesus:arms open|glow|1/1/1|H:C|kw|cut,push|LIFE keyword on glowing burst
+R1-066|ACT+EMO|Jesus:crucified|cross,soldier,crowd,Henry|4/4/3|H:C P:L,R|kw,sub,red|cut,push|DRIVE NAILS/hands and feet then red LIFELESS
+R1-067|OBJ+WORD|Jesus:crucified|cross,soldier,crowd|3/3/3|H:L P:R|kw,sub|push|curved arrow to cross + WOOD / No Name...
+R1-068|EMO+LINK|presenter:explain|-|1/1/1|H:C|-|push|presenter aside
+R1-069|CLAIM|presenter:think|-|1/1/1|H:C|-|push|pose swaps
+R1-070|LIST+OBJ|-|ark,tabernacle,temple|1/1/1|P:C|kw|cut,push|3-item list = 3 quick shots each with a keyword (GOPHER/CYPRESS/CEDAR)
+R1-071|Q+CAUSE|Jesus:crucified|cross,soldier,crowd|3/3/3|H:L P:R|kw,sub|push|callback shot with arrow + WOOD
+R1-072|CLAIM+EMO|Jesus:crucified|cross,soldier,crowd|3/3/3|H:C|-|cut,push|close crop, red sky
+R1-073|CON+CLAIM|Jesus:crucified|cross|1/1/1|H:C|kw,vs|push|two words left and right of the subject: MAN <- -> WOOD, one per spoken word
+R1-074|LINK|presenter:explain|-|1/1/1|H:C|-|push|presenter aside
+R1-075|ACT+OBJ|soldier:hold|cross,crowd,sponge stick|3/3/3|H:L P:C|date|cut,push|verse ref chip; soldier with stick
+R1-076|WORD+OBJ|-|hyssop branch,presenter|1/2/2|P:C|kw|rack,freeze|bg blurs, prop branch slides in + HYSSOP; presenter interrupt
+R1-077|ACT+GOD|-|angel,houses,blood doorposts|2/2/2|P:C,T|kw|cut,push|PASSOVER keyword; angel above town
+R1-078|WORD|presenter:explain|-|1/1/1|H:L|dict|cut,push|grid dictionary card HYSSOP
+R1-079|WORD+CLAIM|presenter:point|-|1/1/1|H:L|dict|push|card held, pose swaps
+R1-080|VERSE+PER|leper:stand|-|1/1/1|H:L|kw,sub|cut,push|LEVITICUS/Cleansing Lepers stack beside close-up
+R1-081|LIST+OBJ|-|cedar wood card,scarlet yarn card,hyssop card|1/3/3|P:L,C,R|plabel,list|push|3 picture cards pop one per spoken item with label under each
+R1-082|CLAIM+EMO|presenter:explain|cross,soldier,crowd,Henry|1/4/4|H:C P:R|kw,stack|cut,push|presenter aside then ALL 3 ARE PRESENT
+R1-083|ACT|Jesus:crucified|cross,soldier,crowd,Henry|4/4/4|H:C|stack|push|held
+R1-084|ACT+OBJ|Jesus:stand|crowd,robe,cross,hyssop|2/3/3|H:C|kw,sub,date|cut,push|SCARLET/robe, then HYSSOP keyword on callback shot
+R1-085|CLAIM|soldier:hold|cross,crowd|3/3/3|H:L P:C|kw|push|held keyword
+R1-086|VERSE|Jesus:stand|crowd|2/2/2|H:C|verse|cut,push|verse card top-centre above figure (ref title + quote)
+R1-087|CLAIM+LINK|leper:stand|cross|2/2/2|H:L P:R|-|split,push|split screen leper | cross with curved arrow linking them
+R1-088|CLAIM+CAUSE|leper:stand|cross|2/2/2|H:L P:R|-|split|split held
+R1-089|CAUSE+CLAIM|Jesus:crucified|soldier,crowd,Henry|4/4/4|H:C P:R|kw,sub|cut,push|CRUCIFIXION / IS HEALING stack
+R1-090|LINK+CTA|presenter:point|-|1/1/1|H:C|-|push|'pay close attention' aside
+R1-091|ACT+OBJ|Jesus:crowned|crown of thorns,hyssop branch,crowd|3/4/4|H:R P:C|kw,sub|cut,push|extreme close-up; branch grows up to the crown; CROWN/of thorns
+R1-092|CON+WORD|-|hyssop plant,thorn bush|1/2/2|P:L,R|kw,sub|cut,push|grid board: plant left with HEALING/life, then thorn bush right + CURSE/death
+R1-093|CON+CLAIM|Jesus:crowned|plants,crown|2/3/4|H:R|kw|cut,push|board held then close-up
+R1-094|CAUSE+GOD|Adam:walk|thorns,Eve,crown|3/3/3|H:R|kw,sub|cut,push|CURSE/hits ground callback, then CROWNED/ON GOD'S HEAD
+R1-095|CLAIM+GOD|Jesus:crowned|crown,hyssop|3/3/4|H:R|kw,sub|push|branch reaches the crown

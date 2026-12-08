@@ -219,3 +219,27 @@ we use our presenter, our oil-lamp mascot and our own icons.
 
 Pace (0–3:00): new element every 0.5–1 s for the first 9 s, stat swap every 2.5 s, then every 1–3 s; longest hold 13 s
 (moving camera). Opening recipe = J2 → J4 → J5 → J6 → J7 → J8 → J9/J10 → J11+J12 (8 devices in 34 s).
+
+## K. Visual-grammar study devices (10 refs, sentence by sentence, 2026-12-08)
+
+Source: `docs/VISUAL_GRAMMAR.md`, `data/visual_grammar.json` (1,182 labelled sentences). Status: ✅ engine has it · ⏳ later.
+
+| # | Device | Seen at | Use | Status |
+|---|---|---|---|---|
+| K1 | **Storyboard desk recap**: the story pauses (grey + pause icon), the frame becomes a print on a wooden desk, a hand with a marker writes black tags on it one per phrase (ROCK BOTTOM, PUNISHMENT, REPERCUSSIONS); camera slides along earlier prints | V7 16:39-17:15, 28:27-28:40 | SUM / analysis of a scene | ⏳ |
+| K2 | **Pause-icon freeze**: scene freezes, desaturates, big white pause bars appear, before an explanation | V7 16:39, 28:20 | LINK into analysis | ⏳ |
+| K3 | **Callback memory cards**: tilted picture cards of EARLIER shots fly in beside the hero while the voice reminds us (memory) | V7 27:10, 27:37; V5 20:40 | SUM / TIME callbacks | ✅ via tilt3d photo cards (J9) |
+| K4 | **Statement plaques + ring**: coloured plaques (small 'Statement #n' + black label + coloured icon above) on dark wood; then placed on a ring diagram where one gets struck through | V8 0:00-2:30 | ARG with several premises | ⏳ |
+| K5 | **Acronym tiles**: black letter tiles drop in one by one to form a word (S-A-F-E); each step later gets its own tile + label card | V8 8:28, 8:46, 12:11, 13:54 | LIST of steps / method | ⏳ (tiles exist, acronym template missing) |
+| K6 | **Question -> answer card**: small black question tag at top of a grid board, the answer in orange quotes pops below | V8 2:00, 2:20 | ARG / Q answers | ✅ via stack (small + big) |
+| K7 | **Porthole vignettes**: each list item is a mini scene inside a round porthole frame with a caption (REMOVING CANCER, ELIMINATES CRIMINALS...) | V8 9:16-9:31 | LIST of hypotheticals | ✅ via mask circle frame (E2) |
+| K8 | **Distance ruler**: two place boxes (WEST / EAST) on a ruler; coloured bars grow with the miles (2,500 vs 500) | V5 37:00 | PLACE + NUM journeys | ⏳ |
+| K9 | **Cut-away window**: a round window on a figure shows what is inside (twins in the womb), then it moves/kicks | V7 2:48 | ACT inside a body/building | ⏳ |
+| K10 | **Body-part highlight**: one part of a figure turns red/colour to show the injury or focus (Jacob's hip) | V7 28:53 | ACT injury, no gore | ⏳ (fx color on a layer) |
+| K11 | **Paint splat violence**: a red paint splat covers the attacked thing instead of showing violence | V7 27:21 | ACT violence, family-safe | ✅ prop |
+| K12 | **Fixed hero, background swaps**: hero stays in place while the backgrounds behind dissolve (desert -> sea, scene -> scene) to show time/list/change | V7 15:12, V9 1:16, V5 19:50 | LIST / TIME / CON | ✅ via bg poses (J10) |
+| K13 | **Numbered reason board**: grid board: small black section tag on top, big outline number, black thesis bar, then verse lines + corner props (book top-left, figure bottom corner) | V9 16:00-29:30 | ARG with reasons 1-2-3 | ⏳ |
+| K14 | **Good/Bad number lower bar**: slanted black lower bar with the point name + small coloured 'Good number five' line, stays across verse pages | V1 17:54-19:20, 31:20-33:50 | LIST counted across a long section | ✅ via I11 two-line lower title |
+| K15 | **Verse in a bubble**: the verse text + reference is inside the speaker's speech bubble | V7 29:40 | DIAL + VERSE | ✅ bubble |
+| K16 | **Sort into columns**: two category tags at top left/right; an item tag pops by the figure then slides under one category | Ref A 12:23 | CON / classification | ⏳ |
+| K17 | **Own-video callback card**: a card of the channel's earlier video slides in when it is mentioned (cross-promo) | V9 15:38 | CTA in the middle of a video | ✅ photo card (use OUR thumbnails only) |

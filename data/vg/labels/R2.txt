@@ -1,0 +1,121 @@
+# ID|types|hero|props|n|pos|text|cam|add
+R2-001|HOOK|-|13 numbered medallions,route river|14/14/14|P:row|kw,sub,num|push|roadmap of 13 numbered stops; title ENTIRE BIBLE + sub 'From Ocean's Perspective'
+R2-002|HOOK+CTA|presenter:think|roadmap medallions|14/14/14|H:R P:row|kw,stack,build|push|presenter peeks in big at right over roadmap; SOUNDS / CRAZY builds per word
+R2-003|GOD+ACT|-|Spirit dove-symbol,light rays,waters|1/1/1|P:C|-|cut,push|God as light symbol, no face; god rays
+R2-004|GOD+ACT|Henry:row|God hand,boat,waves|3/3/3|H:C P:T|-|cut,push|giant hand from clouds above boat
+R2-005|GOD+CLAIM|Henry:row|God hand,boat,waves|3/3/3|H:C P:T|-|push|held
+R2-006|CLAIM+LIST|Jesus:arms open|light symbol,parted sea,boat|1/1/1|H:C|-|cut,push|fast montage of 'veil broken' moments, 1 shot per beat
+R2-007|CLAIM|Henry:row|boat,river,medallions x13|1/3/14|H:C P:L,R|kw,sub|cut,pull|medallions pop either side of river; pull out to full roadmap + EPIC/Retelling
+R2-008|CLAIM|-|roadmap,medallions|14/14/14|P:row|kw,sub|push|held
+R2-009|PER|Henry:row|boat,waves|2/2/2|H:C|-|cut,push|hero intro on the main set
+R2-010|ACT+TIME|Henry:row|boat,waves|2/2/2|H:C|stack,build|push|stack builds 3 lines word by word: He Has Been / Sailing / His Rowboat
+R2-011|CON+OBJ|-|fountain,red water|1/1/1|P:C|-|cut,push|object in a framed picture
+R2-012|OBJ+CLAIM|-|fountain|1/1/1|P:C|stack,build|push|The Water / Of Life builds
+R2-013|PLACE+CON|Henry:row|boat,river,medallion 1|2/3/3|H:C P:R|kw,sub,num|push|numbered medallion pin 1 + Unexpected/Place
+R2-014|PLACE+EMO|Henry:row|boat,dark waves|2/2/2|H:C|-|cut,push|desaturated dark grade = lonely
+R2-015|EMO|Henry:row|boat|2/2/2|H:C|kw|push|thin coloured phrase 'He is Alone' fades in above
+R2-016|GOD|Henry:row back|Spirit symbol,boat|2/2/2|H:C P:T|-|cut,push|reverse angle from behind; symbol hovering
+R2-017|GOD+EMO|Henry:row back|Spirit symbol,boat|2/2/2|H:C P:T|-|push|held
+R2-018|GOD+PER|-|Spirit symbol|1/1/1|P:C|kw|cut,push|symbol alone + SPIRIT label above
+R2-019|CLAIM+OBJ|presenter:explain|water drop|2/2/2|H:L P:R|kw,stack,build|cut,push|grid board, presenter big at left, drop prop right; DARK/Deep/Controlled builds per word
+R2-020|ACT+GOD|Henry:back|Spirit symbol,light rays|2/2/2|H:C P:T|-|push|light flash + god rays
+R2-021|ACT|Henry:back|Spirit symbol,sea|2/2/2|H:C P:T|-|cut,push|blurred fg Henry, bright day
+R2-022|LINK|presenter:back|Spirit symbol,sea|2/2/2|H:C|-|cut,push|presenter seen from behind watching
+R2-023|GOD+ACT|-|God crown,hands,waves|1/1/1|P:C|-|cut,push|God = crown + hands, no face, rising from water
+R2-024|GOD+ACT|-|God crown,hands,waves|1/1/1|P:C|-|push|held
+R2-025|VERSE|-|-|0/0/0|-|verse|cut,push|full-page verse on parchment: GENESIS 1:2 title then text fades in
+R2-026|WORD+OBJ|-|eagle,nest,chicks|2/2/2|P:C|date|cut,push|picture on parchment card illustrating the verb; verse ref chip
+R2-027|LINK+NUM|Henry:stand|God hands|2/2/2|H:C|kw,sub|cut,push|#1 STAGE / Henry's Journey chapter stack over hero
+R2-028|GOD+CLAIM|-|God crown,hands,waves|1/1/1|P:C|stack|cut,push|crown+hands calm water
+R2-029|CTA+LINK|-|God crown,hands,water drop|2/2/2|P:L|-|cut,push|hands holding a drop on white
+R2-030|GOD+CLAIM|-|God crown,hands,water drop|2/2/2|P:L|kw,sub|push|label GOD'S PRESENCE + sub on the right of object
+R2-031|WORD|-|book stacks,shelves|2/2/2|P:L,R|kw,sub|cut,push|library word study: Hebrew word on book stack, meaning sub added
+R2-032|WORD|-|book stacks|2/2/2|P:L,R|kw,sub|push|held
+R2-033|WORD+CLAIM|presenter:stand|rock island,waves|2/2/2|H:C|-|cut,push|presenter on rock in the sea
+R2-034|LIST+ACT|Jesus:baptize|ark,flood,reeds|1/2/2|H:C|kw|cut,push|2 list items = 2 quick shots each with keyword FLOOD / BAPTISM
+R2-035|GOD+ACT|-|God crown,hands,waves|1/1/1|P:C|date|cut,push|hands split the water (sky opens)
+R2-036|WORD|-|book stacks|2/2/2|P:L,R|kw,sub|cut,push|library: Badal / Separate, Divide
+R2-037|CLAIM+GOD|presenter:stand|divider line,island|2/2/2|H:C|kw,sub,plabel,date|cut,push|diagram: line splits water, WATERS ARE DIVIDED + region label God's Realm
+R2-038|NUM+CLAIM|presenter:explain|rock island,waves|2/2/2|H:C|-|push|held set, presenter gestures
+R2-039|GOD+ACT|presenter:explain|island,waves|2/2/2|H:C|-|push|held
+R2-040|GOD+ACT|presenter:point|island,waves|2/2/2|H:C|kw,sub|push|Form Oceans / For Earth stack drops on verb
+R2-041|GOD+WORD|-|God crown,temple bg,sea|1/1/1|P:C|kw,swap|cut,push|label Barrier, then word swaps under it to Veil
+R2-042|LINK|-|crowd,pyramids|2/2/2|P:B|-|cut,push|huge crowd before pyramids teaser
+R2-043|TIME+ACT|Henry:back|sea beast,boat|2/2/2|H:L P:R|-|cut,push|over-the-shoulder: Henry fg left, beast right
+R2-044|EMO|Henry:worried|-|1/1/1|H:C|-|cut,push|close-up, dark grade
+R2-045|CAUSE+ACT|Jesus:arms open|cup|2/2/2|H:C P:C|kw,stack|cut,push|cup turns red; WATER/into/Wine stack on the object
+R2-046|ACT|Henry:row|boat,waves|2/2/2|H:C|kw|cut,push|VOYAGE keyword top
+R2-047|ACT|Henry:row|boat|2/2/2|H:C|kw|push|held
+R2-048|LINK+NUM|Henry:row|boat,medallions 4 and 5,route|3/4/4|H:C P:L,R|num|cut,push|roadmap: dotted path draws from medallion 4 to 5
+R2-049|ACT+PLACE|Henry:row|boat,parted sea,crowd|2/3/3|H:R P:C|kw,sub|cut,push|wide parted sea from above; EDGE/of the Water
+R2-050|ACT|-|parted sea,crowd,boat|3/3/3|P:C|kw,sub|push|held, text kept
+R2-051|NUM+ACT|-|crowd,fish,sea walls|3/3/3|P:B|stack,build|cut,push|THOUSANDS / of / Men and Women builds per word over crowd
+R2-052|ACT+EMO|Henry:row|boat,arrow|2/3/3|H:C P:R|-|cut,push|arrow pops showing direction of rowing
+R2-053|EMO|-|parted sea,crowd|2/2/2|P:C|-|cut,push|wide held
+R2-054|LINK|presenter:point|parted sea|2/2/2|H:C|-|cut,push|presenter steps in front of last scene (blurred)
+R2-055|PER+EMO|Israelites:stand|tents,group|3/3/3|H:C P:L,R|-|cut,push|group of people + tents
+R2-056|GOD+DIAL|Moses:stand|God crown,cliff|2/2/2|H:R P:L|date|cut,push|God crown left as speaker, Moses small right; verse chip
+R2-057|CON+GOD|presenter:think|desert rock|1/1/1|H:C|kw|cut,push|ESCAPED keyword over presenter
+R2-058|WORD|-|book stacks|2/2/2|P:L,R|kw,sub|cut,push|library: Yam / Sea
+R2-059|VERSE|-|-|0/0/0|-|verse|cut,push|parchment page title EXODUS 14:2-9
+R2-060|VERSE|-|-|0/0/0|-|verse|cut,push|parchment page JOB 38:8 + quote text fades in
+R2-061|WORD+PER|idol god:arms up|oasis,shadow|2/2/2|H:C P:C|-|cut,push|pagan god figure over water with long shadow
+R2-062|CLAIM+OBJ|-|sea medallion|1/1/1|P:C|kw,sub|cut,push|symbol medallion on grid + SEA / Chaos and Death (meaning-of-symbol card)
+R2-063|EMO+ACT|Israelites:stand|tents,crowd from behind,sea|3/2/2|H:C|kw|cut,push|CORNERED, then crowd from behind facing the sea
+R2-064|GOD+ACT|Moses:arms up staff|God crown,parted sea|2/2/2|H:C P:T|date|cut,push|flash of light, sea parts; crown above
+R2-065|CLAIM|-|God crown,parted sea|1/1/1|P:C|-|push|held
+R2-066|GOD+ACT|-|God crown,hand,waves|1/1/1|P:C|date|cut,push|callback creation image
+R2-067|LINK+CTA|presenter:shrug|dark sea|1/1/1|H:C|-|cut,push|'this will blow your mind' aside
+R2-068|GOD+ACT|-|sea,wind lines|0/0/0|-|kw,sub|cut,push|empty sea with wind streaks; STRONG / Easterly Wind
+R2-069|WORD|-|book stacks|2/2/2|P:L,R|kw,sub|cut,push|library word study
+R2-070|WORD|-|book stacks|2/2/2|P:L,R|kw,sub|push|held
+R2-071|WORD|-|book stacks|2/2/2|P:L,R|kw,sub|cut,push|Ruach / Wind, Breath, Spirit
+R2-072|WORD|-|book stacks|2/2/2|P:L,R|kw,sub|push|held
+R2-073|GOD+PER|-|Spirit symbol|1/1/1|P:C|kw|cut,push|callback symbol + SPIRIT
+R2-074|GOD|-|Spirit symbol|1/1/1|P:C|kw|push|held
+R2-075|PER+LINK|Paul:back|crowd,sea|2/2/2|H:L P:R|-|cut,push|over-the-shoulder Paul fg left looking at crossing
+R2-076|CLAIM+VERSE|Paul:back|crowd,sea|2/2/2|H:L|stack,build|push|4-line stack builds CROSSING/of the/Red Sea/Baptism of Israelites (text right of hero)
+R2-077|CTA+CLAIM|viewer figure:stand|God crown,pulpit,priest|3/3/3|H:L P:C,R|label|cut,push|generic person with YOU tag (viewer), God crown behind
+R2-078|GOD+CAUSE|viewer figure:stand|God crown,pulpit,priest|3/3/3|H:L P:C|kw,sub|push|FEAR OF DEATH / Into Freedom
+R2-079|VERSE|presenter:point|bible page bg|1/1/1|H:L|verse|cut,push|presenter left, two verse references listed on page bg right
+R2-080|PER+CLAIM|Jesus:stand|sea|1/1/1|H:L|kw,sub|cut,push|ON THE WATER / He Does Like God in Heaven, text right of hero
+R2-081|VERSE+GOD|-|God crown,verse card|2/2/2|P:L,R|verse|cut,push|verse card flies in from edge beside God crown
+R2-082|VERSE+DIAL|-|God crown,verse card|2/2/2|P:L,R|verse|push|held
+R2-083|CLAIM+PER|Jesus:stand|clouds|1/1/1|H:C|kw|cut,push|Divinity keyword over glowing heaven
+R2-084|CON+OBJ|-|fountain picture|1/1/1|P:C|-|cut,push|callback goal object
+R2-085|OBJ|-|fountain picture|1/1/1|P:C|stack,build|push|The Water / Of Life builds
+R2-086|EMO+Q|Henry:confused|question mark,sea|1/2/2|H:L P:R|emote|cut,push|big ? pops beside hero
+R2-087|Q|Henry:confused|question mark|2/2/2|H:L P:R|q|push|question line What is Jesus Plan? added under ?
+R2-088|Q|Henry:confused|question mark|2/2/2|H:L P:R|q,stack|push|second question line added: How is he Going to Release?
+R2-089|PER+ACT|Henry:stand|Jesus|2/2/2|H:L P:R|-|cut,push|two figures, sea
+R2-090|LINK+NUM|Henry:row|medallions 9 and 10,route|3/3/3|H:C P:L,R|num|cut,push|roadmap dotted path draws 9 -> 10
+R2-091|ACT+EMO|Henry:row|boat,waves|2/2/2|H:C|-|cut,shake|waves rise and shake
+R2-092|PLACE+ACT|Henry:stand|cross,wrecked boat|3/3/3|H:R P:C|kw|cut,push|place title Golgotha pops
+R2-093|EMO|Henry:stand|cross,boat|3/3/3|H:R P:C|kw|push|held
+R2-094|LIST+PER|Jesus:walk water|cross,boat,crown of thorns|3/1/1|H:C|kw|cut,push|3 list beats = 3 quick shots (callbacks), ends on crucifixion close-up
+R2-095|ACT+EMO|Henry:back|cross,shadow|2/2/2|H:R P:C|date|cut,push|over-the-shoulder Henry fg right, cross centre; verse chip
+R2-096|EMO+OBJ|-|fountain picture|1/1/0|P:C|-|cut,diss|picture fades out to empty board = loss
+R2-097|EMO+PER|Jesus:arms open|sea|1/1/1|H:C|-|cut,push|figure fades to transparent ghost
+R2-098|EMO+OBJ|-|water drop crossed out|0/1/1|P:C|kw,sub|cut,push|grid board: drop with red strike line + SOURCE / of Life
+R2-099|ACT+VERSE|Jesus:crucified|cup|2/2/2|H:C P:C|date|cut,push|extreme close-up; cup in fg; verse chip
+R2-100|GOD+VERSE|-|God crown,fire city|1/1/1|P:C|-|cut,push|God crown over burning city = wrath
+R2-101|OBJ+PLACE|-|cup,crowd,city|3/3/3|P:C,B|kw,sub|cut,push|cup floats above crowd; Bitter Cup / Jerusalem Must Drink
+R2-102|ACT+CON|Jesus:crucified|cup|2/2/2|H:C|date|cut,push|cup empties
+R2-103|DIAL+VERSE|Jesus:crucified|cup|2/2/2|H:C|bubble,date|push|speech bubble It is Finished...
+R2-104|EMO+PER|Jesus:kneel|town|1/1/1|H:C|date|cut,push|small kneeling figure, wide
+R2-105|VERSE+DIAL|Jesus:kneel|town|1/1/1|H:C|bubble,date|push|small bubble pops
+R2-106|OBJ|-|cup|1/1/1|P:C|-|cut,push|grid board, object alone
+R2-107|OBJ+CLAIM|-|cup|1/1/1|P:C|kw,sub|push|MYSTERIOUS / From the Old Testament
+R2-108|LINK|-|roadmap,medallions|14/14/14|P:row|kw,sub|cut,push|roadmap callback; UNFOLD / From Ocean's Perspective
+R2-109|CLAIM+OBJ|-|cup,arrows,glow|3/3/3|P:C|date|cut,push|converging arrows point at the cup from the sea
+R2-110|ACT|Jesus:crucified|cup|2/2/2|H:C|-|cut,push|cup empties (prop state change)
+R2-111|CON+CLAIM|-|-|0/0/0|P:L,R|vs,build|cut,push|grid board two columns Cup of Wrath | Water of Life, then IN and OUT pop under each on the words
+R2-112|EMO|Henry:sit hopeless|boat,parted sea|2/2/2|H:L P:R|label|cut,push|tag HOPELESS fades in on the figure
+R2-113|ACT|Henry:row|boat|2/2/2|H:C|label|cut,push|back on main set
+R2-114|EMO|Henry:row|boat|2/2/2|H:C|label|push|tag Directionless pops above
+R2-115|TIME+ACT|Henry:row|boat,moon|2/2/2|H:C|label|cut,diss|6 quick day/night cuts with the same tag = time passing montage
+R2-116|LINK+NUM|Henry:row|medallions 10 and 11,route|3/3/3|H:C P:L,R|num|cut,push|roadmap path draws 10 -> 11
+R2-117|ACT+PLACE|preacher:speak|shipwreck,tribal people x2,campfire,Henry boat|6/6/6|H:L P:C,R|-|cut,push|busy scene 5-6 cutouts
+R2-118|PER+DIAL|preacher:speak|shipwreck,tribal people,campfire,boat|6/6/6|H:L P:C,R|bubble|push|small bubble JESUS pops
+R2-119|CLAIM+DIAL|preacher:speak|sea|1/1/1|H:L|kw,stack,build|cut,push|SOURCE OF / Living Water / Has Returned builds right of hero
+R2-120|CON+EMO|Henry:back|boat,Jesus|2/2/2|H:C|kw,sub|cut,push|Water/Judgement; then He Has Risen / From Death

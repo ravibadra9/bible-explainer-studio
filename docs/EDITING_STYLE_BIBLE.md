@@ -345,3 +345,13 @@ in the first 30 s). The first 3 minutes (script + edit) must be gripping enough 
 Logo: new "Why In The Bible" logo (`library/logo.png`), top-right only, 16 % wide, 65 % opacity (approved on preview frames).
 Layout gotcha: a `bubble` with `edge` always fails layout.py (its box starts at x −0.04) — use a normal bubble.
 First full plan with all of these: `projects/why-jesus-prayed/` (build_plan.py).
+
+## 11. Visual grammar — sentence → visual rule book (2026-12-08)
+- Studied 1,182 sentences of 10 refs frame by frame (3 frames per sentence). Full rules: **`docs/VISUAL_GRAMMAR.md`**, data
+  `data/visual_grammar.json` (types, numbers, recipes, zones, targets, new devices K1–K17, character/prop style + prompt templates).
+- Refs average 1.9 cutouts on screen, 14.8 new cutouts/min (16.3 in the first 3 min), 58 % of sentences bring a new
+  cutout, 24 % add one inside the sentence; 9 % of sentences have an empty screen (full-page verses, lone figure) — our
+  chance to beat them. Targets: ≥ 2.5 on screen, ≥ 18 new/min (22 first 3 min), 2–4 adds per held shot, 0 empty sentences.
+- Every number → number device + counting prop; every list → one item per spoken word; every contrast → two-sided layout;
+  verses → card beside a hero (never an empty page > 4 s); God → crown emblem / hands / light only.
+- Refs ask to subscribe right after the video's promise (1:10–2:30).
