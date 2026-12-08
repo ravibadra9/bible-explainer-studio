@@ -1,0 +1,1618 @@
+{
+ "objects": [
+  {
+   "words": [
+    "cup",
+    "chalice",
+    "goblet"
+   ],
+   "id": "pr-cup-01",
+   "draw": "a simple clay drinking cup",
+   "accent": "dark red wine inside",
+   "real_height": 0.08
+  },
+  {
+   "words": [
+    "sword",
+    "blade"
+   ],
+   "id": "pr-sword-01",
+   "draw": "an ancient straight iron sword",
+   "accent": "",
+   "real_height": 0.56
+  },
+  {
+   "words": [
+    "roman sword"
+   ],
+   "id": "pr-roman-sword-01",
+   "draw": "a Roman gladius sword",
+   "accent": "",
+   "real_height": 0.5
+  },
+  {
+   "words": [
+    "coin",
+    "silver",
+    "shekel",
+    "money",
+    "denarii",
+    "denarius",
+    "wage"
+   ],
+   "id": "pr-coin-pouch-01",
+   "draw": "a leather pouch spilling silver coins",
+   "accent": "silver coins",
+   "real_height": 0.14
+  },
+  {
+   "words": [
+    "bread",
+    "loaf",
+    "loave"
+   ],
+   "id": "pr-bread-basket-01",
+   "draw": "a woven basket of round flat loaves",
+   "accent": "warm golden bread",
+   "real_height": 0.16
+  },
+  {
+   "words": [
+    "scroll",
+    "scripture",
+    "law",
+    "torah"
+   ],
+   "id": "pr-open-scroll-01",
+   "draw": "an open ancient parchment scroll with faint lines",
+   "accent": "ochre parchment",
+   "real_height": 0.2
+  },
+  {
+   "words": [
+    "letter",
+    "epistle"
+   ],
+   "id": "pr-papyrus-01",
+   "draw": "a folded papyrus letter",
+   "accent": "ochre papyrus",
+   "real_height": 0.12
+  },
+  {
+   "words": [
+    "bible",
+    "book"
+   ],
+   "id": "pr-bible-red-01",
+   "draw": "a thick closed Bible with a plain cover",
+   "accent": "deep red cover",
+   "real_height": 0.16
+  },
+  {
+   "words": [
+    "cross",
+    "crucif"
+   ],
+   "id": "pr-roman-cross-01",
+   "draw": "a rough wooden Roman cross",
+   "accent": "brown wood",
+   "real_height": 1.4
+  },
+  {
+   "words": [
+    "nail",
+    "hammer"
+   ],
+   "id": "pr-hammer-nails-01",
+   "draw": "an iron hammer with three long nails",
+   "accent": "",
+   "real_height": 0.18
+  },
+  {
+   "words": [
+    "crown of thorn",
+    "thorn"
+   ],
+   "id": "pr-crown-of-thorns-01",
+   "draw": "a crown of twisted thorns",
+   "accent": "",
+   "real_height": 0.12
+  },
+  {
+   "words": [
+    "crown",
+    "throne"
+   ],
+   "id": "pr-gold-crown-01",
+   "draw": "a simple gold royal crown",
+   "accent": "gold",
+   "real_height": 0.12
+  },
+  {
+   "words": [
+    "tomb",
+    "grave",
+    "stone was rolled"
+   ],
+   "id": "pr-tomb-stone-01",
+   "draw": "a large round tomb stone",
+   "accent": "",
+   "real_height": 0.6
+  },
+  {
+   "words": [
+    "stone"
+   ],
+   "id": "pr-stone-01",
+   "draw": "a single smooth stone",
+   "accent": "",
+   "real_height": 0.08
+  },
+  {
+   "words": [
+    "tablet",
+    "commandment"
+   ],
+   "id": "pr-stone-tablets-01",
+   "draw": "two stone tablets with rounded tops",
+   "accent": "",
+   "real_height": 0.4
+  },
+  {
+   "words": [
+    "dove",
+    "spirit"
+   ],
+   "id": "pr-dove-spirit-01",
+   "draw": "a white dove with open wings in soft light",
+   "accent": "soft gold glow",
+   "real_height": 0.14
+  },
+  {
+   "words": [
+    "lamb",
+    "sheep",
+    "flock"
+   ],
+   "id": "pr-lamb-01",
+   "draw": "a small white lamb",
+   "accent": "",
+   "real_height": 0.25
+  },
+  {
+   "words": [
+    "boat",
+    "fishing"
+   ],
+   "id": "pr-fishing-boat-01",
+   "draw": "a small wooden fishing boat",
+   "accent": "aged tan wood",
+   "real_height": 0.7
+  },
+  {
+   "words": [
+    "ship",
+    "ark"
+   ],
+   "id": "pr-ship-01",
+   "draw": "a large wooden ark-like ship",
+   "accent": "aged tan wood",
+   "real_height": 1.8
+  },
+  {
+   "words": [
+    "net",
+    "fish"
+   ],
+   "id": "pr-fishing-net-01",
+   "draw": "a fishing net with a few fish",
+   "accent": "",
+   "real_height": 0.3
+  },
+  {
+   "words": [
+    "dice",
+    "lot"
+   ],
+   "id": "pr-dice-01",
+   "draw": "three old bone dice",
+   "accent": "",
+   "real_height": 0.06
+  },
+  {
+   "words": [
+    "heart",
+    "love"
+   ],
+   "id": "pr-heart-01",
+   "draw": "a simple bold heart shape",
+   "accent": "warm red",
+   "real_height": 0.12
+  },
+  {
+   "words": [
+    "skull",
+    "death"
+   ],
+   "id": "pr-skull-01",
+   "draw": "a cartoon skull icon, not gory",
+   "accent": "",
+   "real_height": 0.12
+  },
+  {
+   "words": [
+    "chain",
+    "prison",
+    "slave",
+    "captive"
+   ],
+   "id": "pr-prisoner-chains-01",
+   "draw": "heavy iron chains with open shackles",
+   "accent": "dark iron",
+   "real_height": 0.2
+  },
+  {
+   "words": [
+    "scale",
+    "justice",
+    "judge"
+   ],
+   "id": "pr-scales-01",
+   "draw": "a balance scale with two pans",
+   "accent": "brass",
+   "real_height": 0.3
+  },
+  {
+   "words": [
+    "hourglass"
+   ],
+   "id": "pr-hourglass-01",
+   "draw": "an old wooden hourglass",
+   "accent": "gold sand",
+   "real_height": 0.18
+  },
+  {
+   "words": [
+    "torch",
+    "fire",
+    "flame"
+   ],
+   "id": "pr-torch-01",
+   "draw": "a burning wooden torch",
+   "accent": "orange flame",
+   "real_height": 0.3
+  },
+  {
+   "words": [
+    "robe",
+    "purple"
+   ],
+   "id": "pr-purple-robe-01",
+   "draw": "a folded royal robe",
+   "accent": "deep purple",
+   "real_height": 0.25
+  },
+  {
+   "words": [
+    "towel",
+    "basin",
+    "wash"
+   ],
+   "id": "pr-towel-basin-01",
+   "draw": "a clay basin with a linen towel",
+   "accent": "",
+   "real_height": 0.18
+  },
+  {
+   "words": [
+    "water",
+    "thirst"
+   ],
+   "id": "pr-water-bowl-01",
+   "draw": "a clay bowl of clear water",
+   "accent": "blue water",
+   "real_height": 0.1
+  },
+  {
+   "words": [
+    "star",
+    "bethlehem"
+   ],
+   "id": "pr-star-bethlehem-01",
+   "draw": "a bright eight-pointed star",
+   "accent": "gold glow",
+   "real_height": 0.2
+  },
+  {
+   "words": [
+    "manger",
+    "birth",
+    "born",
+    "baby"
+   ],
+   "id": "pr-manger-01",
+   "draw": "a wooden manger with straw",
+   "accent": "",
+   "real_height": 0.3
+  },
+  {
+   "words": [
+    "tree",
+    "fruit"
+   ],
+   "id": "pr-tree-of-life-01",
+   "draw": "a broad fruit tree",
+   "accent": "green leaves",
+   "real_height": 1.2
+  },
+  {
+   "words": [
+    "apple"
+   ],
+   "id": "pr-apple-01",
+   "draw": "a single apple",
+   "accent": "red",
+   "real_height": 0.06
+  },
+  {
+   "words": [
+    "idol",
+    "baal",
+    "statue",
+    "gods"
+   ],
+   "id": "pr-baal-idol-01",
+   "draw": "a small bronze bull-horned idol statue",
+   "accent": "bronze",
+   "real_height": 0.35
+  },
+  {
+   "words": [
+    "trap",
+    "snare"
+   ],
+   "id": "pr-trap-01",
+   "draw": "an iron animal trap",
+   "accent": "dark iron",
+   "real_height": 0.18
+  },
+  {
+   "words": [
+    "window"
+   ],
+   "id": "pr-window-light-01",
+   "draw": "an arched window with light pouring in",
+   "accent": "warm light",
+   "real_height": 0.6
+  },
+  {
+   "words": [
+    "sling"
+   ],
+   "id": "pr-sling-01",
+   "draw": "a leather shepherd's sling",
+   "accent": "",
+   "real_height": 0.2
+  },
+  {
+   "words": [
+    "five stone"
+   ],
+   "id": "pr-five-stones-01",
+   "draw": "five smooth river stones",
+   "accent": "",
+   "real_height": 0.08
+  },
+  {
+   "words": [
+    "phone"
+   ],
+   "id": "pr-phone-call-01",
+   "draw": "a modern smartphone showing a call",
+   "accent": "blue screen",
+   "real_height": 0.1
+  },
+  {
+   "words": [
+    "gift",
+    "present"
+   ],
+   "id": "pr-gift-box-01",
+   "draw": "a wrapped gift box",
+   "accent": "red ribbon",
+   "real_height": 0.18
+  },
+  {
+   "words": [
+    "wedding ring",
+    "marriage",
+    "wedding"
+   ],
+   "id": "pr-wedding-ring-01",
+   "draw": "a plain gold wedding ring",
+   "accent": "gold",
+   "real_height": 0.05
+  },
+  {
+   "words": [
+    "banner",
+    "army",
+    "battle"
+   ],
+   "id": "pr-army-banner-01",
+   "draw": "an ancient army war banner on a pole",
+   "accent": "red cloth",
+   "real_height": 1.0
+  },
+  {
+   "words": [
+    "knife",
+    "sacrifice",
+    "altar"
+   ],
+   "id": "pr-bronze-knife-01",
+   "draw": "a bronze sacrificial knife",
+   "accent": "bronze",
+   "real_height": 0.2
+  },
+  {
+   "words": [
+    "carpenter"
+   ],
+   "id": "pr-carpenter-tools-01",
+   "draw": "carpenter's tools: saw, chisel, mallet",
+   "accent": "",
+   "real_height": 0.2
+  },
+  {
+   "words": [
+    "beam",
+    "plank"
+   ],
+   "id": "pr-wooden-beam-01",
+   "draw": "a heavy wooden beam",
+   "accent": "brown wood",
+   "real_height": 0.9
+  },
+  {
+   "words": [
+    "ink"
+   ],
+   "id": "pr-ink-bottle-01",
+   "draw": "an ink pot with a reed pen",
+   "accent": "black ink",
+   "real_height": 0.1
+  },
+  {
+   "words": [
+    "linen",
+    "cloth",
+    "grave cloth"
+   ],
+   "id": "pr-linen-cloths-01",
+   "draw": "folded white linen cloths",
+   "accent": "",
+   "real_height": 0.12
+  },
+  {
+   "words": [
+    "debt",
+    "loan",
+    "bill"
+   ],
+   "id": "pr-debt-paper-01",
+   "draw": "an old debt note with a wax seal",
+   "accent": "red seal",
+   "real_height": 0.12
+  },
+  {
+   "words": [
+    "seal"
+   ],
+   "id": "pr-owner-seal-01",
+   "draw": "a clay owner's seal stamp",
+   "accent": "",
+   "real_height": 0.08
+  },
+  {
+   "words": [
+    "ash",
+    "mourn",
+    "sackcloth"
+   ],
+   "id": "pr-ashes-bowl-01",
+   "draw": "a bowl of grey ashes",
+   "accent": "",
+   "real_height": 0.1
+  },
+  {
+   "words": [
+    "mask"
+   ],
+   "id": "pr-three-masks-01",
+   "draw": "three theatre masks side by side",
+   "accent": "",
+   "real_height": 0.2
+  },
+  {
+   "words": [
+    "sun",
+    "darkness"
+   ],
+   "id": "pr-dark-sun-01",
+   "draw": "a darkened sun with a faint ring",
+   "accent": "dark",
+   "real_height": 0.3
+  },
+  {
+   "words": [
+    "table",
+    "temple trade",
+    "money changer"
+   ],
+   "id": "pr-money-table-01",
+   "draw": "a money changer's table with coins",
+   "accent": "silver coins",
+   "real_height": 0.5
+  },
+  {
+   "words": [
+    "wall",
+    "city wall"
+   ],
+   "id": "pr-mid-city-wall-01",
+   "draw": "an ancient stone city wall section",
+   "accent": "",
+   "real_height": 1.0
+  },
+  {
+   "words": [
+    "olive"
+   ],
+   "id": "pr-mid-olive-grove-01",
+   "draw": "a few olive trees",
+   "accent": "green",
+   "real_height": 1.0
+  },
+  {
+   "words": [
+    "god's hand",
+    "hand of god",
+    "hands"
+   ],
+   "id": "pr-god-hands-01",
+   "draw": "two large open hands reaching from above, soft glow",
+   "accent": "soft gold glow",
+   "real_height": 0.6
+  },
+  {
+   "words": [
+    "question"
+   ],
+   "id": "pr-question-mark-01",
+   "draw": "a big bold question mark icon",
+   "accent": "orange",
+   "real_height": 0.2
+  },
+  {
+   "words": [
+    "tiles"
+   ],
+   "id": "pr-number-tiles-01",
+   "draw": "three black square tiles with white numbers 1 2 3",
+   "accent": "",
+   "real_height": 0.12
+  },
+  {
+   "words": [
+    "map"
+   ],
+   "id": "pr-map-card-01",
+   "draw": "an old parchment map card of the ancient Near East",
+   "accent": "ochre parchment",
+   "real_height": 0.4
+  },
+  {
+   "words": [
+    "arrow"
+   ],
+   "id": "pr-curved-arrow-01",
+   "draw": "a bold curved white arrow",
+   "accent": "",
+   "real_height": 0.2
+  },
+  {
+   "words": [
+    "lion"
+   ],
+   "id": "pr-lion-01",
+   "draw": "a lion standing",
+   "accent": "golden mane",
+   "real_height": 0.5
+  },
+  {
+   "words": [
+    "snake",
+    "serpent"
+   ],
+   "id": "pr-serpent-01",
+   "draw": "a coiled serpent",
+   "accent": "dark green",
+   "real_height": 0.3
+  },
+  {
+   "words": [
+    "ladder",
+    "stair"
+   ],
+   "id": "pr-ladder-01",
+   "draw": "a tall wooden ladder rising into light",
+   "accent": "warm light",
+   "real_height": 1.4
+  },
+  {
+   "words": [
+    "oil",
+    "lamp"
+   ],
+   "id": "pr-oil-lamp-01",
+   "draw": "a small clay oil lamp with a flame",
+   "accent": "orange flame",
+   "real_height": 0.08
+  },
+  {
+   "words": [
+    "tent"
+   ],
+   "id": "pr-tent-01",
+   "draw": "a desert goat-hair tent",
+   "accent": "brown",
+   "real_height": 0.7
+  },
+  {
+   "words": [
+    "water well",
+    "stone well"
+   ],
+   "id": "pr-well-01",
+   "draw": "a stone water well",
+   "accent": "",
+   "real_height": 0.5
+  },
+  {
+   "words": [
+    "camel"
+   ],
+   "id": "pr-camel-01",
+   "draw": "a loaded camel",
+   "accent": "",
+   "real_height": 0.9
+  },
+  {
+   "words": [
+    "donkey"
+   ],
+   "id": "pr-donkey-01",
+   "draw": "a small donkey",
+   "accent": "",
+   "real_height": 0.6
+  },
+  {
+   "words": [
+    "whale",
+    "big fish"
+   ],
+   "id": "pr-big-fish-01",
+   "draw": "a huge friendly fish with an open mouth",
+   "accent": "teal",
+   "real_height": 1.6
+  },
+  {
+   "words": [
+    "rain",
+    "flood",
+    "storm"
+   ],
+   "id": "pr-storm-cloud-01",
+   "draw": "a dark storm cloud with rain",
+   "accent": "dark grey-blue",
+   "real_height": 0.4
+  },
+  {
+   "words": [
+    "rainbow",
+    "promise",
+    "covenant"
+   ],
+   "id": "pr-rainbow-01",
+   "draw": "a bright rainbow arc",
+   "accent": "rainbow colours",
+   "real_height": 0.6
+  },
+  {
+   "words": [
+    "eye"
+   ],
+   "id": "pr-eye-01",
+   "draw": "a single watching eye icon",
+   "accent": "",
+   "real_height": 0.1
+  },
+  {
+   "words": [
+    "ear"
+   ],
+   "id": "pr-ear-01",
+   "draw": "an ear icon with sound waves",
+   "accent": "",
+   "real_height": 0.1
+  },
+  {
+   "words": [
+    "tear",
+    "weep",
+    "cry"
+   ],
+   "id": "pr-tears-01",
+   "draw": "three falling tear drops icon",
+   "accent": "blue",
+   "real_height": 0.08
+  },
+  {
+   "words": [
+    "prayer",
+    "pray"
+   ],
+   "id": "pr-praying-hands-01",
+   "draw": "two hands pressed together in prayer",
+   "accent": "",
+   "real_height": 0.14
+  },
+  {
+   "words": [
+    "blood"
+   ],
+   "id": "pr-blood-drops-01",
+   "draw": "three red drops icon, not gory",
+   "accent": "deep red",
+   "real_height": 0.08
+  },
+  {
+   "words": [
+    "bowl",
+    "wrath"
+   ],
+   "id": "pr-wrath-bowl-01",
+   "draw": "a heavy bowl glowing from inside",
+   "accent": "orange glow",
+   "real_height": 0.12
+  },
+  {
+   "words": [
+    "key",
+    "unlock"
+   ],
+   "id": "pr-key-01",
+   "draw": "an old iron key",
+   "accent": "",
+   "real_height": 0.1
+  },
+  {
+   "words": [
+    "padlock",
+    "locked"
+   ],
+   "id": "pr-padlock-01",
+   "draw": "an old iron padlock",
+   "accent": "",
+   "real_height": 0.1
+  },
+  {
+   "words": [
+    "tick mark"
+   ],
+   "id": "pr-check-mark-01",
+   "draw": "a bold green check mark icon",
+   "accent": "green",
+   "real_height": 0.12
+  },
+  {
+   "words": [
+    "false"
+   ],
+   "id": "pr-red-x-01",
+   "draw": "a bold red X icon",
+   "accent": "red",
+   "real_height": 0.12
+  },
+  {
+   "words": [
+    "clock",
+    "hour",
+    "midnight"
+   ],
+   "id": "pr-clock-01",
+   "draw": "an old round clock face",
+   "accent": "",
+   "real_height": 0.14
+  },
+  {
+   "words": [
+    "people",
+    "crowd",
+    "everyone",
+    "mocker",
+    "mob"
+   ],
+   "id": "ch-crowd-01",
+   "draw": "a crowd of ancient people",
+   "accent": "",
+   "real_height": 1.0
+  },
+  {
+   "words": [
+    "soldier",
+    "guard",
+    "roman"
+   ],
+   "id": "ch-roman-soldiers-01",
+   "draw": "Roman soldiers with shields",
+   "accent": "",
+   "real_height": 1.0
+  },
+  {
+   "words": [
+    "disciple",
+    "follower",
+    "apostle"
+   ],
+   "id": "ch-disciples-01",
+   "draw": "a small group of disciples",
+   "accent": "",
+   "real_height": 1.0
+  },
+  {
+   "words": [
+    "leader",
+    "pharisee",
+    "priest"
+   ],
+   "id": "ch-religious-leaders-01",
+   "draw": "religious leaders in robes",
+   "accent": "",
+   "real_height": 1.0
+  },
+  {
+   "words": [
+    "angel"
+   ],
+   "id": "ch-angels-host-01",
+   "draw": "a host of glowing angels",
+   "accent": "soft gold glow",
+   "real_height": 1.0
+  },
+  {
+   "words": [
+    "clue",
+    "evidence",
+    "investigat",
+    "proof"
+   ],
+   "id": "pr-magnifier-01",
+   "draw": "a brass magnifying glass",
+   "accent": "brass",
+   "real_height": 0.14
+  },
+  {
+   "words": [
+    "answer",
+    "solution",
+    "unlock"
+   ],
+   "id": "pr-key-01",
+   "draw": "an old iron key",
+   "accent": "",
+   "real_height": 0.1
+  },
+  {
+   "words": [
+    "servant",
+    "serve",
+    "humble",
+    "humility"
+   ],
+   "id": "pr-towel-basin-01",
+   "draw": "a clay basin with a linen towel",
+   "accent": "",
+   "real_height": 0.18
+  },
+  {
+   "words": [
+    "verse",
+    "passage",
+    "text"
+   ],
+   "id": "pr-open-scroll-01",
+   "draw": "an open ancient parchment scroll with faint lines",
+   "accent": "ochre parchment",
+   "real_height": 0.2
+  },
+  {
+   "words": [
+    "hungry",
+    "hunger",
+    "bread"
+   ],
+   "id": "pr-bread-basket-01",
+   "draw": "a woven basket of round flat loaves",
+   "accent": "warm golden bread",
+   "real_height": 0.16
+  },
+  {
+   "words": [
+    "name"
+   ],
+   "id": "pr-name-tag-01",
+   "draw": "a blank paper name tag on a string",
+   "accent": "",
+   "real_height": 0.1
+  },
+  {
+   "words": [
+    "student",
+    "school",
+    "class"
+   ],
+   "id": "pr-school-slate-01",
+   "draw": "a school writing slate with chalk",
+   "accent": "",
+   "real_height": 0.16
+  },
+  {
+   "words": [
+    "lawyer",
+    "court"
+   ],
+   "id": "pr-scales-01",
+   "draw": "a balance scale with two pans",
+   "accent": "brass",
+   "real_height": 0.3
+  },
+  {
+   "words": [
+    "trinity",
+    "three persons"
+   ],
+   "id": "pr-three-masks-01",
+   "draw": "three theatre masks side by side",
+   "accent": "",
+   "real_height": 0.2
+  },
+  {
+   "words": [
+    "earth",
+    "planet",
+    "globe"
+   ],
+   "id": "pr-earth-globe-01",
+   "draw": "a small earth globe",
+   "accent": "blue and green",
+   "real_height": 0.2
+  },
+  {
+   "words": [
+    "church",
+    "believer",
+    "christian"
+   ],
+   "id": "pr-church-01",
+   "draw": "a small village church with a cross",
+   "accent": "",
+   "real_height": 0.4
+  },
+  {
+   "words": [
+    "comment"
+   ],
+   "id": "pr-speech-bubble-01",
+   "draw": "an empty speech bubble icon",
+   "accent": "",
+   "real_height": 0.14
+  },
+  {
+   "words": [
+    "pinned",
+    "pin"
+   ],
+   "id": "pr-pin-01",
+   "draw": "a red push pin",
+   "accent": "red",
+   "real_height": 0.08
+  },
+  {
+   "words": [
+    "tattoo",
+    "mark",
+    "marking"
+   ],
+   "id": "pr-tattoo-needle-01",
+   "draw": "an old tattoo needle with an ink pot",
+   "accent": "black ink",
+   "real_height": 0.12
+  },
+  {
+   "words": [
+    "dead",
+    "dying",
+    "corpse"
+   ],
+   "id": "pr-ashes-bowl-01",
+   "draw": "a bowl of grey ashes",
+   "accent": "",
+   "real_height": 0.1
+  },
+  {
+   "words": [
+    "hand",
+    "wrist",
+    "skin",
+    "arm"
+   ],
+   "id": "pr-open-hand-01",
+   "draw": "an open human hand, palm up",
+   "accent": "",
+   "real_height": 0.16
+  },
+  {
+   "words": [
+    "ritual",
+    "pagan",
+    "cutting"
+   ],
+   "id": "pr-bronze-knife-01",
+   "draw": "a bronze ritual knife",
+   "accent": "bronze",
+   "real_height": 0.2
+  },
+  {
+   "words": [
+    "rule",
+    "command",
+    "instruction"
+   ],
+   "id": "pr-stone-tablets-01",
+   "draw": "two stone tablets with rounded tops",
+   "accent": "",
+   "real_height": 0.4
+  },
+  {
+   "words": [
+    "son",
+    "father"
+   ],
+   "id": "pr-father-son-hands-01",
+   "draw": "an adult hand holding a child's hand",
+   "accent": "",
+   "real_height": 0.14
+  },
+  {
+   "words": [
+    "sleep",
+    "asleep",
+    "tired"
+   ],
+   "id": "pr-moon-01",
+   "draw": "a crescent moon with stars",
+   "accent": "pale gold",
+   "real_height": 0.14
+  },
+  {
+   "words": [
+    "human",
+    "body",
+    "flesh"
+   ],
+   "id": "pr-human-heart-body-01",
+   "draw": "a simple human silhouette outline icon",
+   "accent": "",
+   "real_height": 0.3
+  }
+ ],
+ "people": [
+  {
+   "name": "Jesus",
+   "sheet": "Jesus, a lean man of about thirty with shoulder-length wavy hair and a neatly trimmed beard, wearing a long plain tunic with a simple mantle",
+   "poses": [
+    "ch-jesus-teaching-01",
+    "ch-jesus-praying-01",
+    "ch-jesus-arms-open-01",
+    "ch-jesus-kneeling-prayer-01",
+    "ch-jesus-looking-up-01",
+    "ch-jesus-cross-01",
+    "ch-jesus-risen-01"
+   ]
+  },
+  {
+   "name": "Moses",
+   "sheet": "Moses, an old man with a long white beard and a shepherd's staff, wearing a heavy wool robe and head cloth",
+   "poses": [
+    "ch-moses-staff-01",
+    "ch-moses-teaching-01"
+   ]
+  },
+  {
+   "name": "David",
+   "sheet": "David, a young shepherd-king with short curly hair and a light beard, wearing a tunic and a leather belt",
+   "poses": [
+    "ch-david-standing-01"
+   ]
+  },
+  {
+   "name": "Goliath",
+   "sheet": "Goliath, a giant warrior in bronze armour with a huge spear",
+   "poses": [
+    "ch-goliath-standing-01"
+   ]
+  },
+  {
+   "name": "Paul",
+   "sheet": "Paul, a balding middle-aged man with a dark beard, wearing a travel cloak",
+   "poses": [
+    "ch-paul-scars-01"
+   ]
+  },
+  {
+   "name": "Pilate",
+   "sheet": "Pontius Pilate, a Roman governor in a white toga with a purple stripe",
+   "poses": [
+    "ch-pilate-01"
+   ]
+  },
+  {
+   "name": "Caiaphas",
+   "sheet": "Caiaphas, the high priest in an ornate robe and turban",
+   "poses": [
+    "ch-caiaphas-01"
+   ]
+  },
+  {
+   "name": "Mary",
+   "sheet": "Mary, a young woman with a head covering and a plain blue-grey robe",
+   "poses": [
+    "ch-mary-01"
+   ]
+  },
+  {
+   "name": "Thomas",
+   "sheet": "Thomas, a bearded disciple in a plain tunic",
+   "poses": [
+    "ch-thomas-reaching-01"
+   ]
+  },
+  {
+   "name": "Lazarus",
+   "sheet": "Lazarus, a man wrapped in grave clothes",
+   "poses": [
+    "ch-lazarus-grave-clothes-01"
+   ]
+  },
+  {
+   "name": "Barabbas",
+   "sheet": "Barabbas, a rough prisoner with a scruffy beard and chains",
+   "poses": [
+    "ch-barabbas-01"
+   ]
+  },
+  {
+   "name": "Peter",
+   "sheet": "Peter, a strong fisherman with a thick beard and rolled sleeves",
+   "poses": []
+  },
+  {
+   "name": "John",
+   "sheet": "John, a young beardless disciple in a plain tunic",
+   "poses": []
+  },
+  {
+   "name": "Abraham",
+   "sheet": "Abraham, an old nomad with a long beard, a staff and a striped robe",
+   "poses": []
+  },
+  {
+   "name": "Isaac",
+   "sheet": "Isaac, a quiet young man in a simple robe",
+   "poses": []
+  },
+  {
+   "name": "Jacob",
+   "sheet": "Jacob, a lean man with a short beard and a travelling cloak",
+   "poses": []
+  },
+  {
+   "name": "Esau",
+   "sheet": "Esau, a hairy hunter with a bow over his shoulder",
+   "poses": []
+  },
+  {
+   "name": "Joseph",
+   "sheet": "Joseph, a young man in an Egyptian-style robe with a gold collar",
+   "poses": []
+  },
+  {
+   "name": "Noah",
+   "sheet": "Noah, a very old man with a long white beard and a carpenter's apron",
+   "poses": []
+  },
+  {
+   "name": "Adam",
+   "sheet": "Adam, the first man, simply clothed in a leaf garment",
+   "poses": []
+  },
+  {
+   "name": "Eve",
+   "sheet": "Eve, the first woman, simply clothed in a leaf garment, long hair",
+   "poses": []
+  },
+  {
+   "name": "Elijah",
+   "sheet": "Elijah, a wild-haired prophet in a camel-hair cloak",
+   "poses": []
+  },
+  {
+   "name": "Jonah",
+   "sheet": "Jonah, a prophet in a plain robe with a worried face",
+   "poses": []
+  },
+  {
+   "name": "Solomon",
+   "sheet": "Solomon, a wise king with a gold crown and a rich robe",
+   "poses": [
+    "ch-king-throne-01"
+   ]
+  },
+  {
+   "name": "Saul",
+   "sheet": "King Saul, a tall king in armour with a crown",
+   "poses": []
+  },
+  {
+   "name": "Samuel",
+   "sheet": "Samuel, an old prophet with a grey beard and a horn of oil",
+   "poses": []
+  },
+  {
+   "name": "Daniel",
+   "sheet": "Daniel (modern), a 19-year-old first-year student with short dark hair, hoodie and jeans",
+   "poses": [
+    "ch-daniel-standing-01",
+    "ch-daniel-frozen-01",
+    "ch-daniel-explaining-01"
+   ]
+  },
+  {
+   "name": "Richard",
+   "sheet": "Richard (modern), a sharp sceptic lawyer in his forties with glasses and a suit jacket",
+   "poses": [
+    "ch-richard-arms-crossed-01",
+    "ch-richard-pointing-01",
+    "ch-richard-reading-01",
+    "ch-richard-conceding-01"
+   ]
+  },
+  {
+   "name": "Lena",
+   "sheet": "Lena (modern), a young woman in her twenties with a ponytail and a cardigan",
+   "poses": [
+    "ch-lena-standing-01",
+    "ch-lena-question-01",
+    "ch-lena-worried-01",
+    "ch-lena-smile-01"
+   ]
+  },
+  {
+   "name": "Satan",
+   "sheet": "the adversary shown only as a dark red shadowy figure, no face detail",
+   "poses": [
+    "ch-adversary-red-01"
+   ]
+  }
+ ],
+ "god_words": [
+  "God",
+  "Lord",
+  "LORD",
+  "Father",
+  "Yahweh",
+  "Almighty"
+ ],
+ "god_assets": [
+  "pr-god-crown-emblem-01",
+  "pr-god-hands-01",
+  "fx-builtin-rays"
+ ],
+ "places": [
+  {
+   "words": [
+    "Gethsemane",
+    "olive garden"
+   ],
+   "id": "bg-gethsemane-night-01",
+   "world": "COSMOS",
+   "draw": "an olive garden at night outside Jerusalem"
+  },
+  {
+   "words": [
+    "Golgotha",
+    "Calvary"
+   ],
+   "id": "bg-golgotha-dusk-01",
+   "world": "CURSE",
+   "draw": "the hill of Golgotha at dusk"
+  },
+  {
+   "words": [
+    "Jordan"
+   ],
+   "id": "bg-jordan-river-01",
+   "world": "EDEN",
+   "draw": "the Jordan river with reeds"
+  },
+  {
+   "words": [
+    "Galilee",
+    "lake",
+    "sea of"
+   ],
+   "id": "bg-galilee-storm-01",
+   "world": "EXILE",
+   "draw": "the Sea of Galilee"
+  },
+  {
+   "words": [
+    "Jerusalem",
+    "street",
+    "city"
+   ],
+   "id": "bg-jerusalem-street-01",
+   "world": "DESERT",
+   "draw": "a stone street in ancient Jerusalem"
+  },
+  {
+   "words": [
+    "temple"
+   ],
+   "id": "bg-temple-court-01",
+   "world": "GLORY",
+   "draw": "the temple court in Jerusalem"
+  },
+  {
+   "words": [
+    "upper room",
+    "supper"
+   ],
+   "id": "bg-upper-room-01",
+   "world": "COSMOS",
+   "draw": "an upper room with a low table and lamps"
+  },
+  {
+   "words": [
+    "tomb",
+    "grave"
+   ],
+   "id": "bg-tomb-garden-01",
+   "world": "GLORY",
+   "draw": "a garden with a rock tomb"
+  },
+  {
+   "words": [
+    "Bethlehem"
+   ],
+   "id": "bg-bethlehem-night-01",
+   "world": "COSMOS",
+   "draw": "Bethlehem at night"
+  },
+  {
+   "words": [
+    "Egypt",
+    "Pharaoh"
+   ],
+   "id": "bg-egypt-temple-01",
+   "world": "DESERT",
+   "draw": "an Egyptian temple"
+  },
+  {
+   "words": [
+    "Sinai",
+    "mountain"
+   ],
+   "id": "bg-sinai-camp-01",
+   "world": "DESERT",
+   "draw": "a camp below Mount Sinai"
+  },
+  {
+   "words": [
+    "Eden",
+    "garden"
+   ],
+   "id": "bg-eden-garden-01",
+   "world": "EDEN",
+   "draw": "the garden of Eden"
+  },
+  {
+   "words": [
+    "Jericho"
+   ],
+   "id": "bg-jericho-walls-01",
+   "world": "DESERT",
+   "draw": "the walls of Jericho"
+  },
+  {
+   "words": [
+    "Carmel"
+   ],
+   "id": "bg-mount-carmel-01",
+   "world": "DESERT",
+   "draw": "Mount Carmel"
+  },
+  {
+   "words": [
+    "Canaan",
+    "promised land"
+   ],
+   "id": "bg-canaan-hills-01",
+   "world": "DESERT",
+   "draw": "the hills of Canaan"
+  },
+  {
+   "words": [
+    "desert",
+    "wilderness"
+   ],
+   "id": "bg-desert-dawn-01",
+   "world": "DESERT",
+   "draw": "a desert at dawn"
+  },
+  {
+   "words": [
+    "heaven",
+    "throne room"
+   ],
+   "id": "bg-heaven-sky-01",
+   "world": "GLORY",
+   "draw": "heaven: bright clouds and light"
+  },
+  {
+   "words": [
+    "sea",
+    "ocean",
+    "water"
+   ],
+   "id": "bg-sky-sea-01",
+   "world": "EXILE",
+   "draw": "an open sea under a wide sky"
+  },
+  {
+   "words": [
+    "valley"
+   ],
+   "id": "bg-valley-01",
+   "world": "DESERT",
+   "draw": "a rocky valley"
+  },
+  {
+   "words": [
+    "court",
+    "trial",
+    "Pilate"
+   ],
+   "id": "bg-pilate-court-01",
+   "world": "CURSE",
+   "draw": "Pilate's stone courtyard"
+  },
+  {
+   "words": [
+    "hill",
+    "hillside"
+   ],
+   "id": "bg-galilee-hill-01",
+   "world": "EDEN",
+   "draw": "a green hillside in Galilee"
+  },
+  {
+   "words": [
+    "library",
+    "study",
+    "research"
+   ],
+   "id": "bg-library-study-01",
+   "world": "PAPER",
+   "draw": "a warm library study"
+  },
+  {
+   "words": [
+    "canteen",
+    "school",
+    "class"
+   ],
+   "id": "bg-canteen-01",
+   "world": "PAPER",
+   "draw": "a modern student canteen"
+  },
+  {
+   "words": [
+    "office",
+    "work"
+   ],
+   "id": "bg-modern-office-01",
+   "world": "PAPER",
+   "draw": "a modern office"
+  },
+  {
+   "words": [
+    "coffee"
+   ],
+   "id": "bg-coffee-shop-01",
+   "world": "PAPER",
+   "draw": "a coffee shop"
+  },
+  {
+   "words": [
+    "Nazareth",
+    "workshop"
+   ],
+   "id": "bg-nazareth-workshop-01",
+   "world": "DESERT",
+   "draw": "a carpenter's workshop in Nazareth"
+  },
+  {
+   "words": [
+    "Bethany"
+   ],
+   "id": "bg-bethany-tomb-01",
+   "world": "DESERT",
+   "draw": "a tomb near Bethany"
+  },
+  {
+   "words": [
+    "camp",
+    "army"
+   ],
+   "id": "bg-army-camp-01",
+   "world": "DESERT",
+   "draw": "an ancient army camp"
+  },
+  {
+   "words": [
+    "Babylon",
+    "exile"
+   ],
+   "id": "bg-river-land-01",
+   "world": "EXILE",
+   "draw": "a river land in exile"
+  }
+ ],
+ "icons": {
+  "question": "pr-question-mark-01",
+  "check": "pr-check-mark-01",
+  "wrong": "pr-red-x-01",
+  "heart": "pr-heart-01",
+  "number": "pr-number-tiles-01",
+  "arrow": "pr-curved-arrow-01",
+  "map": "pr-map-card-01",
+  "god": "pr-god-crown-emblem-01",
+  "tears": "pr-tears-01",
+  "eye": "pr-eye-01",
+  "prayer": "pr-praying-hands-01",
+  "lamp": "pr-oil-lamp-01"
+ },
+ "presenter_poses": [
+  "explain",
+  "point",
+  "think",
+  "shrug",
+  "wow",
+  "count",
+  "book",
+  "wave"
+ ]
+}

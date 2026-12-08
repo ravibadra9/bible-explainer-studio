@@ -1,0 +1,61 @@
+{
+ "unmapped_words": [
+  "nobody",
+  "cros",
+  "meant",
+  "rescued",
+  "himself"
+ ],
+ "objects": {
+  "ch-crowd-01": 3,
+  "ch-roman-soldiers-01": 2,
+  "pr-roman-cross-01": 1,
+  "pr-open-hand-01": 1,
+  "pr-ashes-bowl-01": 1,
+  "ch-disciples-01": 1,
+  "pr-wooden-beam-01": 1,
+  "ch-religious-leaders-01": 1
+ },
+ "people": {
+  "Jesus": 3,
+  "Pilate": 1
+ },
+ "places": {
+  "bg-jerusalem-street-01": 1,
+  "bg-golgotha-dusk-01": 1,
+  "bg-pilate-court-01": 1
+ },
+ "numbers": [],
+ "chapter_icons": {
+  "c01": "ch-crowd-01",
+  "c02": "ch-disciples-01",
+  "c03": "ch-crowd-01"
+ },
+ "video_protagonist": "Jesus",
+ "cast_protagonist": {},
+ "chapter_objects": {
+  "c01": [
+   "ch-crowd-01",
+   "pr-roman-cross-01",
+   "pr-open-hand-01",
+   "ch-roman-soldiers-01",
+   "pr-ashes-bowl-01"
+  ],
+  "c02": [
+   "ch-disciples-01",
+   "ch-roman-soldiers-01",
+   "pr-wooden-beam-01",
+   "ch-religious-leaders-01",
+   "ch-crowd-01"
+  ],
+  "c03": [
+   "ch-crowd-01"
+  ]
+ },
+ "protagonist": {
+  "c01": "Jesus",
+  "c02": "Pilate",
+  "c03": "Jesus"
+ },
+ "motif": "ch-crowd-01"
+}

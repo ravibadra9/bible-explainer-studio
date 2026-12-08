@@ -1,0 +1,134 @@
+# ID|types|hero|props|n|pos|text|cam|add
+R4-001|HOOK+DIAL|God figure faceless:stand|frame ring|1/1/1|H:C|kw,stack,build|push|iris ring opening, faceless robed figure in storm; title THE GOD / of the / OLD TESTAMENT builds word by word, camera slams into words
+R4-002|ARG+LIST|God shadow|-|1/1/1|H:R|kw,sub,build|push|quote words build: JEALOUS / and / Proud of It
+R4-003|ARG+LIST|God shadow|-|1/1/1|H:L|list,build|push|checklist: ticks + words pop one per spoken word (PETTY, UNJUST, UNFORGIVING, CONTROL FREAK)
+R4-004|ARG+LIST|God shadow|-|1/1/1|H:C|list,build|push|second checklist, bigger words
+R4-005|ARG+LIST|God crown silhouette|-|1/1/1|H:C|stack,build,red|push|word stack builds, each word different size (word cloud)
+R4-006|HOOK+Q+CTA|presenter:explain|crown silhouette|1/2/2|H:L|stack,q|freeze,push|presenter steps in bottom-left; giant TRUE? slams over the word cloud
+R4-007|LIST+CLAIM|God crown:hold|3 picture medallions (genocide, slavery, women)|1/4/4|P:C,row|plabel|push|God crown holds 3 round picture medallions, each with label under; pull out reveals all 3
+R4-008|ARG+VERSE+LIST|-|genocide medallion,soldiers group,checklist|1/2/3|P:L,C,R|plabel,list,quote|push|medallion fixed left; soldiers rise, then checklist of quoted phrases builds right
+R4-009|LIST+VERSE|-|genocide medallion,checklist|2/2/2|P:L,R|list,quote,build|push|2 more checklist lines tick in per phrase
+R4-010|ARG+VERSE|slave:beaten|slavery medallion,rod,God hand|2/2/3|H:L P:C,R|plabel,stack|push|medallion fixed right; beating figure, then rod prop + 'Beaten with a' + hand holding ROD
+R4-011|ARG+CAUSE|slave:stand|rod,slavery medallion|3/3/3|H:L P:C,R|stack,red|push|RECOVERS / SURVIVES / NO PUNISHMENT stack builds; PROPERTY... red word added
+R4-012|ARG+VERSE+LIST|scribe:write at desk|desk,slavery medallion,daughter,family group|2/3/4|H:L P:C,R|plabel,date|push|held shot: daughter appears, then family group, each with verse chip
+R4-013|ARG+VERSE|man:stand|women medallion,woman|3/3/3|H:C P:L,R|plabel,date|cut,push|medallion fixed top-left; man + woman, verse chip
+R4-014|NUM+ARG|man:stand|women medallion,woman,money bag 50,money bag 30|3/4/5|H:C P:L,R|plabel,num|push|money bag with '50 SHEKELS' pops above man, then '30' above woman (props on the number words)
+R4-015|ARG+ACT|man:stand|money bags,heart,woman|5/5/6|H:C P:L,R|plabel,date|push|money bags swap to a heart between them
+R4-016|ARG+DIAL|woman:stand|women medallion,man|3/3/4|H:R P:L|bubble,date|push|speech bubble 'No! Stop it!'
+R4-017|CLAIM+LIST|God crown:hold|3 medallions|1/4/4|P:C|plabel|cut,push|callback of the 3-medallion emblem
+R4-018|CLAIM+GOD+LIST|God crown|3 medallions,checklist|4/1/2|P:C,R|list,build|cut,push|God crown in light; checklist Purity / Love / Justice ticks per word
+R4-019|CON+CTA|presenter:explain|God crown,checklist|2/3/3|H:L P:C,R|list|freeze,push|presenter rises bottom-left in front of held emblem
+R4-020|CLAIM+Q|soldier:sword|couple,city,curved arrows x2|2/4/4|H:R P:L|q,bubble|cut,push|two question captions with curved arrows pointing at the two figures they ask about
+R4-021|CTA+HOOK|viewer figure:stand|glow|3/1/1|H:C|label|freeze,cut,push|presenter, then generic person with YOU tag in light burst
+R4-022|CTA+HOOK|viewer figure:stand|progress bar,shadow star|1/2/3|H:C P:B|label|push|progress bar fills under YOU, power-up shape grows behind (promise)
+R4-023|CTA+CLAIM|viewer figure:stand|progress bar|3/3/3|H:C P:B|label|push|held
+R4-024|PER+HOOK|Joe:stand|medallions,map card,picture cards|3/2/2|H:C P:L,R|label,title|cut,push|9 cuts: Joe + medallions, then FULL MOVIE trailer montage of picture cards
+R4-025|CTA|-|pointing hand,subscribe emblem|2/1/1|P:C|title,cta|cut,push|montage ends with a pointing hand + subscribe emblem over greyed montage
+R4-026|CTA+NUM|presenter:explain|subscribe emblem,stats card|2/2/3|H:L P:C|cta|push|presenter left; YouTube stats card (watch time from subscribers %) pops
+R4-027|CTA|presenter:point|subscribe emblem,stats card|3/3/3|H:L P:C|cta|push|held over greyed montage
+R4-028|TIME+PER+ACT|slave:chained|chained group,medallion|1/3/3|H:C P:L|kw,red,plabel|cut,push|chapter medallion top-left; chained man close-up, red SLAVES word behind
+R4-029|LIST+EMO|slaves:chained|paper note,map card|2/2/2|P:R|kw,label|cut,push|torn paper note with 2 bullet lines slides in, then map card Trans Atlantic slave trade
+R4-030|ACT+PLACE+TIME|Israelites:walk|sphinx,Amalekite warriors x2|1/1/3|P:C,L,R|label,date|cut,push|tag Exhausted on group; 2 warriors slide in from both edges
+R4-031|CLAIM|Amalekites:stand|warriors x2 fg,group|3/3/3|P:L,R,C|label|push|two warriors frame the group
+R4-032|PER+VERSE|Moses:stand|warriors,group|3/4/4|H:C P:L,R|label|push|Moses rises between the warriors
+R4-033|ACT|-|straggler,group|3/2/2|P:L,C|date|cut,push|wide: straggler left behind group (story drawn as positions)
+R4-034|ACT+EMO|-|straggler,group|2/2/2|P:L,C|date|push|held
+R4-035|EMO|-|straggler,group|2/2/2|P:L,C|date|push|held
+R4-036|ACT+EMO|-|straggler,group|2/2/2|P:L,C|-|push|held
+R4-037|TIME|Saul:back|ruins,pyramid|2/1/1|H:C|-|cut,push|time cut to new era scene
+R4-038|PER|Saul:back|ruins|1/1/1|H:C|label|push|name label rises
+R4-039|PER+GOD+DIAL|Saul:back|crown icon|1/2/0|H:C P:R|label,verse|cut,push|crown icon + SAUL label; then verse page
+R4-040|VERSE|-|-|0/0/0|-|verse|push|full page 1 Samuel 15:3
+R4-041|VERSE|-|-|0/0/0|-|verse|push|held
+R4-042|VERSE+LIST|-|-|0/0/0|-|verse|push|held
+R4-043|VERSE+EMO|-|-|0/0/0|-|verse|push|yellow highlight sweeps on the spoken words 'children and infants'
+R4-044|EMO+CLAIM|-|-|0/0/0|-|verse|push|held with highlight
+R4-045|ACT|Saul:stand|army rows|2/2/2|H:C P:B|-|cut,push|king in front of army line
+R4-046|LINK|Saul:stand|army|2/2/2|H:C|-|push|held
+R4-047|PER+PLACE|Saul:stand|Kenite man,tents|2/3/3|H:L P:R|kw|diss,push|army dissolves; tents + Kenite figure; THE KENITES title
+R4-048|PLACE|Saul:stand|Kenite,tents|3/3/3|H:L P:R|kw|push|held
+R4-049|ACT+DIAL+Q|Saul:stand|Kenite,tents|3/3/3|H:L P:R|bubble|push|title fades, bubble Get out!
+R4-050|CAUSE+VERSE|Saul:stand|Kenite,bubble,picture thought card,God crown|4/4/5|H:L P:R,C|bubble,date|push|thought picture card pops by Kenite; God crown rises in front
+R4-051|GOD+PER+Q|Rahab:stand|God crown|4/1/1|H:C|-|cut,push|callback: Rahab on night wall, blurred bg
+R4-052|CLAIM|Rahab:stand|-|1/1/1|H:C|-|push|held
+R4-053|CLAIM|Rahab:stand|-|1/1/1|H:C|-|push|held
+R4-054|CLAIM|Rahab:stand|-|1/1/1|H:C|-|push|held
+R4-055|LINK+ACT|Rahab:stand|-|1/1/1|H:C|-|push|held
+R4-056|VERSE|-|-|0/0/0|-|verse|cut,push|full page 1 Samuel 15:9
+R4-057|VERSE|-|-|0/0/0|-|verse|push|held
+R4-058|VERSE|-|-|0/0/0|-|verse|push|text swaps to next lines
+R4-059|VERSE+CTA|-|-|0/0/0|-|verse|push|back to first lines; highlight on 'spared Agag'
+R4-060|CLAIM|-|-|0/0/0|-|verse|push|highlight held
+R4-061|CLAIM|-|-|0/0/0|-|verse|push|held
+R4-062|CON|-|-|0/0/0|-|verse|push|held
+R4-063|CAUSE+CON|-|-|0/0/0|-|verse|push|held (long verse dwell ~25 s, low density)
+R4-064|LIST+OBJ|Saul:throne|kneeling king,ox,cow|2/2/4|H:C P:L,R|-|cut,push|kneeling enemy king left; animals slide in right on 'animals'
+R4-065|ACT+VERSE|Saul:throne|monument statue|3/2/2|H:C P:B|date|push|monument (cloaked statue) rises in front
+R4-066|GOD+ACT|Saul:throne|crown with red strike|2/2/2|H:C P:C|-|push|red strike line across crown = rejected
+R4-067|ARG+DIAL|Saul:throne|struck crown|2/2/2|H:C|quote|push|quote tag 'hang on...' pops above
+R4-068|ARG|Saul:throne|struck crown|2/2/2|H:C|quote|push|held
+R4-069|CON|presenter:explain|throne,struck crown|2/3/3|H:R P:C|quote|freeze,push|presenter rises at right of held shot
+R4-070|CLAIM+CAUSE|presenter:point|throne,crown|3/3/3|H:R P:C|quote|push|tag fades
+R4-071|WORD+CAUSE|presenter:think|throne|3/1/1|H:R|quote,swap|cut,push|tag swaps to "herem"; cut to Saul hands on head
+R4-072|TIME+EMO|Saul:hands on head|-|1/1/1|H:C|-|push|held
+R4-073|CLAIM+CTA|Saul:hands on head|-|1/1/1|H:C|kw,sub|push|BIGGEST / objections at right
+R4-074|LINK+CON|presenter:explain|Saul|1/2/2|H:C|kw,sub|freeze,push|presenter rises in front
+R4-075|LINK+NUM|Israelites group|spear|0/2/2|P:C|title,num|cut,push|channel logo sting, then chapter card: small GENOCIDE #3 + big MIDIAN with spear through the title
+R4-076|PLACE+ACT|Israelites:stand|cliff,two groups|2/2/2|P:L,C|-|push|title leaves; two groups on cliff edge
+R4-077|ACT+PER|Israelites|Moabite women group|2/2/2|P:L,C|label|push|tag Moabite women pops on group
+R4-078|ACT+VERSE|Israelites|Moabite women|2/2/2|P:L,C|label,date|push|held + verse chip
+R4-079|ACT+GOD|Israelites|Moabite women,idol bull head|2/3/3|P:L,C,T|label,date|push|idol head (Baal) rises from behind the hill on its name
+R4-080|GOD+VERSE|presenter:explain|idol,groups|3/4/4|H:C|label,date|freeze,push|presenter rises in front of held shot
+R4-081|GOD+ACT|-|skull,couple|2/2/2|P:C|-|cut,push|big skull icon = plague, over blurred couple
+R4-082|EMO+ACT|-|skull,couple|2/2/2|P:C|-|push|skull fades out, couple sharpens (rack)
+R4-083|PER+ACT|Zimri:walk|Kozbi|2/2/2|H:C|label|push|name tags pop one by one on each name
+R4-084|PER|Zimri:stand|Kozbi|2/2/2|H:C|label|push|held
+R4-085|PER|Zimri:stand|Kozbi|2/2/2|H:C|label|push|held
+R4-086|ACT|Zimri:stand|Kozbi,tent arrow,hearts x2|2/3/4|H:C P:L,R|label,date|push|curved arrow toward tent, then hearts pop (implied, not shown)
+R4-087|ACT+PER|Phinehas:spear|Zimri,Kozbi,hearts,arrow|5/5/5|H:R P:L|label|push,rack|Phinehas rises big in fg with spear; bg blurs; name tag
+R4-088|ACT+GOD|Phinehas:spear|skull,red strike|5/5/5|H:R P:C|label|push|skull returns, red strike line through it = plague stops
+R4-089|CLAIM+ARG|Israelites:arms up|tablet,dead figure,robed figure|3/3/3|H:L P:C,R|kw,sub,stack|cut,push|MEN OF ISRAEL / came up with their own law / AND SIGNED GOD'S NAME builds
+R4-090|CTA+LINK|presenter:shrug|scene|3/3/3|H:C|stack|freeze,push|presenter interrupt; bg greyed and blurred
+R4-091|CLAIM|presenter:think|scene|3/3/3|H:C|-|push|pose swaps every ~1.5 s
+R4-092|CLAIM|presenter:explain|scene|3/3/3|H:C|-|push|held
+R4-093|EMO|presenter:explain|scene|3/3/3|H:C|-|push|held
+R4-094|PER+EMO|Joe:hands on face|library|1/1/1|H:C|-|cut,push|Joe distressed in library
+R4-095|Q+EMO|Joe:hands on face|library|1/1/1|H:C|kw,sub|push|MORALLY / WRONG? above head
+R4-096|CLAIM+PER|Joe:stand|women x2,church pews|3/3/3|H:C|kw,sub|cut,push|JOE GREW UP WITH / women being respected
+R4-097|LIST|Joe:stand|women x2|3/3/3|H:C|kw,sub,swap|push|subline swaps per list item: OPPORTUNITIES -> PAY -> RIGHTS
+R4-098|CON+ARG|women group:stand|gold coin piles,gold coin,trophy,curtains|3/6/6|H:C P:L,R|kw,sub|cut,push|women on a stage among gold piles = 'property'; WOMEN WERE / considered property
+R4-099|Q+GOD|-|earth,God hands|1/1/2|P:C|-|cut,push|earth in space; God's hands close around it
+R4-100|Q|woman:back|crucifix,mountains|2/2/2|H:C|kw,sub|cut,push|woman from behind facing cross; WHY WOULD WOMEN / want to be Christian...
+R4-101|Q+PER|Joe:stand|women|3/3/3|H:C|kw,sub|cut,push|HOW COULD JOE HOPE / sub
+R4-102|EMO|woman:crouch|dark room|1/1/1|H:C|-|cut,push|dark grey grade, crouched figure (sadness template)
+R4-103|PER+ACT|Joe:read|chair,book,library|1/1/1|H:R|-|cut,push|Joe reading, right third; empty left for text
+R4-104|CLAIM|Joe:read|book|1/1/1|H:R|kw,sub,stack|push|ISRAEL & GOD / didn't invent the bride price builds in left space
+R4-105|CLAIM|Joe:read|book|1/1/1|H:R|stack|push|third line IT WAS ALREADY IN CULTURE added
+R4-106|CLAIM|Joe:read|book|1/1/1|H:R|stack|push|held
+R4-107|CON+ACT|king:stand|young man,gold pile,coin stack|1/3/3|H:L P:C,R|date|cut,push|palace with gold heap; coin stack in front of king
+R4-108|ACT+VERSE|king:stand|young man,gold,coin stack|3/3/3|H:L P:R|kw,sub,date|push|YOUNG MAN COULD PAY / sub
+R4-109|EMO+ACT|presenter:explain|scene|3/3/3|H:C|kw|freeze,push|presenter interrupt
+R4-110|EMO|presenter:think|scene|3/3/3|H:C|-|push|pose swap
+R4-111|CON+OBJ|donkey:stand|money bag,seller,table|3/3/3|H:R P:L|kw,sub|cut,push|analogy: donkey right fg, money bag left; YOU PAY FOR A DONKEY / BUT DO NOT GET TOLD NO
+R4-112|CLAIM|donkey|money bag|3/3/3|H:R P:L|kw,sub|push|held
+R4-113|CLAIM+PER|king:stand|young man,gold,bodies pile|3/4/4|H:L P:C,R|-|cut,push|pile of bodies prop at the feet
+R4-114|ACT+CLAIM|king:stand|young man,gold,warrior attacking|4/4/5|H:L P:C,R|-|push|attacking warrior pops in fg on 'murder'
+R4-115|EMO+PER|Saul:clawing|red sun glow|1/1/1|H:C|-|cut,push|red circle glow behind (scheming), back view
+R4-116|NUM+CAUSE|Saul:back|David,army line|2/2/2|H:L P:C|kw,sub,q|cut,push|over-shoulder pair; DAVID WILL NOT / Beat 100 Men?
+R4-117|CAUSE+PER+Q|Jacob:stand|town|2/1/1|H:C|kw,date|cut,push|new person intro on question
+R4-118|EMO+TIME|Jacob:stand|Rachel,Leah,hearts x2|1/2/5|H:C P:L,R|date|push|women slide in each side, hearts pop over heads on 'love'
+R4-119|EMO+CLAIM|Jacob:stand|Rachel,Leah,hearts|5/5/5|H:C P:L,R|-|push|hearts beat
+R4-120|PER+LIST|Achsah:stand|Rebekah|1/2/2|P:L,R|label,date|split|split screen 2 panels, each a woman + name tag + book ref
+R4-121|DIAL+VERSE|Achsah:stand|Caleb|2/2/2|H:L P:R|bubble|cut,push|quote bubble
+R4-122|DIAL+VERSE|Laban:arms open|Rebekah|2/2/2|H:L P:R|bubble|cut,push|bubble "I will go."
+R4-123|PER+VERSE|Joe:hands on face|library|1/1/1|H:C|kw|cut,push|DEUTERONOMY 22 title over head
+R4-124|EMO|Joe:hands on face|library|1/1/1|H:C|kw|push|held
+R4-125|EMO|Joe:hands on face|-|1/1/1|H:C|kw|push|held
+R4-126|CLAIM+VERSE|presenter:explain|church pews|1/1/1|H:C|-|cut,push|presenter centre between pews
+R4-127|LINK|presenter:explain|pews|1/1/1|H:C|-|push|held
+R4-128|VERSE+ACT|woman:stand|man,crowd fg,stones|1/2/3|H:C P:B|kw,sub,date|cut,push|BETROTHED VIRGIN / and a man sleeps with her; then crowd from behind + Brought out of the city
+R4-129|VERSE+CAUSE|woman:crouch|man,crowd|3/3/3|H:C P:B|stack,label|push|reason tags pop beside each figure: DIDN'T CRY FOR HELP (left), VIOLATED NEIGHBOR'S WIFE (right)
+R4-130|CAUSE|man:crouch|crowd|3/3/3|H:C|stack,label|push|held
+R4-131|CAUSE|woman:crouch|crowd|3/3/3|H:C|stack,label|push|held
+R4-132|CON+CAUSE|presenter:explain|-|1/1/1|H:L|kw,sub,stack,build|cut,push|grid board; LAW IS DIFFERENT / in the COUNTRY / IF YOU WERE IN THE TOWN / sub builds in right 2/3
+R4-133|CAUSE+CLAIM|presenter:point|-|1/1/1|H:L|kw,sub,stack,build|push|DIDN'T CRY OUT / it suggests there was consent / OR IT WAS PLANNED

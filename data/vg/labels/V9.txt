@@ -1,0 +1,122 @@
+# ID|types|hero|props|n|pos|text|cam|add
+V9-001|HOOK+NUM+PER|Noah:stand staff|ark,desert|2/1/1|H:R P:L|num,kw,sub|cut,pull|count-up 600 beside Noah; BUILDING A / SHIP; pull out to tiny ark in desert crater
+V9-002|HOOK+Q+GOD|-|God crown,ark,flood|2/1/1|P:C|q,kw,build|cut,push|God crown + WHY?; ark on flood + CHANGE HUMANITY / FOREVER builds per word
+V9-003|HOOK+NUM+LIST|-|3 slanted panels with circled 1 2 3|1/3/3|P:L,C,R|num|cut,push|3 diagonal strips with circled numbers (I24)
+V9-004|HOOK+CON|-|3 panels|3/3/3|P:L,C,R|kw|whip|START panel wipes in left, END panel wipes in right
+V9-005|HOOK|-|ark,flood|1/1/1|P:C|kw,build|cut,push|GETS / INTERESTING builds
+V9-006|HOOK+PER+CLAIM|presenter:think|earth globe,Marcus|1/3/3|H:L P:C,R|kw|freeze,cut,push|presenter; then presenter + water-covered globe + friend Marcus (3 cutouts row)
+V9-007|HOOK+Q|-|globe,cliff edge|1/1/1|P:C|-|cut,push|globe alone; cut to sea cliff edge
+V9-008|HOOK+ACT|giant:stand|army of creatures|1/2/2|H:C P:C|-|cut,push|giant (Nephilim) rises in front of army
+V9-009|CTA+LINK|presenter:shrug|army|2/3/3|H:C|-|freeze,push|presenter interrupt over darkened scene
+V9-010|LINK|presenter:explain|army|3/3/3|H:C|-|push|held
+V9-011|PER|Marcus:stand|lab,machines|1/1/1|H:C|kw,label|cut,push|big name box MARCUS over scientist in lab
+V9-012|PER+LIST+NUM|Marcus|3 doors with tags|1/1/3|P:L,C,R|label|cut,push|3 doors in lab with tags GLOBAL / LOCAL / STORY
+V9-013|LIST+CLAIM|-|3 doors,crowd heads fg|3/4/4|P:L,C,R,B|label|push|crowd heads rise in fg bottom
+V9-014|CON+Q|-|ark,sea|1/1/1|P:C|kw,build|cut,push|ark; HOW MUCH / WATER builds right
+V9-015|CON|-|ark|1/1/1|P:C|kw,swap|diss|sea dissolves to desert under the same ark; text swaps to ANY WATER / AT ALL
+V9-016|LIST+NUM|-|ark,sea|1/1/1|P:C|kw,sub,num|cut,push|tag VIEW 1 + GLOBAL FLOOD + sub
+V9-017|CLAIM|-|ark|1/1/1|P:C|kw,sub|push|held
+V9-018|LIST+NUM|-|cliff,coast|1/1/1|P:C|kw,sub,num|cut,push|VIEW 2 / LOCAL FLOOD + sub
+V9-019|CLAIM|-|cliff|1/1/1|P:C|kw,sub|push|held
+V9-020|CLAIM|-|cliff|1/1/1|P:C|kw,sub|push|held
+V9-021|LIST+NUM|-|hand holding ark,web lines|1/1/1|P:C|kw,num|cut,push|VIEW 3 / STORY VIEW: hand holding a small ark on dark bg with web lines
+V9-022|HOOK+CLAIM|-|hand,ark|1/1/1|P:C|kw|push|held (9 s)
+V9-023|CTA+LINK|presenter:point|door|2/2/2|H:L P:R|-|cut,push|grid: presenter left, ornate door right opens to show a scene
+V9-024|ACT+HOOK|Marcus:stand|ark,ladder,photo cards|2/2/1|H:L P:R|-|cut,push|6 cuts: Marcus at ark; real-photo cards (Nepal flood) pop
+V9-025|CTA+CLAIM|-|photo card|1/1/1|P:C|title|push|real-photo card + tilted black box PLEASE CONSIDER DONATING / Link in description
+V9-026|ACT+DIAL|-|-|0/0/0|-|-|cut|black beat (scene change)
+V9-027|ACT+PLACE|Marcus:back|ark crater,cliff|2/2/2|H:C P:R|-|cut,push|Marcus from behind, ark small in crater
+V9-028|PLACE|Marcus:back|ark|2/2/2|H:C|-|push|held
+V9-029|ACT|Marcus:back|ark|2/2/2|H:C|-|push|held
+V9-030|EMO|Marcus:back|ark|2/2/2|H:C|-|push|held (15 s same shot, low density)
+V9-031|ACT+EMO|Marcus:back|attackers,crowd fg|3/3/3|H:C P:L,B|-|cut,push|chaotic violence scene, crowd heads fg
+V9-032|CLAIM|Marcus:back|attackers,crowd|3/3/3|H:C|-|push|held
+V9-033|CLAIM|Marcus:back|attackers|3/3/3|H:C|-|push|held
+V9-034|VERSE|-|grid verse card|0/1/1|P:C|verse,date|rack,push|scene blurs; small grid verse card centre + ref chip
+V9-035|WORD+VERSE|-|verse card|1/1/1|P:C|kw,label|push|Hebrew word "chamas" box above card, meaning tag VIOLENCE below
+V9-036|ACT+PLACE|-|ark,ice mountains,sea|1/1/1|P:C|-|cut,pan|ark sails past ice peaks
+V9-037|ACT+EMO|Marcus:back|sea|1/1/1|H:C|-|cut,push|figure standing on water
+V9-038|PLACE+ACT|-|water wall edge,tiny figure|1/1/1|P:C|-|cut,push|huge flat water edge (wall), tiny figure on top
+V9-039|PLACE|-|water edge|1/1/1|P:C|-|push|held
+V9-040|CAUSE|-|water edge|1/1/1|P:C|-|push|held
+V9-041|CLAIM|-|water edge|1/1/1|P:C|kw,sub|push|THE FLOOD / HAD AN EDGE
+V9-042|LINK+NUM|-|water edge|1/1/1|P:C|num,label|push|small tag VIEW 2
+V9-043|LINK|-|water edge|1/1/1|P:C|kw,num|push|LOCAL FLOOD title
+V9-044|CLAIM|-|water edge|1/1/1|P:C|kw,num|push|held
+V9-045|PLACE+CLAIM|-|water edge|1/1/1|P:C|kw|push|held (8 s on same shot)
+V9-046|ACT|-|water edge|1/1/1|P:C|kw|push|held
+V9-047|ACT+PER|Marcus:back|rock,giants silhouettes|2/3/3|H:C P:T|-|cut,push|Marcus fg, giants on high rock
+V9-048|ACT|Marcus:back|rock,giants|3/3/3|H:C|-|push|held
+V9-049|PER+NUM|giants group|giant blurred fg|3/3/3|P:C|-|cut,push|crowd of giants; huge blurred giant in fg (scale)
+V9-050|ACT+SUM|giants|giant fg|3/3/3|P:C|-|push|held
+V9-051|PER+WORD|giant:stand|crouching giants,cliff|2/2/2|P:R|kw|cut,push|THE NEPHILIM title
+V9-052|PER+VERSE+SUM|giants|callback video card (THEY'RE STILL HERE),ref tag|2/3/4|P:L,R|kw,label|push|callback card of their earlier video slides in left (cross-promo); tag GENESIS 6
+V9-053|VERSE|giants|card|4/4/4|P:L,R|kw,label|push|held
+V9-054|ACT|giants crowd|-|1/1/1|P:C|-|cut,push|waiting crowd from behind
+V9-055|ACT+TIME|giant:stand|crowd|1/2/2|H:R P:C|-|push|giant rises fg right
+V9-056|ACT+PLACE|giants:back|women,crowd|2/3/3|P:C|-|push|women appear beside giants
+V9-057|LIST+NUM|-|outline numbers 1 2 3|0/0/0|P:C|num,label|cut,push|grid board: tag THE LOCAL FLOOD VIEW + outline numbers 1 2 3 (reason counter)
+V9-058|LIST+WORD|-|number 1|0/0/0|P:C|num,label|push|1 stays; black bar HEBREW WORD FOR "EARTH" IS GENERIC; "ERETZ" added
+V9-059|NUM|-|-|0/0/0|P:C|num,kw|push|2,500 TIMES slams
+V9-060|CON+OBJ|-|earth globe,dirt patch|0/1/2|P:L,R|label|push|globe pops on 'planet', dirt patch on 'dirt' (props named exactly)
+V9-061|CLAIM|-|globe,dirt|2/2/2|P:L,R|label|push|held
+V9-062|VERSE|-|-|0/0/0|P:C|verse|cut,push|verse text on same grid + orange ref
+V9-063|WORD+VERSE|-|-|0/0/0|P:C|verse|push|highlight on 'eretz'
+V9-064|WORD|-|-|0/0/0|P:C|verse|push|second highlight
+V9-065|VERSE|-|-|0/0/0|P:C|verse|cut,push|next verse
+V9-066|VERSE+NUM|-|number 2|0/0/0|P:C|verse,num|push|verse fades; outline 2
+V9-067|LIST+CLAIM|-|number 2|0/0/0|P:C|num,label|push|black bar SCRIPTURE DOESN'T ALWAYS MEAN "WHOLE WORLD"
+V9-068|CLAIM|-|number 2|0/0/0|P:C|num,label|push|held
+V9-069|VERSE|-|number 2|0/0/0|P:C|num,verse|push|verse line + orange ref under the bar
+V9-070|VERSE|-|number 2|0/0/0|P:C|num,verse,swap|push|verse swaps
+V9-071|VERSE+WORD|-|ark,sea|1/1/1|P:C|kw|cut,push|EVERYTHING title behind the ark
+V9-072|CLAIM|-|ark|1/1/1|P:C|kw|push|held
+V9-073|Q+CLAIM|-|ark|1/1/1|P:C|kw,sub|push|small black box DOES IT REALLY MEAN above
+V9-074|NUM+LIST|-|number 3|1/0/0|P:C|num|cut,push|grid: outline 3
+V9-075|LIST+CLAIM|-|number 3|0/0/0|P:C|num,label|push|bar SURVIVORS OF THE FLOOD
+V9-076|PER+LIST|giants|number 3|0/2/2|P:L,R|num,label|push|giant cutouts slide in from both lower corners
+V9-077|VERSE|giants|number 3|2/2/2|P:L,R|verse|push|verse + ref added
+V9-078|PER+VERSE|Jabal:stand|number 3|2/1/1|P:R|verse|push|giants swap out; Cain-line man slides in right; next verse
+V9-079|PER+EMO|scribe:write|desk,inkwell,scroll|1/2/2|H:L P:C|quote|cut,push|scribe at desk, thin caps thought line TOO BEAUTIFUL...
+V9-080|CLAIM+EMO|Noah:back|black void|0/1/1|H:C|-|cut,push|figure from behind rises in black
+V9-081|ACT|Noah:back|ark|1/1/2|H:C P:R|-|diss,push|bg fades in: ark beside him (bg reveal behind fixed hero)
+V9-082|ACT|Noah:back|ark|2/2/2|H:C|-|push|held
+V9-083|CLAIM|Noah:back|ark|2/2/2|H:C|-|push|held
+V9-084|LIST+WORD|-|ark,waves|2/1/1|P:C|-|cut,push|3 beats, 1 shot each: boat (device), water (judgment)
+V9-085|ACT+WORD|father:back|children x3,ark,waves|1/3/3|H:C P:L,R|kw|push|children rise in fg around the storyteller; SIN / RESCUE pop
+V9-086|CLAIM|father|children|3/3/3|H:C|kw|push|held
+V9-087|CON|father|children|3/3/3|H:C|kw,swap|push|SIN RESCUE swaps to NONE OF IT HAPPENED
+V9-088|LINK+NUM|father|children|3/3/3|H:C|kw,num|push|VIEW 3 / STORY VIEW
+V9-089|CLAIM|father|children|3/3/3|H:C|kw|push|held
+V9-090|CLAIM|father|children|3/3/3|H:C|kw|push|held
+V9-091|LIST+NUM|presenter:peek|outline number 1|3/0/0|P:C|num,label|cut,push|presenter pops top; then grid with tag THE STORY FLOOD VIEW + outline 1
+V9-092|LIST+CLAIM|-|number 1|0/0/0|P:C|num,label|push|bar GENESIS 1-11 READS DIFFERENTLY
+V9-093|LIST+PER|Abraham:stand|number 1|0/1/1|H:L|num,label,sub|push|Abraham cutout bottom-left + sub line
+V9-094|LIST+PER|Joseph:weep|number 1|1/1/1|H:L|num,label|push|figure swaps per named person (Abraham -> Jacob -> Joseph), same spot
+V9-095|LIST+CON|-|book,dead body|1/1/2|P:L,R|num,label|push|book pops top-left, dead body bottom-right (corner props)
+V9-096|LIST|-|book,body|2/2/2|P:L,R|num,label|push|held
+V9-097|CON|-|book,body|2/2/2|P:L,R|num|push|held
+V9-098|CLAIM|-|book,body|2/2/2|P:L,R|num|push|held
+V9-099|LIST+NUM|-|number 2|0/0/0|P:C|num,label|cut,push|outline 2 + bar THE STRUCTURE IS DELIBERATE
+V9-100|CLAIM|-|-|0/0/0|P:C|num,label|push|held
+V9-101|LIST+NUM|-|-|0/0/0|P:C|num,list,build|push|3 lines build one per number phrase: 7 CLEAN ANIMALS / 40 DAYS / 150 DAYS
+V9-102|CLAIM|-|-|0/0/0|P:C|num,list|push|held
+V9-103|CLAIM+NUM|-|number 3|0/0/0|P:C|num|push|outline 3
+V9-104|LIST+PER|-|number 3|0/0/0|P:C|num,label|push|bar NOAH BARELY EXISTS AS A PERSON
+V9-105|CON+PER|Abraham:stand|-|0/1/1|H:L|num,label|push|Abraham slides in left on his name
+V9-106|CON+PER|Abraham|Noah|2/2/2|P:L,R|num,label|push|Noah slides in right = compare pair either side of the text
+V9-107|LIST|Abraham|Noah|2/2/2|P:L,R|num,label|push|held
+V9-108|CLAIM|Abraham|Noah|2/2/2|P:L,R|num|push|held
+V9-109|CLAIM|Abraham|Noah|2/2/2|P:L,R|num|push|held (25 s same board)
+V9-110|CON+LINK|presenter:explain|black bg|0/1/1|H:C|-|cut,push|presenter on black
+V9-111|LIST+NUM+VERSE|-|circle 1,circle 2|0/2/2|P:L,R|num,date|cut,push|blurred desert; white number circles 1 and 2 pop; ref tag over 1
+V9-112|VERSE|-|circles|2/2/2|P:L,R|num,date|push|held
+V9-113|CTA|-|circles|2/2/2|P:L,R|num|push|held
+V9-114|VERSE|-|circles,verse card|2/3/3|P:L,R,C|verse|push|grid verse card slides up between circles
+V9-115|VERSE|-|circles,verse card|3/3/3|P:C|verse|push|held
+V9-116|WORD+VERSE|-|circles,verse card|3/3/3|P:C|kw,label|push|tag SYMBOLISES + Greek word "ANTITYPON" above the card
+V9-117|WORD|-|circles,card|3/3/3|P:C|kw,label|push|held
+V9-118|CLAIM|-|circles,card|3/3/3|P:C|kw|push|held
+V9-119|WORD+OBJ|-|wave icon|3/1/1|P:C|kw,sub|cut,push|wave icon centre + FLOOD WATER / PATTERN left
+V9-120|CON+WORD|-|wave icon|1/1/1|P:C|kw,sub,vs|push|BAPTISM / ACTION added right = word pair either side of the icon
+V9-121|LINK+NUM|-|wave,circles|1/2/2|P:L,R|num,date|cut,push|back to number circles

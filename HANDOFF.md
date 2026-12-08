@@ -1,4 +1,4 @@
-# HANDOFF — read this first (Status now = 2026-12-07, Muse handoff + competitor style locked)
+# HANDOFF — read this first (Status now = 2026-12-08, Visual Director Phase 2 engine built)
 
 > **MANDATORY AGENT PROTOCOL (START & END OF EVERY SESSION):**
 > 1. **START FIRST:** Always read this `HANDOFF.md` **before** doing any work.
@@ -9,6 +9,66 @@
 before every paid step and wait for a yes. Never paste API keys. **User rule: script & story come first (never force rigid time buckets onto a script); ask before any paid step or unrequested render.** New machine / other agent: `AGENT_START.md` first.
 
 ## Status now (this section wins over everything under "History")
+
+### Visual Director — Phase 2 BUILT (2026-12-08, owner said "Yes, start Phase 2")
+- **`app/director.py projects/<p> [--copy-assets] [--opening X]`**: script.md → plan.json + prompts.csv +
+  director/decisions.md (why each sentence got its hero, props, text device) + director/theme.json. Driven only by
+  `data/visual_grammar.json` + `data/vg/lexicon.json` (built by `data/vg/make_lexicon.py`: 109 objects, 30 people,
+  29 places, word → picture, reusing every image already in projects/*/assets = 0 credits). Deterministic.
+  Reads both script formats (=== ACT / --- CLUE lines, and ### Chapter + "- `s001` (SPK):" bullets).
+- **`app/density.py <plan>`** = new density gate (cutouts on screen, new per min, adds per held shot, empty sentences,
+  SFX, shots/min; real word times from voice/words.json). Calibrated: SFX = plan × 1.9 (engine adds cut/text sounds).
+- Test **`projects/why-jesus-prayed-director/`** (video #1 script, same scene split as v1 → cached voice reusable):
+  planfile 0 errors · density PASS: 3.5 cutouts on screen (v1 hand plan 1.24), 21.6 new/min (v1 7.8), 0 empty
+  sentences (v1 28), 62/75 held shots get 2–4 adds · resolve + layout 0 errors. 74 assets: 52 reused, **22 new prop
+  images needed** (prompts.csv; mostly icons: question mark, magnifier, key, name tag, praying hands, map card …).
+- Other scripts (test kit, `projects/demo-director-*`): tattoos video planfile 0 / layout 0, density 21.9 vs 22 in the
+  first 3 min (just under); the 1-minute "help Jesus" short fails on-screen (2.2 vs 2.5) — short single-sentence shots.
+- Known limits: hero choice is rule-based (pronoun "he" is not resolved; story shots use the chapter's main Bible
+  person); prop pictures are literal (lexicon) — abstract sentences get a type icon or nothing (no padding); no
+  stills/render made (owner rule). Not committed.
+- **Next:** owner reviews `projects/why-jesus-prayed-director/director/decisions.md` (+ makes the 22 new images, free in
+  Google Flow) → Phase 3 (retention/subscribe engine) → Phase 4 render compare. Ask before each.
+
+### Visual Director — Phase 1 DONE (2026-12-08): sentence → visual rule book from 10 refs
+- **`docs/VISUAL_GRAMMAR.md`** (readable) + **`data/visual_grammar.json`** (engine data): 1,182 sentences of 10 refs
+  (R1, R2, R3, R4, Ref A, V1 Solomon, V5 Jonah, V7 Jacob, V8 Suffering, V9 Noah; first 3 min + 2 windows of 3 min each),
+  3 frames per sentence looked at by eye. Per sentence type (21 types): cutouts on screen, new props, adds inside, text
+  devices, camera, hero position, examples + a recipe ("director_rules") and a "beat them" line. Also: targets, fixed
+  zones (hero-left / text-right / prop row / logo / top no-go), type detector hints, Phase-2 contract + gates.
+- Key numbers: refs 1.9 cutouts on screen (2.1 first 3 min), 14.8 new cutouts/min (16.3 first 3 min), 58 % of sentences
+  bring a new cutout, 9 % empty screens (full-page verses, lone figure). Ours v1: 1.54 / 4–5. **Targets: ≥ 2.5 on screen,
+  ≥ 18 new/min (22 first 3 min), 2–4 adds per held shot, 0 empty sentences, 30–35 SFX/min.**
+- New devices **K1–K17** locked in `reference/DEVICE_CATALOG.md` (storyboard desk recap, pause freeze, statement plaques +
+  ring, acronym tiles, distance ruler, cut-away window, body-part highlight, numbered reason board …). Style bible §11.
+- Owner add-on: character + prop **style per ref + prompt templates** in the JSON (`styles`) and MD §8 (base stays
+  `docs/STYLE_PROMPT_EXAMPLES.md`). Prop frequency list = what our library needs (drawn in OUR style).
+- Pipeline (re-runnable): `scripts/vg_sentences.py` → `scripts/vg_sheets.py` → labels `data/vg/labels/*.txt` →
+  `scripts/vg_build.py` (+ `data/vg/rules_handmade.json`) → `scripts/vg_doc.py`. Sheets: `data/vg/sheets/` (99).
+- Not done / next: **Phase 2 `app/director.py` — waiting for the owner's yes.** Nothing committed. export/agent_package
+  not yet updated with the new data.
+
+### NEXT BIG JOB (owner approved 2026-12-08): "Visual Director" engine — agent-proof, competitor+10
+Owner's words: understand the script's theme, decide the visual each sentence demands, MAXIMUM meaningful props with
+ZERO overlap, pro level, first 3–5 min must push the viewer to subscribe, engagement 100 %; and the mechanism must work
+the same when ANY agent runs it (brain in code + data + gates, not in the agent's judgment).
+- Self-review of video #1 (≈30 faults: 52/63 shots without a prop, tags on faces, text overlaps, text cut at top,
+  empty brown/grid boards, stack build bug "WAS GOD GOD", countdown stuck at 1, A/B vs 1/2 labels) → fix list in the
+  2026-12-08 chat; measured density: `docs/REF_DENSITY_REPORT.md` (720 ref frames + Demucs SFX: refs 2–3.7 cutouts on
+  screen, 10–30 new/min, 25–35 SFX/min; ours 1.54, 4–5, 26). Demucs env: `.venv-demucs/`, `scripts/sfx_count_demucs.py`,
+  `scripts/ref_density.py` (shots).
+- Plan: **Phase 1** rule book from 10 refs (Ref 1, 2, 3, 4, A + New folder V1 Solomon `1 (1)`, V5 Jonah `1 (5)`,
+  V7 Jacob `1 (7)`, V8 Suffering `1 (8)`, V9 Noah `1 (9)`): transcripts (faster-whisper) + frame at each sentence →
+  sentence type → visual (hero/pose, props named + count + position, text device, camera, SFX) → `data/visual_grammar.json`
+  + `docs/VISUAL_GRAMMAR.md`; lock any new device in DEVICE_CATALOG. **Phase 2** `app/director.py script.md` → plan.json
+  + prompts (theme pass, sentence pass, prop planner ≥2.5 on screen / ≥10 new per min / 2–4 props added inside each held
+  shot, no-overlap solver on real alpha outlines with fixed zones hero-left / text-right / prop row / logo + top no-go,
+  pace 10–12 shots/min first 3 min). Gates: planfile, layout (alpha), new density gate, render_qa + frame-sheet review.
+  **Phase 3** retention/subscribe engine (hook ≤5 s, 3 open loops, pattern change every 20–30 s, subscribe right after
+  the first big reveal ~2:30–3:30, engagement every 1.5–2 min). **Phase 4** re-plan video #1 with the same script
+  (voice cached = 0 credits), new prop images by the owner, compare with refs, render, self-review to 0 faults.
+- Package for other agents: FOR_ANY_AI_AGENT.md + export/agent_package updated with director.py, data, gates, scorecard,
+  and a test kit (sample script → expected plan).
 
 ### Latest (2026-12-06 — video #1 "Why Did Jesus Pray to God If He Is God?" planned, 11 min)
 - New logo `library/logo.png` ("Why In The Bible", old one = `library/logo_old_square.png`), top-right only, 16 % wide,

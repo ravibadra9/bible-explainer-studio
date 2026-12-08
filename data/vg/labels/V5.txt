@@ -1,0 +1,104 @@
+# ID|types|hero|props|n|pos|text|cam|add
+V5-001|HOOK+PER|Jonah:stand|storm|0/1/1|H:C|label,q|push|cold open dark storm; small name box JONAH, then thin caps line NOT FOR THE REASONS YOU PROBABLY THINK
+V5-002|HOOK+CLAIM|Jonah:stand|boat,waves,crowd city|1/1/2|H:L P:R|kw,sub|cut,split|boat in storm; Jonah close-up + MASTERFULLY / CRAFTED NARRATIVE; split shows city crowd
+V5-003|HOOK+LIST+PER|-|6 character figures with tags,cow|8/2/4|P:row|label,list,kw|cut,push|grid line-up of characters each with tag above + tag below (stereotype vs real); REBELLIOUS slam; sailors + God crown
+V5-004|LIST+PER|king:bow|sailors,God crown,cows|4/1/2|P:L,C|-|cut,push|list beat per shot: sailors, king bowing, cows
+V5-005|HOOK+NUM|-|bible|1/1/1|P:C|label,kw,num|cut,push|bible with label JONAH + MOST CRUCIAL PROPHET; giant 1 + SIMPLE REASON slam (number teaser)
+V5-006|HOOK+CLAIM+TIME|crowd|clouds|0/1/1|P:C|label|cut,push|tag THIS WEEK over crowd; crowd on clouds (heaven)
+V5-007|HOOK+CLAIM|Jonah:stand|ship,crowd,padlock,whale|2/3/3|H:L P:R|-|cut,push|5 cuts teaser montage; unlocked padlock icon = 'revealed'
+V5-008|CTA+HOOK|presenter:explain|padlock|2/2/2|H:L P:C|-|push|padlock stays fixed while scenes behind swap (fixed overlay + montage)
+V5-009|HOOK+LIST+NUM|-|4 chapter panels,prologue tag,fish icons|5/5/5|P:C|title,list|push|structure board: 4 slanted panels Chapter 1-4 with names, linked; camera drifts
+V5-010|CLAIM|-|chapter board|5/5/6|P:C|kw|push|HIDDEN MASTERPIECE slams over board
+V5-011|CON+CAUSE|Jonah:stand|ship,dock|1/2/2|H:L P:R|kw,sub|cut,push|MUCH / DARKER / laziness title behind Jonah left
+V5-012|CON|Jonah:stand|ship|2/2/2|H:L P:R|kw,swap|push|DARKER swaps to SCARIER
+V5-013|PER+ACT+PLACE|Jonah:stand|whale|1/2/0|H:L P:R|label|cut,push|underwater: Jonah + big cute fish; then place box NINEVEH alone
+V5-014|CON+PER|Jonah:stand|place box|1/2/2|H:C|label|push|Jonah rises in front of NINEVEH box
+V5-015|PER+VERSE|Jeroboam:stand|Jonah|2/2/2|H:L P:R|label|cut,push|two figures; black box 2 KINGS 14, then name box JEROBOAM II
+V5-016|PLACE+CLAIM|Jeroboam|map card,army rows|2/1/3|P:C,B|map|cut,push|map card rises in front of armies
+V5-017|PER+LIST|Jeroboam:stand|Jonah|2/2/2|H:C P:R|label,list|cut,push|word cloud of tags around king one per word (WICKED, FAITHLESS, UNDESERVING)
+V5-018|PLACE+ACT|-|map card|1/1/1|P:C|map|cut,push|map boundaries restore
+V5-019|GOD+CON|Jeroboam:stand|map,God crown|1/3/3|H:R P:L,C|title,swap|push|God crown + king flank the map; lower caption THROUGH THIS WICKED KING swaps to DESPITE THIS WICKED KING
+V5-020|ACT+CAUSE|Jonah:back|city crowd|0/2/2|H:C P:B|label|cut,push|grid flow: tag -> curved arrow -> tag (cause chain); then Jonah before a huge city crowd
+V5-021|VERSE|-|-|0/0/0|-|verse|cut,push|verse text over dark storm bg (white text on scene)
+V5-022|PLACE+GOD|-|map card,city|0/1/1|P:C|kw|cut,push|map card; then ASSYRIA giant word behind a city skyline (title behind)
+V5-023|EMO+PER|Jonah:weed-wrapped|-|1/1/1|H:C|-|cut,push|Jonah wrapped in seaweed, dark red bg
+V5-024|EMO|Jonah:tiny|darkness|1/1/1|H:C|-|cut,pull|tiny figure in black void (despair)
+V5-025|GOD+EMO|-|God crown glow|1/1/1|P:C|kw|cut,push|small glowing God emblem in darkness; THAT'S GOOD NEWS
+V5-026|CLAIM|-|God crown|1/1/1|P:C|kw|push|held
+V5-027|CLAIM+EMO|Jonah:weed-wrapped|-|1/1/1|H:R|kw|cut,push|big white caps text left of figure
+V5-028|CLAIM|Jonah|-|1/1/1|H:R|kw|push|held
+V5-029|LIST+PER|Jonah:stand|ship,darkness|2/1/1|H:R|-|cut,push|callback shot then tiny figure in dark
+V5-030|LIST+ACT|Jonah:weed|ship,sailors throwing,fish hand|1/2/2|H:C|kw,build|cut,push|list beats with giant stacked words building behind figure: STORM / A NEAR DEATH
+V5-031|LIST|Jonah:weed|-|2/2/2|H:C|kw,build|push|third word STOMACH added
+V5-032|CLAIM|Jonah:weed|stomach bg|2/2/2|H:C|kw|cut,push|backgrounds swap behind fixed figure+words
+V5-033|CON|Jonah:weed|-|1/1/1|H:C|kw|push|bg swaps again
+V5-034|CTA+LINK|-|whale|1/1/1|P:C|kw|cut,push|cute fish alone underwater
+V5-035|CTA+CLAIM|-|whale|1/1/1|P:C|kw,build|push|giant words build word by word around the fish: DON'T WAIT FOR THE BIG FISH (text behind prop)
+V5-036|GOD+LIST|-|whale,God crown in sea,hand with dice|1/1/2|P:C|kw|cut,push|list beat per shot: God crown rising from storm; hand casting dice (the lot)
+V5-037|GOD+LIST|Jonah:stand|God crown glow|1/2/2|H:C|-|cut,push|God emblem glows behind small Jonah
+V5-038|LIST+CLAIM|Jonah|picture card,list card|2/1/2|P:L,R|list,label|cut,push|grid board: framed picture card left; list card THE FISH: with 4 bullets builds right
+V5-039|ACT|Jonah:stand|whale,shore|1/1/2|H:C P:R|-|cut,push|fish close, then fish releasing Jonah on shore (top-down)
+V5-040|CLAIM+GOD|Jonah:stand|shore|1/1/1|H:C|kw,sub,stack|push|THE FISH OBEYS / GOD / BETTER THAN JONAH DID stack
+V5-041|CLAIM|sailor:write|ship,desk|1/1/2|H:C|kw|cut,push|writer at desk greyscale
+V5-042|LIST+SUM|Jonah|picture card|1/1/1|P:C|-|cut,push|tilted picture card of an earlier shot on grid (callback card)
+V5-043|LIST+GOD|-|picture card storm,God crown|1/2/2|P:C|-|cut,push|card 2: crown rises in the storm picture
+V5-044|LIST+ACT|-|card,hand,dice|1/2/2|P:C|-|cut,push|card 3: hand drops dice
+V5-045|LIST+ACT|Jonah|card whale,card shore|1/1/2|P:C|-|cut,push|picture card swaps per beat
+V5-046|LIST+CLAIM|sailors group|picture cards,soldier|2/3/3|P:L,C,R|-|cut,push|cards with figures standing on the grid in front of them (cutouts overlap card edges)
+V5-047|CLAIM+WORD|sailors|whale card,ship card|3/2/2|P:C|label|cut,push|tilted black box DRAMATIC IRONY over cards
+V5-048|CLAIM|writer:sit desk|dice,hand,thought bubble with fish|1/2/3|H:C P:R|bubble|cut,push|writer at desk; thought bubble with a fish picture pops
+V5-049|LINK|writer:sit|bubble,dice,hand|3/3/3|H:C|bubble|push|held
+V5-050|CTA+GOD|viewer figure:stand|God crown|1/2/2|H:C|label|cut,push|YOU figure, God emblem grows behind it
+V5-051|CON+PER|Jonah:stand|picture cards x2|2/2/2|P:C|plabel|cut,push|tilted picture card + caption bar JONAH PROFESSED FAITH; swaps to card JONAH TRIED TO ESCAPE GOD
+V5-052|CTA+GOD|viewer figure|God crown,Jonah|2/3/2|H:C|label|cut,whip|Jonah inside God emblem, whip-swap to YOU inside it
+V5-053|SUM+NUM|-|chapter board|5/5/6|P:C|kw|cut,push|structure board callback + MASTERPIECE
+V5-054|CLAIM+NUM|-|chapter board|6/5/5|P:C|kw|push|held
+V5-055|LIST+NUM|-|4 chapter tiles|4/4/4|P:L|list|cut,push|stacked CHAPTER 1-4 tiles; bullet notes pop right of tiles per spoken phrase
+V5-056|LIST|-|4 tiles|4/4/4|P:L|list,build|push|bullets build: A word from the Lord / A response / A great city / A judgement
+V5-057|WORD+HOOK|presenter:cheer|chapter tiles|4/5/5|H:C|list|freeze,push|presenter rises in front of the list
+V5-058|ACT+EMO|Jonah:weed|shore|1/1/1|H:C|kw,build|cut,push|tilted black boxes STINKING (top-left) and SOAKED (bottom-right) slide in with blur, either side of figure
+V5-059|WORD|Jonah:weed|shore|1/1/1|H:C|kw|push|held
+V5-060|ACT|Jonah:walk|tent shelter,city far|1/2/2|H:L P:L|-|cut,push|shelter prop slides in behind him on 'builds himself a shelter'
+V5-061|ACT|Jonah:stand|shelter|2/2/2|H:L|-|push|held
+V5-062|VERSE|-|-|0/0/0|-|verse|cut,push|verse page on soft sky bg
+V5-063|VERSE|-|-|0/0/0|-|verse|push|held
+V5-064|VERSE|-|-|0/0/0|-|verse|push|held
+V5-065|ACT+PLACE|Jonah:stand|shelter,city|2/2/2|H:R P:L|-|cut,pan|pan to the city
+V5-066|EMO+CAUSE|Jonah:close-up|shelter|2/1/1|H:C|-|cut,push|close-up face, shadow
+V5-067|EMO|Jonah:close-up|-|1/1/1|H:C|-|push|held
+V5-068|SUM+PER|Jonah:stand|shelter,city|2/2/2|H:R P:L|-|cut,pull|wide final picture
+V5-069|LIST+CON|Jonah:stand|shelter,city|2/2/2|H:R|list,build,red|push|3 tilted lines build one per phrase NOT PREACHING / NOT INTERCEDING / NOT PRAISING
+V5-070|EMO|Jonah:stand|shelter|2/2/2|H:R|-|push|text clears
+V5-071|CLAIM+SUM|Jonah:stand|picture card|1/2/2|H:L P:R|-|cut,push|grid board: Jonah left; callback picture card pops right
+V5-072|NUM+PLACE|Jonah:stand|distance ruler,place boxes West/East|3/3/4|P:row|num,map,label|cut,push|horizontal ruler between WEST (Joppa) and EAST (Nineveh) boxes; red bar grows 2,500 miles, blue bar 500 miles
+V5-073|EMO+CON|Jonah:stand|shelter,city|2/2/2|H:R|-|cut,push|held wide
+V5-074|CON|crowd:arms up|-|2/1/1|P:C|-|cut,push|crowd rejoicing close
+V5-075|ACT|crowd|-|1/1/1|P:C|-|push|held
+V5-076|ACT|crowd|-|1/1/1|P:C|-|push|held
+V5-077|CON|crowd|Jonah peeking|1/1/2|P:C,R|-|push|Jonah slides in at right edge
+V5-078|CON+EMO|crowd|Jonah|2/2/2|P:C,R|-|push|held
+V5-079|CLAIM|Jonah:stand|desert|1/1/1|H:L|-|cut,push|close, left third, empty right
+V5-080|CLAIM|Jonah:stand|desert|1/1/1|H:L|kw,stack,build|push|mixed-size stack builds in right space: JONAH WILL GO THROUGH / ANY AMOUNT OF / SUFFERING / TO AVOID WHAT GOD IS DOING
+V5-081|GOD|Jonah:stand|God crown|1/2/2|H:L P:R|stack|push|God emblem rises behind the text
+V5-082|VERSE+GOD+ACT|-|palm plant|0/1/1|P:L|verse|cut,push|verse page; palm tree grows in from left edge on 'plant'
+V5-083|EMO+ACT|Jonah:stand|palm,shelter,city|1/3/3|H:R P:L,R|verse|cut,push|palm now part of the scene (prop persists)
+V5-084|ACT|Jonah:stand|palm,shelter|3/3/3|H:R|-|push|held
+V5-085|EMO|Jonah:stand|palm,shelter|3/3/3|H:R|-|push|held
+V5-086|EMO|Jonah:stand|shelter,palm|2/2/2|H:C|-|cut,push|closer crop
+V5-087|GOD|Jonah:stand|God crown|2/3/3|H:C P:T|-|push|God emblem rises behind (blurred then sharp)
+V5-088|VERSE+GOD|-|-|0/0/0|-|verse|cut,push|verse page
+V5-089|OBJ+NUM|-|palm trunk,worm|1/2/2|P:C|-|cut,push|tiny worm pops at the trunk (hero = tiny prop)
+V5-090|ACT+GOD|-|worm,palm,sun|2/1/1|P:C|-|cut,push|3 quick beats: worm, palm withers, sun
+V5-091|ACT|-|sun|1/1/1|P:C|-|push|hot white sun, heat grade
+V5-092|EMO|Jonah:sit|shelter|2/2/2|H:C|-|cut,push|held
+V5-093|EMO|Jonah:stand|shelter|2/2/2|H:L|-|push|held
+V5-094|VERSE|-|-|0/0/0|-|verse|cut,push|verse page held (verse run ~30 s, low density)
+V5-095|VERSE|-|-|0/0/0|-|verse|push|held
+V5-096|VERSE+EMO|-|-|0/0/0|-|verse|push|held
+V5-097|EMO+GOD|Jonah:lie in sand|shelter,city,God crown|0/2/3|H:C P:T|-|cut,push|prostrate figure; God emblem rises on 'God speaks'
+V5-098|VERSE+DIAL|-|-|0/0/0|-|verse|cut,push|verse page
+V5-099|VERSE|-|-|0/0/0|-|verse|push|held
+V5-100|LINK|-|-|0/0/0|-|verse|push|held
+V5-101|VERSE+GOD|-|-|0/0/0|-|verse|cut,push|next verse page
+V5-102|VERSE|-|-|0/0/0|-|verse|push|held
+V5-103|VERSE+Q|-|-|0/0/0|-|verse|cut,push|next verse page

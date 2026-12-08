@@ -1,0 +1,143 @@
+# ID|types|hero|props|n|pos|text|cam|add
+V7-001|HOOK+PER|Jacob:stand|roadmap of arcs (yellow cards),map pins,connectors,figures on cards|6/3/3|H:C P:row|title,label,kw|track,push|camera travels along roadmap ARC 1 -> FLIGHT #1 -> ARC 2 -> ARC 3; then JACOB title behind the figure
+V7-002|HOOK+CLAIM|-|framed picture,crowd fg,ray burst|2/3/3|P:C,B|kw|push,pull|frame-in-frame: crowd from behind watching a framed picture on ray-burst; MASTERPIECE title above
+V7-003|CLAIM|-|framed picture,crowd|3/3/3|P:C,B|kw|pull|pull out, crowd fills
+V7-004|HOOK+LIST|Jacob:walk|figures group,desert,silhouette|3/1/1|H:C|kw|cut,push|5 cuts, one per list word (deception, intrigue, politics, journeys, locations, symbols); silhouette figure
+V7-005|HOOK+TIME+NUM|presenter:explain|silhouette,picture cards x2,God hand pointing|2/3/3|H:C P:L,R|label,num|cut,push|presenter beside silhouette; tilted picture cards + black tag 20+ YEARS; hand from sky points
+V7-006|HOOK+CLAIM|-|drawing paper,pen hand,book,paper note|2/3/4|P:C|kw,label|cut,push|desk: hand drawing the scene on paper, book, note Literary structure added
+V7-007|CTA+LINK|presenter:explain|desk props|3/4/4|H:L|kw|freeze,push|presenter rises left
+V7-008|CLAIM+OBJ|-|paper Film Review,hand with pen|2/2/2|P:C|label|cut,push|paper sheet titled Film Review being written
+V7-009|HOOK+EMO|-|paper,sad face icon|2/1/1|P:C|kw|cut,push|STORY OF; sad mask face icon on soft bg
+V7-010|HOOK+CLAIM|Jacob:stand|sad face,Esau,crowd|1/2/1|H:R P:L|kw|cut,push|brothers close; crowd + OUR STORIES
+V7-011|CTA|presenter:point|crowd,subscribe button + cursor|1/2/3|H:L P:R|cta|freeze,push|presenter rises; red SUBSCRIBE button with cursor click
+V7-012|CTA|viewer figure:cool|jungle,video thumbnails wall|1/1/1|H:C|label|cut,push|YOU figure with sunglasses; bg swaps to grid of video thumbnails (channel promise)
+V7-013|CTA+GOD|presenter:point|TV with thumbnails,5 stars|1/2/3|H:L P:C|-|cut,push|TV prop on wall, star rating pops under it (5 stars)
+V7-014|PLACE+TIME|presenter:walk back|ray burst,city|2/1/1|H:C|date,label|cut,push|presenter walks into ray burst, then into colour-washed town; small place+date title CANAAN, ~2000BC
+V7-015|PER+TIME+NUM|Rebekah:stand|tent fg,city|0/2/2|H:L|num,kw|cut,push|dip to black; woman framed by tent fg; 20 YEARS
+V7-016|ACT+PER|Rebekah:hands on belly|city|1/1/1|H:C|num|cut,push|close-up
+V7-017|NUM+OBJ|Rebekah|red circle with twins|1/1/2|H:L P:R|-|push|red circle prop slides in from right edge
+V7-018|ACT+EMO|-|twins in womb icon,red ray burst,arrows|1/2/2|P:C|-|cut,push|twins icon on red ray burst with fighting arrows
+V7-019|VERSE|-|-|0/0/0|-|verse|cut,push|logo sting then verse page GENESIS 25:22
+V7-020|WORD+VERSE|-|-|0/0/0|-|verse|push|one word of the verse bolded, rest greyed
+V7-021|CLAIM|-|-|0/0/0|-|verse|push|held
+V7-022|EMO+DIAL|Rebekah:hold belly|city|1/1/1|H:C|-|cut,push|close
+V7-023|GOD+DIAL|Rebekah|God crown|1/2/2|H:C P:L|verse|push|God emblem slides in from top-left; verse ref appears right
+V7-024|VERSE+GOD|Rebekah|God crown|2/2/2|H:L P:L|verse,build|push|verse text builds word by word at right
+V7-025|VERSE|Rebekah|God crown|2/2/2|H:L|verse,build|push|continues building
+V7-026|VERSE|Rebekah|-|1/1/1|H:L|verse|push|held
+V7-027|VERSE|Rebekah|-|1/1/1|H:L|verse|push|held
+V7-028|CLAIM+SUM|Rebekah:stand|Esau ghost,Jacob ghost|1/2/2|H:C P:L,R|-|push|faint ghost figures of the grown twins fade in either side
+V7-029|CLAIM|Rebekah:stand|roadmap arcs row|1/3/4|H:C P:B|-|push|mini roadmap of arcs rises from bottom (the whole story preview)
+V7-030|VERSE|Rebekah|roadmap|4/4/4|H:C P:B|-|push|held
+V7-031|TIME+LIST|presenter:explain|Rebekah|1/2/2|H:R P:L|label,swap|push|black box GENESIS 25 swaps to 35; tags chaotic / painful / deceptive pop around (word cloud)
+V7-032|PER+CTA|presenter:explain|Rebekah|2/2/1|H:R P:L|-|push|held
+V7-033|ACT+EMO|Rebekah:stand|womb window with twins|1/2/2|H:C|-|cut,push|womb cut-away circle on belly shows twins
+V7-034|ACT+EMO|Rebekah|womb window|2/2/2|H:C|-|push,shake|twins kick inside, shake
+V7-035|ACT|-|white flash|0/0/0|-|-|diss|white blank beat (birth transition)
+V7-036|PER+OBJ|-|red baby (Esau)|1/1/1|P:C|-|push|red hairy baby drops in from top
+V7-037|CLAIM+PER|presenter:explain|figures,red cloth|3/3/3|H:C|-|freeze,push|presenter in front of greyed scene, red cloth accent prop
+V7-038|CLAIM+WORD|presenter:explain|figures|3/3/3|H:C|-|push|held
+V7-039|WORD+DIAL|presenter:explain|figures|3/1/1|H:C|kw|push,cut|INVISIBLE INK title behind presenter; cut to Esau with bow
+V7-040|DIAL+VERSE|Esau:angry|bow,tent fg|1/1/1|H:C|quote,build|push|quote text builds word by word above head
+V7-041|ACT+PER|Esau:angry|staff,tent|1/1/2|H:C|quote,date|push|Isaac's staff enters from left edge (implied off-screen father)
+V7-042|ACT+EMO|Esau:angry|staff,tent|2/2/2|H:C|quote,date|push|held
+V7-043|DIAL+VERSE|Esau:angry|-|1/1/1|H:L|quote,build,date|cut,push|new quote builds right of him with ref
+V7-044|DIAL+VERSE|Esau:angry|-|1/1/1|H:L|quote|push|held
+V7-045|ACT+PER|Rebekah:peek|tent fg|1/1/1|H:L|-|cut,push|woman peeks behind tent edge (eavesdrop)
+V7-046|CLAIM+CTA|presenter:explain|tent edge|1/1/1|H:C|-|cut,push|presenter close, comedy aside
+V7-047|WORD|presenter:explain|-|1/1/1|H:C|-|push|held
+V7-048|ACT+DIAL|Rebekah:peek|Jacob|1/1/2|H:R P:L|-|cut,push|Jacob slides in left
+V7-049|ACT+PLACE|Jacob:stand|Rebekah|2/2/2|H:L P:R|-|push|held
+V7-050|LIST+EMO|Jacob:stand|desert|1/1/1|H:C|-|cut,push|lone figure, single slow push (list told over one hold, low density)
+V7-051|LIST|Jacob:stand|desert|1/1/1|H:C|-|diss|bg dissolves to new desert behind the same figure (fixed hero + bg swap)
+V7-052|LIST|Jacob:stand|desert|1/1/1|H:C|-|push|held
+V7-053|EMO|Jacob:stand|desert|1/1/1|H:C|-|push|held
+V7-054|SUM|Jacob:stand|desert|1/1/1|H:C|-|push|held
+V7-055|SUM|Jacob:stand|desert|1/1/1|H:C|kw,build|push|thin caps line builds word by word THE DECEIVER IS ON THE RUN
+V7-056|LINK+NUM|-|roadmap arcs,map pin,figures|0/3/3|P:C|title,label|cut,track|logo sting; camera flies onto roadmap to pin FLIGHT #1 between ARC 1 and ARC 2
+V7-057|PLACE+CLAIM|Jacob:stand|roadmap,pins,figures on arcs|3/3/6|H:L P:R|title|track,pull|pull back: Jacob big left, roadmap row right
+V7-058|CLAIM|Jacob:stand|roadmap|6/6/6|H:L P:R|title|push|held
+V7-059|CLAIM|Jacob:stand|roadmap|6/6/6|H:L P:R|title|pan|camera travels along roadmap to ARC 3
+V7-060|PLACE+EMO|Jacob:stand|desert|6/1/1|H:C|-|diss,push|roadmap dissolves into tiny Jacob in wide desert canyon
+V7-061|PLACE|Jacob:stand|desert|1/1/1|H:C|label|push|small place label BETHEL top-left
+V7-062|ACT|Jacob:lie down|stones|1/2/2|H:C P:R|label|push|pose swap stand -> sleeping; stones prop beside; warm grade
+V7-063|ACT+GOD|Jacob:sleep|light,ladder,angels|1/2/2|P:C|-|diss,push|dream: white flash dissolves into ladder with tiny angels (I28 power reveal)
+V7-064|ACT+GOD|-|ladder,angels|2/2/2|P:C|-|push|angels move up/down
+V7-065|GOD|-|ladder,angels|2/2/2|P:C|-|push|God shown only as light at top (no face)
+V7-066|VERSE+GOD|Jacob:sleep close-up|ladder,dark verse box|2/3/3|H:L P:R|verse|cut,push|dark rounded verse box top-left over the dream scene
+V7-067|VERSE|Jacob:sleep|verse box|3/3/3|H:L|verse|push|held
+V7-068|VERSE|Jacob:sleep|verse box|3/3/3|H:L|verse|push|held
+V7-069|VERSE|Jacob:sleep|verse box|3/3/3|H:L|verse|push|held
+V7-070|ACT+EMO|Jacob:wake|stones|0/1/1|H:C|-|cut,diss|white flash then waking pose
+V7-071|DIAL+GOD|Jacob:stand|stones|2/2/2|H:C|-|push|held
+V7-072|ACT+PLACE|Jacob:stand|stone pillar,bubble|2/2/3|H:C P:R|bubble|push|stones become a pillar; bubble 'This is Bethel'
+V7-073|LINK+CTA|Jacob:stand|pillar,bubble|3/3/2|H:C P:R|bubble|push|held
+V7-074|LINK+SUM|Jacob:stand|pause bars icon,pillar|2/3/3|H:C|-|freeze|scene freezes grey with a big PAUSE icon (pause the story)
+V7-075|SUM+CLAIM|Jacob|paused print,hand with pen|2/2/3|P:C|-|pull|frozen frame becomes a print on a wooden desk; hand with marker enters
+V7-076|SUM+LIST|-|prints on desk,hand pen|3/3/3|P:C|-|pan|camera slides along desk to earlier scene prints (recap via storyboard)
+V7-077|SUM+LIST|-|prints,hand|3/3/3|P:C|date|pan|next print; back to paused print
+V7-078|CLAIM+WORD|-|print,hand pen,black tag|3/3/4|P:C|label|push|hand writes black tag ROCK BOTTOM on the print
+V7-079|CLAIM|-|print,hand,tags|4/5/5|P:C|label|push|second tag PUNISHMENT
+V7-080|CLAIM+Q|-|print,hand,tags|5/5/6|P:C|label|push|third tag REPERCUSSIONS (annotation build 1 per phrase)
+V7-081|GOD+SUM|-|dream print,verse box,hand|3/3/3|P:C|verse|pan|slide to dream print
+V7-082|GOD+CLAIM|-|God emblem stamp,prints,hand|3/3/3|P:C|-|pan|round God emblem badge on the desk between prints
+V7-083|EMO+CLAIM|presenter:explain|prints,hand|3/3/3|H:L|-|pan,freeze|presenter rises left in front of desk
+V7-084|GOD+TIME|Jacob:stand|Laban,stones,God light|3/3/3|H:C P:L,R|-|cut,push|God light glows top-left (no face)
+V7-085|ACT+PLACE|Jacob:stand|river,reeds|2/1/1|H:C|-|cut,push|close-up at river
+V7-086|EMO+TIME|Jacob:close-up|river|1/1/1|H:C|-|push|held
+V7-087|PLACE+ACT|Jacob:walk|plain|1/1/1|H:C|-|cut,push|logo sting then lone figure wide
+V7-088|PER+ACT|Jacob|army of 400,Esau hand|1/1/2|P:C|-|cut,push|army grid, then Esau's hand on bow in fg
+V7-089|NUM+PER|Esau:bow|army|2/2/2|H:L P:C|kw,num|push|400 MEN title behind army
+V7-090|TIME+NUM|Jacob:fg right|Esau,army|3/3/3|H:R P:L|num,label|push|Jacob in fg right; black tag 20 YEARS
+V7-091|SUM|Jacob:fg|callback picture card tilted|3/4/4|H:R P:L|date|push|callback picture card flies in left (old scene) = memory
+V7-092|SUM+EMO|Jacob:fg|picture cards x2|4/4/2|H:R P:L|date|push|second callback card swaps; push into Jacob
+V7-093|EMO|Jacob:worried|canyon|2/1/1|H:C|-|cut,push|close-up
+V7-094|ACT+NUM|Jacob:stand|tents x2|1/3/3|H:C P:L,R|-|cut,push|two tents slide in either side on 'two camps'
+V7-095|ACT+CAUSE|Jacob|tents,red splat|3/4/4|H:C P:L,R|-|push|red paint splat over left tent = attack (abstract violence)
+V7-096|ACT+LIST|Jacob|tents,splat,sheep waves,Esau|4/5/5|H:C P:L,R|-|push|sheep slide in bottom, then Esau rises right
+V7-097|ACT|Jacob|army,sheep,wives fg|3/3/4|P:C,B|-|cut,push|army bg; family heads rise in fg bottom
+V7-098|LIST+SUM|Esau far|army,family heads fg|3/3/3|P:C,B|-|push|held, slow push
+V7-099|EMO+PER|Jacob:fg right|army,family heads|3/4/4|H:R P:C,B|-|push|Jacob slides in fg right
+V7-100|SUM+GOD|Jacob:fg right|callback picture card (Bethel)|2/3/3|H:R P:L|verse|cut,push|tilted callback card of the dream on left
+V7-101|SUM|Jacob:fg|card,Laban holding lamb|3/3/3|H:R P:L|-|push|second figure (labour years) slides in left edge
+V7-102|CON+EMO|Jacob:hold lamb|card,family heads|3/3/3|H:L P:R|-|cut,push|Jacob holding lamb close, card behind
+V7-103|PER+WORD|Jacob:hold lamb|card|3/3/3|H:C|kw,sub|rack,push|bg darkens; JACOB left + THE DECEIVER / THE HEEL GRASPER right (name meaning)
+V7-104|PER+ACT|Esau:walk|army,family heads|3/2/2|H:C P:B|-|cut,push|Esau steps forward from the army
+V7-105|EMO+CTA|Esau:stand|army|2/2/2|H:C|-|push|held (tension hold ~12 s, no text)
+V7-106|CLAIM|Esau|army|2/2/2|H:C|-|push|held
+V7-107|CLAIM|Esau|army|2/2/2|H:C|-|push|held
+V7-108|CLAIM+Q|Esau|army|2/2/2|H:C|-|push|held
+V7-109|LINK|presenter:peek|Esau,army|2/3/3|H:L P:C|-|push|presenter peeks in from left edge
+V7-110|Q+SUM|presenter:think|Esau,army,Jacob fg|3/3/4|H:L P:C,R|-|push|Jacob rises fg right -> presenter, Esau, Jacob = 3 layers
+V7-111|Q+TIME|presenter|Jacob,Esau|4/0/0|-|-|cut|dip to black on 'Night falls' (I29)
+V7-112|ACT|Jacob:stand|river,camp far|1/1/1|H:C|-|cut,push|grey night tint
+V7-113|ACT+EMO|Jacob:stand|river|1/1/1|H:C|-|pull|pull out, alone
+V7-114|ACT+PER|Jacob:wrestle|stranger,pause icon|1/2/2|H:C|-|cut,freeze|wrestling pose pair, then freeze grey + pause icon
+V7-115|LINK|-|paused frame|2/2/2|P:C|-|pull|frame becomes print on desk
+V7-116|CLAIM|-|print,hand pen,tag|2/2/3|P:C|label|push|hand writes tag WHO HE IS
+V7-117|CLAIM|-|print,hand,tags|3/4/4|P:C|label|push|tag NO DESCRIPTION
+V7-118|LIST|-|print,hand,tags|4/5/6|P:C|label|push|tags NO SETUP, NO WARNING added one per phrase
+V7-119|ACT|presenter:explain|print,tags|6/7/7|H:L|label|freeze,push|presenter rises over the annotated print
+V7-120|CTA+LINK|presenter:explain|print|7/7/7|H:C|label|push|held
+V7-121|Q+PER|presenter:explain|mystery silhouette with ?|2/2/2|H:L P:R|emote|cut,push|grid: black silhouette with ? on chest = unknown man
+V7-122|WORD+VERSE|presenter:explain|silhouette|2/2/2|H:L P:R|quote|push|presenter leaves; quote tag "A MAN"
+V7-123|ACT|Jacob:wrestle|stranger,river|2/2/2|H:C|-|cut,push|wrestle scene, then white flash
+V7-124|ACT|Jacob:wrestle|stranger|0/2/2|H:C|-|diss,push|white flash back into scene
+V7-125|ACT|Jacob|stranger hand on hip|2/2/2|H:C|-|cut,push|extreme close-up on the hip, grey
+V7-126|ACT+CLAIM|presenter:explain|hip red highlight|2/3/3|H:L P:R|-|push|hip turns red (colour highlight of injured spot); presenter rises
+V7-127|VERSE+DIAL|-|-|0/0/0|-|verse|cut,push|verse page
+V7-128|VERSE+DIAL|-|-|0/0/0|-|verse,swap|push|verse line swaps to Jacob's reply, zoom in
+V7-129|ACT+EMO|Jacob faint|grasping hands x2|0/3/3|P:L,R|-|cut,push|two big hands reach in from both sides over faded Jacob (grabbing)
+V7-130|CLAIM|-|hands|3/3/3|P:L,R|-|push|held
+V7-131|CON|-|hands|3/3/3|P:L,R|-|push|held
+V7-132|CON|-|hands|3/3/3|P:L,R|-|push|held
+V7-133|CON+GOD|-|hands,light from top|3/3/3|P:L,R|-|push|light glows from top
+V7-134|GOD+ACT|-|hands,God crown glow|3/3/3|P:C|-|push|God emblem glows between the hands
+V7-135|GOD+EMO|-|hands,God crown|3/3/3|P:C|-|push|held
+V7-136|DIAL+PER|Jacob:close-up right|God crown faint,bubble|1/2/3|H:R P:L|bubble|cut,push|Jacob fg right; God emblem faint left; bubble Ya'akov pops
+V7-137|WORD+DIAL|Jacob|God crown,bubble|3/3/3|H:R P:L|bubble,sub|push|meaning sub line appears in the bubble (Heel-grabber, Deceiver)
+V7-138|WORD|Jacob|bubble|3/3/3|H:R|bubble|push|held
+V7-139|DIAL|Jacob|bubble|3/3/3|H:R|bubble,swap|push|bubble text swaps to I am Jacob
+V7-140|EMO|Jacob|bubble|3/3/3|H:R|bubble|push|held
+V7-141|EMO+CLAIM|Jacob|bubble|3/3/3|H:R|bubble|push|held
+V7-142|DIAL+VERSE+WORD|Jacob|stranger fg left,verse bubble|3/3/3|H:R P:L|bubble,verse|cut,push|stranger fg left; bubble holds the verse with ref (verse-in-bubble)

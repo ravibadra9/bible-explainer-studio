@@ -1,0 +1,121 @@
+# ID|types|hero|props|n|pos|text|cam|add
+V1-001|HOOK+PER|Solomon:stand|-|0/0/1|H:C|kw,sub,build,title|push,pull|giant title scale-down KING / SOLOMON, figure rises behind title, tagline builds word by word MOST SUCCESSFUL man TO EVER LIVE
+V1-002|HOOK+LIST|Solomon:stand|gold frame card,money bag,wives group,soldiers group|1/3/4|H:L P:R|list,plabel|cut,push|list build: icon + black label pairs pop per phrase (MORE WEALTH, MORE WIVES, MORE POWER)
+V1-003|HOOK+PER+Q|David:point|Solomon in circle,curved arrow|2/2/1|H:L P:R|label,kw,sub|cut,push|curved arrow from David to Solomon (circled) + tag King David + The 10TH SON; then presenter aside
+V1-004|Q+HOOK|Solomon:stand|-|1/1/1|H:C|kw,sub,build|cut,push|What was his / SECRET word slam behind figure (title behind character)
+V1-005|HOOK+CTA|presenter:explain|preview cards (pixelated)|1/2/2|H:L P:C|title,label|cut,push|'In this video' preview montage of blurred chapter cards (tease)
+V1-006|HOOK+NUM|-|preview card 120,000|2/1/1|P:C|title,num|cut,push|teaser cards with big numbers, pixelated
+V1-007|HOOK+LIST+NUM|-|3 phase cards on scroll|3/3/3|P:L,C,R|num,list|cut,push|3 slanted cards Phase 1/2/3 fly in around a scroll
+V1-008|LIST+CLAIM|presenter:explain|phase cards|3/4/4|H:C P:L,R|num|freeze,push|presenter rises in front of the cards
+V1-009|CLAIM|presenter:point|phase cards|4/4/4|H:C|num|push|held, pose swaps
+V1-010|LIST|-|scroll,phase card 1,phase card 2,phase card 3|2/2/2|P:L,R|num,label|whip,cut|3 quick shots, one card per spoken word (Power, money, love), whip between
+V1-011|CLAIM+HOOK|presenter:think|sky|1/1/1|H:C|-|cut,push|presenter on sky bg
+V1-012|CON+LIST|presenter:explain|-|1/1/0|H:R|vs|whip,split|split screen panels slide in: WISE | then GOOD vs UNWISE (green / pink halves)
+V1-013|CON|Solomon:stand|-|1/1/1|H:C|vs,kw,sub|cut,push|letterbox; EXAMPLE/To follow left, MISTAKE/To avoid right of figure
+V1-014|CTA+HOOK|presenter:explain|3 stacked cards|1/1/4|H:L P:R|label|push|3 cards cascade in on the right (money, power, love)
+V1-015|CTA|presenter:stand|subscribe card,hill|1/2/2|H:C P:T|cta,kw|cut,push|SUBSCRIBE big word + channel subscribe UI card
+V1-016|CTA|presenter:stand|subscribe card|2/2/1|H:C P:T|cta,kw|push,cut|then channel logo sting
+V1-017|LINK+NUM|Solomon:stand|scroll,phase card 1|1/3/3|H:C P:L,R|num|cut,push|chapter card: Solomon in front of scroll + POWER card + Phase 1
+V1-018|PER+WORD|Solomon:stand scepter|arc frame|1/1/1|H:R|kw,sub,build|cut,push|THE / KING builds left of figure in arc frame
+V1-019|CTA+CLAIM|viewer figure:stand|tags x2|1/2/3|H:C P:L,R|label|cut,push|YOU figure + tags either side: Leader of a nation / Behind the steering wheel
+V1-020|CTA+CLAIM|viewer figure:stand|tags|3/3/3|H:C P:L,R|label|push|held
+V1-021|CTA|viewer figure:stand|tags|3/3/3|H:C P:L,R|label|push|held
+V1-022|CON+PER|Solomon:stand|women x2,throne room,goblet,idol|3/5/5|H:L P:R|kw,sub,vs|split|split: JUSTICE (small 'Masterful ruler of' above) left; MISCONDUCT panel slides in right with wives/gold idol
+V1-023|CLAIM|Solomon:stand|pyramid hill|1/1/1|H:C|-|cut,push|small figure, wide
+V1-024|LIST+NUM|-|number tiles 1-7,1-3|5/7/3|P:C|num,label|cut,push|black number tiles pop 0.2 s apart under tag Good use of power; then 3 tiles Bad use of power
+V1-025|CTA|presenter:explain|-|1/1/1|H:C|-|cut,push|'grab pen and paper' aside
+V1-026|CTA|presenter:think|-|1/1/1|H:C|-|push|pose swaps ~1 s
+V1-027|LIST|presenter:cheer|-|1/1/1|H:C|-|push|pose per list word
+V1-028|LINK+TIME|-|number circles 1-7|1/0/7|P:C|title,num|whip,cut|whip down; title The Good on gold; number circles grid
+V1-029|NUM+PER|Solomon:stand|number circles 1-9|9/10/10|H:R P:L|num,title|push|number grid, item 1 lights, black lower title bar MERCY WITH STEEL / Good number one
+V1-030|PER+ACT|Adonijah:crown self|Joab,Solomon,crown|3/2/2|H:C P:T|label|cut,push|crown descends onto head; tilted tag Crowning himself as king
+V1-031|PER+ACT|Joab:sword|-|1/1/1|H:C|label|cut,push|figure rises; name tag Joab
+V1-032|PER|Abiathar:stand|Joab|1/2/2|H:R P:L|label|push|second figure slides in + tag Abiathar
+V1-033|ACT+WORD|Solomon:stand|Joab,Abiathar|3/3/3|H:C P:L,R|kw,sub,label|push|TREASON slams with motion blur, then MANAGEMENT below
+V1-034|ACT+EMO|Solomon:stand|Adonijah,palace|1/2/2|H:L P:R|-|cut,push|brother rises at right, cowering
+V1-035|DIAL+LINK|presenter:explain|-|1/1/1|H:C|-|cut,push|presenter aside
+V1-036|VERSE+DIAL|-|-|0/0/0|-|verse|cut,push|plain grid page: quote text centred + small ref (minimal verse style)
+V1-037|VERSE|-|-|0/0/0|-|verse|push|held
+V1-038|VERSE|-|-|0/0/0|-|verse|cut,push|second quote page Ecclesiastes
+V1-039|CLAIM+PER|Solomon:stand|hills|0/1/1|H:C|-|cut,push|small figure top of green hills (muted)
+V1-040|EMO|Solomon:stand|hills|1/1/1|H:C|-|push|held, slow
+V1-041|EMO+CLAIM|Solomon:stand|hills|1/1/1|H:C|-|push|held (reflective section, low density on purpose)
+V1-042|CLAIM|presenter:explain|-|1/1/1|H:C|-|cut,push|presenter aside
+V1-043|WORD|Solomon:hold cup|-|1/1/1|H:C|kw|cut,push|figure rises; HEDONIC TREADMILL bottom
+V1-044|WORD+CLAIM|Solomon:hold cup|-|1/1/1|H:C|kw|push|held
+V1-045|CLAIM+OBJ|-|hearts,clouds|1/1/1|P:C|kw,sub|push|Riches of / HEAVEN over heart icons rising
+V1-046|VERSE|-|-|0/0/0|-|verse,title|cut,push|grid verse page + slanted black lower bar HE KNEW WEALTH COMES FROM GOD / Good number four
+V1-047|VERSE|-|-|0/0/0|-|verse,title|cut,push|next verse page, bar stays
+V1-048|CLAIM|presenter:explain|-|1/1/1|H:C|verse|push|page greys, presenter rises
+V1-049|CLAIM|presenter:point|-|1/1/1|H:C|verse|push|held
+V1-050|VERSE+WORD|-|-|0/0/0|-|verse|cut,push|zoomed verse, highlight on 'he adds no sorrow'
+V1-051|CAUSE|presenter:point|-|0/1/1|H:C|verse|push|presenter rises again
+V1-052|ACT+OBJ|-|money bag,coin stacks,hands x2|1/1/3|P:C|-|cut,push|money bag, coin stacks pop, then two big hands frame it
+V1-053|CLAIM|-|hands,bag,coins|3/3/3|P:C|-|push|held
+V1-054|GOD+ACT|farmer:carry sack|God crown,pitchfork|2/2/2|H:C P:T|-|cut,push|God emblem frames the farmer inside it
+V1-055|LIST|-|-|1/1/8|-|list,label|cut,push|8 black word tags pop one per spoken word in two columns (SOIL, RAIN, STRENGTH, YEARS / CUSTOMERS, MARKETS, BREATH)
+V1-056|CLAIM|-|-|8/8/8|-|list,label|push|held
+V1-057|PER+GOD|Solomon:stand|God crown|2/2/2|H:C P:T|-|cut,push|God emblem big behind king
+V1-058|VERSE|-|-|0/0/0|-|verse,title|cut,push|grid verse + lower bar LAZINESS LEADS TO POVERTY / Good number five
+V1-059|VERSE|-|-|0/0/0|-|verse|cut,push|next verse
+V1-060|CLAIM+PER|lazy man:stand|-|0/1/1|H:R|-|cut,push|young man rises at right, blurred bg
+V1-061|CON+LIST|lazy man:stand|-|1/0/1|H:R|kw,sub,stack|cut,push|WORK/Hobby; then GENEROSITY Matters / WORSHIP Matters stack over king
+V1-062|CLAIM|Solomon:back|palace wall|1/1/1|H:C|stack|push|held
+V1-063|WORD+CAUSE|-|-|0/0/0|-|kw,build|cut,push|word equation builds: Laziness = Poverty on pattern bg
+V1-064|VERSE|-|-|0/0/0|-|verse,title|cut,push|verse + lower bar AVOID DEBT / Good number six
+V1-065|CLAIM+NUM|presenter:explain|-|1/1/1|H:C|-|cut,push|aside
+V1-066|WORD+PER|borrower:stand|lender,town|2/2/2|H:L P:R|label|cut,push|two figures; tags Borrower / Lender pop on each
+V1-067|CLAIM|borrower:stand|lender|2/2/2|H:L P:R|label|push|held
+V1-068|CLAIM|borrower:stand|lender|2/2/2|H:L P:R|label|push|held
+V1-069|CTA+CLAIM|borrower:stand|lender|2/2/2|H:L P:R|label|push|held
+V1-070|VERSE|-|-|0/0/0|-|verse,title|cut,push|verse + lower bar BUILD WEALTH GRADUALLY / Good number seven
+V1-071|VERSE|-|-|0/0/0|-|verse|cut,push|next verse
+V1-072|CLAIM+Q|rich man:sit throne|palace|1/1/1|H:C|kw|cut,push|*QUICK MONEY* title over fat king
+V1-073|CLAIM|rich man:sit|crown icon|1/2/2|H:C|kw,label|push|tag Lacked Wisdom on chest + small crown
+V1-074|CTA|rich man:sit|-|2/2/2|H:C|kw,label|push|held
+V1-075|CLAIM|boy:stand|farmer|0/1/2|H:L P:C|kw|cut,push|HONEST MONEY title; farmer fades in
+V1-076|CLAIM+CON|boy:stand|farmer,king|2/3/3|H:L P:C,R|kw|push|king slides in right = 3 figures row (growth)
+V1-077|GOD|boy:stand|farmer,king|3/3/3|H:L P:C,R|kw|push|held
+V1-078|VERSE|-|-|3/0/0|-|verse,title|cut,push|verse + lower bar GENEROSITY IS REWARDED / Good number eight
+V1-079|VERSE|-|-|0/0/0|-|verse,title|push|held
+V1-080|Q+CTA+EMO|fisherman:arms crossed|eyes x2,heart|3/3/3|H:R P:L|q|cut,rack|eyes + heart icons; then blur + thin question line 'Who is controlling what your eyes see?'
+V1-081|CTA+OBJ|-|heart cluster,round frame|3/1/1|P:C|q|cut,push|heart icon inside round porthole frame
+V1-082|OBJ+CAUSE|-|heart,padlock|1/2/2|P:C|-|push|padlock pops on the heart on 'door open'
+V1-083|NUM+LIST|-|number tiles 1-6|2/6/6|P:C|num,label|cut,push|number tiles pop under tag Intimacy Right
+V1-084|LINK+NUM|-|tiles|6/0/0|-|title|cut,diss|plain colour card LOVE 2 (chapter card)
+V1-085|NUM+LIST|-|tiles 1-4|0/4/4|P:C|num,label|cut,push|4 tiles under tag Intimacy wrong
+V1-086|NUM|-|tiles|4/4/4|P:C|num|push|tile 4 highlights
+V1-087|CTA+CLAIM|presenter:cheer|-|1/1/1|H:C|-|cut,push|aside, poses
+V1-088|CLAIM|presenter:think|-|1/1/1|H:C|-|push|held
+V1-089|TIME+PER|Solomon:stand|God crown,rewind arrows,throne|1/2/1|H:C|title,kw|cut,push|rewind icon over desaturated scene (flashback), then NEW THRONE tilted tag + lower bar Bad number one
+V1-090|LIST+PER|Solomon:stand|throne|1/1/1|H:C|kw,stack,build|push|tilted tags stack per phrase: WEALTH SECURED, ENEMIES DISPATCHED
+V1-091|Q|Solomon:stand|-|1/1/1|H:C|q,kw|rack,push|bg blurs; big tilted question WHAT'S THE FIRST THING HE DOES?
+V1-092|Q+LINK|Solomon:stand|-|1/1/1|H:C|q|push|held
+V1-093|LINK|presenter:explain|-|1/1/1|H:C|-|cut,push|joke aside
+V1-094|VERSE|presenter:back corner|-|1/1/1|H:R|verse|cut,push|grid quote page, presenter head peeks bottom-right reading it
+V1-095|VERSE|presenter:back|-|1/1/1|H:R|verse|push|camera tilts/zooms on quote
+V1-096|EMO|presenter:turn away|-|1/1/1|H:C|-|cut,push|facepalm pose sequence (comedy)
+V1-097|CLAIM|presenter:shrug|-|1/1/1|H:C|-|push|pose
+V1-098|VERSE|presenter:back corner|-|1/1/1|H:R|verse|cut,push|quote page + peeking presenter
+V1-099|VERSE|presenter:back|-|1/1/1|H:R|verse|push|held
+V1-100|VERSE+EMO|presenter:shrug|-|1/1/1|H:C|verse|cut,push|aside
+V1-101|LIST+EMO|idol figure|clouds,green smoke|1/1/1|P:C|kw,red|cut,push|3 list beats = 3 quick tilted keyword slams (BURNED CHILDREN, PROSTITUTED BRIDES, WORSHIPPED WEATHER)
+V1-102|CAUSE+LIST|crowd|tag ISRAEL,pagan gods x3|1/2/3|P:C|label|cut,push|crowd + tilted tag ISRAEL; then 3 pagan idol figures group
+V1-103|PER+ACT|Solomon:stand|foreign wife,temple|1/2/2|H:C P:L|-|cut,push|wife slides in left
+V1-104|NUM+CAUSE|Solomon:stand|wife,more wives|2/2/4|H:C P:L,R|kw,num|push|First foothold tag left; 700 Wives tag + group of wives pop right
+V1-105|NUM+LIST|Solomon:stand|wives,concubines|4/1/1|H:C P:L,R|kw,num,title|cut,push|300 concubines tag added (3rd tilted tag); then presenter + lower bar Bad number two
+V1-106|VERSE|-|-|0/0/0|-|verse,title|cut,push|grid quote page + bar
+V1-107|WORD|Solomon:stand|-|1/1/1|H:C|-|cut,push|figure rises on pattern bg
+V1-108|WORD|Solomon:stand|-|1/1/1|H:C|kw,swap|push|LOVED slams, swaps to AHAV (Hebrew)
+V1-109|WORD+VERSE|Solomon:stand|-|1/1/1|H:C|kw,sub|push|sub In Hebrew added
+V1-110|VERSE|-|-|1/1/1|H:C|quote|rack|bg blurs; thin line 'Solomon LOVED the LORD' with key word in caps
+V1-111|WORD|presenter:explain|-|1/1/1|H:C|quote|freeze,push|presenter rises
+V1-112|VERSE|-|-|0/0/0|-|verse|cut,push|grid quote page
+V1-113|WORD+CON|worshipper:kneel|God crown,picture card|2/2/2|P:C|-|cut,push|tilted picture card: man kneeling before God emblem
+V1-114|CON|worshipper:kneel|God crown|2/2/2|P:C|plabel|push|caption under card He used to love the Lord
+V1-115|CON|Solomon:stand|wives,concubines,2nd picture card|2/2/2|P:C|plabel,num|cut,push|card swaps to second picture card + caption Now loves the wrong women (before/after cards)
+V1-116|WORD+CON|queen:stand|clouds|1/1/1|H:C|kw,red|cut,push|Sexual Attraction slams with blur then is struck (correction)
+V1-117|CLAIM|queen:stand|-|1/1/1|H:C|kw|push|held
+V1-118|WORD+VERSE|Solomon:stand|crowd,heart,Israel tag|1/3/2|H:C P:C|kw,label|cut,push|SHEMA title; crowd with tag Israel; then king with golden heart on chest
+V1-119|VERSE+CON|Solomon:stand|heart,curved arrows x2,tags|2/3/4|H:C P:L,R|label|push|tag Proverbs 7 left with arrow, second tag Proverbs 7 right with arrow (A -> B loop)
+V1-120|VERSE+LINK|presenter:explain|scene|4/4/4|H:C|label,title|freeze,push|presenter rises + lower bar Bad number three

@@ -34,3 +34,11 @@ library/logo.png
 library/geo/
 library/flags/
 library/geo_assets/
+.venv-demucs/
+# visual grammar study: reference frames, contact sheets and transcripts stay on this PC (rules + labels are pushed)
+data/vg/frames/
+data/vg/sheets/
+data/vg/sentences.json
+data/vg/frames.json
+data/vg/visual_grammar_full.json
+data/vg/*.log
